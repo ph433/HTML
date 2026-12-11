@@ -59,3 +59,7 @@ Trong tab **Buổi học**, hai nút chọn đúng buổi đầu hoặc buổi c
 ### Popup tên môn và số buổi có thể đi tiếp — 11/12/2026 15:43 (UTC+7)
 
 Rê chuột hoặc chạm tên môn trong khung vàng để xem giờ học, thông tin lịch và trạng thái của buổi đang chọn. Cạnh **Buổi tiếp theo**, bộ đếm giảm theo số buổi còn có thể đi tiếp và về 0 ở buổi cuối.
+
+### v1.0.0 — 11/12/2026 15:46 (UTC+7)
+
+Hiển thị số phiên bản cạnh biểu tượng đồng hồ cát và tên **Deadline Tracker**. Đây là mốc bắt đầu đánh số phiên bản. Mỗi bản cập nhật giao diện, tính năng hoặc sửa lỗi sẽ tăng số phiên bản và có mục ghi lại trong README.
