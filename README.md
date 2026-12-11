@@ -100,3 +100,7 @@ Trong tab **Buổi học**, chọn **Sửa buổi học** để thêm ghi chú, 
 ### v1.6.0 — 11/12/2026 18:40 (UTC+7)
 
 Popup từng buổi hiển thị ghi chú đã nhập thành một dòng riêng, kể cả với buổi nghỉ hoặc học bù. Bật **Chỉ môn này** để duyệt lùi, tới và nhảy trên timeline theo học phần đang chọn. Số lượt đi tiếp được tính theo phạm vi đang chọn.
+
+### v1.7.0 — 11/12/2026 18:47 (UTC+7)
+
+Thêm ô **Chọn môn** cạnh **Chỉ môn này**, chỉ liệt kê môn còn buổi chưa kết thúc. Chọn một môn để mở buổi khả dụng gần nhất và giới hạn điều hướng theo môn đó. Trong cùng khung, xem trước tối đa ba môn khác kế tiếp theo giờ học, kèm số buổi và đếm ngược.
