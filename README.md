@@ -96,3 +96,7 @@ Tổng kết thay đổi từ PR #2 gồm điều hướng qua từng buổi, kh
 ### v1.5.0 — 11/12/2026 18:33 (UTC+7)
 
 Trong tab **Buổi học**, chọn **Sửa buổi học** để thêm ghi chú, đánh dấu nghỉ hoặc đặt ngày giờ học bù. Buổi nghỉ vẫn xuất hiện mờ trên timeline và được bỏ qua trong điều hướng, đếm ngược và thống kê buổi học. Buổi học bù thay thế lịch của buổi đó, còn **Theo lịch gốc** khôi phục ngày giờ ban đầu. Thay đổi được lưu trên trình duyệt.
+
+### v1.6.0 — 11/12/2026 18:40 (UTC+7)
+
+Popup từng buổi hiển thị ghi chú đã nhập thành một dòng riêng, kể cả với buổi nghỉ hoặc học bù. Bật **Chỉ môn này** để duyệt lùi, tới và nhảy trên timeline theo học phần đang chọn. Số lượt đi tiếp được tính theo phạm vi đang chọn.
