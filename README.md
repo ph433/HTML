@@ -43,7 +43,7 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 Mở tab **Buổi học** để xem từng buổi thành một đoạn riêng, đặt đúng ngày và giờ bắt đầu–kết thúc. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
 - **Khung buổi học.** Khi có tiết, viền vàng báo đang có lớp và buổi đang diễn ra hiển thị số phút còn lại, phần trăm đã trôi qua và thanh tiến độ. Khi không có tiết, viền tím hiển thị buổi sắp tới và đếm ngược đến giờ bắt đầu.
-- **Duyệt lịch.** Khi không có tiết, khung tím hiển thị lịch tuần hiện tại, tối đa 6 buổi mỗi trang. Buổi đã kết thúc hiện màu xám. Dùng mũi tên để đổi trang. Bấm một mảnh để mở đúng thanh trên timeline ở khung **Vừa buổi học**. Bật **Chỉ môn này** hoặc dùng **Chọn môn** để xem riêng một học phần.
+- **Duyệt lịch.** Khi không có tiết, khung tím mặc định hiển thị lịch tuần hiện tại, mỗi học phần một mảnh. Mảnh hiện màu xám khi buổi đại diện đã kết thúc. Dùng mũi tên để lật tuần. Bấm một mảnh để mở đúng thanh trên timeline ở khung **Vừa buổi học**. Bật **Chỉ môn này** hoặc dùng **Chọn môn** để xem riêng một học phần.
 - **Chi tiết buổi.** Rê chuột hoặc chạm tên môn để mở cùng popup Minecraft với thanh timeline. Popup có giờ học, số thứ tự buổi, tổng số buổi của môn và thông tin lịch.
 - **Dashboard.** Xem tổng số buổi, số đã kết thúc, số còn lại, tiến độ hoàn thành, số còn hôm nay và số còn trong tuần từ thứ Hai đến Chủ nhật. Buổi đang diễn ra được tính là còn lại cho đến lúc kết thúc. Khi có tiết, dashboard hiện dải xanh với tên môn và thời gian còn lại, đồng thời vạch **Bây giờ** trên timeline chuyển xanh.
 
@@ -112,3 +112,7 @@ Khung tím hiển thị từng trang tối đa 6 buổi kế tiếp, kể cả k
 ### v1.9.0 — 11/12/2026 21:47 (UTC+7)
 
 Khung tím lấy lịch tuần hiện tại (thứ Hai đến Chủ nhật), tối đa 6 buổi mỗi trang. Buổi đã kết thúc vẫn hiện màu xám và xem lại được. Sang tuần mới, danh sách tự đổi theo lịch tuần mới. Khi đang có tiết, khung chỉ hiện buổi đang diễn ra. Bấm một mảnh để xuống timeline sẽ chuyển focus xuống thanh của buổi và bỏ viền chọn trên mảnh.
+
+### v1.10.0 — 11/12/2026 21:57 (UTC+7)
+
+Khung tím hiển thị mỗi học phần một mảnh trong tuần đang xem. Mỗi mảnh ưu tiên buổi chưa kết thúc gần nhất, hoặc buổi đã kết thúc gần nhất nếu tuần đó hết lịch. Popup chỉ mở khi rê đúng tên môn. Viền tím đánh dấu môn được chọn sau khi bấm xuống timeline. Mũi tên lật từng tuần, đầu khung hiện tuần ISO trong năm, còn từng mảnh hiện tuần tính từ tuần có buổi đầu tiên của môn.
