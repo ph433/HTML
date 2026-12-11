@@ -176,6 +176,7 @@ h2 { font-size: 24px; line-height: 1.4; }
 .course-dashboard button.stat[aria-pressed="true"] { background: #f1e08a; box-shadow: 0 0 0 2px var(--yellow); }
 .course-favorite-label { display: flex; justify-content: space-between; gap: 4px; }
 .course-dashboard #course-stat-hours { font-size: 16px; line-height: 2.1; padding: 5px 5px 7px; color: var(--aqua); }
+.session-dashboard progress { display: block; width: 100%; margin-top: 4px; accent-color: #3c8527; }
 .course-finish-stat strong { overflow: hidden; }
 .course-dashboard #course-finish-countdown { color: var(--gold); font-size: 16px; }
 .course-finish-meta { display: grid; margin-top: 4px; color: var(--ink-soft); font-size: 12px; }
@@ -238,6 +239,7 @@ h2 { font-size: 24px; line-height: 1.4; }
 .course-date-line.on-today { background: repeating-linear-gradient(to bottom, var(--red) 0 6px, transparent 6px 10px); box-shadow: none; }
 .course-chart .tick { padding-top: 28px; }
 #course-now-line span { top: 74px; }
+#course-now-line.in-lesson, #course-now-line.in-lesson span, #course-map-now.in-lesson { background: #65df9a; }
 .course-cursor-layer { position: absolute; inset: 0; z-index: 6; overflow: hidden; pointer-events: none; }
 .course-cursor-line { position: absolute; top: 22px; bottom: 0; width: 2px; background: #55ffffa0; }
 .course-cursor-label { position: absolute; top: 2px; padding: 0 6px 1px; max-width: 100%; overflow: hidden; border: 2px solid var(--aqua); background: #000; color: var(--aqua); font-size: 12px; line-height: 1.5; white-space: nowrap; }
@@ -249,6 +251,8 @@ h2 { font-size: 24px; line-height: 1.4; }
 }
 .course-observer strong { color: var(--yellow); }
 .course-observer .course-window { color: var(--muted); font-size: 12px; }
+#session-live { margin: 5px 0 0; color: #b6ef9c; font-size: 13px; }
+#session-progress { display: block; width: 100%; height: 8px; margin-top: 4px; accent-color: #65df9a; }
 .course-observer button { min-height: 32px; padding: 2px 8px 4px; font-size: 12px; }
 .course-observer button[aria-pressed="true"] { color: var(--yellow); border-color: #fff; background-color: #3c8527; }
 .course-guide-layer { z-index: 5; }
@@ -389,6 +393,7 @@ form .actions { justify-content: end; }
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true">Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false">Học phần</button>
+    <button id="view-sessions" type="button" aria-controls="course-view" aria-pressed="false">Buổi học</button>
   </nav>
   <div id="deadline-view">
   <div class="hero">
@@ -467,6 +472,15 @@ form .actions { justify-content: end; }
         </p>
       </div>
     </div>
+    <div id="session-dashboard" class="stats session-dashboard" aria-label="Tiến độ buổi học" hidden>
+      <div class="stat stat-total"><span>Tổng số buổi</span><strong id="session-stat-total">0</strong></div>
+      <div class="stat"><span>Đã kết thúc</span><strong id="session-stat-ended">0</strong></div>
+      <div class="stat"><span>Còn lại</span><strong id="session-stat-left">0</strong></div>
+      <div class="stat"><span>Tiến độ hoàn thành</span><strong id="session-stat-percent">—</strong>
+        <progress id="session-stat-progress" max="100" value="0" aria-label="Tiến độ hoàn thành theo số buổi"></progress>
+      </div>
+    </div>
+    <p id="session-note" hidden="">Mỗi đoạn là một buổi học. Lịch thiếu thứ hoặc giờ không được tách thành buổi.</p>
     <p id="course-stats-note" hidden="">0 học phần có khoảng học chưa đủ thông tin. Tổng giờ chỉ gồm các khoảng tính được.</p>
     <div id="course-demo-banner" class="demo" hidden=""><span>Đang xem thời khóa biểu mẫu từ ảnh</span><button id="course-close-demo" type="button">Thoát bản mẫu</button></div>
     <p id="course-message" class="status" role="status"></p>
@@ -479,12 +493,21 @@ form .actions { justify-content: end; }
           <button id="course-now" type="button">Hôm nay</button>
           <button id="course-forward" type="button" class="arrow" aria-label="Tiến lịch học">›</button>
           <select id="course-range" aria-label="Độ rộng khung lịch học">
-            <option value="all">Toàn bộ</option><option id="course-fit-option" value="fit" hidden="" disabled="">Vừa thanh</option><option value="0.25">6 giờ</option><option value="1">24 giờ</option><option value="3">3 ngày</option><option value="7">7 ngày</option><option value="week">Tuần lịch</option><option value="14">14 ngày</option><option value="30">30 ngày</option><option value="60">60 ngày</option>
+            <option value="all">Toàn bộ</option><option id="course-fit-option" value="fit" hidden="" disabled="">Vừa thanh</option><option value="0.25">6 giờ</option><option id="course-day-option" value="1">24 giờ</option><option value="3">3 ngày</option><option value="7">7 ngày</option><option value="week">Tuần lịch</option><option value="14">14 ngày</option><option value="30">30 ngày</option><option value="60">60 ngày</option>
           </select>
         </div>
       </div>
+      <div id="session-shortcuts" class="actions" hidden>
+        <button id="session-current" type="button" disabled>Buổi đang học</button>
+        <button id="session-next" type="button" disabled>Buổi tiếp theo</button>
+      </div>
       <div id="course-observer" class="course-observer" hidden="">
-        <div><strong id="course-observer-name"></strong><p id="course-observer-anchor" class="course-window" role="status"></p></div>
+        <div><strong id="course-observer-name"></strong><p id="course-observer-anchor" class="course-window" role="status"></p>
+          <div id="session-live" hidden>
+            <span id="session-live-label"></span>
+            <progress id="session-progress" max="100" value="0" aria-label="Phần trăm buổi học đã trôi qua"></progress>
+          </div>
+        </div>
         <div class="actions">
           <button id="course-observe-start" type="button" aria-pressed="true">Buổi đầu</button>
           <button id="course-observe-end" type="button" aria-pressed="false">Buổi cuối</button>
@@ -1719,6 +1742,7 @@ function initCourseTimeline(initialParams) {
   let onlyFavorites = false;
   let unsavedFavorites = false;
   let rendered = [];
+  let sessionMode = false;
   let lastCourseFinish = null;
   let courseViewport = null;
   let observation = null;
@@ -1739,7 +1763,7 @@ function initCourseTimeline(initialParams) {
 
   const todayDay = () => dayFromISO(inputValues(Date.now()).date);
   const formatCourseDate = value => courseDates.format(value * day);
-  const periodDates = period => `${formatCourseDate(period.first)} – ${formatCourseDate(period.last)}`;
+  const periodDates = period => period.first === period.last ? formatCourseDate(period.first) : `${formatCourseDate(period.first)} – ${formatCourseDate(period.last)}`;
   const sortPeriods = (a, b) => a.first - b.first || a.last - b.last;
   const textField = value => typeof value === 'string' ? value.trim() : '';
   const courseId = item => JSON.stringify([
@@ -1809,6 +1833,31 @@ function initCourseTimeline(initialParams) {
       endLabel,
       caption: `Buổi đầu: ${preciseDates.format(firstLesson * day)} lúc ${details.start}\nBuổi cuối: ${preciseDates.format(lastLesson * day)} lúc ${details.end}`
     };
+  }
+
+  function splitLessons({ period, details, bounds }) {
+    const lessons = [];
+    if (!bounds.exact) return lessons;
+    const startTime = clockMinutes(details.start) / 1_440;
+    const endTime = clockMinutes(details.end) / 1_440;
+    for (let date = Math.floor(bounds.start); date <= Math.floor(bounds.end); date += 7) {
+      const dayLabel = preciseDates.format(date * day);
+      const startLabel = `${dayLabel} ${details.start}`;
+      const endLabel = `${dayLabel} ${details.end}`;
+      lessons.push({
+        period: { ...period, first: date, last: date },
+        details,
+        bounds: {
+          exact: true,
+          start: date + startTime,
+          end: date + endTime,
+          startLabel,
+          endLabel,
+          caption: `${startLabel} → ${endLabel}`
+        }
+      });
+    }
+    return lessons;
   }
 
   function mergedMinutes(windows) {
@@ -2073,7 +2122,7 @@ function initCourseTimeline(initialParams) {
       if (row.hidden && observation?.item === item) {
         observation = null;
         courseViewport = null;
-        courseRange.value = 'all';
+        courseRange.value = sessionMode ? '1' : 'all';
         paintObservation();
       }
     }
@@ -2156,6 +2205,9 @@ function initCourseTimeline(initialParams) {
     if (courseViewport) {
       const start = courseViewport.center - span / 2;
       return { start: courseViewport.continuous || observation || span < 1 ? start : Math.round(start), span };
+    }
+    if (span === 1 && sessionMode) {
+      return { start: observation ? Math.floor(observationPoint()) : today, span };
     }
     if (observation) {
       const offset = observation.edge === 'start' ? .25 : .75;
@@ -2317,17 +2369,64 @@ function initCourseTimeline(initialParams) {
     put(note, `${incomplete} học phần có khoảng học chưa đủ thông tin. Tổng giờ chỉ gồm các khoảng tính được.`);
   }
 
+  function findSession(kind, now) {
+    let match = null;
+    for (const { item, periods, row } of rendered) {
+      for (const entry of periods) {
+        if (phase(entry.bounds, now) !== kind) continue;
+        if (!match || entry.bounds.start < match.entry.bounds.start) match = { item, entry, row };
+        break;
+      }
+    }
+    return match;
+  }
+
+  function paintSessionDashboard(now) {
+    let total = 0;
+    let ended = 0;
+    for (const { periods } of rendered) {
+      total += periods.length;
+      for (const { bounds } of periods) {
+        if (bounds.end <= now) ended++;
+      }
+    }
+    const progress = total ? ended / total * 100 : 0;
+    put($('session-stat-total'), total);
+    put($('session-stat-ended'), ended);
+    put($('session-stat-left'), total - ended);
+    put($('session-stat-percent'), total ? `${Math.floor(progress)}%` : '—');
+    $('session-stat-progress').value = progress;
+  }
+
   function paintCourseNow(timestamp = Date.now(), now = courseMoment(timestamp)) {
     if (courseView.hidden) return;
+    const bounds = observation?.entry.bounds;
+    const active = sessionMode && bounds && phase(bounds, now) === 'active';
+    $('session-live').hidden = !active;
+    if (active) {
+      const elapsed = (now - bounds.start) / (bounds.end - bounds.start) * 100;
+      const remaining = Math.ceil((bounds.end - now) * 1_440 - 1e-8);
+      put($('session-live-label'), `Còn ${Math.max(1, remaining)} phút · Đã trôi qua ${Math.floor(elapsed)}%`);
+      $('session-progress').value = elapsed;
+    }
     paintCourseFinish(timestamp);
     const frame = paintedCourseFrame(courseAxis);
+    const current = sessionMode ? findSession('active', now) : null;
+    if (sessionMode) {
+      paintSessionDashboard(now);
+      $('session-current').disabled = !current;
+      $('session-next').disabled = !findSession('upcoming', now);
+    }
+    const inLesson = Boolean(current);
+    courseNowLine.classList.toggle('in-lesson', inLesson);
+    courseMapNow.classList.toggle('in-lesson', inLesson);
     const nowPart = fraction(now, frame);
     courseNowLine.hidden = nowPart < 0 || nowPart >= 1;
     courseNowLine.style.left = percent(nowPart);
 
     const width = courseAxis.clientWidth;
     if (!courseNowLine.hidden) {
-      put(courseNowClock, `Bây giờ · ${liveClock.format(timestamp)}`);
+      put(courseNowClock, `${inLesson ? "Đang có tiết" : "Bây giờ"} · ${liveClock.format(timestamp)}`);
       const x = width * nowPart;
       const labelWidth = courseNowClock.offsetWidth;
       const preferred = x + labelWidth + 4 <= width ? x + 4 : x - labelWidth - 4;
@@ -2474,7 +2573,15 @@ function initCourseTimeline(initialParams) {
     }).sort((a, b) => a.bounds.start - b.bounds.start || a.bounds.end - b.bounds.end);
     const study = courseStudyTime(scheduled);
     const total = studyCaption(study);
-    const periods = scheduled.map(({ period, details, bounds }) => {
+    const entries = sessionMode
+      ? scheduled.flatMap(splitLessons).sort((a, b) => a.bounds.start - b.bounds.start || a.bounds.end - b.bounds.end)
+      : scheduled;
+    if (!entries.length) {
+      name.disabled = true;
+      put(info, [info.textContent, 'Thiếu thứ hoặc giờ học'].filter(Boolean).join(' · '));
+      info.hidden = false;
+    }
+    const periods = entries.map(({ period, details, bounds }, index) => {
       let lane = laneEnds.findIndex(end => end <= bounds.start);
       if (lane === -1) {
         lane = lanes.length;
@@ -2497,7 +2604,10 @@ function initCourseTimeline(initialParams) {
         $('tip-course-countdown').hidden = !remaining;
         put($('tip-course-countdown'), remaining);
         $('tip-study-total').hidden = false;
-        put($('tip-study-total'), total);
+        const progress = sessionMode
+          ? `Buổi ${index + 1} / ${entries.length} · Còn lại sau buổi này: ${entries.length - index - 1} buổi`
+          : '';
+        put($('tip-study-total'), [progress, total].filter(Boolean).join('\n'));
         put($('tip-date-label'), 'Thời gian học');
         put($('tip-date'), periodDates(period));
         $('tip-course-bounds').hidden = false;
@@ -2544,7 +2654,7 @@ function initCourseTimeline(initialParams) {
     if (observation) {
       observation = null;
       courseViewport = null;
-      courseRange.value = 'all';
+      courseRange.value = sessionMode ? '1' : 'all';
       paintObservation();
     }
     for (const { row } of rendered) row.remove();
@@ -2557,19 +2667,41 @@ function initCourseTimeline(initialParams) {
     paintCourseTimeline();
   }
 
-  function chooseView(isCourse) {
+  function chooseView(view) {
+    const isCourse = view !== 'deadlines';
+    const nextSessionMode = view === 'sessions';
     hideDeadlineTooltip();
     hideCourseCursor();
-    $('course-view').hidden = !isCourse;
+    courseView.hidden = !isCourse;
     $('deadline-view').hidden = $('deadline-tools').hidden = isCourse;
-    $('view-courses').setAttribute('aria-pressed', String(isCourse));
-    $('view-deadlines').setAttribute('aria-pressed', String(!isCourse));
-    if (isCourse) paintCourseTimeline();
-    else update();
+    for (const tab of ['deadlines', 'courses', 'sessions']) {
+      $(`view-${tab}`).setAttribute('aria-pressed', String(tab === view));
+    }
+    if (!isCourse) {
+      update();
+      return;
+    }
+    if (sessionMode !== nextSessionMode) {
+      sessionMode = nextSessionMode;
+      observation = null;
+      courseViewport = null;
+      courseRange.value = sessionMode ? '1' : 'all';
+      $('session-shortcuts').hidden = !sessionMode;
+      put($('course-day-option'), sessionMode ? 'Một ngày' : '24 giờ');
+      put($('course-fit-option'), sessionMode ? 'Vừa buổi học' : 'Vừa thanh');
+      paintObservation();
+      put(courseView.querySelector('h1'), sessionMode ? 'Lịch từng buổi học' : 'Lịch học phần');
+      put($('course-title'), sessionMode ? 'Timeline buổi học' : 'Timeline học phần');
+      $('session-note').hidden = $('session-dashboard').hidden = !sessionMode;
+      renderCourses();
+      return;
+    }
+    paintCourseTimeline();
   }
 
-  $('view-courses').addEventListener('click', () => chooseView(true));
-  $('view-deadlines').addEventListener('click', () => chooseView(false));
+  for (const view of ['deadlines', 'courses', 'sessions']) {
+    $(`view-${view}`).addEventListener('click', () => chooseView(view));
+  }
   favoritesFilter.addEventListener('click', () => {
     onlyFavorites = !onlyFavorites;
     paintFavorites();
@@ -2665,16 +2797,29 @@ function initCourseTimeline(initialParams) {
   $('course-forward').addEventListener('click', () => moveCourseFrame(1));
   $('course-now').addEventListener('click', () => {
     observation = null;
-    if (courseRange.value === 'fit') courseRange.value = '30';
+    if (sessionMode) courseRange.value = '1';
+    else if (courseRange.value === 'fit') courseRange.value = '30';
     paintObservation();
-    showCourseDate(courseRange.value === '0.25' ? courseMoment(Date.now()) : todayDay());
+    showCourseDate(courseRange.value === '0.25' ? courseMoment(Date.now()) : todayDay() + (sessionMode ? .5 : 0));
   });
+  for (const [id, kind] of [['session-current', 'active'], ['session-next', 'upcoming']]) {
+    $(id).addEventListener('click', () => {
+      const match = findSession(kind, courseMoment(Date.now()));
+      if (!match) return;
+      if (match.row.hidden) {
+        onlyFavorites = false;
+        paintFavorites();
+      }
+      observeCourse(match.item, match.entry);
+      match.row.scrollIntoView({ block: 'nearest' });
+    });
+  }
   $('course-observe-start').addEventListener('click', () => observeEdge('start'));
   $('course-observe-end').addEventListener('click', () => observeEdge('end'));
   $('course-observe-exit').addEventListener('click', () => {
     observation = null;
     courseViewport = null;
-    courseRange.value = 'all';
+    courseRange.value = sessionMode ? '1' : 'all';
     paintObservation();
     paintCourseTimeline();
     courseRange.focus();
@@ -2870,7 +3015,7 @@ Chỉ trả về một mảng JSON hợp lệ, không Markdown hay giải thích
       });
       sample = false;
       onlyFavorites = false;
-      courseRange.value = 'all';
+      courseRange.value = sessionMode ? '1' : 'all';
       courseViewport = null;
       importDialog.close();
       renderCourses();
@@ -2886,10 +3031,11 @@ Chỉ trả về một mảng JSON hợp lệ, không Markdown hay giải thích
     }
   });
 
-  const startsOnCourses = initialParams.get('view') === 'courses';
+  const initialView = initialParams.get('view');
+  const startsOnCourses = ['courses', 'sessions'].includes(initialView);
   sample = startsOnCourses && initialParams.has('demo') && !courses.length;
   renderCourses();
-  chooseView(startsOnCourses);
+  chooseView(startsOnCourses ? initialView : 'deadlines');
   setInterval(paintCourseTimeline, 60_000);
   setInterval(paintCourseNow, 1_000);
   window.addEventListener('pageshow', paintCourseTimeline);
@@ -2900,7 +3046,7 @@ Chỉ trả về một mảng JSON hợp lệ, không Markdown hay giải thích
 $('load-demo').addEventListener('click', loadDemo);
 $('close-demo').addEventListener('click', exitDemo);
 const initialParams = new URLSearchParams(location.search);
-if (!records.length && initialParams.has('demo') && initialParams.get('view') !== 'courses') loadDemo();
+if (!records.length && initialParams.has('demo') && !['courses', 'sessions'].includes(initialParams.get('view'))) loadDemo();
 else render();
 initCourseTimeline(initialParams);
 setInterval(update, 1000);
