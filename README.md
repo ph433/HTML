@@ -92,3 +92,7 @@ Gộp khung quan sát buổi học thành một khung vàng khi đang có tiết
 ### Đưa v1.4.0 lên bản chính — 11/12/2026 16:20 (UTC+7)
 
 Tổng kết thay đổi từ PR #2 gồm điều hướng qua từng buổi, khung quan sát vàng/tím, popup dùng chung với timeline, đếm ngược và thống kê hôm nay/tuần này.
+
+### v1.5.0 — 11/12/2026 18:33 (UTC+7)
+
+Trong tab **Buổi học**, chọn **Sửa buổi học** để thêm ghi chú, đánh dấu nghỉ hoặc đặt ngày giờ học bù. Buổi nghỉ vẫn xuất hiện mờ trên timeline và được bỏ qua trong điều hướng, đếm ngược và thống kê buổi học. Buổi học bù thay thế lịch của buổi đó, còn **Theo lịch gốc** khôi phục ngày giờ ban đầu. Thay đổi được lưu trên trình duyệt.
