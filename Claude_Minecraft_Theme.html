@@ -251,7 +251,8 @@ h2 { font-size: 24px; line-height: 1.4; }
   margin: 0 14px 12px; padding: 7px 10px; border: 2px solid var(--yellow); background: #1b1b1f; color: #fff; text-shadow: var(--shadow); box-shadow: 0 0 0 2px #000;
 }
 #session-next-count { font-size: 12px; }
-#session-name-trigger { padding: 0; min-height: 0; border: 0; background: none; box-shadow: none; color: var(--yellow); font-size: inherit; text-align: left; white-space: normal; overflow-wrap: anywhere; text-decoration: underline dotted; }
+#session-name-trigger { padding: 0; min-height: 0; border: 0; background: none; box-shadow: none; color: var(--yellow); font-size: inherit; text-align: left; white-space: normal; overflow-wrap: anywhere; text-decoration: none; }
+#session-name-trigger.in-lesson { color: #b6ef9c; }
 .course-observer strong { color: var(--yellow); }
 .course-observer .course-window { color: var(--muted); font-size: 12px; }
 #session-live { margin: 5px 0 0; color: #b6ef9c; font-size: 13px; }
@@ -380,7 +381,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.0.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.0.2</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -2410,6 +2411,7 @@ function initCourseTimeline(initialParams) {
     if (courseView.hidden) return;
     const bounds = observation?.entry.bounds;
     const active = sessionMode && bounds && phase(bounds, now) === 'active';
+    $('session-name-trigger').classList.toggle('in-lesson', Boolean(active));
     $('session-live').hidden = !active;
     if (active) {
       const elapsed = (now - bounds.start) / (bounds.end - bounds.start) * 100;

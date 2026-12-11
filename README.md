@@ -67,3 +67,7 @@ Hiển thị số phiên bản cạnh biểu tượng đồng hồ cát và tên
 ### v1.0.1 — 11/12/2026 15:49 (UTC+7)
 
 Tên môn trong khung vàng mở cùng popup Minecraft với thanh buổi học trên timeline, gồm ngày giờ, đếm ngược, số buổi và thông tin lịch.
+
+### v1.0.2 — 11/12/2026 15:54 (UTC+7)
+
+Bỏ gạch chân dưới tên môn trong khung vàng. Tên môn chuyển xanh khi buổi đang xem diễn ra và hiển thị vàng ở các buổi khác.
