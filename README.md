@@ -43,8 +43,10 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 Mở tab **Buổi học** để xem từng buổi thành một đoạn riêng, đặt đúng ngày và giờ bắt đầu–kết thúc. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
 - **Khung buổi học.** Khi có tiết, viền vàng báo đang có lớp và buổi đang diễn ra hiển thị số phút còn lại, phần trăm đã trôi qua và thanh tiến độ. Khi không có tiết, viền tím hiển thị buổi sắp tới và đếm ngược đến giờ bắt đầu.
-- **Duyệt lịch.** Bấm mép trái hoặc phải của khung để đổi buổi. Bộ đếm cạnh **Nhảy tới timeline** cho biết còn bao nhiêu lần có thể đi tiếp. Bấm **Nhảy tới timeline** để mở đúng thanh ở khung **Vừa buổi học**. Khung mặc định là **Một ngày**.
-- **Chi tiết buổi.** Rê chuột hoặc chạm tên môn để mở cùng popup Minecraft với thanh timeline. Popup có giờ học, số thứ tự buổi, tổng số buổi của môn và thông tin lịch.
+- **Duyệt lịch theo tuần.** Trang tím hiện một mảnh cho mỗi môn có lịch trong tuần đang xem. Buổi đã qua có màu xám. Dùng mũi tên để lật qua các tuần có lịch hoặc bấm **Tuần hiện tại** để quay về tuần này. Tiêu đề hiện tuần trong năm, tuần của môn và số thứ tự của buổi đang chọn.
+- **Xem riêng một môn.** Bấm mảnh để chuyển viền tím sang môn đó, rồi bấm **Chỉ môn này** để xem toàn bộ các buổi của môn, kể cả buổi đã kết thúc. Bấm **Hủy chọn** để quay về tuần và mảnh trước đó.
+- **Quan sát trên timeline.** Bấm mảnh đang có viền tím để mở thanh của buổi ở khung **Vừa buổi học**. Hai nút ngoài chuyển đến buổi trước hoặc buổi kế của cùng môn và có popup xem trước. Nút giữa hiện **Trang tím** hoặc **Tuần này** tùy buổi đang xem.
+- **Ghi chú, nghỉ và học bù.** Bấm **Sửa buổi học** hoặc bấm lại đúng thanh đang xem ở khung **Vừa buổi học**. Popup mở khi rê đúng tên môn hoặc thanh timeline và hiển thị ghi chú màu đỏ. Buổi nghỉ vẫn hiện mờ trên timeline và được bỏ qua khi đếm ngược. Lịch học bù thay ngày giờ của buổi đó. Các chỉnh sửa được lưu trên trình duyệt.
 - **Dashboard.** Xem tổng số buổi, số đã kết thúc, số còn lại, tiến độ hoàn thành, số còn hôm nay và số còn trong tuần từ thứ Hai đến Chủ nhật. Buổi đang diễn ra được tính là còn lại cho đến lúc kết thúc. Khi có tiết, dashboard hiện dải xanh với tên môn và thời gian còn lại, đồng thời vạch **Bây giờ** trên timeline chuyển xanh.
 
 ## Lịch sử cập nhật
@@ -92,3 +94,67 @@ Gộp khung quan sát buổi học thành một khung vàng khi đang có tiết
 ### Đưa v1.4.0 lên bản chính — 11/12/2026 16:20 (UTC+7)
 
 Tổng kết thay đổi từ PR #2 gồm điều hướng qua từng buổi, khung quan sát vàng/tím, popup dùng chung với timeline, đếm ngược và thống kê hôm nay/tuần này.
+
+### v1.5.0 — 11/12/2026 18:33 (UTC+7)
+
+Trong tab **Buổi học**, chọn **Sửa buổi học** để thêm ghi chú, đánh dấu nghỉ hoặc đặt ngày giờ học bù. Buổi nghỉ vẫn xuất hiện mờ trên timeline và được bỏ qua trong điều hướng, đếm ngược và thống kê buổi học. Buổi học bù thay thế lịch của buổi đó, còn **Theo lịch gốc** khôi phục ngày giờ ban đầu. Thay đổi được lưu trên trình duyệt.
+
+### v1.6.0 — 11/12/2026 18:40 (UTC+7)
+
+Popup từng buổi hiển thị ghi chú đã nhập thành một dòng riêng, kể cả với buổi nghỉ hoặc học bù. Bật **Chỉ môn này** để duyệt lùi, tới và nhảy trên timeline theo học phần đang chọn. Số lượt đi tiếp được tính theo phạm vi đang chọn.
+
+### v1.7.0 — 11/12/2026 18:47 (UTC+7)
+
+Thêm ô **Chọn môn** cạnh **Chỉ môn này**, chỉ liệt kê môn còn buổi chưa kết thúc. Chọn một môn để mở buổi khả dụng gần nhất và giới hạn điều hướng theo môn đó. Trong cùng khung, xem trước tối đa ba môn khác kế tiếp theo giờ học, kèm số buổi và đếm ngược.
+
+### v1.8.0 — 11/12/2026 21:37 (UTC+7)
+
+Khung tím hiển thị từng trang tối đa 6 buổi kế tiếp, kể cả khi nhiều buổi thuộc cùng một môn. Rê chuột để xem popup, bấm vào mảnh để nhảy tới timeline. Khi có tiết, khung vàng chỉ hiện buổi đang diễn ra. Bỏ bộ đếm lượt đi tiếp, ẩn mũi tên ở đầu hoặc cuối danh sách và tô đỏ ghi chú trong popup.
+
+### v1.9.0 — 11/12/2026 21:47 (UTC+7)
+
+Khung tím lấy lịch tuần hiện tại (thứ Hai đến Chủ nhật), tối đa 6 buổi mỗi trang. Buổi đã kết thúc vẫn hiện màu xám và xem lại được. Sang tuần mới, danh sách tự đổi theo lịch tuần mới. Khi đang có tiết, khung chỉ hiện buổi đang diễn ra. Bấm một mảnh để xuống timeline sẽ chuyển focus xuống thanh của buổi và bỏ viền chọn trên mảnh.
+
+### v1.10.0 — 11/12/2026 21:57 (UTC+7)
+
+Khung tím hiển thị mỗi học phần một mảnh trong tuần đang xem. Mỗi mảnh ưu tiên buổi chưa kết thúc gần nhất, hoặc buổi đã kết thúc gần nhất nếu tuần đó hết lịch. Popup chỉ mở khi rê đúng tên môn. Viền tím đánh dấu môn được chọn sau khi bấm xuống timeline. Mũi tên lật từng tuần, đầu khung hiện tuần ISO trong năm, còn từng mảnh hiện tuần tính từ tuần có buổi đầu tiên của môn.
+
+### v1.11.0 — 11/12/2026 22:08 (UTC+7)
+
+Bỏ nút **Nhảy tới timeline** vì có thể bấm trực tiếp vào mảnh buổi học. Thêm nút **Tuần hiện tại** và đưa tuần của học phần đang xem xuống dưới tuần/năm. Lịch tự bỏ qua tuần trống để đến tuần có buổi học gần nhất theo hướng đang duyệt, kể cả qua học kỳ khác. Nếu không còn lịch phía trước, khung hiện **Không còn buổi học**.
+
+### v1.12.0 — 11/12/2026 22:20 (UTC+7)
+
+Cho chọn cả môn đã kết thúc trong khung tuần. Khi chọn môn, khung hiện toàn bộ buổi từ đầu đến cuối, khoảng tuần trong năm và số tuần của môn trên từng buổi. Các nút lật tuần được ẩn, buổi đã qua vẫn xám và buổi chưa kết thúc vẫn tím. **Hủy chọn** trở lại tuần và mảnh đang chọn trước đó.
+
+### v1.12.1 — 11/12/2026 22:25 (UTC+7)
+
+Dòng tuần của học phần hiển thị thêm số thứ tự và tổng số buổi cạnh tên môn. Số buổi khớp với buổi đang được chọn, kể cả khi bấm xem một buổi khác rồi quay lại khung.
+
+### v1.12.2 — 11/12/2026 22:31 (UTC+7)
+
+Khung tím mở với các mảnh chưa có viền chọn. Bấm lần đầu để chọn mảnh và hiện viền tím. Bấm lại đúng mảnh đã chọn để nhảy xuống timeline.
+
+### v1.13.0 — 11/12/2026 22:39 (UTC+7)
+
+Nút **Tuần hiện tại** bị khóa khi đang xem đúng tuần này. Trong tab **Buổi học**, các nút **Buổi đầu**, **Buổi cuối** và **Thoát** chuyển xuống ngay trên timeline và chỉ hiện khi đang quan sát một buổi. Nút **Thoát** đưa người dùng trở lại khung buổi học. Nút **Chi tiết** được bỏ khỏi khung tím.
+
+### v1.14.0 — 11/12/2026 22:49 (UTC+7)
+
+Khung tím luôn đánh viền mảnh khớp với môn và số buổi trên tiêu đề. Cặp mũi tên lật tuần nằm cạnh tuần/năm. Khi quan sát một thanh timeline, ba vùng bằng nhau **Buổi trước**, **Về trang tím**, **Buổi kế** xuất hiện ngay trên hoặc dưới thanh tùy khoảng trống. Hai nút ngoài duyệt các buổi của cùng học phần.
+
+### v1.14.1 — 11/12/2026 22:55 (UTC+7)
+
+Ba ô quan sát có cùng kích thước, theo thứ tự **Buổi trước**, **Trang tím**, **Buổi kế**. Rê chuột hoặc dùng bàn phím để mở popup của buổi đích từ hai nút ngoài.
+
+### v1.15.0 — 11/12/2026 23:01 (UTC+7)
+
+Nút giữa trên timeline hiện **Tuần này** khi đang xem buổi thuộc tuần khác và có buổi để nhảy về. Nút ưu tiên cùng học phần, rồi đến lịch của môn khác nếu cần. Khi đã xem buổi trong tuần hiện tại hoặc tuần này trống, nút hiện **Trang tím**.
+
+### v1.16.0 — 11/12/2026 23:02 (UTC+7)
+
+Bấm lại đúng buổi đang ở chế độ **Vừa buổi học** để mở bảng **Sửa buổi học** và nhập ghi chú ngay. Thao tác dùng được trên thanh timeline và trên mảnh tương ứng trong khung buổi học.
+
+### v1.16.1 — 11/12/2026 23:07 (UTC+7)
+
+Bỏ ô xổ xuống **Chọn môn**. Nút **Chỉ môn này** mở toàn bộ lịch của môn đang có viền tím. Cập nhật hướng dẫn sử dụng tab **Buổi học** để tổng kết các thay đổi đưa lên bản chính trong PR #3.
