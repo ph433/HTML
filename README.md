@@ -51,3 +51,7 @@ Dashboard **Buổi học** hiển thị tổng số buổi, số buổi đã k�
 ### Điều hướng giữa các buổi học — 11/12/2026 15:29 (UTC+7)
 
 Bấm **Buổi tiếp theo** hoặc **Buổi trước** nhiều lần để duyệt lần lượt các buổi. Nút lùi dừng ở buổi đang học hoặc buổi sắp tới gần nhất nếu hiện tại không có tiết. Các nút tự tắt khi hết buổi theo hướng tương ứng. Khung viền vàng hiển thị số thứ tự và tổng số buổi của môn.
+
+### Sửa nút Buổi đầu và Buổi cuối — 11/12/2026 15:37 (UTC+7)
+
+Trong tab **Buổi học**, hai nút chọn đúng buổi đầu hoặc buổi cuối của môn và đồng bộ ngày giờ, số buổi, nội dung chi tiết và trạng thái đang học trong khung quan sát.

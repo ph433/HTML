@@ -2784,6 +2784,10 @@ function initCourseTimeline(initialParams) {
   function observeEdge(edge) {
     if (!observation) return;
     hideDeadlineTooltip();
+    if (sessionMode) {
+      const { periods } = rendered.find(({ item }) => item === observation.item);
+      observation.entry = edge === 'start' ? periods[0] : periods.at(-1);
+    }
     observation.edge = edge;
     courseViewport = null;
     if (courseRange.value === 'all' || courseRange.value === 'fit') courseRange.value = '1';
