@@ -256,7 +256,6 @@ h2 { font-size: 24px; line-height: 1.4; }
 #course-observer.session-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 #course-observer.session-card.upcoming { border-color: #c795ff; }
 .session-card.upcoming #session-name-trigger, #session-next-countdown { color: #ddb9ff; }
-#session-course-picker { max-width: 100%; min-width: 0; }
 #session-preview { grid-column: 1 / -1; width: 100%; min-width: 0; }
 #session-preview-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
 #session-preview-list li { min-width: 0; }
@@ -411,7 +410,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.16.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.16.1</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -546,7 +545,6 @@ form .actions { justify-content: end; }
           </div>
           <button id="session-current-week" type="button">Tuần hiện tại</button>
           <button id="session-course-only" type="button" aria-pressed="false">Chỉ môn này</button>
-          <select id="session-course-picker" aria-label="Chọn học phần"><option value="">Chọn môn</option></select>
           <button id="session-edit" type="button">Sửa buổi học</button>
         </div>
         <div id="session-observer-body"><strong id="course-observer-name"></strong>
@@ -2506,14 +2504,14 @@ function initCourseTimeline(initialParams) {
     const weeks = [...scheduledWeeks];
     const weekStart = (current && requestedWeek === currentWeek) || scheduledWeeks.has(requestedWeek)
       ? requestedWeek : weeks.find(week => week > requestedWeek) ?? requestedWeek;
-    const weekly = sessionOrder.filter(({ entry }) => entry.bounds.start >= weekStart && entry.bounds.start < weekStart + 7);
-    const upcoming = weekly.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now);
     if (sessionCourseScope) {
       const page = sessionOrder.filter(({ item }) => item === sessionCourseScope);
       const selected = page.find(({ entry }) => entry === sessionSelection)
         ?? page.find(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now) ?? page.at(-1);
-      return { weekStart, current, weekly, page, selected };
+      return { weekStart, current, page, selected };
     }
+    const weekly = sessionOrder.filter(({ entry }) => entry.bounds.start >= weekStart && entry.bounds.start < weekStart + 7);
+    const upcoming = weekly.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now);
     const byCourse = new Map();
     for (const match of weekly) {
       const previous = byCourse.get(match.item);
@@ -2526,7 +2524,7 @@ function initCourseTimeline(initialParams) {
     const page = [...byCourse.values()];
     const showCurrent = current && weekStart === currentWeek;
     return {
-      weekStart, current, weekly,
+      weekStart, current,
       selected: showCurrent ? current : page.find(({ entry }) => entry === sessionSelection) ?? page.find(match => upcoming.includes(match)) ?? page[0],
       page: showCurrent ? [] : page,
       prev: weeks.findLast(week => week < weekStart),
@@ -2569,7 +2567,6 @@ function initCourseTimeline(initialParams) {
     $('session-stat-progress').value = progress;
   }
 
-  const sessionCoursePicker = $('session-course-picker');
   const previewSlots = [];
   function makeSessionPreview() {
     const slot = document.createElement('li');
@@ -2607,23 +2604,7 @@ function initCourseTimeline(initialParams) {
     return preview;
   }
 
-  function paintUpcomingCourses({ weekly, page, selected }, now, timestamp) {
-    const byCourse = new Map();
-    for (const { item } of weekly) byCourse.set(courseId(item), item);
-    if (sessionCourseScope) byCourse.set(courseId(sessionCourseScope), sessionCourseScope);
-
-    const keys = [...byCourse.keys()];
-    const options = Array.from(sessionCoursePicker.options).slice(1);
-    if (options.length !== keys.length || options.some((option, index) => option.value !== keys[index])) {
-      sessionCoursePicker.replaceChildren(new Option('Chọn môn', ''));
-      for (const [key, item] of byCourse) {
-        sessionCoursePicker.add(new Option([item.name, item.group].filter(Boolean).join(' · '), key));
-      }
-    }
-    sessionCoursePicker.value = sessionCourseScope && byCourse.has(courseId(sessionCourseScope))
-      ? courseId(sessionCourseScope) : '';
-    sessionCoursePicker.disabled = !keys.length;
-
+  function paintSessionPreviews({ page, selected }, now, timestamp) {
     $('session-preview').hidden = !page.length;
     while (previewSlots.length < page.length) previewSlots.push(makeSessionPreview());
     previewSlots.forEach((preview, index) => {
@@ -2678,7 +2659,7 @@ function initCourseTimeline(initialParams) {
     $('session-course-only').disabled = !selected && !sessionCourseScope;
     $('session-course-only').setAttribute('aria-pressed', String(scoped));
     put($('session-course-only'), scoped ? 'Hủy chọn' : 'Chỉ môn này');
-    paintUpcomingCourses(navigation, now, timestamp);
+    paintSessionPreviews(navigation, now, timestamp);
     if (!selected) return;
     const { item, entry } = selected;
     const { bounds, number, count } = entry;
@@ -3247,11 +3228,6 @@ function initCourseTimeline(initialParams) {
     const { selected } = sessionNavigation(courseMoment(Date.now()));
     if (sessionCourseScope) chooseSessionCourse(null);
     else if (selected) chooseSessionCourse(selected.item, selected.entry);
-  });
-  sessionCoursePicker.addEventListener('change', () => {
-    const { weekly } = sessionNavigation(courseMoment(Date.now()));
-    const match = weekly.find(({ item }) => courseId(item) === sessionCoursePicker.value);
-    if (match || !sessionCoursePicker.value) chooseSessionCourse(match?.item ?? null);
   });
   function editObservedSession(item, entry) {
     if (!sessionMode || observation?.entry !== entry || courseRange.value !== 'fit') return false;

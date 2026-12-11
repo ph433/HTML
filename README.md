@@ -43,8 +43,10 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 Mở tab **Buổi học** để xem từng buổi thành một đoạn riêng, đặt đúng ngày và giờ bắt đầu–kết thúc. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
 - **Khung buổi học.** Khi có tiết, viền vàng báo đang có lớp và buổi đang diễn ra hiển thị số phút còn lại, phần trăm đã trôi qua và thanh tiến độ. Khi không có tiết, viền tím hiển thị buổi sắp tới và đếm ngược đến giờ bắt đầu.
-- **Duyệt lịch.** Khi không có tiết, khung tím mặc định hiển thị lịch tuần hiện tại, mỗi học phần một mảnh. Mảnh hiện màu xám khi buổi đại diện đã kết thúc. Dùng mũi tên để lật tuần. Mảnh có viền tím khớp với môn và số buổi trên tiêu đề. Bấm mảnh có viền để mở đúng thanh trên timeline ở khung **Vừa buổi học**, rồi dùng **Buổi trước**, **Về trang tím** hoặc **Buổi kế** ngay cạnh thanh. Bật **Chỉ môn này** hoặc dùng **Chọn môn** để xem toàn bộ buổi của một học phần, kể cả các buổi đã kết thúc. Chọn **Hủy chọn** để trở lại tuần đang xem.
-- **Chi tiết buổi.** Rê chuột hoặc chạm tên môn để mở cùng popup Minecraft với thanh timeline. Popup có giờ học, số thứ tự buổi, tổng số buổi của môn và thông tin lịch.
+- **Duyệt lịch theo tuần.** Trang tím hiện một mảnh cho mỗi môn có lịch trong tuần đang xem. Buổi đã qua có màu xám. Dùng mũi tên để lật qua các tuần có lịch hoặc bấm **Tuần hiện tại** để quay về tuần này. Tiêu đề hiện tuần trong năm, tuần của môn và số thứ tự của buổi đang chọn.
+- **Xem riêng một môn.** Bấm mảnh để chuyển viền tím sang môn đó, rồi bấm **Chỉ môn này** để xem toàn bộ các buổi của môn, kể cả buổi đã kết thúc. Bấm **Hủy chọn** để quay về tuần và mảnh trước đó.
+- **Quan sát trên timeline.** Bấm mảnh đang có viền tím để mở thanh của buổi ở khung **Vừa buổi học**. Hai nút ngoài chuyển đến buổi trước hoặc buổi kế của cùng môn và có popup xem trước. Nút giữa hiện **Trang tím** hoặc **Tuần này** tùy buổi đang xem.
+- **Ghi chú, nghỉ và học bù.** Bấm **Sửa buổi học** hoặc bấm lại đúng thanh đang xem ở khung **Vừa buổi học**. Popup mở khi rê đúng tên môn hoặc thanh timeline và hiển thị ghi chú màu đỏ. Buổi nghỉ vẫn hiện mờ trên timeline và được bỏ qua khi đếm ngược. Lịch học bù thay ngày giờ của buổi đó. Các chỉnh sửa được lưu trên trình duyệt.
 - **Dashboard.** Xem tổng số buổi, số đã kết thúc, số còn lại, tiến độ hoàn thành, số còn hôm nay và số còn trong tuần từ thứ Hai đến Chủ nhật. Buổi đang diễn ra được tính là còn lại cho đến lúc kết thúc. Khi có tiết, dashboard hiện dải xanh với tên môn và thời gian còn lại, đồng thời vạch **Bây giờ** trên timeline chuyển xanh.
 
 ## Lịch sử cập nhật
@@ -152,3 +154,7 @@ Nút giữa trên timeline hiện **Tuần này** khi đang xem buổi thuộc t
 ### v1.16.0 — 11/12/2026 23:02 (UTC+7)
 
 Bấm lại đúng buổi đang ở chế độ **Vừa buổi học** để mở bảng **Sửa buổi học** và nhập ghi chú ngay. Thao tác dùng được trên thanh timeline và trên mảnh tương ứng trong khung buổi học.
+
+### v1.16.1 — 11/12/2026 23:07 (UTC+7)
+
+Bỏ ô xổ xuống **Chọn môn**. Nút **Chỉ môn này** mở toàn bộ lịch của môn đang có viền tím. Cập nhật hướng dẫn sử dụng tab **Buổi học** để tổng kết các thay đổi đưa lên bản chính trong PR #3.
