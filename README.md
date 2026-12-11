@@ -124,3 +124,7 @@ Bỏ nút **Nhảy tới timeline** vì có thể bấm trực tiếp vào mản
 ### v1.12.0 — 11/12/2026 22:20 (UTC+7)
 
 Cho chọn cả môn đã kết thúc trong khung tuần. Khi chọn môn, khung hiện toàn bộ buổi từ đầu đến cuối, khoảng tuần trong năm và số tuần của môn trên từng buổi. Các nút lật tuần được ẩn, buổi đã qua vẫn xám và buổi chưa kết thúc vẫn tím. **Hủy chọn** trở lại tuần và mảnh đang chọn trước đó.
+
+### v1.12.1 — 11/12/2026 22:25 (UTC+7)
+
+Dòng tuần của học phần hiển thị thêm số thứ tự và tổng số buổi cạnh tên môn. Số buổi khớp với buổi đang được chọn, kể cả khi bấm xem một buổi khác rồi quay lại khung.

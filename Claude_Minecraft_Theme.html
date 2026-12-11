@@ -401,7 +401,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.12.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.12.1</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -2643,7 +2643,8 @@ function initCourseTimeline(initialParams) {
     courseWeek.hidden = !selected;
     if (selected) {
       const label = scoped ? `Tuần môn học 1–${1 + (lastWeek - firstWeek) / 7}` : courseWeekLabel(selected.item, weekStart);
-      put(courseWeek, `${label} · ${selected.item.name}`);
+      const { item, entry: { number, count } } = selected;
+      put(courseWeek, `${label} · ${item.name} · Buổi ${number} / ${count}`);
     }
     $('session-current-week').hidden = scoped;
     $('session-prev').hidden = prev === undefined;
