@@ -43,7 +43,7 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 Mở tab **Buổi học** để xem từng buổi thành một đoạn riêng, đặt đúng ngày và giờ bắt đầu–kết thúc. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
 - **Khung buổi học.** Khi có tiết, viền vàng báo đang có lớp và buổi đang diễn ra hiển thị số phút còn lại, phần trăm đã trôi qua và thanh tiến độ. Khi không có tiết, viền tím hiển thị buổi sắp tới và đếm ngược đến giờ bắt đầu.
-- **Duyệt lịch.** Bấm mép trái hoặc phải của khung để đổi buổi. Bộ đếm cạnh **Nhảy tới timeline** cho biết còn bao nhiêu lần có thể đi tiếp. Bấm **Nhảy tới timeline** để mở đúng thanh ở khung **Vừa buổi học**. Khung mặc định là **Một ngày**.
+- **Duyệt lịch.** Khi không có tiết, khung tím hiển thị tối đa 6 buổi theo thứ tự thời gian. Dùng mũi tên để đổi trang. Bấm một mảnh để mở đúng thanh trên timeline ở khung **Vừa buổi học**. Bật **Chỉ môn này** hoặc dùng **Chọn môn** để xem riêng một học phần.
 - **Chi tiết buổi.** Rê chuột hoặc chạm tên môn để mở cùng popup Minecraft với thanh timeline. Popup có giờ học, số thứ tự buổi, tổng số buổi của môn và thông tin lịch.
 - **Dashboard.** Xem tổng số buổi, số đã kết thúc, số còn lại, tiến độ hoàn thành, số còn hôm nay và số còn trong tuần từ thứ Hai đến Chủ nhật. Buổi đang diễn ra được tính là còn lại cho đến lúc kết thúc. Khi có tiết, dashboard hiện dải xanh với tên môn và thời gian còn lại, đồng thời vạch **Bây giờ** trên timeline chuyển xanh.
 
@@ -104,3 +104,7 @@ Popup từng buổi hiển thị ghi chú đã nhập thành một dòng riêng,
 ### v1.7.0 — 11/12/2026 18:47 (UTC+7)
 
 Thêm ô **Chọn môn** cạnh **Chỉ môn này**, chỉ liệt kê môn còn buổi chưa kết thúc. Chọn một môn để mở buổi khả dụng gần nhất và giới hạn điều hướng theo môn đó. Trong cùng khung, xem trước tối đa ba môn khác kế tiếp theo giờ học, kèm số buổi và đếm ngược.
+
+### v1.8.0 — 11/12/2026 21:37 (UTC+7)
+
+Khung tím hiển thị từng trang tối đa 6 buổi kế tiếp, kể cả khi nhiều buổi thuộc cùng một môn. Rê chuột để xem popup, bấm vào mảnh để nhảy tới timeline. Khi có tiết, khung vàng chỉ hiện buổi đang diễn ra. Bỏ bộ đếm lượt đi tiếp, ẩn mũi tên ở đầu hoặc cuối danh sách và tô đỏ ghi chú trong popup.

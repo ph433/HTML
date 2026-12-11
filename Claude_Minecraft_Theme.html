@@ -253,20 +253,21 @@ h2 { font-size: 24px; line-height: 1.4; }
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px 14px;
   margin: 0 14px 12px; padding: 7px 10px; border: 2px solid var(--yellow); background: #1b1b1f; color: #fff; text-shadow: var(--shadow); box-shadow: 0 0 0 2px #000;
 }
-#session-next-count { font-size: 12px; }
-#course-observer.session-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+#course-observer.session-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 #course-observer.session-card.upcoming { border-color: #c795ff; }
 .session-card.upcoming #session-name-trigger, #session-next-countdown { color: #ddb9ff; }
 #session-course-picker { max-width: 100%; min-width: 0; }
-#session-preview { grid-column: 1 / -1; margin-top: 4px; }
-#session-preview-title { margin: 0 0 5px; color: #ddb9ff; font-size: 12px; }
-#session-preview-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-#session-preview-list li { min-width: 0; font-size: 12px; overflow-wrap: anywhere; }
-#session-preview-list b { display: block; color: #ddb9ff; }
-#session-preview-list span { display: block; }
-.session-card-header, #course-observer-actions { grid-column: 1 / -1; }
-.session-card .session-step { align-self: stretch; min-width: 36px; background: transparent; border: 1px solid transparent; box-shadow: none; color: #fff; }
-.session-card .session-step:hover:not(:disabled), .session-card .session-step:focus-visible { border-color: #ffffff80; background: #ffffff26; }
+#session-preview { grid-column: 1 / -1; width: 100%; min-width: 0; }
+#session-preview-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+#session-preview-list li { min-width: 0; }
+#session-preview-list button { width: 100%; height: 100%; padding: 6px; text-align: left; white-space: normal; overflow-wrap: anywhere; background: transparent; border: 1px solid transparent; box-shadow: none; color: #fff; }
+#session-preview-list button:hover, #session-preview-list button:focus-visible, #session-preview-list button[aria-pressed="true"] { background: #ffffff18; border-color: #c795ff; }
+#session-preview-list b, #session-preview-list span { display: block; }
+#session-preview-list b { color: #ddb9ff; }
+@media (max-width: 480px) {
+  #session-preview-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.session-card-header, #session-observer-body, #course-observer-actions { grid-column: 1 / -1; }
 #session-name-trigger { padding: 0; min-height: 0; border: 0; background: none; box-shadow: none; color: var(--yellow); font-size: inherit; text-align: left; white-space: normal; overflow-wrap: anywhere; text-decoration: none; }
 #session-name-trigger.in-lesson { color: #b6ef9c; }
 .course-observer strong { color: var(--yellow); }
@@ -294,7 +295,7 @@ h2 { font-size: 24px; line-height: 1.4; }
 }
 .deadline-tooltip strong { display: block; color: var(--aqua); margin-bottom: 4px; }
 #tip-countdown { color: #c9b8ff; }
-#tip-session-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+#tip-session-note { color: #ff7777; white-space: pre-wrap; overflow-wrap: anywhere; }
 #tip-course-countdown, #tip-study-total { color: #ffd27a; }
 #tip-study-total, #course-detail-study, #tip-course-bounds, #course-detail-bounds { white-space: pre-line; }
 #tip-status[data-state="urgent"], #tip-countdown[data-state="late"] { color: #ff8f8f; }
@@ -398,7 +399,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.7.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.8.0</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -524,13 +525,13 @@ form .actions { justify-content: end; }
       <div id="course-observer" class="course-observer" hidden="">
         <div id="session-card-header" class="actions session-card-header" hidden>
           <button id="session-jump" type="button">Nhảy tới timeline</button>
-          <span id="session-next-count"></span>
+          <button id="session-prev" type="button" aria-label="Trang trước" hidden>‹</button>
+          <button id="session-next" type="button" aria-label="Trang tiếp theo" hidden>›</button>
           <button id="session-course-only" type="button" aria-pressed="false">Chỉ môn này</button>
           <select id="session-course-picker" aria-label="Chọn môn còn buổi học"><option value="">Chọn môn</option></select>
           <button id="session-edit" type="button">Sửa buổi học</button>
         </div>
-        <button id="session-prev" class="session-step" type="button" aria-label="Buổi trước" hidden>‹</button>
-        <div><strong id="course-observer-name"></strong>
+        <div id="session-observer-body"><strong id="course-observer-name"></strong>
           <button id="session-name-trigger" type="button" hidden></button><p id="course-observer-anchor" class="course-window" role="status"></p>
           <p id="session-observer-number" class="course-window" hidden></p>
           <p id="session-card-note" class="course-window" hidden></p>
@@ -540,15 +541,13 @@ form .actions { justify-content: end; }
             <progress id="session-progress" max="100" value="0" aria-label="Phần trăm buổi học đã trôi qua"></progress>
           </div>
         </div>
-        <button id="session-next" class="session-step" type="button" aria-label="Buổi tiếp theo" hidden>›</button>
         <div id="course-observer-actions" class="actions">
           <button id="course-observe-start" type="button" aria-pressed="true">Buổi đầu</button>
           <button id="course-observe-end" type="button" aria-pressed="false">Buổi cuối</button>
           <button id="course-observe-details" type="button">Chi tiết</button>
           <button id="course-observe-exit" type="button">Thoát quan sát</button>
         </div>
-        <section id="session-preview" aria-labelledby="session-preview-title" hidden>
-          <p id="session-preview-title">Các môn kế tiếp</p>
+        <section id="session-preview" aria-label="Các buổi kế tiếp" hidden>
           <ul id="session-preview-list"></ul>
         </section>
       </div>
@@ -2456,6 +2455,8 @@ function initCourseTimeline(initialParams) {
     put(note, `${incomplete} học phần có khoảng học chưa đủ thông tin. Tổng giờ chỉ gồm các khoảng tính được.`);
   }
 
+  const sessionPageSize = 6;
+
   function sessionNavigation(now) {
     const upcoming = sessionOrder.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now);
     const available = sessionCourseScope ? upcoming.filter(({ item }) => item === sessionCourseScope) : upcoming;
@@ -2463,15 +2464,16 @@ function initCourseTimeline(initialParams) {
     const historical = (sessionHistory || (sessionCourseScope && !available.length)) && selectedIndex < 0
       ? sessionOrder.find(({ entry }) => entry === sessionSelection)
       : null;
-    const index = historical ? -1 : Math.max(0, selectedIndex);
-    const nextIndex = index + 1;
+    const current = upcoming[0]?.entry.bounds.start <= now ? upcoming[0] : null;
+    const index = Math.max(0, selectedIndex);
+    const pageStart = Math.floor(index / sessionPageSize) * sessionPageSize;
     return {
-      selected: historical ?? available[index],
+      selected: current ?? historical ?? available[index],
       upcoming,
-      remaining: Math.max(0, available.length - nextIndex),
-      current: upcoming[0]?.entry.bounds.start <= now ? upcoming[0] : null,
-      prev: index > 0 ? available[index - 1] : null,
-      next: available[nextIndex]
+      current,
+      page: current || historical ? [] : available.slice(pageStart, pageStart + sessionPageSize),
+      prev: !current && !historical && pageStart > 0 ? available[pageStart - sessionPageSize] : null,
+      next: current ? null : available[historical ? 0 : pageStart + sessionPageSize]
     };
   }
 
@@ -2512,25 +2514,26 @@ function initCourseTimeline(initialParams) {
   }
 
   const sessionCoursePicker = $('session-course-picker');
-  const previewSlots = Array.from({ length: 3 }, () => {
+  const previewSlots = Array.from({ length: sessionPageSize }, () => {
     const slot = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
     const fields = ['b', 'span', 'span', 'span'].map(tag => document.createElement(tag));
-    slot.append(...fields);
+    button.append(...fields);
+    slot.append(button);
     $('session-preview-list').append(slot);
-    return { slot, fields };
+    const preview = { slot, button, fields, match: null };
+    bindTimelineTooltip(button, (source, event) => {
+      const match = preview.match;
+      if (match) showCourseTooltip(button, match.item, match.entry, source, event);
+    }, () => coursePan);
+    button.addEventListener('click', () => jumpToSession(preview.match));
+    return preview;
   });
 
-  function paintUpcomingCourses({ upcoming, selected }, timestamp) {
+  function paintUpcomingCourses({ upcoming, selected, page }, timestamp) {
     const byCourse = new Map();
-    const afterSelected = upcoming.indexOf(selected) + 1;
-    const preview = new Map();
-    upcoming.forEach((match, index) => {
-      const key = courseId(match.item);
-      if (!byCourse.has(key)) byCourse.set(key, match.item);
-      if (index >= afterSelected && match.item !== selected.item && preview.size < previewSlots.length && !preview.has(key)) {
-        preview.set(key, match);
-      }
-    });
+    for (const { item } of upcoming) byCourse.set(courseId(item), item);
 
     const keys = [...byCourse.keys()];
     const options = Array.from(sessionCoursePicker.options).slice(1);
@@ -2544,12 +2547,15 @@ function initCourseTimeline(initialParams) {
       ? courseId(sessionCourseScope) : '';
     sessionCoursePicker.disabled = !keys.length;
 
-    const matches = [...preview.values()];
-    $('session-preview').hidden = matches.length === 0;
-    previewSlots.forEach(({ slot, fields }, index) => {
-      const match = matches[index];
+    $('session-preview').hidden = !page.length;
+    previewSlots.forEach((preview, index) => {
+      const { slot, fields, button } = preview;
+      const match = page[index];
+      if (preview.match !== match && activeTooltip?.track === button) hideDeadlineTooltip();
+      preview.match = match;
       slot.hidden = !match;
       if (!match) return;
+      button.setAttribute('aria-pressed', String(match === selected));
       const { item, entry: { bounds, number, count } } = match;
       const untilStart = localCourseTimestamp(bounds.start) - timestamp;
       put(fields[0], item.name);
@@ -2560,7 +2566,7 @@ function initCourseTimeline(initialParams) {
   }
 
   function paintSessionCard(navigation, now, timestamp) {
-    const { selected, current, prev, next, remaining } = navigation;
+    const { selected, current, prev, next, page } = navigation;
     const card = $('course-observer');
     card.hidden = !selected;
     if (paintedSession !== selected?.entry && activeTooltip?.track === $('session-name-trigger')) {
@@ -2568,6 +2574,9 @@ function initCourseTimeline(initialParams) {
     }
     paintedSession = selected?.entry;
     card.classList.toggle('upcoming', !current);
+    $('session-prev').hidden = !prev;
+    $('session-next').hidden = !next;
+    $('session-observer-body').hidden = page.length > 0;
     if (!selected) return;
     paintUpcomingCourses(navigation, timestamp);
     const { item, entry } = selected;
@@ -2582,9 +2591,6 @@ function initCourseTimeline(initialParams) {
     put(note, entry.note);
     put($('session-observer-number'), `Buổi ${number} / ${count}`);
     $('session-course-only').setAttribute('aria-pressed', String(Boolean(sessionCourseScope)));
-    put($('session-next-count'), `Còn ${remaining} buổi`);
-    $('session-prev').disabled = !prev;
-    $('session-next').disabled = !next;
     $('course-observer-actions').hidden = observation?.entry !== entry;
     $('session-live').hidden = !active;
     const countdown = $('session-next-countdown');
@@ -2900,10 +2906,11 @@ function initCourseTimeline(initialParams) {
       courseViewport = null;
       courseRange.value = sessionMode ? '1' : 'all';
       $('course-observer').classList.toggle('session-card', sessionMode);
-      for (const id of ['session-card-header', 'session-prev', 'session-next', 'session-name-trigger', 'session-observer-number']) {
+      for (const id of ['session-card-header', 'session-name-trigger', 'session-observer-number']) {
         $(id).hidden = !sessionMode;
       }
-      $('session-preview').hidden = true;
+      $('session-preview').hidden = $('session-prev').hidden = $('session-next').hidden = true;
+      $('session-observer-body').hidden = false;
       $('course-observer-name').hidden = sessionMode;
       $('session-live').hidden = $('session-next-countdown').hidden = $('session-card-note').hidden = true;
       $('course-observer-actions').hidden = false;
@@ -3067,8 +3074,7 @@ function initCourseTimeline(initialParams) {
     }
     paintCourseNow();
   });
-  $('session-jump').addEventListener('click', () => {
-    const match = sessionNavigation(courseMoment(Date.now())).selected;
+  function jumpToSession(match) {
     if (!match) return;
     if (match.row.hidden) {
       onlyFavorites = false;
@@ -3076,6 +3082,9 @@ function initCourseTimeline(initialParams) {
     }
     observeCourse(match.item, match.entry);
     match.entry.button.scrollIntoView({ block: 'nearest' });
+  }
+  $('session-jump').addEventListener('click', () => {
+    jumpToSession(sessionNavigation(courseMoment(Date.now())).selected);
   });
   const sessionEditState = $('session-edit-state');
   const makeupFields = $('session-makeup-fields');
@@ -3137,11 +3146,7 @@ function initCourseTimeline(initialParams) {
   };
   bindTimelineTooltip(sessionNameTrigger, showObservedSessionTooltip, () => coursePan);
   sessionNameTrigger.addEventListener('click', () => {
-    if (activeTooltip?.track === sessionNameTrigger && activeTooltip.source === 'focus') {
-      hideDeadlineTooltip();
-    } else {
-      showObservedSessionTooltip('focus');
-    }
+    jumpToSession(sessionNavigation(courseMoment(Date.now())).selected);
   });
   $('course-observe-start').addEventListener('click', () => observeEdge('start'));
   $('course-observe-end').addEventListener('click', () => observeEdge('end'));
