@@ -1,6 +1,6 @@
 # Deadline Tracker
 
-Ứng dụng web theo dõi hạn nộp và lịch học bằng hai timeline riêng. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
+Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
 ## Chạy ứng dụng
 
@@ -43,3 +43,7 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 Mở tab **Buổi học** để xem từng buổi thành một đoạn riêng, đặt đúng ngày và giờ bắt đầu–kết thúc. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
 Vạch **Bây giờ** chuyển xanh khi thời điểm hiện tại nằm trong ít nhất một buổi học và trở lại vàng khi không có tiết. Tab mở với khung **Một ngày**. Bấm **Buổi đang học** hoặc **Buổi tiếp theo** để nhảy tới buổi tương ứng và chọn khung **Vừa buổi học**. Rê chuột lên thanh để xem số thứ tự của buổi, tổng số buổi của học phần và số buổi còn lại sau buổi đang xem.
+
+Khi quan sát một buổi đang diễn ra, khung viền vàng hiển thị số phút còn lại, phần trăm thời lượng đã trôi qua và thanh tiến độ. Các số liệu tự cập nhật trong giờ học.
+
+Dashboard **Buổi học** hiển thị tổng số buổi, số buổi đã kết thúc, số còn lại và phần trăm hoàn thành. Tiến độ được tính bằng số buổi đã kết thúc chia cho tổng số buổi có đủ lịch. Buổi đang học được tính vào số còn lại cho đến khi hết giờ.
