@@ -261,7 +261,8 @@ h2 { font-size: 24px; line-height: 1.4; }
 #session-preview-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
 #session-preview-list li { min-width: 0; }
 #session-preview-list button { width: 100%; height: 100%; padding: 6px; text-align: left; white-space: normal; overflow-wrap: anywhere; background: transparent; border: 1px solid transparent; box-shadow: none; color: #fff; }
-#session-preview-list button:hover, #session-preview-list button:focus-visible, #session-preview-list button[aria-pressed="true"] { background: #ffffff18; border-color: #c795ff; }
+#session-preview-list button:hover { background: #ffffff18; }
+#session-preview-list button:focus-visible, #session-preview-list button[aria-pressed="true"] { background: #ffffff18; border-color: #c795ff; }
 #session-preview-list b, #session-preview-list span { display: block; }
 #session-preview-list b { color: #ddb9ff; }
 #session-preview-list button.is-past, #session-preview-list button.is-past b { color: #b5b5b5; }
@@ -401,7 +402,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.12.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.12.2</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -2581,7 +2582,17 @@ function initCourseTimeline(initialParams) {
     button.addEventListener('blur', () => {
       if (activeTooltip?.track === button) hideDeadlineTooltip();
     });
-    button.addEventListener('click', () => jumpToSession(preview.match));
+    button.addEventListener('click', () => {
+      const match = preview.match;
+      if (!match) return;
+      if (sessionSelection === match.entry) {
+        jumpToSession(match);
+        return;
+      }
+      hideDeadlineTooltip();
+      sessionSelection = match.entry;
+      paintCourseNow();
+    });
     return preview;
   }
 

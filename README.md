@@ -43,7 +43,7 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 Mở tab **Buổi học** để xem từng buổi thành một đoạn riêng, đặt đúng ngày và giờ bắt đầu–kết thúc. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
 - **Khung buổi học.** Khi có tiết, viền vàng báo đang có lớp và buổi đang diễn ra hiển thị số phút còn lại, phần trăm đã trôi qua và thanh tiến độ. Khi không có tiết, viền tím hiển thị buổi sắp tới và đếm ngược đến giờ bắt đầu.
-- **Duyệt lịch.** Khi không có tiết, khung tím mặc định hiển thị lịch tuần hiện tại, mỗi học phần một mảnh. Mảnh hiện màu xám khi buổi đại diện đã kết thúc. Dùng mũi tên để lật tuần. Bấm một mảnh để mở đúng thanh trên timeline ở khung **Vừa buổi học**. Bật **Chỉ môn này** hoặc dùng **Chọn môn** để xem toàn bộ buổi của một học phần, kể cả các buổi đã kết thúc. Chọn **Hủy chọn** để trở lại tuần đang xem.
+- **Duyệt lịch.** Khi không có tiết, khung tím mặc định hiển thị lịch tuần hiện tại, mỗi học phần một mảnh. Mảnh hiện màu xám khi buổi đại diện đã kết thúc. Dùng mũi tên để lật tuần. Bấm một mảnh để chọn, rồi bấm lại mảnh đó để mở đúng thanh trên timeline ở khung **Vừa buổi học**. Bật **Chỉ môn này** hoặc dùng **Chọn môn** để xem toàn bộ buổi của một học phần, kể cả các buổi đã kết thúc. Chọn **Hủy chọn** để trở lại tuần đang xem.
 - **Chi tiết buổi.** Rê chuột hoặc chạm tên môn để mở cùng popup Minecraft với thanh timeline. Popup có giờ học, số thứ tự buổi, tổng số buổi của môn và thông tin lịch.
 - **Dashboard.** Xem tổng số buổi, số đã kết thúc, số còn lại, tiến độ hoàn thành, số còn hôm nay và số còn trong tuần từ thứ Hai đến Chủ nhật. Buổi đang diễn ra được tính là còn lại cho đến lúc kết thúc. Khi có tiết, dashboard hiện dải xanh với tên môn và thời gian còn lại, đồng thời vạch **Bây giờ** trên timeline chuyển xanh.
 
@@ -128,3 +128,7 @@ Cho chọn cả môn đã kết thúc trong khung tuần. Khi chọn môn, khung
 ### v1.12.1 — 11/12/2026 22:25 (UTC+7)
 
 Dòng tuần của học phần hiển thị thêm số thứ tự và tổng số buổi cạnh tên môn. Số buổi khớp với buổi đang được chọn, kể cả khi bấm xem một buổi khác rồi quay lại khung.
+
+### v1.12.2 — 11/12/2026 22:31 (UTC+7)
+
+Khung tím mở với các mảnh chưa có viền chọn. Bấm lần đầu để chọn mảnh và hiện viền tím. Bấm lại đúng mảnh đã chọn để nhảy xuống timeline.
