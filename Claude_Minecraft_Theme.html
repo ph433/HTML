@@ -250,8 +250,10 @@ h2 { font-size: 24px; line-height: 1.4; }
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px 14px;
   margin: 0 14px 12px; padding: 7px 10px; border: 2px solid var(--yellow); background: #1b1b1f; color: #fff; text-shadow: var(--shadow); box-shadow: 0 0 0 2px #000;
 }
-#session-next-info { font-size: 12px; }
-#session-next-countdown { display: block; }
+#session-next-count { font-size: 12px; }
+#session-next-card { display: grid; gap: 4px; border-color: #c795ff; overflow-wrap: anywhere; }
+#session-next-card-title, #session-next-countdown { color: #ddb9ff; }
+#session-next-card-title { font-size: 12px; }
 #session-name-trigger { padding: 0; min-height: 0; border: 0; background: none; box-shadow: none; color: var(--yellow); font-size: inherit; text-align: left; white-space: normal; overflow-wrap: anywhere; text-decoration: none; }
 #session-name-trigger.in-lesson { color: #b6ef9c; }
 .course-observer strong { color: var(--yellow); }
@@ -382,7 +384,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.1.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.2.0</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -505,11 +507,8 @@ form .actions { justify-content: end; }
       <div id="session-shortcuts" class="actions" hidden>
         <button id="session-current" type="button" disabled>Buổi đang học</button>
         <button id="session-prev" type="button" disabled>Buổi trước</button>
-        <button id="session-next" type="button" disabled aria-describedby="session-next-info">Buổi tiếp theo</button>
-        <span id="session-next-info">
-          <span id="session-next-count">Còn 0 buổi</span>
-          <span id="session-next-countdown" hidden></span>
-        </span>
+        <button id="session-next" type="button" disabled aria-describedby="session-next-count">Buổi tiếp theo</button>
+        <span id="session-next-count">Còn 0 buổi</span>
       </div>
       <div id="course-observer" class="course-observer" hidden="">
         <div><strong id="course-observer-name"></strong>
@@ -527,6 +526,13 @@ form .actions { justify-content: end; }
           <button id="course-observe-exit" type="button">Thoát quan sát</button>
         </div>
       </div>
+      <section id="session-next-card" class="course-observer" aria-labelledby="session-next-card-title" hidden>
+        <p id="session-next-card-title">Buổi tiếp theo</p>
+        <p id="session-next-name"></p>
+        <p id="session-next-time" class="course-window"></p>
+        <p id="session-next-number" class="course-window"></p>
+        <p id="session-next-countdown"></p>
+      </section>
       <div class="overview">
         <div class="overview-head"><strong>Tổng quan học kỳ</strong><span>Chọn một mốc để chuyển khung</span></div>
         <div class="course-map-callout-rail">
@@ -2426,14 +2432,17 @@ function initCourseTimeline(initialParams) {
     paintCourseFinish(timestamp);
     const frame = paintedCourseFrame(courseAxis);
     const navigation = sessionMode ? sessionNavigation(now) : null;
+    $('session-next-card').hidden = !navigation?.next;
     if (sessionMode) {
       paintSessionDashboard(now);
       put($('session-next-count'), `Còn ${navigation.remaining} buổi`);
-      const countdown = $('session-next-countdown');
-      countdown.hidden = !navigation.next;
       if (navigation.next) {
-        const untilStart = localCourseTimestamp(navigation.next.entry.bounds.start) - timestamp;
-        put(countdown, untilStart > 0 ? `Bắt đầu sau ${formatCourseTimeLeft(untilStart)}` : 'Buổi này đang diễn ra');
+        const { item, entry: { bounds, number, count } } = navigation.next;
+        put($('session-next-name'), item.name);
+        put($('session-next-time'), `${bounds.startLabel} – ${bounds.endLabel}`);
+        put($('session-next-number'), `Buổi ${number} / ${count}`);
+        const untilStart = localCourseTimestamp(bounds.start) - timestamp;
+        put($('session-next-countdown'), untilStart > 0 ? `Bắt đầu sau ${formatCourseTimeLeft(untilStart)}` : 'Buổi này đang diễn ra');
       }
       for (const key of ['current', 'prev', 'next']) {
         $(`session-${key}`).disabled = !navigation[key];

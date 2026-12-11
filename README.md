@@ -75,3 +75,7 @@ Bỏ gạch chân dưới tên môn trong khung vàng. Tên môn chuyển xanh k
 ### v1.1.0 — 11/12/2026 15:57 (UTC+7)
 
 Thêm đếm ngược cạnh nút **Buổi tiếp theo**. Thời gian tự cập nhật đến lúc bắt đầu buổi mà nút sẽ mở và đổi theo buổi đang xem. Dòng đếm ngược ẩn khi không còn buổi để đi tiếp.
+
+### v1.2.0 — 11/12/2026 16:03 (UTC+7)
+
+Thêm khung viền tím bên dưới khung quan sát. Khung hiển thị tên môn, ngày giờ, số thứ tự của buổi tiếp theo và đếm ngược đến lúc bắt đầu. Nội dung đổi theo nút **Buổi tiếp theo** và tự ẩn khi không còn buổi để đi tiếp.
