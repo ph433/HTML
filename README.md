@@ -132,3 +132,7 @@ Dòng tuần của học phần hiển thị thêm số thứ tự và tổng s�
 ### v1.12.2 — 11/12/2026 22:31 (UTC+7)
 
 Khung tím mở với các mảnh chưa có viền chọn. Bấm lần đầu để chọn mảnh và hiện viền tím. Bấm lại đúng mảnh đã chọn để nhảy xuống timeline.
+
+### v1.13.0 — 11/12/2026 22:39 (UTC+7)
+
+Nút **Tuần hiện tại** bị khóa khi đang xem đúng tuần này. Trong tab **Buổi học**, các nút **Buổi đầu**, **Buổi cuối** và **Thoát** chuyển xuống ngay trên timeline và chỉ hiện khi đang quan sát một buổi. Nút **Thoát** đưa người dùng trở lại khung buổi học. Nút **Chi tiết** được bỏ khỏi khung tím.
