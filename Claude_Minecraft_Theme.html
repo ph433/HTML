@@ -251,8 +251,7 @@ h2 { font-size: 24px; line-height: 1.4; }
   margin: 0 14px 12px; padding: 7px 10px; border: 2px solid var(--yellow); background: #1b1b1f; color: #fff; text-shadow: var(--shadow); box-shadow: 0 0 0 2px #000;
 }
 #session-next-count { font-size: 12px; }
-#session-name-details summary { color: var(--yellow); cursor: pointer; overflow-wrap: anywhere; }
-#session-name-popup { margin: 4px 0; padding: 6px 8px; border: 1px solid var(--yellow); background: #101015; color: #fff; font-size: 12px; overflow-wrap: anywhere; }
+#session-name-trigger { padding: 0; min-height: 0; border: 0; background: none; box-shadow: none; color: var(--yellow); font-size: inherit; text-align: left; white-space: normal; overflow-wrap: anywhere; text-decoration: underline dotted; }
 .course-observer strong { color: var(--yellow); }
 .course-observer .course-window { color: var(--muted); font-size: 12px; }
 #session-live { margin: 5px 0 0; color: #b6ef9c; font-size: 13px; }
@@ -381,7 +380,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.0.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.0.1</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -509,14 +508,7 @@ form .actions { justify-content: end; }
       </div>
       <div id="course-observer" class="course-observer" hidden="">
         <div><strong id="course-observer-name"></strong>
-          <details id="session-name-details" hidden>
-            <summary id="session-name-trigger"></summary>
-            <div id="session-name-popup">
-              <div id="session-popup-time"></div>
-              <div id="session-popup-info"></div>
-              <div id="session-popup-status"></div>
-            </div>
-          </details><p id="course-observer-anchor" class="course-window" role="status"></p>
+          <button id="session-name-trigger" type="button" hidden></button><p id="course-observer-anchor" class="course-window" role="status"></p>
           <p id="session-observer-number" class="course-window" hidden></p>
           <div id="session-live" hidden>
             <span id="session-live-label"></span>
@@ -2431,10 +2423,6 @@ function initCourseTimeline(initialParams) {
     if (sessionMode) {
       paintSessionDashboard(now);
       put($('session-next-count'), `Còn ${navigation.remaining} buổi`);
-      if (bounds && $('session-name-details').open) {
-        const kind = phase(bounds, now);
-        put($('session-popup-status'), [phaseNames[kind], courseCountdown(bounds, kind, timestamp)].filter(Boolean).join(' · '));
-      }
       for (const key of ['current', 'prev', 'next']) {
         $(`session-${key}`).disabled = !navigation[key];
       }
@@ -2548,6 +2536,34 @@ function initCourseTimeline(initialParams) {
     paintCourseNow(timestamp, now);
   }
 
+  function showCourseTooltip(anchor, item, entry, source, event) {
+    const { period, details, bounds, number, count, total, extra, button } = entry;
+    showTimelineTooltip(anchor, source, event, now => {
+      const kind = phase(bounds, courseMoment(now));
+      put($('tip-name'), item.name);
+      put($('tip-countdown'), details.title);
+      $('tip-countdown').removeAttribute('data-state');
+      const remaining = courseCountdown(bounds, kind, now);
+      $('tip-course-countdown').hidden = !remaining;
+      put($('tip-course-countdown'), remaining);
+      $('tip-study-total').hidden = false;
+      const progress = sessionMode
+        ? `Buổi ${number} / ${count} · Còn lại sau buổi này: ${count - number} buổi`
+        : '';
+      put($('tip-study-total'), [progress, total].filter(Boolean).join('\n'));
+      put($('tip-date-label'), 'Thời gian học');
+      put($('tip-date'), periodDates(period));
+      $('tip-course-bounds').hidden = false;
+      put($('tip-course-bounds'), bounds.caption);
+      $('tip-meta').hidden = !extra;
+      put($('tip-meta'), extra);
+      $('tip-status').hidden = false;
+      $('tip-status').removeAttribute('data-state');
+      put($('tip-status'), phaseNames[kind]);
+      if (anchor === button) paintCourseGuides(button, bounds);
+    }, () => { guideLayer.hidden = true; });
+  }
+
   function makeCourseRow(item) {
     const row = document.createElement('article');
     row.className = 'chart-row course-row';
@@ -2617,30 +2633,6 @@ function initCourseTimeline(initialParams) {
       const extra = [details.lessons, room].filter(Boolean).join(' · ');
       button.textContent = details.hasTime ? details.title : periodDates(period);
       button.setAttribute('aria-label', `${item.name} · ${details.title} · ${periodDates(period)}`);
-      bindTimelineTooltip(button, (source, event) => showTimelineTooltip(button, source, event, now => {
-        const kind = phase(bounds, courseMoment(now));
-        put($('tip-name'), item.name);
-        put($('tip-countdown'), details.title);
-        $('tip-countdown').removeAttribute('data-state');
-        const remaining = courseCountdown(bounds, kind, now);
-        $('tip-course-countdown').hidden = !remaining;
-        put($('tip-course-countdown'), remaining);
-        $('tip-study-total').hidden = false;
-        const progress = sessionMode
-          ? `Buổi ${index + 1} / ${entries.length} · Còn lại sau buổi này: ${entries.length - index - 1} buổi`
-          : '';
-        put($('tip-study-total'), [progress, total].filter(Boolean).join('\n'));
-        put($('tip-date-label'), 'Thời gian học');
-        put($('tip-date'), periodDates(period));
-        $('tip-course-bounds').hidden = false;
-        put($('tip-course-bounds'), bounds.caption);
-        $('tip-meta').hidden = !extra;
-        put($('tip-meta'), extra);
-        $('tip-status').hidden = false;
-        $('tip-status').removeAttribute('data-state');
-        put($('tip-status'), phaseNames[kind]);
-        paintCourseGuides(button, bounds);
-      }, () => { guideLayer.hidden = true; }), () => coursePan);
       const mark = document.createElement('span');
       mark.className = 'course-map-period';
       const target = document.createElement('div');
@@ -2648,6 +2640,7 @@ function initCourseTimeline(initialParams) {
       target.setAttribute('aria-hidden', 'true');
       track.append(target, button);
       const entry = { period, bounds, button, mark, target, details, extra, total, number: index + 1, count: entries.length };
+      bindTimelineTooltip(button, (source, event) => showCourseTooltip(button, item, entry, source, event), () => coursePan);
       lanes[lane].push(entry);
       button.addEventListener('click', () => observeCourse(item, entry));
       target.addEventListener('click', () => observeCourse(item, entry));
@@ -2784,16 +2777,10 @@ function initCourseTimeline(initialParams) {
     const isFit = courseRange.value === 'fit';
     const start = observation.edge === 'start';
     const { startLabel, endLabel } = observation.entry.bounds;
-    const nameDetails = $('session-name-details');
-    nameDetails.open = false;
-    nameDetails.hidden = !sessionMode;
+    $('session-name-trigger').hidden = !sessionMode;
     $('course-observer-name').hidden = sessionMode;
     put($('course-observer-name'), observation.item.name);
-    if (sessionMode) {
-      put($('session-name-trigger'), observation.item.name);
-      put($('session-popup-time'), `${startLabel} – ${endLabel}`);
-      put($('session-popup-info'), [observation.entry.details.title, observation.entry.extra].filter(Boolean).join(' · '));
-    }
+    if (sessionMode) put($('session-name-trigger'), observation.item.name);
     const numberLabel = $('session-observer-number');
     numberLabel.hidden = !sessionMode;
     if (sessionMode) put(numberLabel, `Buổi ${observation.entry.number} / ${observation.entry.count}`);
@@ -2856,15 +2843,17 @@ function initCourseTimeline(initialParams) {
       match.row.scrollIntoView({ block: 'nearest' });
     });
   }
-  const sessionNameDetails = $('session-name-details');
-  sessionNameDetails.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') sessionNameDetails.open = true;
-  });
-  sessionNameDetails.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse') sessionNameDetails.open = false;
-  });
-  sessionNameDetails.addEventListener('toggle', () => {
-    if (sessionNameDetails.open) paintCourseNow();
+  const sessionNameTrigger = $('session-name-trigger');
+  const showObservedSessionTooltip = (source, event) => {
+    if (observation) showCourseTooltip(sessionNameTrigger, observation.item, observation.entry, source, event);
+  };
+  bindTimelineTooltip(sessionNameTrigger, showObservedSessionTooltip, () => coursePan);
+  sessionNameTrigger.addEventListener('click', () => {
+    if (activeTooltip?.track === sessionNameTrigger && activeTooltip.source === 'focus') {
+      hideDeadlineTooltip();
+    } else {
+      showObservedSessionTooltip('focus');
+    }
   });
   $('course-observe-start').addEventListener('click', () => observeEdge('start'));
   $('course-observe-end').addEventListener('click', () => observeEdge('end'));

@@ -63,3 +63,7 @@ Rê chuột hoặc chạm tên môn trong khung vàng để xem giờ học, th�
 ### v1.0.0 — 11/12/2026 15:46 (UTC+7)
 
 Hiển thị số phiên bản cạnh biểu tượng đồng hồ cát và tên **Deadline Tracker**. Đây là mốc bắt đầu đánh số phiên bản. Mỗi bản cập nhật giao diện, tính năng hoặc sửa lỗi sẽ tăng số phiên bản và có mục ghi lại trong README.
+
+### v1.0.1 — 11/12/2026 15:49 (UTC+7)
+
+Tên môn trong khung vàng mở cùng popup Minecraft với thanh buổi học trên timeline, gồm ngày giờ, đếm ngược, số buổi và thông tin lịch.
