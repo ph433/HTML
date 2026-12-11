@@ -43,7 +43,7 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 Mở tab **Buổi học** để xem từng buổi thành một đoạn riêng, đặt đúng ngày và giờ bắt đầu–kết thúc. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
 - **Khung buổi học.** Khi có tiết, viền vàng báo đang có lớp và buổi đang diễn ra hiển thị số phút còn lại, phần trăm đã trôi qua và thanh tiến độ. Khi không có tiết, viền tím hiển thị buổi sắp tới và đếm ngược đến giờ bắt đầu.
-- **Duyệt lịch.** Khi không có tiết, khung tím mặc định hiển thị lịch tuần hiện tại, mỗi học phần một mảnh. Mảnh hiện màu xám khi buổi đại diện đã kết thúc. Dùng mũi tên để lật tuần. Bấm một mảnh để chọn, rồi bấm lại mảnh đó để mở đúng thanh trên timeline ở khung **Vừa buổi học**. Bật **Chỉ môn này** hoặc dùng **Chọn môn** để xem toàn bộ buổi của một học phần, kể cả các buổi đã kết thúc. Chọn **Hủy chọn** để trở lại tuần đang xem.
+- **Duyệt lịch.** Khi không có tiết, khung tím mặc định hiển thị lịch tuần hiện tại, mỗi học phần một mảnh. Mảnh hiện màu xám khi buổi đại diện đã kết thúc. Dùng mũi tên để lật tuần. Mảnh có viền tím khớp với môn và số buổi trên tiêu đề. Bấm mảnh có viền để mở đúng thanh trên timeline ở khung **Vừa buổi học**, rồi dùng **Buổi trước**, **Về trang tím** hoặc **Buổi kế** ngay cạnh thanh. Bật **Chỉ môn này** hoặc dùng **Chọn môn** để xem toàn bộ buổi của một học phần, kể cả các buổi đã kết thúc. Chọn **Hủy chọn** để trở lại tuần đang xem.
 - **Chi tiết buổi.** Rê chuột hoặc chạm tên môn để mở cùng popup Minecraft với thanh timeline. Popup có giờ học, số thứ tự buổi, tổng số buổi của môn và thông tin lịch.
 - **Dashboard.** Xem tổng số buổi, số đã kết thúc, số còn lại, tiến độ hoàn thành, số còn hôm nay và số còn trong tuần từ thứ Hai đến Chủ nhật. Buổi đang diễn ra được tính là còn lại cho đến lúc kết thúc. Khi có tiết, dashboard hiện dải xanh với tên môn và thời gian còn lại, đồng thời vạch **Bây giờ** trên timeline chuyển xanh.
 
@@ -136,3 +136,7 @@ Khung tím mở với các mảnh chưa có viền chọn. Bấm lần đầu đ
 ### v1.13.0 — 11/12/2026 22:39 (UTC+7)
 
 Nút **Tuần hiện tại** bị khóa khi đang xem đúng tuần này. Trong tab **Buổi học**, các nút **Buổi đầu**, **Buổi cuối** và **Thoát** chuyển xuống ngay trên timeline và chỉ hiện khi đang quan sát một buổi. Nút **Thoát** đưa người dùng trở lại khung buổi học. Nút **Chi tiết** được bỏ khỏi khung tím.
+
+### v1.14.0 — 11/12/2026 22:49 (UTC+7)
+
+Khung tím luôn đánh viền mảnh khớp với môn và số buổi trên tiêu đề. Cặp mũi tên lật tuần nằm cạnh tuần/năm. Khi quan sát một thanh timeline, ba vùng bằng nhau **Buổi trước**, **Về trang tím**, **Buổi kế** xuất hiện ngay trên hoặc dưới thanh tùy khoảng trống. Hai nút ngoài duyệt các buổi của cùng học phần.
