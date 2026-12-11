@@ -176,6 +176,7 @@ h2 { font-size: 24px; line-height: 1.4; }
 .course-dashboard button.stat[aria-pressed="true"] { background: #f1e08a; box-shadow: 0 0 0 2px var(--yellow); }
 .course-favorite-label { display: flex; justify-content: space-between; gap: 4px; }
 .course-dashboard #course-stat-hours { font-size: 16px; line-height: 2.1; padding: 5px 5px 7px; color: var(--aqua); }
+.session-dashboard progress { display: block; width: 100%; margin-top: 4px; accent-color: #3c8527; }
 .course-finish-stat strong { overflow: hidden; }
 .course-dashboard #course-finish-countdown { color: var(--gold); font-size: 16px; }
 .course-finish-meta { display: grid; margin-top: 4px; color: var(--ink-soft); font-size: 12px; }
@@ -469,6 +470,14 @@ form .actions { justify-content: end; }
           <span id="course-finish-name" title="Công nghệ phần mềm"></span>
           <time id="course-finish-date" datetime="2027-01-12T03:50:00.000Z"></time>
         </p>
+      </div>
+    </div>
+    <div id="session-dashboard" class="stats session-dashboard" aria-label="Tiến độ buổi học" hidden>
+      <div class="stat stat-total"><span>Tổng số buổi</span><strong id="session-stat-total">0</strong></div>
+      <div class="stat"><span>Đã kết thúc</span><strong id="session-stat-ended">0</strong></div>
+      <div class="stat"><span>Còn lại</span><strong id="session-stat-left">0</strong></div>
+      <div class="stat"><span>Tiến độ hoàn thành</span><strong id="session-stat-percent">—</strong>
+        <progress id="session-stat-progress" max="100" value="0" aria-label="Tiến độ hoàn thành theo số buổi"></progress>
       </div>
     </div>
     <p id="session-note" hidden="">Mỗi đoạn là một buổi học. Lịch thiếu thứ hoặc giờ không được tách thành buổi.</p>
@@ -2372,6 +2381,23 @@ function initCourseTimeline(initialParams) {
     return match;
   }
 
+  function paintSessionDashboard(now) {
+    let total = 0;
+    let ended = 0;
+    for (const { periods } of rendered) {
+      total += periods.length;
+      for (const { bounds } of periods) {
+        if (bounds.end <= now) ended++;
+      }
+    }
+    const progress = total ? ended / total * 100 : 0;
+    put($('session-stat-total'), total);
+    put($('session-stat-ended'), ended);
+    put($('session-stat-left'), total - ended);
+    put($('session-stat-percent'), total ? `${Math.floor(progress)}%` : '—');
+    $('session-stat-progress').value = progress;
+  }
+
   function paintCourseNow(timestamp = Date.now(), now = courseMoment(timestamp)) {
     if (courseView.hidden) return;
     const bounds = observation?.entry.bounds;
@@ -2387,6 +2413,7 @@ function initCourseTimeline(initialParams) {
     const frame = paintedCourseFrame(courseAxis);
     const current = sessionMode ? findSession('active', now) : null;
     if (sessionMode) {
+      paintSessionDashboard(now);
       $('session-current').disabled = !current;
       $('session-next').disabled = !findSession('upcoming', now);
     }
@@ -2665,7 +2692,7 @@ function initCourseTimeline(initialParams) {
       paintObservation();
       put(courseView.querySelector('h1'), sessionMode ? 'Lịch từng buổi học' : 'Lịch học phần');
       put($('course-title'), sessionMode ? 'Timeline buổi học' : 'Timeline học phần');
-      $('session-note').hidden = !sessionMode;
+      $('session-note').hidden = $('session-dashboard').hidden = !sessionMode;
       renderCourses();
       return;
     }
