@@ -42,8 +42,53 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 
 Mở tab **Buổi học** để xem từng buổi thành một đoạn riêng, đặt đúng ngày và giờ bắt đầu–kết thúc. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
-Vạch **Bây giờ** chuyển xanh khi thời điểm hiện tại nằm trong ít nhất một buổi học và trở lại vàng khi không có tiết. Tab mở với khung **Một ngày**. Bấm **Buổi đang học** hoặc **Buổi tiếp theo** để nhảy tới buổi tương ứng và chọn khung **Vừa buổi học**. Rê chuột lên thanh để xem số thứ tự của buổi, tổng số buổi của học phần và số buổi còn lại sau buổi đang xem.
+- **Khung buổi học.** Khi có tiết, viền vàng báo đang có lớp và buổi đang diễn ra hiển thị số phút còn lại, phần trăm đã trôi qua và thanh tiến độ. Khi không có tiết, viền tím hiển thị buổi sắp tới và đếm ngược đến giờ bắt đầu.
+- **Duyệt lịch.** Bấm mép trái hoặc phải của khung để đổi buổi. Bộ đếm cạnh **Nhảy tới timeline** cho biết còn bao nhiêu lần có thể đi tiếp. Bấm **Nhảy tới timeline** để mở đúng thanh ở khung **Vừa buổi học**. Khung mặc định là **Một ngày**.
+- **Chi tiết buổi.** Rê chuột hoặc chạm tên môn để mở cùng popup Minecraft với thanh timeline. Popup có giờ học, số thứ tự buổi, tổng số buổi của môn và thông tin lịch.
+- **Dashboard.** Xem tổng số buổi, số đã kết thúc, số còn lại, tiến độ hoàn thành, số còn hôm nay và số còn trong tuần từ thứ Hai đến Chủ nhật. Buổi đang diễn ra được tính là còn lại cho đến lúc kết thúc. Khi có tiết, dashboard hiện dải xanh với tên môn và thời gian còn lại, đồng thời vạch **Bây giờ** trên timeline chuyển xanh.
 
-Khi quan sát một buổi đang diễn ra, khung viền vàng hiển thị số phút còn lại, phần trăm thời lượng đã trôi qua và thanh tiến độ. Các số liệu tự cập nhật trong giờ học.
+## Lịch sử cập nhật
 
-Dashboard **Buổi học** hiển thị tổng số buổi, số buổi đã kết thúc, số còn lại và phần trăm hoàn thành. Tiến độ được tính bằng số buổi đã kết thúc chia cho tổng số buổi có đủ lịch. Buổi đang học được tính vào số còn lại cho đến khi hết giờ.
+### Điều hướng giữa các buổi học — 11/12/2026 15:29 (UTC+7)
+
+Bấm **Buổi tiếp theo** hoặc **Buổi trước** nhiều lần để duyệt lần lượt các buổi. Nút lùi dừng ở buổi đang học hoặc buổi sắp tới gần nhất nếu hiện tại không có tiết. Các nút tự tắt khi hết buổi theo hướng tương ứng. Khung viền vàng hiển thị số thứ tự và tổng số buổi của môn.
+
+### Sửa nút Buổi đầu và Buổi cuối — 11/12/2026 15:37 (UTC+7)
+
+Trong tab **Buổi học**, hai nút chọn đúng buổi đầu hoặc buổi cuối của môn và đồng bộ ngày giờ, số buổi, nội dung chi tiết và trạng thái đang học trong khung quan sát.
+
+### Popup tên môn và số buổi có thể đi tiếp — 11/12/2026 15:43 (UTC+7)
+
+Rê chuột hoặc chạm tên môn trong khung vàng để xem giờ học, thông tin lịch và trạng thái của buổi đang chọn. Cạnh **Buổi tiếp theo**, bộ đếm giảm theo số buổi còn có thể đi tiếp và về 0 ở buổi cuối.
+
+### v1.0.0 — 11/12/2026 15:46 (UTC+7)
+
+Hiển thị số phiên bản cạnh biểu tượng đồng hồ cát và tên **Deadline Tracker**. Đây là mốc bắt đầu đánh số phiên bản. Mỗi bản cập nhật giao diện, tính năng hoặc sửa lỗi sẽ tăng số phiên bản và có mục ghi lại trong README.
+
+### v1.0.1 — 11/12/2026 15:49 (UTC+7)
+
+Tên môn trong khung vàng mở cùng popup Minecraft với thanh buổi học trên timeline, gồm ngày giờ, đếm ngược, số buổi và thông tin lịch.
+
+### v1.0.2 — 11/12/2026 15:54 (UTC+7)
+
+Bỏ gạch chân dưới tên môn trong khung vàng. Tên môn chuyển xanh khi buổi đang xem diễn ra và hiển thị vàng ở các buổi khác.
+
+### v1.1.0 — 11/12/2026 15:57 (UTC+7)
+
+Thêm đếm ngược cạnh nút **Buổi tiếp theo**. Thời gian tự cập nhật đến lúc bắt đầu buổi mà nút sẽ mở và đổi theo buổi đang xem. Dòng đếm ngược ẩn khi không còn buổi để đi tiếp.
+
+### v1.2.0 — 11/12/2026 16:03 (UTC+7)
+
+Thêm khung viền tím bên dưới khung quan sát. Khung hiển thị tên môn, ngày giờ, số thứ tự của buổi tiếp theo và đếm ngược đến lúc bắt đầu. Nội dung đổi theo nút **Buổi tiếp theo** và tự ẩn khi không còn buổi để đi tiếp.
+
+### v1.3.0 — 11/12/2026 16:05 (UTC+7)
+
+Dashboard tab **Buổi học** hiển thị số buổi còn lại hôm nay và trong tuần lịch từ thứ Hai đến Chủ nhật. Buổi đang diễn ra được tính vào số còn lại cho đến lúc kết thúc. Khi có tiết, dashboard hiện dải xanh với tên môn và thời gian còn lại.
+
+### v1.4.0 — 11/12/2026 16:17 (UTC+7)
+
+Gộp khung quan sát buổi học thành một khung vàng khi đang có tiết và tím khi không có tiết. Dùng vùng trái và phải có viền sáng khi rê chuột để đổi buổi. Nút **Nhảy tới timeline** đưa khung thời gian tới buổi đang hiển thị, còn bộ đếm bên cạnh cho biết số lần có thể đi tiếp. Tên môn dùng chung popup với thanh timeline ở cả hai trạng thái.
+
+### Đưa v1.4.0 lên bản chính — 11/12/2026 16:20 (UTC+7)
+
+Tổng kết thay đổi từ PR #2 gồm điều hướng qua từng buổi, khung quan sát vàng/tím, popup dùng chung với timeline, đếm ngược và thống kê hôm nay/tuần này.
