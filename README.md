@@ -42,4 +42,4 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 
 Mở tab **Buổi học** để xem từng buổi thành một đoạn riêng, đặt đúng ngày và giờ bắt đầu–kết thúc. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
-Vạch **Bây giờ** chuyển xanh khi thời điểm hiện tại nằm trong ít nhất một buổi học và trở lại vàng khi không có tiết. Tab mở với khung 7 ngày để các buổi dễ nhìn. Bạn có thể chọn 24 giờ để soi kỹ một ngày hoặc chọn **Toàn bộ** để xem cả kỳ.
+Vạch **Bây giờ** chuyển xanh khi thời điểm hiện tại nằm trong ít nhất một buổi học và trở lại vàng khi không có tiết. Tab mở với khung **Một ngày**. Bấm **Buổi đang học** hoặc **Buổi tiếp theo** để nhảy tới buổi tương ứng và chọn khung **Vừa buổi học**. Rê chuột lên thanh để xem số thứ tự của buổi, tổng số buổi của học phần và số buổi còn lại sau buổi đang xem.
