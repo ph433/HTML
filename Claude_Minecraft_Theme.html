@@ -249,6 +249,9 @@ h2 { font-size: 24px; line-height: 1.4; }
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px 14px;
   margin: 0 14px 12px; padding: 7px 10px; border: 2px solid var(--yellow); background: #1b1b1f; color: #fff; text-shadow: var(--shadow); box-shadow: 0 0 0 2px #000;
 }
+#session-next-count { font-size: 12px; }
+#session-name-details summary { color: var(--yellow); cursor: pointer; overflow-wrap: anywhere; }
+#session-name-popup { margin: 4px 0; padding: 6px 8px; border: 1px solid var(--yellow); background: #101015; color: #fff; font-size: 12px; overflow-wrap: anywhere; }
 .course-observer strong { color: var(--yellow); }
 .course-observer .course-window { color: var(--muted); font-size: 12px; }
 #session-live { margin: 5px 0 0; color: #b6ef9c; font-size: 13px; }
@@ -500,10 +503,19 @@ form .actions { justify-content: end; }
       <div id="session-shortcuts" class="actions" hidden>
         <button id="session-current" type="button" disabled>Buổi đang học</button>
         <button id="session-prev" type="button" disabled>Buổi trước</button>
-        <button id="session-next" type="button" disabled>Buổi tiếp theo</button>
+        <button id="session-next" type="button" disabled aria-describedby="session-next-count">Buổi tiếp theo</button>
+        <span id="session-next-count">Còn 0 buổi</span>
       </div>
       <div id="course-observer" class="course-observer" hidden="">
-        <div><strong id="course-observer-name"></strong><p id="course-observer-anchor" class="course-window" role="status"></p>
+        <div><strong id="course-observer-name"></strong>
+          <details id="session-name-details" hidden>
+            <summary id="session-name-trigger"></summary>
+            <div id="session-name-popup">
+              <div id="session-popup-time"></div>
+              <div id="session-popup-info"></div>
+              <div id="session-popup-status"></div>
+            </div>
+          </details><p id="course-observer-anchor" class="course-window" role="status"></p>
           <p id="session-observer-number" class="course-window" hidden></p>
           <div id="session-live" hidden>
             <span id="session-live-label"></span>
@@ -2375,10 +2387,12 @@ function initCourseTimeline(initialParams) {
   function sessionNavigation(now) {
     const available = sessionOrder.filter(({ entry }) => entry.bounds.end > now);
     const index = available.findIndex(({ entry }) => entry === observation?.entry);
+    const nextIndex = index >= 0 ? index + 1 : available.findIndex(({ entry }) => entry.bounds.start > now);
     return {
+      remaining: nextIndex >= 0 ? available.length - nextIndex : 0,
       current: available[0]?.entry.bounds.start <= now ? available[0] : null,
       prev: index > 0 ? available[index - 1] : null,
-      next: index >= 0 ? available[index + 1] : available.find(({ entry }) => entry.bounds.start > now)
+      next: available[nextIndex]
     };
   }
 
@@ -2415,6 +2429,11 @@ function initCourseTimeline(initialParams) {
     const navigation = sessionMode ? sessionNavigation(now) : null;
     if (sessionMode) {
       paintSessionDashboard(now);
+      put($('session-next-count'), `Còn ${navigation.remaining} buổi`);
+      if (bounds && $('session-name-details').open) {
+        const kind = phase(bounds, now);
+        put($('session-popup-status'), [phaseNames[kind], courseCountdown(bounds, kind, timestamp)].filter(Boolean).join(' · '));
+      }
       for (const key of ['current', 'prev', 'next']) {
         $(`session-${key}`).disabled = !navigation[key];
       }
@@ -2764,7 +2783,16 @@ function initCourseTimeline(initialParams) {
     const isFit = courseRange.value === 'fit';
     const start = observation.edge === 'start';
     const { startLabel, endLabel } = observation.entry.bounds;
+    const nameDetails = $('session-name-details');
+    nameDetails.open = false;
+    nameDetails.hidden = !sessionMode;
+    $('course-observer-name').hidden = sessionMode;
     put($('course-observer-name'), observation.item.name);
+    if (sessionMode) {
+      put($('session-name-trigger'), observation.item.name);
+      put($('session-popup-time'), `${startLabel} – ${endLabel}`);
+      put($('session-popup-info'), [observation.entry.details.title, observation.entry.extra].filter(Boolean).join(' · '));
+    }
     const numberLabel = $('session-observer-number');
     numberLabel.hidden = !sessionMode;
     if (sessionMode) put(numberLabel, `Buổi ${observation.entry.number} / ${observation.entry.count}`);
@@ -2827,6 +2855,16 @@ function initCourseTimeline(initialParams) {
       match.row.scrollIntoView({ block: 'nearest' });
     });
   }
+  const sessionNameDetails = $('session-name-details');
+  sessionNameDetails.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') sessionNameDetails.open = true;
+  });
+  sessionNameDetails.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') sessionNameDetails.open = false;
+  });
+  sessionNameDetails.addEventListener('toggle', () => {
+    if (sessionNameDetails.open) paintCourseNow();
+  });
   $('course-observe-start').addEventListener('click', () => observeEdge('start'));
   $('course-observe-end').addEventListener('click', () => observeEdge('end'));
   $('course-observe-exit').addEventListener('click', () => {

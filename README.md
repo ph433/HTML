@@ -55,3 +55,7 @@ Bấm **Buổi tiếp theo** hoặc **Buổi trước** nhiều lần để duy�
 ### Sửa nút Buổi đầu và Buổi cuối — 11/12/2026 15:37 (UTC+7)
 
 Trong tab **Buổi học**, hai nút chọn đúng buổi đầu hoặc buổi cuối của môn và đồng bộ ngày giờ, số buổi, nội dung chi tiết và trạng thái đang học trong khung quan sát.
+
+### Popup tên môn và số buổi có thể đi tiếp — 11/12/2026 15:43 (UTC+7)
+
+Rê chuột hoặc chạm tên môn trong khung vàng để xem giờ học, thông tin lịch và trạng thái của buổi đang chọn. Cạnh **Buổi tiếp theo**, bộ đếm giảm theo số buổi còn có thể đi tiếp và về 0 ở buổi cuối.
