@@ -1,0 +1,3007 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b120c">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMCAxNCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjIiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIzIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iNCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjUiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI2IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iNyIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjgiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI5IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMCIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNiNzg5M2YiLz48cmVjdCB4PSIyIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYjc4OTNmIi8+PHJlY3QgeD0iMyIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2I3ODkzZiIvPjxyZWN0IHg9IjQiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNiNzg5M2YiLz48cmVjdCB4PSI1IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYjc4OTNmIi8+PHJlY3QgeD0iNiIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2I3ODkzZiIvPjxyZWN0IHg9IjciIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNiNzg5M2YiLz48cmVjdCB4PSI4IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYjc4OTNmIi8+PHJlY3QgeD0iOSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjAiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIxIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjMiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI0IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iNSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjYiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI3IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iOCIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjkiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIxIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMiIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Q5ZjRmZiIvPjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmQ4M2QiLz48cmVjdCB4PSI0IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZDgzZCIvPjxyZWN0IHg9IjYiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmQ4M2QiLz48cmVjdCB4PSI3IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZDlmNGZmIi8+PHJlY3QgeD0iOCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIyIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZDlmNGZmIi8+PHJlY3QgeD0iMyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Q5ZjRmZiIvPjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmQ4M2QiLz48cmVjdCB4PSI1IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNiIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Q5ZjRmZiIvPjxyZWN0IHg9IjciIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkOWY0ZmYiLz48cmVjdCB4PSI4IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMiIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjMiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkOWY0ZmYiLz48cmVjdCB4PSI0IiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNSIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZDgzZCIvPjxyZWN0IHg9IjYiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkOWY0ZmYiLz48cmVjdCB4PSI3IiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMyIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjQiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmQ4M2QiLz48cmVjdCB4PSI1IiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjMiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI0IiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNSIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZDgzZCIvPjxyZWN0IHg9IjYiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIyIiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMyIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Q5ZjRmZiIvPjxyZWN0IHg9IjQiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmQ4M2QiLz48cmVjdCB4PSI1IiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNiIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Q5ZjRmZiIvPjxyZWN0IHg9IjciIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIxIiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMiIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Q5ZjRmZiIvPjxyZWN0IHg9IjMiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkOWY0ZmYiLz48cmVjdCB4PSI0IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNSIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZDgzZCIvPjxyZWN0IHg9IjYiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkOWY0ZmYiLz48cmVjdCB4PSI3IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZDlmNGZmIi8+PHJlY3QgeD0iOCIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjEiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMiIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkOWY0ZmYiLz48cmVjdCB4PSIzIiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZDgzZCIvPjxyZWN0IHg9IjQiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNSIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmQ4M2QiLz48cmVjdCB4PSI2IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZDgzZCIvPjxyZWN0IHg9IjciIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZDlmNGZmIi8+PHJlY3QgeD0iOCIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIwIiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjEiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMiIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIzIiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjQiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iNSIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI2IiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjciIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iOCIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI5IiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjAiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMSIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNiNzg5M2YiLz48cmVjdCB4PSIyIiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2I3ODkzZiIvPjxyZWN0IHg9IjMiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYjc4OTNmIi8+PHJlY3QgeD0iNCIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNiNzg5M2YiLz48cmVjdCB4PSI1IiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2I3ODkzZiIvPjxyZWN0IHg9IjYiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYjc4OTNmIi8+PHJlY3QgeD0iNyIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNiNzg5M2YiLz48cmVjdCB4PSI4IiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2I3ODkzZiIvPjxyZWN0IHg9IjkiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMCIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIxIiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjIiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMyIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI0IiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjUiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iNiIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI3IiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjgiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iOSIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48L3N2Zz4=">
+<title>Deadline Tracker</title>
+<style>
+/* ===== Theme Minecraft =====
+   Font "MC Viet": sửa từ Monocraft (c) 2022 Idrees Hassan, SIL OFL 1.1 (giấy phép ở cuối file);
+   đã bổ sung dấu tiếng Việt và chỉnh độ rộng chữ. 1em = 8 pixel chữ, nên 16px / 24px / 32px là nét nhất. */
+@font-face { font-family: 'MC Viet'; src: url(data:font/woff2;base64,d09GMgABAAAAABMUAAoAAAAA2fgAABLDAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAgxQKgv9AgqdKATYCJAOLfguGAgAEIAWDeweYHBtMqmUGFGwcMAZ3CLMDtduBEop611FRsalI/39KUjnEtDzp6LDxH6Qk0DB0tR7Z8x5zZabQ8AjhSNBrAy08Cu80V9/okD2Ljpxl6NDS0mFk2KiQ+B4QMVM44E7IeYTfMaOBxenJXqX3mM7+6LcS6/9c3r1j/yeyXpazQlv0nuJR/RgNjUiWGzSnYdsh3GfEoDCIJVSySk7ZGY08///3sX1uwzRg3ErjVkD5pwLOLmY0WNrygKNpefkbOCdtysMs4AGOs3GvjInl5eh+roUUCYFh48begUDYBsLMzo+AjgAlztfh9c/UB+eFPOIgDtetxLaUpOfhxfh/bGz5PpETCRuqpjNRPWFS5tl86WRvP5owpG5z/DWijvqPi+y7WoXFxEMSoT/A9vr/D4CiCscIea/0//9UfueDZAAFg10mJetN9s3gn3G8Y2OttL3m5VKAalDnKhRQ6qcrX/pHI/fAJz5ZCYhCYZP1U2W5lsp6A/QBz+yzo/V40wNWBeQE5IZlLeVltWpZSW+mb+//5WxwIfTGMYUY/r2UPKSqzcqsn+3pGVmDFFwEsOX/6S+m++9Jmhe1GGggFII2+Nt6674qea8v7cGsOTIctFGgXuVpTg0d4S3yCuiS5aREp8wD4N9egPjee/7P9gAfDC58uDAIgmAQBMEgGASDQRAMPrxPodj69+bM6h2tk2B3Ijsb1CdcCI1ljOM7rSDMIQvVghVhculf/QICOFXR9+U/spSt1v6hsam5pfVDTnGK5vzn9XwAtKALfRAxjBVsYR8YKLCQSEYiJ4lQ1IbBfwoFdc9+kvlstvQMjk7OLa4dsLKZ1/MvL+cCNKMDPQCGMYs17AMGCQYSiUhk+RvqMPDf+f/rfDrut/Npv92sV0p55pqqsg30i2+lVUsWLZg1YpioV7cuVNmHT5DQAB1k4N2jwM20FzOS9T+uP7h5o+pSVvW8g3BXNC26yn3mAu5KVf310HQNdQtRtbWaEmeQ1LNZc2OmHxTKHmVUF1QjqAs6qpJMwR7FWR27Ps/1IK0y58GkZmt2F83CDgdxBqUPdd0fFIjjdDgymFer1Vuvphu+ybKLx+miYcenOZvU2PDyIcJmu6rOoIZJk1J/+MFk5GYGiYhGmeaKOavwi24zovHkBAUSWOuhT1T9OJ3dqCstKh9TwXeUE8+G4MABx6QAG1gyFE01qcw36hdPK5IKKL++sLrkVk/4kQIMAFhAoyzQ5czbmSYl+pSEExAtIomJ9qA0Yy7lacrTHJmB4gLGWjjXsASlQ87XGWPi/bIaAMz2fmrSuWWNZgmzA/VGDpKFEpssQYf1g2aVBVciMnQFqZHq8iCJfsgYIuegOeQcLFOErDoDW1FrWjx4evFDMklLuiGpgtSXDBm5BRUeiC0JZqpm+ZKKiaFOGRyDYCdAts650dCErpOARD6vcrpin1FHOgPAGsKKeO0qbCG2Q1TeJcVnvdrw5Z3/1A5HMTuWNo5oTG9ePISxaZ3EiFpwVehkEqAdzxVeSYUBI5jK7eBN3acfSwlqxirIl5prS9OYNVAD6zs+zZow8emtCd3KAI2KmXmWndljbW0m4nVkQ9XtVtRNdloYxRtodscakEOhgVW3olwV2Rh8qoRHtK/Dd1KqYAT4ntXaBUmMMvd5ysb8lJ6eSq3EL3T/wMp9Bd9XHZrDE+A5S/YGQo3tNxGTKrfEOqldRJXs9mgzlvvD2tmrqnzEjq2Cd7iDWr1VvbiJ00lquSL9g2o+pSJ+Z/ARDiXXzcxs9wIFQGEKGXgiVl5pHJo9ywDnXEkOJ//aft4RnvBazhqabGt9scX5rREWEFTtzMVAwRpLNKK1RsG8NZ4alCslztzZMB7CBHBH1xoHrnzZANuW11PtqdYlv3kfLvowI6f6cU3nQ5bHhVWZ5fEAOy9bbbuca0kzt6wNjLNNhZvGnk9kkWzf8dAoWhWy5lW/cjt9zeI3KY1oiMLbLA0Vhz/YAzU6lu3LhAOsobGXY08acGUJCvEK3I11MEcukUw+bQ1amOVD6xAS8LjYgqQBRhYe6fM4AJMDWk/fnDVfXWDh5FUEV/MC7EkDKitQICW4fIRA3kIea+zxd4gS9GlhTw5vwTDE6hNRj7pF4jnDs5QKPdR0/6iAIgXAR4LQ31JJos75mMmu8H3M948KVBFIxk22e1SMED1HzVD77bpVRKPuEv4RoRuUepAa5iJPL4sQTXoMVjl85QGfFLYkeZzBCo5ECuAe0on+czYergCgJ3NunKXiq5qZh3hWSylx5LMhJ5DrXOnKbdk/yGk5DqB1AEUt/pjgC/Pmw4XIKQcY8phTAASaQOp477paoERPoeBW7pbpZQR18j1xr2wUUVt01k2747WzE3zpzApAuWhiZPbQ6QRYwSmF55lH25ZF/KPElzJcfTtBl5ytOaaHhubserpwd8EwlsrtwYZj0OgGFMfohwt3UVu2w/PFVvnRKUh5avTtAXq0wROHAGvHnpQ/JY9Gd12lAJdJ+oKZI7CwhiFvJKC6cz/AnFDLRsCqDhVKRT+P0RoO10kO3SpFygtwpZwcyUYLKGimzD6KDDQIUk7ngF8ZKpH7k1NjcZKflD+WK14EXSjpAcGBwki26GNJ2zz3RrQqn/iw+SkSek5A54qULAKg5uIAWguiSCsAoRZxlRsvL0rhSwOlHtMFeFr1o35ryUI94/6A4PHhB1X0xsuKVMjq6mGOOwMcSK0l3drhh3hjx4bXuuzAo02H/UGr3w+81o09SX96HpV6Ef+oP13tbwUgeUzdSNZxJiMwqOXdlI0Bpzo4MZ+DFbBIJxNJAxwp+rEEyH5+ylUguUCzrtBfXcFD9rwfpjfP9fb/TvtCN/EiTOdSZ2bBQ3+FMUSou/mrRCWPIKyZ/HqTn+QNHd40q57+8uMMAjyRerdOSQwuKK3NzqbYf6MgkkxM3j3N5jJWKuzKde6LhTVMWxRX0weLOZ0KivbgxkcikNMj7yP0o3gFDGJiwMOsj1uD9ICXFxNl7xS5WIS3QcWlIHq+57Q/U5nwtItenY1OnZjsfbD3vXP9F/0bwLTnjzkfAhUImuGRPZzgD3ufoPC2pHwSFq8XlediCGASbNp/82aJC2u4cMQwg7lUfjUydl21SiJqD0r+kpO31YhfuLxW7A8qRXy+vHonGBTldRcf4sS7Wwso4UwbVnBgMfkujo24h+25KxhsKMyeYDfJK9MBV7dV5/ulciK1FVSRk7eW3OeaWaVq3o+xEfQpdhtbCRe6GAMeVuHoi6pBWeidalOAC0ak2D+uWDDdN9QPf5YjTzyIpIz52Cx2sSIM3xx7hMPUb7Qtxw0K+ssaIJYLujfDc7Qk+XEi1FAcL+N+m9Egj5KZ6EE8URBMwRw7WmjzVcrgqZNNFkT1qJQnPotp1AjFbZROLr4ueLnfJ+JoWURYnVqB1/EBE/q2ds9v8SmG5rRSzXhgCwtN6CH+NXoRnaG8DOrdEiceLTF+KMJESie6tF9ebYkWgFR76QXIVwWaMrLypKqL+xe07he0TCDjyVes9WpSbtwSOkdRECsZR10RRogFXEd/UVPrkpOvYR/EJXlbXelAylpRqS1rNFu7ipl4JUCrSYkMbJlTPvPms27/eN2cDFdJ9J8k+BkEz0eV/kJn5GRp7kYn30ghv4cRACezQ9Q26SA9PXAWyiMavwFxjy2cJZMroZ5GxVVn0vlfq3dftRn+HAsJIpyRXXQIImwmdMQMNP2BG62SKiczpX9XW1CscgFdnmGxn3DDgaHHpGY2y5KxcithmZ5ezm2z5lpja0HE8r+vWiq2okC5kRYpcs3K86vppJDBTpXa1fcDuirG4y/6Vy5tRx5anqU9CrmTTVXeoNI0H5ZplmX6q+MqDleMRHM2+O/KVDAauTxL79zA9q5Oo1ILGexUqV1tP+rVEU3rWYjCX8X1ZFB2fk9bv57JjpXaqvvTZpxz9o9mAQNJ09sJrkvqiJsGv9DsD1WaTkblxNeheZE49xG+JW9wCFMKudZQpSgfvaa0YTGwdQ2JSfACvdZZkaWj/+6NCXcS5MNAcczXQ3x9POf6xl54TiTE5kAkZ/LdVrTdVGI1g/hdEpW1VBIlIdXWRf1q4JdYsTPWtMyc+aD2VkXB5Qd67UZdXILayLrzNNO0nVpCM5v/qV/0AHVDmwDsPaKJnkfR5+Ciy9fcmyfSU0Pqi4dY85N0evtjN1i4HDO13pQnFdUfSERFuFfGTUuZRtSnf76pQW2aprsyB3ixEq71Rx+oqj/yPWW6TuW+1gLZcm0WrpS09H9zwDouWKK0guqfcBPZ8jZksG/16Ryf6tH0x+0/4zz/2vWigWcmv9s5engM4Kr+1Rb9/o3aF8TsWlzWr0fPjUvp53aCFqWSZ84cUI0Oyri9fwpnkLr6OV3944w9bs3mRxbRS8n+Cx7nr38wEx/pDSAlq12PaiEkp6nEgLIxRZGuPqX2F9C4Ps+x6Xne4OpamZMIXfcwjSZ1dQwwtc2Noj/v1BGEScIxtniRQJm2vYbRkr910jA+A3UZ0JroXThUR/c/BI32LN07R62vri8KPHjNwkIo+xxWb1z/THKu+XUbgFO6d+JCHdDPhaDMalodjkEe1NBXP/R2rcj94WKaH2OFt9Q/z/+Fr7tNdypH/YXXVr3APPjr6VxQs5YLxyU5YCeIuvo6BQaDatev483NNgYqQu9wma0V6guYBnrp6jGYzcBp67H4N3V3EXx6u4DxcGJ9ice7hjpfXCQ6diOC1JFZDBDBKApAbrTZnBcxAl+cHKz0svf39acJ26dBKxY1+a2L+MD0t1rKhuO+T0G07+JvYch7/vGC0MK6+CdNp05+ssYUnHl7nX8/Evf4/u0xIxpIkvl8kGhY2vzhZr/2kjwRkH3KTWUQMUyL+mTlkIwbU9ie9AbEn8mEfoJ3k/ltxBWkC8+BSDVVPnr8rOp+U4HNgcq1HPjcGBgGcnN1XPTD+PxIcmv9uZw9wXflM/uy/vhntaGJy91rfTuqXRPy7M5DWzKbzDxfJ9OY6440exLMvK5BvgIIwt4eZdwurXqLKGiiPTtTTt4YJrp1bWK8twPZj9ubAv/H0/8Fz+56zILf3/gWvx0e82FGOf37nIHZ0A/BH+eE3S3EmwHJhYpSjikCD5tz1ReVHUynQKtkDyiY4dpO/lcroYqBUhYp7uRYbEE61Hcq3mbBiInbKpovmn5RNoB/zEUKnMunz1WXWtUXUTceCV8unRoptVYH5s+OOebQZeBecjZuInZPZbYEKubILkvaoc6b8V8uE83Fkc3BJNB38YlrdSneDKrMnklpOf/TjMp9tveeRfdozyeU/24smKTCw5/XHPGx8izhHfPfjfXPrVS4+2DNVaL/E/BIGXuWz6+eqbGmJXH6vXP+4mP0KvADJZb01Nj091Dp1p/+ckTwOUqC5+J7riU1GG4+NJPTVweRwZtaVg9nly9GhsfFDR6K9P1z03PUgUAoL2YxmFJglGIMzJs1bx6cUcW0vt4kOCVJ1hJf3fVKwBdQxCS6lDHTIHdRWXQWjWodhOIyJahTLMfuEhckhSQKi88wCZ6bmVLQq3qqAUOd5JunpqRpdnrQqe9pqTrNdXDHHpy5nN8Iaag8bobB5JJTifbz1XOm4R5mh0T6Nf7BviW55Jpb7nnkmVfeWflEvml+AYFBT8WEMi6k0sY6H4RRnKRZXpRV3bRdP4zTvKzbfpzX/bzfD4AQjKAYTpAUzbAcL4iSrKiabpiW7bieH4RRnKRZXpRV3bRdP4zTvKzbfpzX/bw/XwARJpRxIZU21vkQUy619THXPvd9tUq1Vm80W+1Ot9cfDEfjyXQ2XyxX6812tz8cT+fL9XZ/PF/vz/f3h620sc6HmHKpTdv1wwhIPM3Luu3Hed3P+/0gFjWPrJ69h1CkqumGadmO6/kAIkwo40IqbazzQRjFSZrlRVnVTdv1wzjNy7rtx3ndz/v9AAjBCIrhBEnRDMvxgijJiqrphmnZjuv5QRjFSZrlRVnVTdv1wzjNy7rtx3ndz/vjw3IBILAgwoQyLqTytbHdGCDChDIupPK1sd0EIMKEMi6k8rWx3RQgwoQyLqTytbHdDCDChDIupPK1sd0cIMKEMi6k8rVpVwARJpRxIZWvbbcPEGFCGRdS+drYbg0QYUIZF1L52thuAxBhQhkXUvna2G4LEGHCuJDK18Z2O4AIE8q4kMrXxp67EQgzLsohQEK1sd1IqJC6GSOhspowsd1UqPJ1Mwupz9zoQhkXsloB7L4/vAW3IMKEMi6k8rWx3T5AhAllXEjla2O7NUCECWVcSOVrY7sNQIQJZVxI5Wtjuy1AhAllXEjla2O7HUCECWVcXPkhQMRESKVNOwKIsjFAhAllXCpfNxMSUvm2myI6fmMCRDh5dLcBiHDyPH0T0kyOvgx+BgAA) format('woff2'); font-display: block; }
+:root {
+  color-scheme: dark;
+  --dirt: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABxklEQVR42m1S34vTQBCeJM1ufmx001wJLo0WD2k9UPpk8fn+Ef8a/zW5N33yIiiHiYHc3ZKl2TRN2nI+DCxF/Aibncl8k/lmxvr86RoA2q6PQh/P/5pZypUeAMBuuz4vJXqrZgcAnFGMwxPNolZt1wPABACW8wQAAGCT8qJWSEYCZxTOkJfSzlIOADJZA0BRKzQxGmlFrfJSRqGfpVzEgfP+1Ww8HBee/vbrPvLdbbenxE2n7KHR48uP09PjE1jUscbD8Qms8XC0o9CPQl/pYbMSeG+7/ua2ikKf/P6C6bOUozwAcK7Xr/NSym3PPIIuSlxMGYU+3vEnd/fbq8XMbrtexIGIA9TEGcWURrqRtJwnSg8WzuEf5KUUcYBtNeCM/qRvnQ9vXoyHIyXu+QfmEUrcvJTUsShx266nxH1odH33w7kUydVith9PJrqoVTpl+/F08SxIp+xP9G7haY9MnjNvfhHZy3mCw0IoPWAleSmxXQBwc1spPeBjmxmh4rbrUasZ/+XwfbMS6OSM2viqmp2Ig6JWVbMze2ZEKz1kKZfJuqjVBIeP+bA5SBNxUDW7zUogWekh0V9bAPu8laYMA1xSrAe3/S/hBwiguTJLLAAAAABJRU5ErkJggg==); --stone: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABK0lEQVR42l1SMY7DMAzj+dIClpYChtb8pG/qn70aGjJIGbLcwIMQ1IMh26JEUv75fD6ZKSKZCUBEAKhqRABw9967ma21+Noy08y4A2A2nwHs+87AzMzM3RtLisick5iIEBF3B7DWEpG1VkRERO+9kQl3cmC877u735urKoDf9/t9Xdfr9TqOY9u2InZdV8XHcTwej+fzCaCpqrsX6YiobhFRWmmDuzcAYwwAvffMLIbkxlSC6dhGWbT1y9zSRgxXo9B6JrgwhSRVVd2Yca9B2J067+lvU9XM5C0JmNkXvmIRafe+DOac9S8AnOdJxTw2aip/yrTMZDDGUNXeOzNbzb/GRDB/B+cQEWZGTOPPqfKqep4nZbBDzeFfNEuaGXlHxBgjIuacqsok3NYfpCT6MxTsyvYAAAAASUVORK5CYII=); --slate: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAABKklEQVR42lWSy27EMAhFqQHFTCbqZroaqf//f5Ziy0aoi5vS1AvL5n2Aj/f7m4jcXUSIiIhExN2JyMzWWhCqau9dUgdr3OkM63ssvP8CjzGI6DiOtIZcVddaSMiPx77vO3RmFhFjjFIK4m3bFhERQUTneZoZv15f+BMRM+MBh23b1lrujq+IREQZY6gqsFCGmQGstZYl0e8ptdbeOxHhdnfYuTtgskuXg6oinrtDWmsVERGBZ2aGGR/HJ1hFZM5pZnPOUoqqonQQRgS+/HwemXSMkep7Mcx8nieGJpm0tVZrdXczo/9nrQV0Vb0GBxIMEvSIB/Qk7r2XjGFm903JR2sN0LivncndwvxzfzJ2CiUbitJBcvGJ3BsKDK7Vsn3MjIbOOaHOpuUK/gDOFu66kIpvtwAAAABJRU5ErkJggg==); --grain: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAATUlEQVR42n2OMQrAMAwDdaX0IZny/9dk6kO6qEsFJqHxZE7mZOlnbLcd7GFnIHAB4zt8ANluB3AHzupkfddN7YwllZLG/Fi19UVb9dlfQoAvnRu7W6QAAAAASUVORK5CYII=); --grass: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAICAYAAADwdn+XAAAA0UlEQVR42rWQLQ7CQBBGH3+CpqaQNASBWBSIqh6AOgQn4QwVnIc7EC6AwqDaoGDZpB3EQkgQYOgGAQmGJ7+Z900ytWk6fvBCRSH51qCikE7XpywsYizDUY/NOgcgThQAZWEBaAIEPY8g9J0MOEFFIdlOEyeKsrCUhaXT9RHzKogTRbbTLqguV8UAoq9sdO4yMRbRVwAa3qC56KuAY3YG4LAX5HQB4GbvyOlCnCgOewGg7bec7Kj+8P6P99k0HT/S1ezrzk/Ml5OPYv3Xgnxr+AtPX1dd7ZrRt74AAAAASUVORK5CYII=);
+  --gui: #c6c6c6; --ink: #303030; --ink-soft: #4a4a4a; --slot: #26262a;
+  --text: #ffffff; --muted: #c4c4c4; --yellow: #ffff55; --gold: #ffaa00; --green: #55ff55; --aqua: #55ffff; --red: #ff5555;
+  --soon: #ffcc33; --urgent: #ff5555; --done: #a8a8a8; --line: #101012;
+  --shadow: 2px 2px 0 #000000b0;
+  --left: clamp(224px, 25vw, 300px);
+  font: 16px/1.5 'MC Viet', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { background: #17100b; }
+body {
+  margin: 0; min-height: 100vh; color: var(--text); text-shadow: var(--shadow);
+  background: linear-gradient(#000000b3, #000000b3), var(--dirt) 0 0 / 64px 64px;
+  image-rendering: pixelated; font-synthesis: none; -moz-osx-font-smoothing: grayscale; -webkit-font-smoothing: none;
+}
+h1, h2, strong, b, th, button, input, select, textarea, time { font-weight: 400; }
+button, input, select, textarea { font-family: inherit; font-size: 16px; line-height: 1.5; }
+::selection { background: #3f5fd0; color: #fff; }
+* { scrollbar-color: #a8a8a8 #101010; }
+
+/* ----- Nút kiểu menu Minecraft ----- */
+button, select {
+  color: #fff; text-shadow: var(--shadow); cursor: pointer; border: 2px solid #000; border-radius: 0;
+  background: var(--grain) 0 0 / 16px 16px, #6f6f6f;
+  box-shadow: inset 2px 2px 0 #ffffff59, inset -2px -4px 0 #00000059;
+  padding: 5px 12px 7px; min-height: 38px;
+}
+button:hover:not(:disabled), select:hover:not(:disabled) { color: #ffffa0; border-color: #fff; background-color: #6d7bab; }
+button:active:not(:disabled) { box-shadow: inset 2px 4px 0 #00000059, inset -2px -2px 0 #ffffff40; }
+button:disabled { cursor: default; color: #a0a0a0; background-color: #3b3b3b; box-shadow: inset 2px 2px 0 #ffffff1f, inset -2px -2px 0 #0006; }
+select {
+  appearance: none; -webkit-appearance: none; padding-right: 34px;
+  background: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3IDQiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMyIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjQiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI1IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNiIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMyIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjQiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI1IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjMiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI0IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==) right 10px center / 14px 8px no-repeat, var(--grain) 0 0 / 16px 16px, #6f6f6f;
+}
+select:hover:not(:disabled) { background-color: #6d7bab; }
+option { background: #202020; color: #fff; }
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.primary { background-color: #3c8527; }
+.primary:hover:not(:disabled) { background-color: #4aa532; }
+.danger { background-color: #a52f2f; }
+.danger:hover:not(:disabled) { background-color: #c23a3a; }
+.reset-button { color: #ffb0b0; }
+
+/* ----- Khung trang ----- */
+.wrap { width: min(1320px, calc(100% - 56px)); margin-inline: auto; }
+.topbar { border-bottom: 4px solid #000; background: linear-gradient(#00000059, #00000059), var(--stone) 0 0 / 64px 64px; box-shadow: 0 4px 0 #0006; }
+.top-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 68px; padding-block: 8px; }
+.app-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.app-nav button { min-width: 140px; }
+.app-nav button[aria-pressed="true"] { color: var(--yellow); border-color: #fff; background-color: #3c8527; }
+.top-inner .actions { justify-content: flex-end; gap: 6px; }
+.top-inner button { padding-inline: 8px; }
+.brand, .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.brand { gap: 12px; font-size: 24px; white-space: nowrap; flex-wrap: nowrap; text-shadow: 3px 3px 0 #3f3f3f; }
+.sigil { width: 30px; height: 42px; background: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMCAxNCIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMSIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjIiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIzIiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iNCIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjUiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI2IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iNyIgeT0iMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjgiIHk9IjAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI5IiB5PSIwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMCIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNiNzg5M2YiLz48cmVjdCB4PSIyIiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYjc4OTNmIi8+PHJlY3QgeD0iMyIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2I3ODkzZiIvPjxyZWN0IHg9IjQiIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNiNzg5M2YiLz48cmVjdCB4PSI1IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYjc4OTNmIi8+PHJlY3QgeD0iNiIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2I3ODkzZiIvPjxyZWN0IHg9IjciIHk9IjEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNiNzg5M2YiLz48cmVjdCB4PSI4IiB5PSIxIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYjc4OTNmIi8+PHJlY3QgeD0iOSIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjAiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIxIiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjMiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI0IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iNSIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjYiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI3IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iOCIgeT0iMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjkiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIxIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMiIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Q5ZjRmZiIvPjxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmQ4M2QiLz48cmVjdCB4PSI0IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZDgzZCIvPjxyZWN0IHg9IjYiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmQ4M2QiLz48cmVjdCB4PSI3IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZDlmNGZmIi8+PHJlY3QgeD0iOCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIyIiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZDlmNGZmIi8+PHJlY3QgeD0iMyIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Q5ZjRmZiIvPjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmQ4M2QiLz48cmVjdCB4PSI1IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNiIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Q5ZjRmZiIvPjxyZWN0IHg9IjciIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkOWY0ZmYiLz48cmVjdCB4PSI4IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMiIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjMiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkOWY0ZmYiLz48cmVjdCB4PSI0IiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNSIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZDgzZCIvPjxyZWN0IHg9IjYiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkOWY0ZmYiLz48cmVjdCB4PSI3IiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMyIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjQiIHk9IjYiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmQ4M2QiLz48cmVjdCB4PSI1IiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjMiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI0IiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNSIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZDgzZCIvPjxyZWN0IHg9IjYiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIyIiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMyIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Q5ZjRmZiIvPjxyZWN0IHg9IjQiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmQ4M2QiLz48cmVjdCB4PSI1IiB5PSI4IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNiIgeT0iOCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Q5ZjRmZiIvPjxyZWN0IHg9IjciIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIxIiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMiIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2Q5ZjRmZiIvPjxyZWN0IHg9IjMiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkOWY0ZmYiLz48cmVjdCB4PSI0IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNSIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZDgzZCIvPjxyZWN0IHg9IjYiIHk9IjkiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkOWY0ZmYiLz48cmVjdCB4PSI3IiB5PSI5IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZDlmNGZmIi8+PHJlY3QgeD0iOCIgeT0iOSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjEiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMiIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNkOWY0ZmYiLz48cmVjdCB4PSIzIiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZDgzZCIvPjxyZWN0IHg9IjQiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZmZkODNkIi8+PHJlY3QgeD0iNSIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNmZmQ4M2QiLz48cmVjdCB4PSI2IiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2ZmZDgzZCIvPjxyZWN0IHg9IjciIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjZDlmNGZmIi8+PHJlY3QgeD0iOCIgeT0iMTAiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIwIiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjEiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMiIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIzIiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjQiIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iNSIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI2IiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjciIHk9IjExIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iOCIgeT0iMTEiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI5IiB5PSIxMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjAiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMSIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNiNzg5M2YiLz48cmVjdCB4PSIyIiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2I3ODkzZiIvPjxyZWN0IHg9IjMiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYjc4OTNmIi8+PHJlY3QgeD0iNCIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNiNzg5M2YiLz48cmVjdCB4PSI1IiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2I3ODkzZiIvPjxyZWN0IHg9IjYiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjYjc4OTNmIi8+PHJlY3QgeD0iNyIgeT0iMTIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNiNzg5M2YiLz48cmVjdCB4PSI4IiB5PSIxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iI2I3ODkzZiIvPjxyZWN0IHg9IjkiIHk9IjEyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMCIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSIxIiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjIiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iMyIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI0IiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjUiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iNiIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48cmVjdCB4PSI3IiB5PSIxMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzFiMTEwOCIvPjxyZWN0IHg9IjgiIHk9IjEzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMWIxMTA4Ii8+PHJlY3QgeD0iOSIgeT0iMTMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMxYjExMDgiLz48L3N2Zz4=) center / contain no-repeat; }
+main { padding-block: 22px 35px; }
+h1, h2, p { margin: 0; }
+
+/* ----- Banner khối cỏ ----- */
+.hero {
+  position: relative; min-height: 148px; display: flex; justify-content: space-between; align-items: end; gap: 18px;
+  padding: 40px 28px 22px; border: 4px solid #000;
+  background: var(--grass) 0 0 / 64px 32px repeat-x, linear-gradient(#00000040, #00000073), var(--dirt) 0 0 / 64px 64px;
+}
+h1 { font-size: 48px; line-height: 1.35; text-shadow: 6px 6px 0 #3f3f3f; }
+.today { color: var(--yellow); margin-bottom: 4px; }
+.time-readout { text-align: right; }
+.time-readout span { display: block; color: var(--muted); }
+.time-readout strong { display: block; font-size: 40px; line-height: 1.35; color: var(--yellow); text-shadow: 5px 5px 0 #3f3f15; }
+
+/* ----- Bảng kiểu kho đồ ----- */
+.stat, .panel, dialog, .deadline-gui {
+  background: var(--gui); color: var(--ink); text-shadow: none;
+  border: 4px solid; border-color: #fff #555 #555 #fff; border-radius: 0; box-shadow: 0 0 0 2px #000;
+}
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-block: 18px; }
+.stat { min-width: 0; padding: 6px 8px 8px; }
+.stat span { color: var(--ink-soft); }
+.stat strong {
+  display: block; margin-top: 4px; padding: 2px 8px 4px; font-size: 32px; line-height: 1.35; color: #fff; text-shadow: var(--shadow);
+  background: var(--slot); border: 2px solid; border-color: #373737 #fff #fff #373737;
+}
+#total-count { color: var(--yellow); }
+#urgent-count, #late-count { color: var(--red); }
+#done-count { color: var(--green); }
+.panel { overflow: hidden; }
+.panel-head { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+h2 { font-size: 24px; line-height: 1.4; }
+.panel-head p, .course-window { color: var(--ink-soft); }
+.arrow { min-width: 40px; padding-inline: 8px; }
+
+/* ----- Tổng quan (minimap) ----- */
+.overview {
+  margin: 0 14px 14px; padding: 6px 10px 5px; color: #fff; text-shadow: var(--shadow);
+  background: var(--slate) 0 0 / 64px 64px; border: 2px solid; border-color: #373737 #fff #fff #373737;
+}
+.overview-head, .overview-dates { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.overview-head span, .overview-dates { color: var(--muted); font-size: 12px; }
+.overview-track { position: relative; height: 42px; margin: 5px 6px 0; touch-action: pan-y; cursor: crosshair; }
+.overview-track::before { content: ''; position: absolute; inset: calc(50% - 2px) 0 auto; height: 4px; background: #6f6f6f; pointer-events: none; }
+.brush { position: absolute; top: 0; bottom: 0; z-index: 1; min-width: 10px; transform: translateX(-50%); border: 2px solid var(--yellow); background: #ffff5526; cursor: grab; }
+.brush::before, .brush::after { content: ''; position: absolute; width: 2px; height: 12px; top: calc(50% - 6px); background: var(--yellow); }
+.brush::before { left: 2px; }.brush::after { right: 2px; }
+.overview-track.dragging, .overview-track.dragging * { cursor: grabbing; }
+.marks { position: absolute; inset: 0; pointer-events: none; }
+.mark { position: absolute; z-index: 2; width: 17px; height: 17px; min-height: 17px; padding: 0; border: 0; background: transparent; box-shadow: none; transform: translate(-50%, -50%); pointer-events: auto; }
+.mark::after { content: ''; position: absolute; inset: 3px; border: 2px solid #000; background: var(--state, #55ff55); box-shadow: inset 2px 2px 0 #ffffff80; }
+.mark:hover:not(:disabled) { background: #ffffff40; border: 0; }
+.mark:active:not(:disabled) { box-shadow: none; }
+.mini-now { position: absolute; top: 3px; bottom: 3px; width: 2px; background: var(--yellow); pointer-events: none; }
+.steady { --state: #55d85f; --bar: #2f8f3d; }
+.soon { --state: var(--soon); --bar: #a87408; }
+.urgent, .late { --state: var(--urgent); --bar: #a52a27; }
+.done { --state: var(--done); --bar: #5c5c5c; }
+
+/* ----- Timeline ----- */
+.chart { display: grid; grid-template-columns: var(--left) minmax(0, 1fr); position: relative; border-block: 2px solid #000; color: #fff; text-shadow: var(--shadow); }
+.chart-row { display: contents; }
+.cell { min-width: 0; height: 88px; border-bottom: 2px solid var(--line); }
+.name {
+  position: relative; z-index: 4; display: grid; align-content: center; gap: 2px; padding: 5px 10px; border-right: 4px solid #000;
+  background: linear-gradient(#00000080, #00000080), var(--stone) 0 0 / 64px 64px;
+}
+.name strong, .due { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.due { color: var(--muted); font-size: 12px; }
+.name .actions { gap: 4px; }
+.name button { min-height: 24px; padding: 0 6px 2px; font-size: 12px; box-shadow: inset 1px 1px 0 #ffffff59, inset -1px -2px 0 #00000059; }
+.name-head, .axis { height: 56px; }
+.name-head { color: var(--yellow); }
+.axis, .track { position: relative; min-width: 0; cursor: grab; touch-action: pan-y; }
+.axis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: linear-gradient(#00000059, #00000059), var(--slate) 0 0 / 64px 64px; }
+.tick { display: grid; align-content: start; padding: 5px 0 0 7px; white-space: nowrap; color: var(--muted); font-size: 12px; line-height: 1.4; border-left: 2px solid #ffffff2e; }
+.tick time { color: #fff; }
+.track { overflow: hidden; background: linear-gradient(to right, #ffffff17 2px, transparent 2px) 0 0 / 25% 100%, var(--slate) 0 0 / 64px 64px; }
+.chart-row:nth-of-type(even) .track { box-shadow: inset 0 0 0 100px #ffffff09; }
+.chart.dragging .axis, .chart.dragging .track { cursor: grabbing; user-select: none; }
+.now-layer { position: absolute; inset: 0 0 0 var(--left); z-index: 3; pointer-events: none; overflow: hidden; }
+.now-line { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--yellow); box-shadow: 2px 0 0 #00000080; }
+.now-line span { position: absolute; top: 38px; left: 4px; padding: 0 5px 1px; border: 2px solid #000; background: var(--yellow); color: #202000; text-shadow: none; font-size: 12px; line-height: 1.4; white-space: nowrap; }
+.now-line.flip span { left: -4px; transform: translateX(-100%); }
+.bar {
+  position: absolute; top: 29px; height: 30px; left: var(--start); width: var(--width);
+  background: var(--grain) 0 0 / 16px 16px, var(--bar);
+  box-shadow: inset 0 0 0 2px #000000b3, inset 0 6px 0 #ffffff40, inset 0 -6px 0 #00000047;
+}
+.bar.end { border-right: 4px solid var(--state); }
+.count { position: absolute; top: 32px; left: clamp(7px, var(--caption), calc(100% - 150px)); max-width: calc(100% - 14px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.5; text-shadow: 2px 2px 0 #000; }
+.bar:focus-visible, .count:focus-visible { outline-offset: -2px; }
+.count.over-bar { pointer-events: none; }
+
+/* ----- Học phần ----- */
+.course-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+.course-top .actions { justify-content: flex-end; }
+.course-dashboard { grid-template-columns: repeat(4, minmax(0, .9fr)) minmax(0, 1.25fr) minmax(0, 1.4fr); }
+.course-dashboard .stat { display: flex; flex-direction: column; }
+.course-dashboard .stat:not(.course-finish-stat) strong { margin-top: auto; }
+.course-dashboard #course-stat-active { color: var(--green); }
+.course-dashboard #course-stat-favorites { color: var(--yellow); }
+.course-dashboard button.stat { display: flex; flex-direction: column; align-items: stretch; text-align: left; color: var(--ink); text-shadow: none; box-shadow: 0 0 0 2px #000; }
+.course-dashboard button.stat:hover { color: var(--ink); border-color: #fff #555 #555 #fff; background: #d8dcee; box-shadow: 0 0 0 2px #fff; }
+.course-dashboard button.stat[aria-pressed="true"] { background: #f1e08a; box-shadow: 0 0 0 2px var(--yellow); }
+.course-favorite-label { display: flex; justify-content: space-between; gap: 4px; }
+.course-dashboard #course-stat-hours { font-size: 16px; line-height: 2.1; padding: 5px 5px 7px; color: var(--aqua); }
+.course-finish-stat strong { overflow: hidden; }
+.course-dashboard #course-finish-countdown { color: var(--gold); font-size: 16px; }
+.course-finish-meta { display: grid; margin-top: 4px; color: var(--ink-soft); font-size: 12px; }
+.course-finish-meta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1000px) {
+  .course-dashboard { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+#course-stats-note { padding: 0 2px 10px; color: var(--muted); font-size: 12px; }
+.course-name-cell { grid-template-columns: 26px minmax(0, 1fr); column-gap: 6px; padding-block: 3px; cursor: grab; touch-action: pan-y; }
+.course-name-cell, .course-track, #course-axis { -webkit-user-select: none; user-select: none; }
+.course-name-cell > :not(.course-star) { grid-column: 2; }
+.name .course-star { grid-column: 1; grid-row: 1; align-self: center; width: 26px; height: 26px; min-height: 26px; padding: 0; border: 0; background: none; box-shadow: none; color: #b0b0b0; font-size: 24px; line-height: 1; }
+.name .course-star:hover:not(:disabled), .name .course-star[aria-pressed="true"] { color: var(--yellow); background: none; }
+.course-track {
+  position: relative; min-width: 0; overflow: hidden; cursor: grab; touch-action: pan-y;
+  background:
+    linear-gradient(to bottom, transparent calc(100% - 2px), #ffffff12 0) 0 0 / 100% var(--lane-size),
+    linear-gradient(to right, #ffffff17 2px, transparent 2px) 0 0 / 25% 100%,
+    var(--slate) 0 0 / 64px 64px;
+}
+.course-chart.dragging :is(.course-track, .course-name-cell, .course-name) { cursor: grabbing; }
+.course-row > .cell { height: var(--course-height); }
+.course-lane-target { position: absolute; z-index: 0; top: var(--lane-top); height: var(--lane-size); cursor: pointer; }
+@media (hover: hover) {
+  .course-chart:not(.dragging) .course-lane-target:hover::after { content: ''; position: absolute; inset: 2px; pointer-events: none; background: #ffffff1a; border: 2px solid #ffffff80; }
+}
+.course-chart.dragging .course-lane-target { cursor: grabbing; }
+.course-period {
+  position: absolute; display: block; z-index: 1; top: calc(var(--lane-center) - 12px); left: var(--start); width: var(--width);
+  min-height: 24px; height: 24px; padding: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-indent: 8px;
+  border: 0; background: var(--grain) 0 0 / 16px 16px, var(--period-fill); font-size: 12px; line-height: 22px; text-align: left;
+  box-shadow: inset 4px 0 0 var(--period-edge), inset 0 4px 0 #ffffff30, inset 0 -4px 0 #00000040;
+}
+.course-period:hover:not(:disabled) { filter: brightness(1.25); color: #fff; background: var(--grain) 0 0 / 16px 16px, var(--period-fill); }
+.course-period:active:not(:disabled) { box-shadow: inset 4px 0 0 var(--period-edge), inset 0 4px 0 #00000040; }
+.course-period:focus-visible { outline-offset: -2px; }
+.course-period[data-phase="active"] { --period-edge: #8dff8d; --period-fill: #2f8738; }
+.course-period[data-phase="upcoming"] { --period-edge: #8fb4ff; --period-fill: #2d4fb0; }
+.course-period[data-phase="ended"] { --period-edge: #c8c8c8; --period-fill: #575757; }
+.course-period[aria-pressed="true"], .course-period[aria-pressed="true"]:active:not(:disabled) { box-shadow: inset 0 0 0 2px var(--yellow), inset 6px 0 0 var(--period-edge); }
+.course-overview-track { cursor: crosshair; }
+.course-map-callout-rail { position: relative; height: 50px; margin: 5px 6px 0; pointer-events: none; }
+.course-map-callout {
+  position: absolute; z-index: 3; top: 0; display: flex; align-items: end; gap: 10px; width: max-content; max-width: 100%;
+  padding: 2px 8px 3px; border: 2px solid var(--yellow); background: #000; font-size: 12px; white-space: nowrap;
+}
+.course-map-callout::after { content: ''; position: absolute; left: var(--tail-left, 50%); bottom: -6px; width: 4px; height: 4px; transform: translateX(-50%); background: var(--yellow); }
+.course-map-callout .map-bound { display: grid; }
+.map-bound > span, .course-map-arrow { color: var(--gold); }
+.course-map-period { position: absolute; height: 8px; top: calc(50% - 4px); background: #55c7b8; box-shadow: inset 0 2px 0 #ffffff59; pointer-events: none; }
+.course-chart .tick:nth-child(even) time { visibility: visible; }
+.course-chart .name-head, #course-axis { height: 100px; }
+.course-chart .name-head { gap: 6px; }
+.course-mark-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px; }
+.course-mark-controls label { display: grid; min-width: 0; gap: 2px; font-size: 12px; color: #fff; }
+.course-mark-controls input { min-width: 0; width: 100%; padding: 1px 4px; min-height: 28px; font-size: 12px; }
+.course-mark-controls button { min-width: 28px; min-height: 28px; padding: 0 4px; font-size: 16px; }
+.course-date-marker { z-index: 4; }
+.course-date-line { position: absolute; inset-block: 0; width: 2px; background: var(--red); box-shadow: 2px 0 0 #00000080; }
+.course-date-line.on-today { background: repeating-linear-gradient(to bottom, var(--red) 0 6px, transparent 6px 10px); box-shadow: none; }
+.course-chart .tick { padding-top: 28px; }
+#course-now-line span { top: 74px; }
+.course-cursor-layer { position: absolute; inset: 0; z-index: 6; overflow: hidden; pointer-events: none; }
+.course-cursor-line { position: absolute; top: 22px; bottom: 0; width: 2px; background: #55ffffa0; }
+.course-cursor-label { position: absolute; top: 2px; padding: 0 6px 1px; max-width: 100%; overflow: hidden; border: 2px solid var(--aqua); background: #000; color: var(--aqua); font-size: 12px; line-height: 1.5; white-space: nowrap; }
+.name .course-name { min-height: 24px; padding: 0; border: 0; background: none; box-shadow: none; text-align: left; cursor: grab; font-size: 16px; line-height: 1.5; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.name .course-name:hover:not(:disabled) { background: none; color: var(--yellow); }
+.course-observer {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px 14px;
+  margin: 0 14px 12px; padding: 7px 10px; border: 2px solid var(--yellow); background: #1b1b1f; color: #fff; text-shadow: var(--shadow); box-shadow: 0 0 0 2px #000;
+}
+.course-observer strong { color: var(--yellow); }
+.course-observer .course-window { color: var(--muted); font-size: 12px; }
+.course-observer button { min-height: 32px; padding: 2px 8px 4px; font-size: 12px; }
+.course-observer button[aria-pressed="true"] { color: var(--yellow); border-color: #fff; background-color: #3c8527; }
+.course-guide-layer { z-index: 5; }
+.course-guide-line { position: absolute; top: 0; width: 2px; background: currentColor; }
+.course-guide-line.clipped { background: repeating-linear-gradient(to bottom, currentColor 0 4px, transparent 4px 8px); }
+.course-guide-start { color: var(--aqua); }
+.course-guide-end { color: var(--gold); }
+.course-guide-tag { position: absolute; padding: 0 5px 1px; border: 2px solid currentColor; background: #000; font-size: 12px; line-height: 1.5; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+/* ----- Tooltip vật phẩm ----- */
+.deadline-tooltip {
+  position: fixed; z-index: 9999; inset: auto; margin: 0; width: max-content;
+  max-width: min(46ch, var(--tip-width, calc(100vw - 16px)));
+  overflow: hidden; overflow-wrap: anywhere; pointer-events: none;
+  padding: 7px 11px 9px; color: #e8dcef; background: #20152e;
+  border: 2px solid #77549a; border-radius: 0;
+  box-shadow: 0 0 0 2px #130916, inset 0 0 0 2px #361342, 4px 4px 0 2px #0c0614a8;
+  line-height: 1.5; text-align: left; text-shadow: 2px 2px 0 #100913;
+}
+.deadline-tooltip strong { display: block; color: var(--aqua); margin-bottom: 4px; }
+#tip-countdown { color: #c9b8ff; }
+#tip-course-countdown, #tip-study-total { color: #ffd27a; }
+#tip-study-total, #course-detail-study, #tip-course-bounds, #course-detail-bounds { white-space: pre-line; }
+#tip-status[data-state="urgent"], #tip-countdown[data-state="late"] { color: #ff8f8f; }
+#tip-countdown[data-state="done"] { color: #8dff8d; }
+@media (forced-colors: active) {
+  .deadline-tooltip { border-color: CanvasText; text-shadow: none; }
+}
+
+/* ----- Chân bảng, thông báo ----- */
+.panel-foot { padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--ink-soft); font-size: 12px; }
+.empty { padding: 22px 16px; border-bottom: 2px solid #8b8b8b; }
+.empty .actions { margin-top: 10px; }
+.status { padding: 7px 12px 8px; margin-block: 12px; color: var(--gold); border: 2px solid #000; background: #000000c7; }
+.status:empty { display: none; }
+.demo { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; margin-bottom: 14px; border: 2px solid #000; background: #000000b8; color: var(--yellow); }
+.demo button { min-height: 30px; padding: 1px 8px 3px; font-size: 12px; }
+
+/* ----- Hộp thoại ----- */
+dialog { width: min(480px, calc(100% - 28px)); padding: 0; }
+dialog::backdrop { background: #000000b8; }
+.dialog-panel { padding: 16px; display: grid; gap: 12px; }
+.dialog-panel > p, .import-summary { color: var(--ink-soft); }
+#delete-name { overflow-wrap: anywhere; color: var(--ink); }
+#course-detail-countdown, #course-detail-study { color: #6b3f00; }
+.wide-dialog { width: min(780px, calc(100% - 28px)); max-height: calc(100dvh - 36px); }
+textarea, input { color: #fff; background: #000; border: 2px solid #a0a0a0; border-radius: 0; text-shadow: var(--shadow); }
+input:focus, textarea:focus { border-color: #fff; }
+::placeholder { color: #8a8a8a; }
+.dialog-panel textarea { width: 100%; min-height: 96px; padding: 8px; resize: vertical; font-size: 12px; }
+#prompt-text { min-height: 240px; }
+.import-list { display: grid; gap: 8px; max-height: 310px; overflow-y: auto; padding: 2px 4px; scrollbar-color: #555 #a0a0a0; }
+.import-row {
+  display: grid; grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .8fr); gap: 6px 9px; padding: 8px; align-items: end;
+  background: #b0b0b0; border: 2px solid; border-color: #373737 #fff #fff #373737;
+}
+.import-select { display: flex; align-items: center; gap: 4px; min-height: 36px; }
+input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin: 0; padding: 0; flex: none; background: #000; cursor: pointer; }
+input[type="checkbox"]:checked { background: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4IDgiIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyI+PHJlY3QgeD0iNyIgeT0iMSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzU1ZmY1NSIvPjxyZWN0IHg9IjYiIHk9IjIiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiM1NWZmNTUiLz48cmVjdCB4PSI3IiB5PSIyIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjNTVmZjU1Ii8+PHJlY3QgeD0iMCIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzU1ZmY1NSIvPjxyZWN0IHg9IjUiIHk9IjMiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiM1NWZmNTUiLz48cmVjdCB4PSI2IiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjNTVmZjU1Ii8+PHJlY3QgeD0iMCIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzU1ZmY1NSIvPjxyZWN0IHg9IjEiIHk9IjQiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiM1NWZmNTUiLz48cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjNTVmZjU1Ii8+PHJlY3QgeD0iNSIgeT0iNCIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzU1ZmY1NSIvPjxyZWN0IHg9IjEiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiM1NWZmNTUiLz48cmVjdCB4PSIyIiB5PSI1IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjNTVmZjU1Ii8+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzU1ZmY1NSIvPjxyZWN0IHg9IjQiIHk9IjUiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiM1NWZmNTUiLz48cmVjdCB4PSIyIiB5PSI2IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjNTVmZjU1Ii8+PHJlY3QgeD0iMyIgeT0iNiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgZmlsbD0iIzU1ZmY1NSIvPjwvc3ZnPg==) center / 16px 16px no-repeat, #000; }
+input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
+.import-row input[aria-invalid="true"] { border-color: var(--red); }
+.import-row p { grid-column: 2 / -1; font-size: 12px; color: var(--ink); }
+.import-row p[data-warning="true"] { color: #7a1500; }
+.course-preview-list { margin: 0; padding: 4px 6px 4px 24px; }
+.course-preview-list span { display: block; color: var(--ink-soft); font-size: 12px; }
+.dialog-panel .actions { justify-content: end; }
+.dialog-panel .status { margin: 0; }
+form { padding: 16px; display: grid; gap: 12px; }
+fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; border: 0; }
+label { display: grid; gap: 4px; min-width: 0; }
+input { padding: 5px 8px 7px; min-width: 0; width: 100%; min-height: 40px; }
+input[type="checkbox"] { width: 22px; min-height: 22px; }
+form .actions { justify-content: end; }
+
+@media (max-width: 1000px) {
+  .stats { gap: 10px; }
+}
+@media (max-width: 740px) {
+  :root { --left: 168px; }
+  .name > strong, .name .course-name { font-size: 12px; }
+  .course-mark-controls button { min-width: 22px; }
+  .course-mark-controls input { font-size: 12px; padding-block: 0; }
+  .wrap { width: calc(100% - 20px); }
+  .top-inner { min-height: 60px; }
+  .top-inner button { min-height: 32px; padding: 2px 7px 4px; font-size: 12px; }
+  main { padding-top: 14px; }
+  .app-nav button { flex: 1; min-width: 0; }
+  .hero { padding: 38px 14px 14px; min-height: 120px; }
+  h1 { font-size: 32px; text-shadow: 4px 4px 0 #3f3f3f; }
+  .time-readout strong { font-size: 32px; text-shadow: 4px 4px 0 #3f3f15; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .course-finish-stat, .stat-total { grid-column: 1 / -1; }
+  .stat { padding: 3px 6px 5px; }
+  .stat strong { font-size: 24px; }
+  h2 { font-size: 16px; }
+  .name { padding-inline: 6px; }
+  .cell { height: 112px; }
+  .name-head, .axis { height: 56px; }
+  .bar { top: 42px; }
+  .count { top: 45px; }
+  .course-mark-controls input { padding-inline: 1px; }
+}
+@media (max-width: 480px) {
+  .brand { font-size: 16px; gap: 8px; }
+  .sigil { width: 20px; height: 28px; }
+  .top-inner { align-items: start; flex-direction: column; gap: 8px; }
+  .top-inner .actions { justify-content: flex-start; }
+  .hero .time-readout span { font-size: 12px; }
+  .today { font-size: 12px; }
+  .import-row { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); }
+  .import-name { grid-column: 2 / -1; }
+  .import-date { grid-column: 2; }
+  .panel-head { padding: 10px; }
+  .overview { margin-inline: 8px; }
+  .course-observer { margin-inline: 8px; }
+  .tick { padding-left: 3px; }
+  .tick:nth-child(even) { color: transparent; text-shadow: none; }
+  .tick:nth-child(even) time { visibility: hidden; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap top-inner">
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker</div>
+    <div class="actions" id="deadline-tools">
+      <button id="paste-open" type="button">Dán JSON</button>
+      <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
+      <button id="import" type="button" class="quiet">Nhập file</button>
+      <input id="file" type="file" accept=".json,application/json" hidden="">
+      <button id="export" type="button" class="quiet">Xuất JSON</button>
+      <button id="reset-all" type="button" class="quiet reset-button" disabled="">Reset tất cả</button>
+      <button id="add" type="button" class="primary">+ Thêm deadline</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="app-nav" aria-label="Chọn timeline">
+    <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true">Deadline</button>
+    <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false">Học phần</button>
+  </nav>
+  <div id="deadline-view">
+  <div class="hero">
+    <div><p id="today" class="today"></p><h1>Lịch deadline</h1></div>
+    <div class="time-readout"><span>Giờ địa phương</span><strong id="clock">--:--</strong></div>
+  </div>
+  <div class="stats" aria-label="Thống kê deadline">
+    <div class="stat stat-total"><span>Tổng deadline</span><strong id="total-count">0</strong></div>
+    <div class="stat"><span>Đang theo dõi</span><strong id="active-count">0</strong></div>
+    <div class="stat"><span>Trong 24 giờ</span><strong id="urgent-count">0</strong></div>
+    <div class="stat"><span>Quá hạn</span><strong id="late-count">0</strong></div>
+    <div class="stat"><span>Đã hoàn thành</span><strong id="done-count">0</strong></div>
+  </div>
+  <div id="demo-banner" class="demo" hidden=""><span>Đang xem deadline mẫu</span><button id="close-demo" type="button">Thoát bản mẫu</button></div>
+  <p id="message" class="status" role="status"></p>
+  <p id="storage-note" class="status" role="status"></p>
+  <section class="panel" aria-labelledby="timeline-title">
+    <div class="panel-head">
+      <div><h2 id="timeline-title">Timeline</h2><p id="window-label"></p></div>
+      <div class="actions controls" role="group" aria-label="Khung thời gian">
+        <button id="back" class="arrow" type="button" aria-label="Lùi nửa khung">‹</button>
+        <button id="now" type="button">Bây giờ</button>
+        <button id="forward" class="arrow" type="button" aria-label="Tiến nửa khung">›</button>
+        <select id="range" aria-label="Độ rộng khung thời gian">
+          <option value="all">Toàn bộ</option><option value="6">6 giờ</option>
+          <option value="24">24 giờ</option><option value="72">3 ngày</option>
+          <option value="168">7 ngày</option><option value="720">30 ngày</option>
+        </select>
+      </div>
+    </div>
+    <div class="overview">
+      <div class="overview-head"><strong>Tổng quan</strong><span>Kéo khung vàng hoặc chọn một mốc</span></div>
+      <div id="overview-track" class="overview-track">
+        <div id="mini-now" class="mini-now" aria-hidden="true" style="left: 15.0745%;"></div>
+        <div id="brush" class="brush" role="slider" tabindex="0" aria-label="Vị trí khung xem trên timeline tổng quan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="left: 50%; width: 92.5926%;" aria-valuetext="11:00 11/12/26 đến 19:00 11/12/26"></div>
+        <div id="marks" class="marks"></div>
+      </div>
+      <div class="overview-dates"><span id="overview-start"></span><span id="overview-end"></span></div>
+    </div>
+    <div id="chart" class="chart">
+      <div class="name cell name-head">Deadline</div><div id="axis" class="cell axis"></div>
+      <div id="now-layer" class="now-layer" aria-hidden="true"><div id="now-line" class="now-line" style="left: clamp(0px, 12.2805%, 100% - 2px);"><span>Bây giờ</span></div></div>
+    </div>
+    <div id="empty" class="empty">
+      <p>Chưa có deadline.</p>
+      <div class="actions"><button id="load-demo" type="button">Xem dữ liệu mẫu</button></div>
+    </div>
+    <div class="panel-foot">
+      <span>Kéo timeline để lướt · Vạch vàng là thời điểm hiện tại</span>
+    </div>
+  </section>
+  </div>
+  <div id="course-view" hidden="">
+    <div class="hero course-top">
+      <h1>Lịch học phần</h1>
+      <div class="actions">
+        <button id="course-copy" type="button">Copy prompt học phần</button>
+        <button id="course-paste" type="button" class="primary">Dán JSON học phần</button>
+      </div>
+    </div>
+    <div class="stats course-dashboard" aria-label="Tổng quan học phần">
+      <div class="stat stat-total"><span>Tổng học phần</span><strong id="course-stat-total">—</strong></div>
+      <div class="stat"><span>Đang học</span><strong id="course-stat-active">—</strong></div>
+      <div class="stat"><span>Đã kết thúc</span><strong id="course-stat-ended">—</strong></div>
+      <button id="course-favorites" class="stat" type="button" aria-pressed="false" aria-label="Chỉ hiện học phần yêu thích" title="Chỉ hiện học phần yêu thích">
+        <span class="course-favorite-label">Yêu thích <span id="course-favorite-hint" aria-hidden="true">Lọc</span></span>
+        <strong id="course-stat-favorites">0</strong>
+      </button>
+      <div class="stat"><span>Tổng giờ theo lịch</span><strong id="course-stat-hours">—</strong></div>
+      <div class="stat course-finish-stat">
+        <span>Kết thúc học phần cuối</span>
+        <strong id="course-finish-countdown">—</strong>
+        <p id="course-finish-meta" class="course-finish-meta">
+          <span id="course-finish-name" title="Công nghệ phần mềm"></span>
+          <time id="course-finish-date" datetime="2027-01-12T03:50:00.000Z"></time>
+        </p>
+      </div>
+    </div>
+    <p id="course-stats-note" hidden="">0 học phần có khoảng học chưa đủ thông tin. Tổng giờ chỉ gồm các khoảng tính được.</p>
+    <div id="course-demo-banner" class="demo" hidden=""><span>Đang xem thời khóa biểu mẫu từ ảnh</span><button id="course-close-demo" type="button">Thoát bản mẫu</button></div>
+    <p id="course-message" class="status" role="status"></p>
+    <p id="course-storage-note" class="status" role="status"></p>
+    <section class="panel" aria-labelledby="course-title">
+      <div class="panel-head">
+        <div><h2 id="course-title">Timeline học phần</h2><p id="course-window" class="course-window"></p></div>
+        <div class="actions controls" role="group" aria-label="Khung lịch học">
+          <button id="course-back" type="button" class="arrow" aria-label="Lùi lịch học">‹</button>
+          <button id="course-now" type="button">Hôm nay</button>
+          <button id="course-forward" type="button" class="arrow" aria-label="Tiến lịch học">›</button>
+          <select id="course-range" aria-label="Độ rộng khung lịch học">
+            <option value="all">Toàn bộ</option><option id="course-fit-option" value="fit" hidden="" disabled="">Vừa thanh</option><option value="0.25">6 giờ</option><option value="1">24 giờ</option><option value="3">3 ngày</option><option value="7">7 ngày</option><option value="week">Tuần lịch</option><option value="14">14 ngày</option><option value="30">30 ngày</option><option value="60">60 ngày</option>
+          </select>
+        </div>
+      </div>
+      <div id="course-observer" class="course-observer" hidden="">
+        <div><strong id="course-observer-name"></strong><p id="course-observer-anchor" class="course-window" role="status"></p></div>
+        <div class="actions">
+          <button id="course-observe-start" type="button" aria-pressed="true">Buổi đầu</button>
+          <button id="course-observe-end" type="button" aria-pressed="false">Buổi cuối</button>
+          <button id="course-observe-details" type="button">Chi tiết</button>
+          <button id="course-observe-exit" type="button">Thoát quan sát</button>
+        </div>
+      </div>
+      <div class="overview">
+        <div class="overview-head"><strong>Tổng quan học kỳ</strong><span>Chọn một mốc để chuyển khung</span></div>
+        <div class="course-map-callout-rail">
+          <div id="course-map-callout" class="course-map-callout" aria-label="Vùng thời gian đang xem" style="left: 345.5px; --tail-left: 112.5px;">
+            <span class="map-bound"><span>Từ</span><time id="course-map-from" datetime="2026-09-05T00:00"></time></span>
+            <span class="course-map-arrow" aria-hidden="true">→</span>
+            <span class="map-bound"><span>Đến</span><time id="course-map-to" datetime="2027-01-23T00:00"></time></span>
+          </div>
+        </div>
+        <div id="course-overview" class="overview-track course-overview-track" tabindex="0" role="slider" aria-label="Vị trí khung lịch học" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="05/09/2026 00:00 đến 23/01/2027 00:00" data-start="20701" data-span="140">
+          <div id="course-map-periods"></div>
+          <div id="course-map-now" class="mini-now" style="left: 69.6423%;"></div>
+          <div id="course-map-window" class="brush" style="pointer-events: none; left: 50%; width: 100%;"></div>
+        </div>
+        <div class="overview-dates"><span id="course-first"></span><span id="course-last"></span></div>
+      </div>
+      <div id="course-chart" class="chart course-chart">
+        <div class="name cell name-head">
+          <span>Học phần</span>
+          <div class="course-mark-controls">
+            <label>Ngày đánh dấu
+              <input id="course-mark-date" type="date" min="0001-01-01" max="9999-12-31">
+            </label>
+            <button id="course-mark-clear" type="button" aria-label="Bỏ mốc ngày" title="Bỏ mốc ngày" disabled="">×</button>
+          </div>
+        </div>
+        <div id="course-axis" class="cell axis" tabindex="0" aria-label="Trục ngày giờ học phần" data-start="20701" data-span="140">
+          <div id="course-cursor" class="course-cursor-layer" aria-hidden="true" hidden="">
+            <span id="course-cursor-line" class="course-cursor-line"></span>
+            <span id="course-cursor-label" class="course-cursor-label"></span>
+          </div></div>
+        <div class="now-layer" aria-hidden="true"><div id="course-now-line" class="now-line" style="left: 69.6423%;"><span id="course-now-clock"></span></div></div>
+        <div id="course-date-marker" class="now-layer course-date-marker" aria-hidden="true" hidden="">
+          <span id="course-date-line" class="course-date-line" style="left: -100%;"></span>
+        </div>
+        <div id="course-guide-layer" class="now-layer course-guide-layer" aria-hidden="true" hidden="">
+          <span id="course-start-line" class="course-guide-line course-guide-start"></span>
+          <span id="course-end-line" class="course-guide-line course-guide-end"></span>
+          <span id="course-start-tag" class="course-guide-tag course-guide-start"></span>
+          <span id="course-end-tag" class="course-guide-tag course-guide-end"></span>
+        </div>
+      </div>
+      <div id="course-empty" class="empty" hidden="">
+        <p id="course-empty-message">Chưa có học phần. Dán JSON để tạo lịch học.</p>
+        <div id="course-demo-action" class="actions"><button id="course-demo" type="button">Xem thời khóa biểu mẫu</button></div>
+      </div>
+      <div class="panel-foot"><span>Kéo, vuốt ngang hoặc Shift + lăn chuột để lướt · Bấm dải học để xem vừa khung</span></div>
+    </section>
+  </div>
+</main>
+
+<dialog id="course-import-dialog" class="wide-dialog" aria-labelledby="course-import-title">
+  <div class="dialog-panel">
+    <h2 id="course-import-title">Dán JSON học phần</h2>
+    <label>Kết quả JSON học phần
+      <textarea id="course-input" rows="4" spellcheck="false" autofocus="" placeholder="[{&quot;name&quot;:&quot;Giải tích&quot;,&quot;code&quot;:&quot;IMAT118&quot;,&quot;periods&quot;:[{&quot;start&quot;:&quot;2026-11-16&quot;,&quot;end&quot;:&quot;2027-01-10&quot;}]}]"></textarea>
+    </label>
+    <div class="actions"><button id="course-read" type="button">Đọc dữ liệu</button></div>
+    <p id="course-import-error" class="status" role="status"></p>
+    <div id="course-preview" hidden="">
+      <p id="course-preview-summary" class="import-summary" role="status"></p>
+      <ul id="course-preview-list" class="import-list course-preview-list"></ul>
+    </div>
+    <div class="actions">
+      <button id="course-import-cancel" type="button">Hủy</button>
+      <button id="course-save" type="button" class="primary" disabled="">Thêm vào lịch học</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="course-detail-dialog" aria-labelledby="course-detail-name">
+  <div class="dialog-panel">
+    <h2 id="course-detail-name"></h2>
+    <p id="course-detail-hours"></p>
+    <p id="course-detail-countdown" hidden=""></p>
+    <p id="course-detail-study"></p>
+    <p id="course-detail-dates"></p>
+    <p id="course-detail-bounds"></p>
+    <p id="course-detail-room" hidden=""></p>
+    <div class="actions"><button id="course-detail-close" type="button">Đóng</button></div>
+  </div>
+</dialog>
+
+<dialog id="course-remove-dialog" aria-labelledby="course-remove-title">
+  <div class="dialog-panel">
+    <h2 id="course-remove-title">Xóa học phần?</h2>
+    <p id="course-remove-name"></p>
+    <div class="actions">
+      <button id="course-remove-cancel" type="button" autofocus="">Hủy</button>
+      <button id="course-remove-confirm" type="button" class="danger">Xóa học phần</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="form">
+    <h2 id="editor-title">Thêm deadline</h2>
+    <label>Tên công việc<input id="task" required="" maxlength="100" autofocus=""></label>
+    <fieldset>
+      <label>Ngày đến hạn<input id="date" type="date" required=""></label>
+      <label>Giờ đến hạn (tùy chọn)<input id="time" type="time"></label>
+    </fieldset>
+    <div class="actions">
+      <button id="cancel" type="button">Hủy</button>
+      <button type="submit" class="primary">Lưu deadline</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-name">
+  <div class="dialog-panel">
+    <h2 id="delete-title">Xóa deadline?</h2>
+    <p id="delete-name"></p>
+    <div class="actions">
+      <button id="delete-cancel" type="button" autofocus="">Hủy</button>
+      <button id="delete-confirm" type="button" class="danger">Xóa deadline</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-count">
+  <div class="dialog-panel">
+    <h2 id="reset-title">Reset tất cả deadline?</h2>
+    <p id="reset-count" role="status"></p>
+    <div class="actions">
+      <button id="reset-cancel" type="button" autofocus="">Hủy</button>
+      <button id="reset-confirm" type="button" class="danger">Xóa tất cả</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="paste-dialog" class="wide-dialog" aria-labelledby="paste-title">
+  <div class="dialog-panel">
+    <h2 id="paste-title">Dán JSON từ LLM</h2>
+    <p>Đọc và kiểm tra trước khi thêm. Các deadline đang có sẽ được giữ nguyên.</p>
+    <label>Kết quả JSON
+      <textarea id="paste-input" rows="4" spellcheck="false" autofocus="" placeholder="[{&quot;name&quot;:&quot;Nộp báo cáo&quot;,&quot;date&quot;:&quot;2026-12-15&quot;,&quot;time&quot;:null}]"></textarea>
+    </label>
+    <div class="actions"><button id="paste-read" type="button">Đọc dữ liệu</button></div>
+    <p id="paste-error" class="status" role="status"></p>
+    <div id="paste-preview" hidden="">
+      <p id="paste-summary" class="import-summary" role="status"></p>
+      <div id="paste-rows" class="import-list"></div>
+    </div>
+    <div class="actions">
+      <button id="paste-cancel" type="button">Hủy</button>
+      <button id="paste-add" type="button" class="primary" disabled="">Thêm deadline</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="prompt-dialog" class="wide-dialog" aria-labelledby="prompt-title">
+  <div class="dialog-panel">
+    <h2 id="prompt-title">Copy prompt</h2>
+    <p>Trình duyệt chưa cho sao chép tự động. Sao chép phần đã chọn rồi gửi cùng ảnh lịch cho LLM.</p>
+    <label>Prompt trích xuất deadline<textarea id="prompt-text" readonly=""></textarea></label>
+    <div class="actions"><button id="prompt-close" type="button">Đóng</button></div>
+  </div>
+</dialog>
+
+<template id="row-template">
+  <article class="chart-row">
+    <div class="cell name">
+      <strong></strong><time class="due"></time>
+      <div class="actions">
+        <button class="focus" type="button">Tới hạn</button><button class="edit" type="button">Sửa</button>
+        <button class="complete" type="button"></button><button class="delete" type="button">Xóa</button>
+      </div>
+    </div>
+    <div class="cell track"><div class="bar" role="group" tabindex="0"></div><span class="count" tabindex="-1"></span></div>
+  </article>
+</template>
+<div id="deadline-tooltip" class="deadline-tooltip" role="tooltip" hidden="">
+  <strong id="tip-name"></strong>
+  <p id="tip-countdown"></p>
+  <p id="tip-course-countdown" hidden=""></p>
+  <p id="tip-study-total" hidden=""></p>
+  <p id="tip-date-row"><span id="tip-date-label">Hạn chót</span> <span id="tip-date"></span></p>
+  <p id="tip-course-bounds" hidden=""></p>
+  <p id="tip-meta" hidden=""></p>
+  <p id="tip-status"></p>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const minute = 60_000;
+const hour = 60 * minute;
+const day = 24 * hour;
+const dateLimit = 8.64e15;
+const storageKey = 'deadline-tracker-v1';
+const range = $('range');
+const chart = $('chart');
+const axis = $('axis');
+const overview = $('overview-track');
+const brush = $('brush');
+const editor = $('editor');
+const template = $('row-template');
+const form = $('form');
+const file = $('file');
+const deadlineTooltip = $('deadline-tooltip');
+const labels = {
+  short: new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit' }),
+  time: new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+  full: new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short' }),
+  date: new Intl.DateTimeFormat('vi-VN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+};
+const texts = { steady: 'Còn thời gian', soon: 'Sắp đến hạn', urgent: 'Trong 24 giờ', late: 'Quá hạn', done: 'Hoàn thành' };
+const ticks = Array.from({ length: 4 }, () => {
+  const tick = document.createElement('div');
+  const date = document.createElement('time');
+  const clock = document.createElement('span');
+  tick.className = 'tick';
+  tick.append(date, clock);
+  axis.append(tick);
+  return { date, clock };
+});
+
+let records = [];
+let demo = null;
+let rows = [];
+let editing = null;
+let center = null;
+let pan = null;
+let mapDrag = null;
+let mapView;
+let hasUnsavedRecords = false;
+let activeTooltip = null;
+
+const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
+const current = () => demo ?? records;
+const fraction = (at, frame) => (at - frame.start) / frame.span;
+const percent = n => `${n * 100}%`;
+const newId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
+
+function put(el, text) {
+  const value = String(text);
+  if (el.textContent !== value) el.textContent = value;
+}
+
+function inputValues(at) {
+  const value = new Date(at);
+  const pad = n => String(n).padStart(2, '0');
+  return {
+    date: `${String(value.getFullYear()).padStart(4, '0')}-${pad(value.getMonth() + 1)}-${pad(value.getDate())}`,
+    time: `${pad(value.getHours())}:${pad(value.getMinutes())}`
+  };
+}
+
+function normalize(item) {
+  if (!item || typeof item.name !== 'string' || !item.name.trim() ||
+      !Number.isFinite(item.due) || Math.abs(item.due) > dateLimit) {
+    throw new Error('Deadline không hợp lệ');
+  }
+  const local = inputValues(item.due);
+  return {
+    id: typeof item.id === 'string' && item.id ? item.id : newId(),
+    name: item.name.trim().slice(0, 100),
+    due: item.due,
+    date: typeof item.date === 'string' && /^\d{4,}-\d{2}-\d{2}$/.test(item.date) ? item.date : local.date,
+    time: typeof item.time === 'string' && /^(?:\d{2}:\d{2})?$/.test(item.time) ? item.time : local.time,
+    done: item.done === true
+  };
+}
+
+try {
+  const raw = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+  if (!Array.isArray(raw)) throw new Error('Thiếu danh sách deadline');
+  records = raw.map(normalize);
+} catch {
+  put($('storage-note'), 'Không đọc được dữ liệu đã lưu. Bạn có thể nhập bản sao JSON.');
+}
+
+function persist(items = records) {
+  if (demo) return;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(items));
+    hasUnsavedRecords = false;
+    put($('storage-note'), '');
+  } catch {
+    hasUnsavedRecords = true;
+    put($('storage-note'), 'Không lưu được trong trình duyệt. Hãy xuất JSON trước khi tải lại hoặc đóng tab.');
+  }
+}
+
+function loadDemo() {
+  if (records.length) return;
+  const now = Date.now();
+  const samples = [
+    ['Nộp bản nháp báo cáo', 3.5], ['Hoàn thiện slide thuyết trình', 25],
+    ['Nộp bài tập Kiến trúc máy tính', 54], ['Bàn giao module phần mềm', 121],
+    ['Nộp đồ án cuối kỳ', 286], ['Chốt đề cương đồ án', -12, true]
+  ];
+  demo = samples.map(([name, hours, done]) => {
+    const due = Math.round((now + hours * hour) / minute) * minute;
+    return { id: newId(), name, due, done: Boolean(done), ...inputValues(due) };
+  });
+  range.value = 'all';
+  center = null;
+  put($('message'), '');
+  render();
+}
+
+function exitDemo() {
+  if (!demo) return;
+  demo = null;
+  range.value = 'all';
+  center = null;
+  put($('message'), '');
+  render();
+}
+
+function state(item, now) {
+  const left = item.due - now;
+  if (item.done) return 'done';
+  if (left <= 0) return 'late';
+  if (left <= day) return 'urgent';
+  return left <= 3 * day ? 'soon' : 'steady';
+}
+
+function remainingLabel(remaining) {
+  if (remaining < minute) return '<1m left';
+  const mins = Math.floor(remaining / minute);
+  const hours = Math.floor(mins / 60);
+  if (hours >= 24) return `${Math.floor(hours / 24)}d ${hours % 24}h left`;
+  return hours ? `${hours}h ${mins % 60}m left` : `${mins}m left`;
+}
+
+function windowAt(start, span) {
+  return { start: clamp(start, -dateLimit, dateLimit - span), span };
+}
+
+function frameAt(now) {
+  if (range.value !== 'all') {
+    const span = Number(range.value) * hour;
+    return windowAt(center === null ? now - span / 8 : center - span / 2, span);
+  }
+  let latest = now + 6 * hour;
+  for (const item of current()) if (!item.done) latest = Math.max(latest, item.due);
+  const padding = Math.min((latest - now) / 12, 12 * hour);
+  const stepUnit = latest - now > 2 * day ? day : hour;
+  const start = Math.floor((now - padding) / stepUnit) * stepUnit;
+  const span = Math.ceil((latest - start) / (4 * stepUnit)) * 4 * stepUnit;
+  return windowAt(start, span);
+}
+
+function mapAt(now, frame) {
+  let first = Math.min(now, frame.start);
+  let last = Math.max(now, frame.start + frame.span);
+  for (const item of current()) {
+    first = Math.min(first, item.due);
+    last = Math.max(last, item.due);
+  }
+  const pad = Math.max(15 * minute, (last - first) * .04);
+  const start = Math.max(-dateLimit, first - pad);
+  return { start, span: Math.min(dateLimit, last + pad) - start };
+}
+
+function showCenter(timestamp) {
+  if (range.value === 'all') range.value = '24';
+  center = timestamp;
+  update();
+}
+
+function move(direction) {
+  const now = Date.now();
+  if (range.value === 'all') range.value = '24';
+  const frame = frameAt(now);
+  showCenter(frame.start + (1 + direction) * frame.span / 2);
+}
+
+$('back').addEventListener('click', () => move(-1));
+$('forward').addEventListener('click', () => move(1));
+$('now').addEventListener('click', () => {
+  center = null;
+  update();
+});
+range.addEventListener('change', () => {
+  if (range.value === 'all') center = null;
+  update();
+});
+
+function paintOverview(now, frame) {
+  mapView = mapDrag?.frame ?? mapAt(now, frame);
+  const fit = at => clamp(fraction(at, mapView), 0, 1);
+  const left = fit(frame.start);
+  const right = fit(frame.start + frame.span);
+  const middle = (left + right) / 2;
+  brush.style.left = percent(middle);
+  brush.style.width = percent(right - left);
+  brush.setAttribute('aria-valuenow', String(Math.round(middle * 100)));
+  brush.setAttribute('aria-valuetext', `${labels.full.format(frame.start)} đến ${labels.full.format(frame.start + frame.span)}`);
+  $('mini-now').style.left = percent(fit(now));
+  put($('overview-start'), labels.short.format(mapView.start));
+  put($('overview-end'), labels.short.format(mapView.start + mapView.span));
+
+  const laneEnds = [-1, -1, -1];
+  const gap = 16 / Math.max(1, overview.clientWidth);
+  for (const { item, mark } of rows) {
+    const position = fit(item.due);
+    let lane = laneEnds.findIndex(end => position - end >= gap);
+    if (lane < 0) lane = laneEnds.indexOf(Math.min(...laneEnds));
+    laneEnds[lane] = position;
+    mark.style.left = percent(position);
+    mark.style.top = `${[21, 10, 32][lane]}px`;
+    const nextClass = `mark ${state(item, now)}`;
+    if (mark.className !== nextClass) mark.className = nextClass;
+  }
+}
+
+function update() {
+  const now = Date.now();
+  const frame = frameAt(now);
+  const end = frame.start + frame.span;
+  const nowPart = fraction(now, frame);
+  const line = $('now-line');
+  line.hidden = nowPart < 0 || nowPart > 1;
+  line.style.left = `clamp(0px, ${percent(nowPart)}, calc(100% - 2px))`;
+  line.classList.toggle('flip', nowPart > .73);
+  put($('today'), labels.date.format(now));
+  put($('clock'), labels.time.format(now));
+  put($('window-label'), `${labels.full.format(frame.start)} → ${labels.full.format(end)}`);
+
+  ticks.forEach(({ date, clock }, index) => {
+    const at = frame.start + index * frame.span / ticks.length;
+    put(date, labels.short.format(at));
+    put(clock, labels.time.format(at));
+  });
+
+  const counts = { steady: 0, soon: 0, urgent: 0, late: 0, done: 0 };
+  for (const { item, bar, count } of rows) {
+    const kind = state(item, now);
+    counts[kind]++;
+    const left = clamp(nowPart, 0, 1);
+    const due = fraction(item.due, frame);
+    const right = clamp(due, 0, 1);
+    const active = kind !== 'done' && kind !== 'late';
+    const width = active ? Math.max(0, right - left) : 0;
+    bar.className = `bar ${kind}${due >= 0 && due <= 1 ? ' end' : ''}`;
+    bar.hidden = width === 0;
+    count.classList.toggle('over-bar', width > 0);
+    count.tabIndex = width === 0 ? 0 : -1;
+    bar.style.setProperty('--start', percent(left));
+    bar.style.setProperty('--width', percent(width));
+    count.style.setProperty('--caption', `calc(${percent(width > 0 ? left : 0)} + 8px)`);
+    const label = active ? remainingLabel(item.due - now) : texts[kind];
+    put(count, `${due < 0 ? '← ' : ''}${label}${due > 1 ? ' →' : ''}`);
+  }
+  put($('total-count'), rows.length);
+  put($('active-count'), counts.steady + counts.soon + counts.urgent);
+  put($('urgent-count'), counts.urgent);
+  put($('late-count'), counts.late);
+  put($('done-count'), counts.done);
+  paintOverview(now, frame);
+  if (activeTooltip) {
+    activeTooltip.paint(now);
+    positionDeadlineTooltip();
+  }
+}
+
+function openEditor(item = null) {
+  editing = item;
+  form.reset();
+  put($('editor-title'), item ? 'Sửa deadline' : 'Thêm deadline');
+  if (item) {
+    $('task').value = item.name;
+    $('date').value = item.date;
+    $('time').value = item.time;
+  }
+  editor.showModal();
+}
+
+function hideDeadlineTooltip() {
+  activeTooltip?.track.removeAttribute('aria-describedby');
+  activeTooltip?.onHide?.();
+  activeTooltip = null;
+  deadlineTooltip.hidden = true;
+}
+
+function refreshDeadlineTooltip(item, now) {
+  const kind = state(item, now);
+  const remaining = item.due - now;
+  const countdown = remaining < minute ? `${Math.ceil(Math.max(0, remaining) / 1000)} giây` : remainingLabel(remaining);
+  put($('tip-countdown'), kind === 'done' || kind === 'late' ? texts[kind] : `Còn lại: ${countdown.replace(' left', '')}`);
+  const status = $('tip-status');
+  status.hidden = kind === 'done' || kind === 'late';
+  status.dataset.state = kind;
+  put(status, texts[kind]);
+  $('tip-countdown').dataset.state = kind;
+}
+
+function positionDeadlineTooltip() {
+  if (!activeTooltip) return;
+  const { track, anchorX } = activeTooltip;
+  const box = track.getBoundingClientRect();
+  const viewport = window.visualViewport;
+  const left = viewport?.offsetLeft ?? 0;
+  const top = viewport?.offsetTop ?? 0;
+  const right = left + (viewport?.width ?? innerWidth);
+  const bottom = top + (viewport?.height ?? innerHeight);
+  if (!track.isConnected || box.bottom <= top || box.top >= bottom || box.right <= left || box.left >= right) {
+    hideDeadlineTooltip();
+    return;
+  }
+
+  const gap = 6;
+  const margin = 8;
+  const above = Math.max(0, box.top - top - gap - margin);
+  const below = Math.max(0, bottom - box.bottom - gap - margin);
+  deadlineTooltip.style.setProperty('--tip-width', `${Math.max(1, right - left - 2 * margin)}px`);
+  const needed = deadlineTooltip.scrollHeight + 4;
+  const flipUp = below < needed && above > below;
+  deadlineTooltip.style.maxHeight = `${Math.max(1, flipUp ? above : below)}px`;
+  const x = anchorX === null ? box.left : clamp(anchorX, box.left, box.right) + gap;
+  deadlineTooltip.style.left = `${clamp(x, left + margin, right - margin - deadlineTooltip.offsetWidth)}px`;
+  deadlineTooltip.style.top = `${flipUp ? box.top - gap - deadlineTooltip.offsetHeight : box.bottom + gap}px`;
+}
+
+function showDeadlineTooltip(track, item, source, event) {
+  showTimelineTooltip(track, source, event, now => {
+    put($('tip-name'), item.name);
+    put($('tip-date-label'), 'Hạn chót');
+    put($('tip-date'), labels.full.format(item.due));
+    $('tip-course-bounds').hidden = true;
+    $('tip-meta').hidden = true;
+    refreshDeadlineTooltip(item, now);
+  });
+}
+
+function showTimelineTooltip(track, source, event, paint, onHide) {
+  if (activeTooltip?.track === track && activeTooltip.source === source) return;
+  hideDeadlineTooltip();
+  activeTooltip = { track, source, paint, onHide, anchorX: event?.clientX ?? null, pointer: event ?? null };
+  $('tip-date-row').hidden = false;
+  $('tip-course-countdown').hidden = true;
+  $('tip-study-total').hidden = true;
+  paint(Date.now());
+  deadlineTooltip.hidden = false;
+  track.setAttribute('aria-describedby', deadlineTooltip.id);
+  positionDeadlineTooltip();
+}
+
+function bindDeadlineTooltip(track, item) {
+  track.setAttribute('aria-label', `Chi tiết: ${item.name}`);
+  bindTimelineTooltip(track, (source, event) => showDeadlineTooltip(track, item, source, event), () => pan);
+}
+
+function bindTimelineTooltip(track, show, isDragging) {
+  const canHover = event => event.pointerType !== 'touch' && event.buttons === 0 && !isDragging();
+  track.addEventListener('pointerenter', event => {
+    if (activeTooltip?.source !== 'focus' && canHover(event)) {
+      show('hover', event);
+    }
+  });
+  track.addEventListener('pointermove', event => {
+    if (activeTooltip?.source === 'focus' && activeTooltip.track !== track &&
+        (event.movementX || event.movementY) && canHover(event)) show('hover', event);
+    if (activeTooltip?.track === track && activeTooltip.source === 'hover') {
+      activeTooltip.pointer = event;
+    }
+  });
+  track.addEventListener('pointerleave', () => {
+    if (activeTooltip?.track === track && activeTooltip.source === 'hover') hideDeadlineTooltip();
+  });
+  track.addEventListener('focus', () => {
+    if (track.matches(':focus-visible')) show('focus');
+  });
+  track.addEventListener('blur', () => {
+    if (activeTooltip?.track === track && activeTooltip.source === 'focus') hideDeadlineTooltip();
+  });
+}
+
+function repositionOrHideDeadlineTooltip() {
+  if (activeTooltip?.source === 'hover') {
+    const { track, pointer } = activeTooltip;
+    if (!track.contains(document.elementFromPoint(pointer.clientX, pointer.clientY))) {
+      hideDeadlineTooltip();
+      return;
+    }
+  }
+  positionDeadlineTooltip();
+}
+
+document.addEventListener('pointerdown', event => {
+  if (activeTooltip && !activeTooltip.track.contains(event.target)) hideDeadlineTooltip();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') hideDeadlineTooltip();
+});
+window.addEventListener('blur', hideDeadlineTooltip);
+window.addEventListener('resize', repositionOrHideDeadlineTooltip);
+window.addEventListener('scroll', repositionOrHideDeadlineTooltip, { capture: true, passive: true });
+window.visualViewport?.addEventListener('resize', repositionOrHideDeadlineTooltip);
+window.visualViewport?.addEventListener('scroll', repositionOrHideDeadlineTooltip);
+document.fonts.ready.then(positionDeadlineTooltip);
+
+$('add').addEventListener('click', () => openEditor());
+$('cancel').addEventListener('click', () => editor.close());
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const name = $('task').value.trim();
+  const date = $('date').value;
+  const time = $('time').value;
+  const due = new Date(`${date}T${time || '23:59'}`).getTime();
+  if (!name || !Number.isFinite(due)) {
+    const field = !name ? $('task') : $('date');
+    field.setCustomValidity(!name ? 'Hãy nhập tên công việc.' : 'Hãy chọn ngày hợp lệ.');
+    field.reportValidity();
+    return;
+  }
+  if (editing) {
+    Object.assign(editing, { name, date, time, due });
+  } else {
+    if (demo) exitDemo();
+    records.push({ id: newId(), name, date, time, due, done: false });
+  }
+  persist();
+  editor.close();
+  render();
+  put($('message'), editing ? 'Đã lưu thay đổi.' : 'Đã thêm deadline.');
+});
+for (const field of [$('task'), $('date')]) {
+  field.addEventListener('input', () => field.setCustomValidity(''));
+  editor.addEventListener('close', () => field.setCustomValidity(''));
+}
+editor.setAttribute('aria-labelledby', 'editor-title');
+
+const deleteDialog = $('delete-dialog');
+let pendingDelete = null;
+
+$('delete-cancel').addEventListener('click', () => deleteDialog.close());
+deleteDialog.addEventListener('close', () => {
+  pendingDelete = null;
+});
+$('delete-confirm').addEventListener('click', () => {
+  const item = pendingDelete;
+  if (!item) return;
+
+  deleteDialog.close();
+  if (demo) demo = demo.filter(entry => entry !== item);
+  else records = records.filter(entry => entry !== item);
+  persist();
+  render();
+  $('add').focus();
+  put($('message'), `Đã xóa “${item.name}”.`);
+});
+
+function makeRow(item) {
+  const row = template.content.firstElementChild.cloneNode(true);
+  const name = row.querySelector('strong');
+  name.textContent = item.name;
+  name.title = item.name;
+  const due = row.querySelector('time');
+  due.dateTime = new Date(item.due).toISOString();
+  due.textContent = labels.full.format(item.due);
+  row.querySelector('.focus').addEventListener('click', () => showCenter(item.due));
+  row.querySelector('.edit').addEventListener('click', () => openEditor(item));
+  const complete = row.querySelector('.complete');
+  complete.textContent = item.done ? 'Mở lại' : 'Xong';
+  complete.addEventListener('click', () => {
+    item.done = !item.done;
+    persist();
+    render();
+    rows.find(entry => entry.item === item)?.complete.focus();
+  });
+  row.querySelector('.delete').addEventListener('click', () => {
+    pendingDelete = item;
+    put($('delete-name'), item.name);
+    deleteDialog.showModal();
+  });
+
+  const mark = document.createElement('button');
+  mark.type = 'button';
+  mark.className = 'mark';
+  mark.title = `${item.name} · ${labels.full.format(item.due)}`;
+  mark.setAttribute('aria-label', `Tới hạn: ${mark.title}`);
+  mark.addEventListener('click', () => showCenter(item.due));
+  const track = row.querySelector('.track');
+  const bar = track.querySelector('.bar');
+  const count = track.querySelector('.count');
+  bindDeadlineTooltip(bar, item);
+  bindDeadlineTooltip(count, item);
+  return { item, row, mark, complete, track, bar, count };
+}
+
+function render() {
+  hideDeadlineTooltip();
+  for (const entry of rows) entry.row.remove();
+  rows = [...current()].sort((a, b) => a.due - b.due).map(makeRow);
+  const ordered = [...rows].sort((a, b) => Number(a.item.done) - Number(b.item.done));
+  chart.append(...ordered.map(entry => entry.row));
+  $('marks').replaceChildren(...rows.map(entry => entry.mark));
+  $('empty').hidden = rows.length > 0;
+  $('demo-banner').hidden = !demo;
+  $('reset-all').disabled = records.length === 0;
+  update();
+}
+
+// Dragging the chart moves time in the opposite direction to the pointer.
+chart.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0 || !event.target.closest('.track, .axis')) return;
+  const track = event.target.closest('.track');
+  const target = event.target.closest('.bar, .count');
+  pan = {
+    id: event.pointerId, x: event.clientX, y: event.clientY, frame: frameAt(Date.now()), width: axis.clientWidth,
+    span: 0, tap: event.pointerType === 'touch' && target ? rows.find(entry => entry.track === track) : null,
+    target, openOnTap: activeTooltip?.track !== target
+  };
+  hideDeadlineTooltip();
+  chart.setPointerCapture(event.pointerId);
+  if (event.pointerType === 'mouse') event.preventDefault();
+});
+chart.addEventListener('pointermove', event => {
+  if (pan?.id !== event.pointerId) return;
+  const delta = event.clientX - pan.x;
+  if (!pan.span) {
+    if (Math.abs(delta) < 4) return;
+    if (range.value === 'all') range.value = '24';
+    pan.span = Number(range.value) * hour;
+    chart.classList.add('dragging');
+  }
+  const start = pan.frame.start - delta / Math.max(1, pan.width) * pan.span;
+  showCenter(windowAt(start, pan.span).start + pan.span / 2);
+});
+
+function stopPan(event) {
+  if (pan?.id !== event.pointerId) return;
+  const { tap, target, openOnTap, span, x, y } = pan;
+  pan = null;
+  chart.classList.remove('dragging');
+  if (tap && openOnTap && event.type === 'pointerup' && span === 0 &&
+      Math.hypot(event.clientX - x, event.clientY - y) < 8) {
+    showDeadlineTooltip(target, tap.item, 'touch', event);
+  }
+}
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) chart.addEventListener(type, stopPan);
+
+function selectMapTime(timestamp, frame) {
+  if (range.value === 'all') range.value = '24';
+  const half = Number(range.value) * hour / 2;
+  const middle = frame.span < 2 * half
+    ? frame.start + frame.span / 2
+    : clamp(timestamp, frame.start + half, frame.start + frame.span - half);
+  showCenter(middle);
+}
+
+overview.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0 || event.target.closest('.mark')) return;
+  const inside = Boolean(event.target.closest('.brush'));
+  const rect = overview.getBoundingClientRect();
+  const frame = mapView;
+  const visible = frameAt(Date.now());
+  const at = frame.start + clamp((event.clientX - rect.left) / rect.width, 0, 1) * frame.span;
+  mapDrag = {
+    id: event.pointerId, frame, rect, downX: event.clientX,
+    working: !inside, fromBrush: inside,
+    offset: inside && range.value !== 'all' ? at - (visible.start + visible.span / 2) : 0
+  };
+  overview.setPointerCapture(event.pointerId);
+  if (!inside) selectMapTime(at, frame);
+  if (event.pointerType === 'mouse') event.preventDefault();
+});
+overview.addEventListener('pointermove', event => {
+  if (mapDrag?.id !== event.pointerId) return;
+  const { frame, rect, offset, downX } = mapDrag;
+  if (!mapDrag.working && Math.abs(event.clientX - downX) < 4) return;
+  mapDrag.working = true;
+  overview.classList.add('dragging');
+  const at = frame.start + clamp((event.clientX - rect.left) / rect.width, 0, 1) * frame.span;
+  selectMapTime(at - offset, frame);
+});
+function stopMapDrag(event) {
+  if (mapDrag?.id !== event.pointerId) return;
+  const { fromBrush, working, rect, frame } = mapDrag;
+  mapDrag = null;
+  overview.classList.remove('dragging');
+  if (event.type === 'pointerup' && fromBrush && !working) {
+    brush.focus({ preventScroll: true });
+    if (range.value === 'all') {
+      const at = frame.start + clamp((event.clientX - rect.left) / rect.width, 0, 1) * frame.span;
+      selectMapTime(at, frame);
+      return;
+    }
+  }
+  update();
+}
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) overview.addEventListener(type, stopMapDrag);
+brush.addEventListener('keydown', event => {
+  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
+  event.preventDefault();
+  const map = mapView;
+  const frame = frameAt(Date.now());
+  let at = frame.start + frame.span / 2;
+  if (event.key === 'Home') at = map.start;
+  else if (event.key === 'End') at = map.start + map.span;
+  else {
+    const direction = ['ArrowLeft', 'ArrowDown'].includes(event.key) ? -1 : 1;
+    at += Math.min(frame.span / 4, map.span / 10) * direction;
+  }
+  selectMapTime(at, map);
+});
+
+const extractionPrompt = `Trích xuất các sự kiện nhìn thấy trong ảnh lịch đính kèm để nhập vào Deadline Tracker.
+Năm mặc định nếu ảnh không hiện năm: ${new Date().getFullYear()}.
+
+Đọc từ trên xuống và ghép từng thẻ sự kiện với ngày của nó trước khi tạo JSON:
+1. Trong ảnh danh sách Google Calendar, cột trái có thể tách tháng và ngày thành hai dòng. Ví dụ, "Dec" nằm trên "4" nghĩa là ngày 04 tháng 12. Đọc cột trái cả khi trên thẻ màu chỉ có tên sự kiện. Nếu tháng chỉ hiện ở đầu nhóm tháng, áp dụng tháng đó cho các ngày thuộc nhóm.
+2. Một nhãn ngày áp dụng cho thẻ ngang hàng với nó và các thẻ tiếp theo cho đến nhãn ngày mới trong cột trái. Ví dụ, hai thẻ cạnh "Dec 4" trước khi đến "Dec 5" đều có ngày 04/12. Xuất hai object riêng. Giữ mọi sự kiện nhìn thấy, kể cả sự kiện đã qua, theo đúng thứ tự.
+3. Dùng năm hiển thị rõ trong ảnh nếu có. Nếu ảnh chỉ có tháng và ngày, dùng năm mặc định ở đầu prompt. Chỉ đặt "date": null khi vẫn thiếu tháng hoặc ngày sau khi đã ghép theo nhóm.
+4. Chép tên hiển thị. Nếu tên bị cắt, giữ nguyên phần đọc được và thêm "..." ở cuối nếu cần. Ví dụ, "[Lab 1] ARITHMETIC CIRCUITS..." là một tên hợp lệ. Chỉ dùng "name": null khi không đọc được phần tên nào có nghĩa.
+5. Ghi "time" theo HH:mm (24 giờ). Khi có khoảng giờ, lấy giờ kết thúc, ví dụ "12:30 – 4:40pm" → "16:40". Nếu ảnh không hiện giờ, ghi "All day" hoặc giờ không đọc được, dùng "time": null. Giờ trên thanh trạng thái điện thoại không phải giờ sự kiện.
+
+Chỉ trả về một mảng JSON hợp lệ. Mỗi object có đúng ba trường "name", "date" (YYYY-MM-DD) và "time". Không dùng Markdown, giải thích hay câu hỏi. Nếu không thấy thẻ sự kiện nào, trả về [].
+
+Ví dụ: ảnh có "Dec 4" cạnh hai thẻ và không hiện giờ, năm mặc định là 2026.
+[
+  {"name": "Nộp báo cáo", "date": "2026-12-04", "time": null},
+  {"name": "[Lab 1] ARITHMETIC CIRCUITS...", "date": "2026-12-04", "time": null}
+]`;
+
+function copyWithSelection(content) {
+  const previousFocus = document.activeElement;
+  const input = document.createElement('textarea');
+  input.value = content;
+  input.readOnly = true;
+  input.tabIndex = -1;
+  input.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  document.body.append(input);
+  try {
+    input.focus({ preventScroll: true });
+    input.select();
+    input.setSelectionRange(0, input.value.length);
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    input.remove();
+    previousFocus?.focus({ preventScroll: true });
+  }
+}
+
+function bindPromptCopy(button, prompt, message, feedback) {
+  const label = button.textContent;
+  let timer;
+  button.addEventListener('click', async () => {
+    try {
+      // Use the click's activation before an embedded preview can deny the async clipboard API.
+      if (!copyWithSelection(prompt)) await navigator.clipboard.writeText(prompt);
+      put(message, feedback);
+      put(button, 'Đã copy');
+      clearTimeout(timer);
+      timer = setTimeout(() => put(button, label), 1800);
+    } catch {
+      const text = $('prompt-text');
+      text.value = prompt;
+      $('prompt-dialog').showModal();
+      text.focus();
+      text.select();
+    }
+  });
+}
+bindPromptCopy($('copy-prompt'), extractionPrompt, $('message'), 'Đã copy prompt. Dán vào LLM cùng ảnh lịch.');
+$('prompt-close').addEventListener('click', () => $('prompt-dialog').close());
+
+const pasteDialog = $('paste-dialog');
+const pasteInput = $('paste-input');
+const pasteRead = $('paste-read');
+const pasteAdd = $('paste-add');
+const pasteError = $('paste-error');
+const pastePreview = $('paste-preview');
+const pasteRows = $('paste-rows');
+const pasteCancel = $('paste-cancel');
+let pasteDraft = [];
+let pasteSaving = false;
+
+function clearPastePreview() {
+  pasteDraft = [];
+  pasteRows.replaceChildren();
+  pastePreview.hidden = true;
+  pasteAdd.disabled = true;
+  put(pasteAdd, 'Thêm deadline');
+  put(pasteError, '');
+  put($('paste-summary'), '');
+}
+
+$('paste-open').addEventListener('click', () => {
+  pasteInput.value = '';
+  clearPastePreview();
+  pasteDialog.showModal();
+});
+pasteCancel.addEventListener('click', () => pasteDialog.close());
+pasteDialog.addEventListener('cancel', event => {
+  if (pasteSaving) event.preventDefault();
+});
+pasteInput.addEventListener('input', clearPastePreview);
+
+function pasteField(labelText, className, type, value) {
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  label.className = className;
+  label.append(labelText, input);
+  input.type = type;
+  input.value = typeof value === 'string' ? value : '';
+  return { label, input };
+}
+
+function pasteRow(item, index) {
+  const row = document.createElement('div');
+  row.className = 'import-row';
+  const ordinal = index + 1;
+  const selection = pasteField(`#${ordinal}`, 'import-select', 'checkbox');
+  selection.input.setAttribute('aria-label', `Thêm dòng ${ordinal}`);
+  const name = pasteField('Tên deadline', 'import-name', 'text', item.name);
+  name.input.maxLength = 100;
+  name.input.placeholder = 'Chưa có tên';
+  const date = pasteField('Ngày (YYYY-MM-DD)', 'import-date', 'text', item.date);
+  date.input.placeholder = '2026-12-05';
+  date.input.autocomplete = 'off';
+  const time = pasteField('Giờ (HH:mm)', 'import-time', 'text', item.time);
+  time.input.placeholder = '23:59';
+  time.input.autocomplete = 'off';
+
+  const note = document.createElement('p');
+  note.id = `paste-note-${ordinal}`;
+  for (const { input } of [selection, name, date, time]) {
+    input.setAttribute('aria-describedby', note.id);
+  }
+  row.append(selection.label, name.label, date.label, time.label, note);
+  const entry = { row, selection: selection.input, name: name.input, date: date.input, time: time.input, note, choice: null };
+  selection.input.addEventListener('change', () => {
+    entry.choice = selection.input.checked;
+    updatePastePreview();
+  });
+  for (const { input } of [name, date, time]) input.addEventListener('input', updatePastePreview);
+  return entry;
+}
+
+function readPasteRow(entry) {
+  const name = entry.name.value.trim();
+  const date = entry.date.value.trim();
+  const time = entry.time.value.trim();
+  const hasDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && date.slice(0, 4) !== '0000';
+  const hasValidTime = !time || /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time);
+  const due = hasDate && hasValidTime ? new Date(`${date}T${time || '23:59'}`).getTime() : NaN;
+  const matches = Number.isFinite(due) ? inputValues(due) : {};
+  const invalid = {
+    name: !name || name.length > 100,
+    date: !hasDate || (!Number.isFinite(due) && hasValidTime) || (Number.isFinite(due) && matches.date !== date),
+    time: !hasValidTime || (Number.isFinite(due) && matches.time !== (time || '23:59'))
+  };
+  const issues = [];
+  if (invalid.name) issues.push('Điền tên deadline (tối đa 100 ký tự).');
+  if (invalid.date) issues.push('Nhập ngày hợp lệ theo YYYY-MM-DD.');
+  if (invalid.time) issues.push('Nhập giờ theo HH:mm hoặc để trống.');
+  return { values: { name, date, time, due }, issues, invalid };
+}
+
+function deadlineSignature(item) {
+  const name = item.name.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('vi');
+  return JSON.stringify([name, item.due]);
+}
+
+function updatePastePreview() {
+  const existing = new Set(records.map(deadlineSignature));
+  let selected = 0;
+  let incomplete = 0;
+  for (const entry of pasteDraft) {
+    const { values, issues, invalid } = readPasteRow(entry);
+    const valid = issues.length === 0;
+    const duplicate = valid && existing.has(deadlineSignature(values));
+    entry.selection.disabled = !valid || pasteSaving;
+    entry.selection.checked = valid && (entry.choice ?? !duplicate);
+    if (entry.selection.checked) selected++;
+    if (!valid) incomplete++;
+    for (const field of ['name', 'date', 'time']) {
+      entry[field].setAttribute('aria-invalid', String(invalid[field]));
+    }
+    entry.note.dataset.warning = String(!valid || duplicate);
+    put(entry.note, issues.join(' ') || (duplicate ? 'Có thể trùng với deadline đang có.' : !values.time ? 'Dùng giờ mặc định 23:59.' : ''));
+  }
+  put($('paste-summary'), `${pasteDraft.length} dòng · Chọn thêm ${selected}${incomplete ? ` · ${incomplete} dòng cần bổ sung` : ''}`);
+  put(pasteAdd, selected ? `Thêm ${selected} deadline` : 'Thêm deadline');
+  pasteAdd.disabled = !selected || pasteSaving;
+}
+
+pasteRead.addEventListener('click', () => {
+  clearPastePreview();
+  const source = pasteInput.value.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, '$1');
+  if (!source) {
+    put(pasteError, 'Hãy dán kết quả JSON từ LLM.');
+    pasteInput.focus();
+    return;
+  }
+  let data;
+  try {
+    data = JSON.parse(source);
+  } catch {
+    put(pasteError, 'JSON chưa hợp lệ. Hãy dán toàn bộ mảng bắt đầu bằng [ và kết thúc bằng ].');
+    return;
+  }
+  if (!Array.isArray(data) || data.some(item => !item || typeof item !== 'object' || Array.isArray(item))) {
+    put(pasteError, 'Cần một mảng JSON gồm các mục có trường name, date và time.');
+    return;
+  }
+  pasteDraft = data.map(pasteRow);
+  pasteRows.replaceChildren(...pasteDraft.map(entry => entry.row));
+  pastePreview.hidden = false;
+  updatePastePreview();
+});
+
+function appendBase() {
+  if (hasUnsavedRecords) return { items: records, writable: true };
+  let saved;
+  try {
+    saved = localStorage.getItem(storageKey);
+  } catch {
+    return { items: records, writable: true };
+  }
+  if (saved === null) return { items: records, writable: true };
+  try {
+    const data = JSON.parse(saved);
+    if (!Array.isArray(data)) throw new Error('Thiếu danh sách deadline');
+    return { items: data.map(normalize), storedItems: data, writable: true };
+  } catch {
+    return { items: records, writable: false };
+  }
+}
+
+const resetDialog = $('reset-dialog');
+const resetCancel = $('reset-cancel');
+const resetConfirm = $('reset-confirm');
+let resetSnapshot = '';
+let resetting = false;
+
+function setResetCount(items, changed = false) {
+  resetSnapshot = JSON.stringify(items.map(item => item.id).sort());
+  put($('reset-count'), `${changed ? 'Danh sách vừa thay đổi. ' : ''}Sẽ xóa ${items.length} deadline, kể cả các mục đã hoàn thành.`);
+}
+
+$('reset-all').addEventListener('click', () => {
+  const { items } = appendBase();
+  if (!items.length) {
+    records = items;
+    render();
+    return;
+  }
+  setResetCount(items);
+  resetDialog.showModal();
+});
+resetCancel.addEventListener('click', () => resetDialog.close());
+resetDialog.addEventListener('cancel', event => {
+  if (resetting) event.preventDefault();
+});
+resetConfirm.addEventListener('click', async () => {
+  if (resetting) return;
+  resetting = resetCancel.disabled = resetConfirm.disabled = true;
+
+  try {
+    const reset = () => {
+      const { items } = appendBase();
+      if (!items.length) {
+        records = [];
+        resetDialog.close();
+        render();
+        $('add').focus();
+        return;
+      }
+      if (JSON.stringify(items.map(item => item.id).sort()) !== resetSnapshot) {
+        setResetCount(items, true);
+        return;
+      }
+      records = [];
+      range.value = 'all';
+      center = null;
+      persist();
+      resetDialog.close();
+      render();
+      $('add').focus();
+      put($('message'), `Đã xóa ${items.length} deadline.`);
+      if (hasUnsavedRecords) {
+        put($('storage-note'), 'Trình duyệt không cho cập nhật dữ liệu đã lưu. Các mục đã xóa có thể xuất hiện lại khi tải trang.');
+      }
+    };
+    if (navigator.locks) await navigator.locks.request(storageKey, reset);
+    else reset();
+  } catch {
+    put($('reset-count'), 'Chưa reset được danh sách. Bạn có thể thử lại.');
+  } finally {
+    resetting = resetCancel.disabled = resetConfirm.disabled = false;
+  }
+});
+
+pasteAdd.addEventListener('click', async () => {
+  if (pasteSaving) return;
+  const selected = pasteDraft.filter(entry => entry.selection.checked).map(entry => ({
+    ...readPasteRow(entry), allowDuplicate: entry.choice === true
+  }));
+  if (!selected.length || selected.some(entry => entry.issues.length)) return;
+  pasteSaving = true;
+  pasteAdd.disabled = pasteRead.disabled = pasteCancel.disabled = true;
+  pasteInput.disabled = true;
+
+  try {
+    const commit = () => {
+      const { items, storedItems = items, writable } = appendBase();
+      const existing = new Set(items.map(deadlineSignature));
+      const additions = selected
+        .filter(entry => entry.allowDuplicate || !existing.has(deadlineSignature(entry.values)))
+        .map(entry => ({ ...entry.values, id: newId(), done: false }));
+      if (!additions.length) {
+        records = items;
+        return { added: 0, skipped: selected.length };
+      }
+      records = [...items, ...additions];
+      if (demo) exitDemo();
+      if (writable) persist([...storedItems, ...additions]);
+      else put($('storage-note'), 'Dữ liệu đã lưu không đọc được. Các dòng vừa thêm đang ở trong tab này. Hãy xuất JSON để giữ một bản sao.');
+      return { added: additions.length, skipped: selected.length - additions.length };
+    };
+    const { added, skipped } = navigator.locks
+      ? await navigator.locks.request(storageKey, commit)
+      : commit();
+    pasteDialog.close();
+    render();
+    put($('message'), `Đã thêm ${added} deadline.${skipped ? ` Bỏ qua ${skipped} dòng trùng với dữ liệu đang có.` : ' Deadline cũ vẫn được giữ nguyên.'}`);
+  } catch {
+    put(pasteError, 'Chưa thêm được deadline. Vui lòng thử lại.');
+  } finally {
+    pasteSaving = false;
+    pasteRead.disabled = pasteCancel.disabled = pasteInput.disabled = false;
+    updatePastePreview();
+  }
+});
+
+$('import').addEventListener('click', () => file.click());
+file.addEventListener('change', async () => {
+  const sourceFile = file.files[0];
+  if (!sourceFile) return;
+  try {
+    const data = JSON.parse(await sourceFile.text());
+    const source = Array.isArray(data) ? data : data?.deadlines;
+    if (!Array.isArray(source)) throw new Error('Thiếu danh sách deadline');
+    const incoming = source.map(normalize);
+    const ids = new Set(records.map(item => item.id));
+    const signature = item => JSON.stringify([item.name, item.due]);
+    const known = new Set(records.map(signature));
+    let added = 0;
+    for (const item of incoming) {
+      const key = signature(item);
+      if (ids.has(item.id) || known.has(key)) continue;
+      ids.add(item.id);
+      known.add(key);
+      records.push(item);
+      added++;
+    }
+    if (demo) exitDemo();
+    if (added) persist();
+    render();
+    put($('message'), `Đã nhập ${added} deadline, bỏ qua ${incoming.length - added} mục trùng.`);
+  } catch {
+    put($('message'), 'Không nhập được. Hãy chọn file JSON có danh sách deadline hợp lệ.');
+  } finally {
+    file.value = '';
+  }
+});
+$('export').addEventListener('click', () => {
+  const json = JSON.stringify({ version: 1, deadlines: records }, null, 2);
+  const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `deadlines-${inputValues(Date.now()).date}.json`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  put($('message'), `Đã xuất ${records.length} deadline.${demo ? ' Dữ liệu mẫu không có trong file.' : ''}`);
+});
+
+function initCourseTimeline(initialParams) {
+  const courseKey = 'deadline-tracker-courses-v1';
+  const favoritesKey = 'deadline-tracker-course-favorites-v1';
+  const favoritesFilter = $('course-favorites');
+  const courseView = $('course-view');
+  const courseRange = $('course-range');
+  const courseAxis = $('course-axis');
+  const courseChart = $('course-chart');
+  const courseMap = $('course-overview');
+  const courseNowLine = $('course-now-line');
+  const courseNowClock = $('course-now-clock');
+  const courseMapNow = $('course-map-now');
+  const courseMapWindow = $('course-map-window');
+  const courseMapCallout = $('course-map-callout');
+  const guideLayer = $('course-guide-layer');
+  const courseCursor = $('course-cursor');
+  const courseCursorLabel = $('course-cursor-label');
+  const markDate = $('course-mark-date');
+  const markClear = $('course-mark-clear');
+  const dateMarker = $('course-date-marker');
+  const dateLine = $('course-date-line');
+  const guideElements = {
+    start: { line: $('course-start-line'), tag: $('course-start-tag') },
+    end: { line: $('course-end-line'), tag: $('course-end-tag') }
+  };
+  const importDialog = $('course-import-dialog');
+  const removeDialog = $('course-remove-dialog');
+  const detailDialog = $('course-detail-dialog');
+  const courseDates = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeZone: 'UTC' });
+  const tickDates = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', timeZone: 'UTC' });
+  const preciseDates = new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+  const tickHours = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC' });
+  const liveClock = new Intl.DateTimeFormat('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+  const phaseNames = { active: 'Đang học', upcoming: 'Sắp tới', ended: 'Đã kết thúc' };
+  const courseTicks = Array.from({ length: 4 }, () => {
+    const cell = document.createElement('div');
+    const date = document.createElement('time');
+    cell.className = 'tick';
+    cell.append(date);
+    courseAxis.append(cell);
+    return date;
+  });
+
+  let courses = [];
+  let sample = false;
+  let favorites = new Set();
+  const sampleFavorites = new Set();
+  let onlyFavorites = false;
+  let unsavedFavorites = false;
+  let rendered = [];
+  let lastCourseFinish = null;
+  let courseViewport = null;
+  let observation = null;
+  let coursePan = null;
+  let suppressCourseClick = false;
+  let coursePointer = null;
+  let markedDay = null;
+  let importDraft = [];
+  let pendingRemove = null;
+  let busy = false;
+  let unsavedCourses = false;
+
+  function dayFromISO(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000')) return NaN;
+    const time = Date.parse(`${value}T00:00:00Z`);
+    return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value ? time / day : NaN;
+  }
+
+  const todayDay = () => dayFromISO(inputValues(Date.now()).date);
+  const formatCourseDate = value => courseDates.format(value * day);
+  const periodDates = period => `${formatCourseDate(period.first)} – ${formatCourseDate(period.last)}`;
+  const sortPeriods = (a, b) => a.first - b.first || a.last - b.last;
+  const textField = value => typeof value === 'string' ? value.trim() : '';
+  const courseId = item => JSON.stringify([
+    item.code.toLowerCase() || item.name.normalize('NFC').toLocaleLowerCase('vi'),
+    item.group.toLowerCase(), item.section.toLowerCase()
+  ]);
+  const phase = (bounds, now) => now < bounds.start ? 'upcoming' : now >= bounds.end ? 'ended' : 'active';
+  const scheduleFields = ['weekday', 'first_period', 'period_count', 'start_time', 'end_time', 'room'];
+  const lessonTimes = [
+    ['06:40', '07:30'], ['07:30', '08:20'], ['08:20', '09:10'],
+    ['09:10', '10:00'], ['10:00', '10:50'], ['10:50', '11:40'],
+    ['12:30', '13:20'], ['13:20', '14:10'], ['14:10', '15:00'],
+    ['15:00', '15:50'], ['15:50', '16:40'], ['16:40', '17:30'],
+    ['18:00', '18:50'], ['18:50', '19:40'], ['19:40', '20:30']
+  ];
+  const optionalNumber = (value, min, max) => {
+    const number = typeof value === 'string' && /^\d+$/.test(value.trim()) ? Number(value) : value;
+    return Number.isInteger(number) && number >= min && number <= max ? number : null;
+  };
+  const clockText = value => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(textField(value)) ? value.trim() : null;
+  const clockMinutes = clock => Number(clock.slice(0, 2)) * 60 + Number(clock.slice(3));
+
+  function lessonDetails(period) {
+    const weekday = period.weekday === 8 ? 'Chủ nhật' : period.weekday ? `Thứ ${period.weekday}` : '';
+    const first = period.first_period;
+    const last = first && period.period_count ? first + period.period_count - 1 : null;
+    const start = period.start_time ?? (first ? lessonTimes[first - 1]?.[0] : null);
+    const end = period.end_time ?? (last ? lessonTimes[last - 1]?.[1] : null);
+    let hours = 'Chưa có giờ học';
+    if (start && end) hours = `${start}–${end}`;
+    else if (start) hours = `Bắt đầu ${start}`;
+    else if (end) hours = `Kết thúc ${end}`;
+    const lessons = first ? `Tiết ${first}${last && last !== first ? `–${last}` : ''}` : '';
+    return { title: [weekday, hours].filter(Boolean).join(' · '), lessons, start, end, hasTime: Boolean(start || end) };
+  }
+
+  // The course axis uses local calendar days with fractional positions for wall-clock time.
+  function courseMoment(timestamp) {
+    const local = new Date(timestamp);
+    return dayFromISO(inputValues(timestamp).date) +
+      (local.getHours() * hour + local.getMinutes() * minute + local.getSeconds() * 1000 + local.getMilliseconds()) / day;
+  }
+
+  function courseBounds(period, details) {
+    const fallback = {
+      start: period.first, end: period.last + 1,
+      exact: false,
+      startLabel: preciseDates.format(period.first * day), endLabel: preciseDates.format(period.last * day)
+    };
+    if (!period.weekday || !details.start || !details.end) {
+      return { ...fallback, caption: 'Mốc theo ngày vì thiếu thứ hoặc giờ học.' };
+    }
+    const weekday = (period.weekday - 1) % 7;
+    const weekDayOf = value => new Date(value * day).getUTCDay();
+    const firstLesson = period.first + (weekday - weekDayOf(period.first) + 7) % 7;
+    const lastLesson = period.last - (weekDayOf(period.last) - weekday + 7) % 7;
+    if (firstLesson > lastLesson || details.start >= details.end) {
+      return { ...fallback, caption: 'Mốc theo ngày vì thứ hoặc giờ học không khớp.' };
+    }
+    const startLabel = `${preciseDates.format(firstLesson * day)} ${details.start}`;
+    const endLabel = `${preciseDates.format(lastLesson * day)} ${details.end}`;
+    return {
+      start: firstLesson + clockMinutes(details.start) / 1_440,
+      end: lastLesson + clockMinutes(details.end) / 1_440,
+      exact: true,
+      startLabel,
+      endLabel,
+      caption: `Buổi đầu: ${preciseDates.format(firstLesson * day)} lúc ${details.start}\nBuổi cuối: ${preciseDates.format(lastLesson * day)} lúc ${details.end}`
+    };
+  }
+
+  function mergedMinutes(windows) {
+    let minutes = 0;
+    let lastEnd = 0;
+    for (const [start, end] of windows.sort((a, b) => a[0] - b[0])) {
+      minutes += Math.max(0, end - Math.max(start, lastEnd));
+      lastEnd = Math.max(lastEnd, end);
+    }
+    return minutes;
+  }
+
+  function courseStudyTime(scheduled) {
+    const changesByDay = new Map();
+    let missing = 0;
+    for (const { period, details, bounds } of scheduled) {
+      if (!bounds.exact) {
+        missing++;
+        continue;
+      }
+      const { first_period: first, period_count: count, weekday } = period;
+      const slots = first && count ? lessonTimes.slice(first - 1, first - 1 + count) : [];
+      const useSlots = slots.length > 0 && slots.length === count &&
+        details.start === slots[0][0] && details.end === slots.at(-1)[1];
+      const windows = (useSlots ? slots : [[details.start, details.end]])
+        .map(([start, end]) => [clockMinutes(start), clockMinutes(end)]);
+      if (!changesByDay.has(weekday)) changesByDay.set(weekday, []);
+      changesByDay.get(weekday).push(
+        { at: Math.floor(bounds.start), windows, begins: true },
+        { at: Math.floor(bounds.end) + 7, windows, begins: false }
+      );
+    }
+    let minutes = 0;
+    for (const changes of changesByDay.values()) {
+      changes.sort((a, b) => a.at - b.at);
+      const active = new Set();
+      let previous = changes[0].at;
+      // Between boundary dates the same class times recur every week.
+      for (const { at, windows, begins } of changes) {
+        if (at > previous && active.size) {
+          minutes += (at - previous) / 7 * mergedMinutes([...active].flat());
+        }
+        if (begins) active.add(windows);
+        else active.delete(windows);
+        previous = at;
+      }
+    }
+    return { minutes, missing };
+  }
+
+  function formatStudyTime(minutes) {
+    const hours = Math.floor(minutes / 60);
+    const rest = minutes % 60;
+    return hours && rest ? `${hours} giờ ${rest} phút` : rest ? `${rest} phút` : `${hours} giờ`;
+  }
+
+  function studyCaption({ minutes, missing }) {
+    if (missing && !minutes) return 'Tổng giờ học: chưa đủ thông tin';
+    return missing
+      ? `Giờ học đã tính: ${formatStudyTime(minutes)}\n${missing} khoảng chưa đủ lịch`
+      : `Tổng giờ học: ${formatStudyTime(minutes)}`;
+  }
+
+  function localCourseTimestamp(position) {
+    const target = new Date(Math.round(position * 1440) * minute);
+    const local = new Date(0);
+    local.setFullYear(target.getUTCFullYear(), target.getUTCMonth(), target.getUTCDate());
+    local.setHours(target.getUTCHours(), target.getUTCMinutes(), 0, 0);
+    return local.getTime();
+  }
+
+  function formatCourseTimeLeft(milliseconds) {
+    const minutes = Math.floor(Math.max(0, milliseconds) / minute);
+    const days = Math.floor(minutes / 1440);
+    const hours = Math.floor(minutes / 60) % 24;
+    const mins = minutes % 60;
+    return days ? `${days} ngày ${hours} giờ`
+      : hours ? `${hours} giờ ${mins} phút`
+      : minutes ? `${minutes} phút` : 'dưới 1 phút';
+  }
+
+  function courseCountdown(bounds, kind, now) {
+    if (kind === 'ended') return '';
+    const starting = kind === 'upcoming';
+    const left = localCourseTimestamp(bounds[starting ? 'start' : 'end']) - now;
+    const end = bounds.exact ? (starting ? 'buổi đầu' : 'hết buổi cuối')
+      : (starting ? 'ngày bắt đầu' : 'hết ngày cuối');
+    return `Còn ${formatCourseTimeLeft(left)} đến ${end}`;
+  }
+
+  function paintDetailCountdown(now) {
+    if (!detailDialog.open || !observation) return;
+    const { bounds } = observation.entry;
+    const remaining = courseCountdown(bounds, phase(bounds, courseMoment(now)), now);
+    const countdown = $('course-detail-countdown');
+    countdown.hidden = !remaining;
+    put(countdown, remaining);
+  }
+
+  function parseCourses(raw) {
+    if (!Array.isArray(raw)) throw new Error('Cần một mảng JSON học phần.');
+    return raw.map((item, index) => {
+      const name = textField(item?.name);
+      const row = `Học phần ${index + 1}${name ? ` (${name})` : ''}`;
+      if (!name) throw new Error(`${row} thiếu tên.`);
+      const periods = item.periods ?? (item.start || item.end ? [item] : []);
+      if (!Array.isArray(periods) || !periods.length) throw new Error(`${row} thiếu khoảng thời gian học.`);
+      return {
+        name, code: textField(item.code), group: textField(item.group), section: textField(item.section),
+        periods: periods.map((period, offset) => {
+          const start = textField(period?.start);
+          const end = textField(period?.end);
+          const first = dayFromISO(start);
+          const last = dayFromISO(end);
+          if (!Number.isFinite(first) || !Number.isFinite(last) || first > last) {
+            throw new Error(`${row}, khoảng ${offset + 1}: cần ngày hợp lệ theo YYYY-MM-DD, với ngày bắt đầu trước hoặc bằng ngày kết thúc.`);
+          }
+          return {
+            start, end, first, last,
+            weekday: optionalNumber(period.weekday, 2, 8),
+            first_period: optionalNumber(period.first_period, 1, 15),
+            period_count: optionalNumber(period.period_count, 1, 15),
+            start_time: clockText(period.start_time),
+            end_time: clockText(period.end_time),
+            room: textField(period.room) || null
+          };
+        }).sort(sortPeriods)
+      };
+    });
+  }
+
+  function mergeCourses(before, additions) {
+    const byId = new Map(before.map(item => [courseId(item), { ...item, periods: [...item.periods] }]));
+    let newCourses = 0;
+    let newPeriods = 0;
+    let updatedPeriods = 0;
+    for (const item of additions) {
+      const id = courseId(item);
+      let entry = byId.get(id);
+      if (!entry) {
+        entry = { ...item, periods: [] };
+        byId.set(id, entry);
+        newCourses++;
+      }
+      for (const period of item.periods) {
+        const matching = entry.periods.findIndex(previous =>
+          previous.first === period.first && previous.last === period.last &&
+          scheduleFields.every(key => previous[key] === null || period[key] === null || previous[key] === period[key])
+        );
+        if (matching === -1) {
+          entry.periods.push(period);
+          newPeriods++;
+          continue;
+        }
+        const previous = entry.periods[matching];
+        const added = scheduleFields.filter(key => previous[key] === null && period[key] !== null);
+        if (added.length) {
+          entry.periods[matching] = { ...previous, ...Object.fromEntries(added.map(key => [key, period[key]])) };
+          updatedPeriods++;
+        }
+      }
+      entry.periods.sort(sortPeriods);
+    }
+    return { items: [...byId.values()], newCourses, newPeriods, updatedPeriods };
+  }
+
+  function readCourseStorage() {
+    if (unsavedCourses) return courses;
+    let json;
+    try {
+      json = localStorage.getItem(courseKey);
+    } catch {
+      return courses;
+    }
+    if (json === null) return [];
+    return mergeCourses([], parseCourses(JSON.parse(json))).items;
+  }
+
+  function persistCourses(items) {
+    courses = items;
+    try {
+      const data = items.map(item => ({
+        ...item, periods: item.periods.map(({ first, last, ...period }) => period)
+      }));
+      localStorage.setItem(courseKey, JSON.stringify(data));
+      unsavedCourses = false;
+      put($('course-storage-note'), '');
+    } catch {
+      unsavedCourses = true;
+      put($('course-storage-note'), 'Trình duyệt không cho lưu. Thay đổi của lịch học chỉ có hiệu lực trong tab này.');
+    }
+  }
+
+  function updateCourseStorage(action) {
+    const commit = () => action(readCourseStorage());
+    return navigator.locks ? navigator.locks.request(courseKey, commit) : Promise.resolve().then(commit);
+  }
+
+  try {
+    courses = readCourseStorage();
+  } catch {
+    put($('course-storage-note'), 'Không đọc được dữ liệu học phần đã lưu.');
+  }
+
+  const sampleCourses = [
+    ['ICMP101', 'Công nghệ phần mềm', 'Q01', '', [
+      ['2026-11-16', '2027-01-17', 3, 3, 3, 'B-07.09'], ['2026-11-16', '2027-01-10', 6, 3, 3, 'B-07.09']]],
+    ['ICMP164', 'Kỹ thuật lập trình', 'Q01', '', [
+      ['2026-09-07', '2026-11-01', 2, 4, 3, 'B-06.04'], ['2026-09-07', '2026-10-25', 4, 4, 3, 'B-06.06']]],
+    ['IMAT118', 'Giải tích', 'Q01', '', [
+      ['2026-11-16', '2027-01-10', 6, 7, 5, 'B-07.01'], ['2026-12-14', '2026-12-27', 7, 7, 5, 'B-06.10']]],
+    ['CMP167', 'Lập trình hướng đối tượng', 'Q02', '', [
+      ['2026-09-07', '2026-11-01', 2, 1, 3, 'B-06.05'], ['2026-09-07', '2026-10-25', 4, 1, 3, 'B-06.05']]],
+    ['CMP368', 'Thực hành lập trình hướng đối tượng', 'Q02', '01', [
+      ['2026-09-21', '2026-11-01', 4, 7, 5, 'A-05.02/3']]],
+    ['IENC1005', 'Tiếng Anh học thuật 4', 'Q03', '', [
+      ['2026-11-16', '2027-01-10', 2, 10, 3, 'B-07.01'], ['2026-11-16', '2026-12-20', 4, 10, 3, 'B-07.01'],
+      ['2026-12-21', '2027-01-03', 4, 10, 3, 'B-07.01']]],
+    ['ICOS117', 'Kiến trúc và hệ điều hành máy tính', 'Q03', '', [
+      ['2026-11-16', '2027-01-10', 2, 7, 3, 'B-07.02'], ['2026-11-16', '2027-01-03', 4, 7, 3, 'B-07.02']]],
+    ['ICMP3090', 'Thực hành kiến trúc và hệ điều hành máy tính', 'Q03', '01', [
+      ['2026-11-30', '2027-01-10', 5, 2, 5, 'A-05.02/4']]],
+    ['ICMP365', 'Thực hành kỹ thuật lập trình', 'Q03', '01', [
+      ['2026-09-21', '2026-11-01', 3, 7, 5, 'A-05.02/7']]]
+  ];
+  const demoCourses = () => parseCourses(sampleCourses.map(([code, name, group, section, parts]) => ({
+    code, name, group, section,
+    periods: parts.map(([start, end, weekday, first_period, period_count, room]) => ({
+      start, end, weekday, first_period, period_count, room
+    }))
+  })));
+  const visibleCourses = () => sample ? demoCourses() : courses;
+  const courseDescription = item => [item.code, item.group && `Nhóm ${item.group}`, item.section && `Tổ ${item.section}`].filter(Boolean).join(' · ');
+  const currentFavorites = () => sample ? sampleFavorites : favorites;
+
+  function readFavorites() {
+    const saved = JSON.parse(localStorage.getItem(favoritesKey) ?? '[]');
+    return new Set(Array.isArray(saved) ? saved.filter(id => typeof id === 'string') : []);
+  }
+
+  try {
+    favorites = readFavorites();
+  } catch {
+    // Favorites can still be used for the current tab when storage is unavailable.
+  }
+
+  function paintFavorites() {
+    favoritesFilter.setAttribute('aria-pressed', String(onlyFavorites));
+    const filterLabel = onlyFavorites ? 'Hiện tất cả học phần' : 'Chỉ hiện học phần yêu thích';
+    favoritesFilter.setAttribute('aria-label', filterLabel);
+    favoritesFilter.title = filterLabel;
+    put($('course-favorite-hint'), onlyFavorites ? 'Đang lọc' : 'Lọc');
+    let visibleCount = 0;
+    for (const { row, item, star, periods } of rendered) {
+      const selected = currentFavorites().has(courseId(item));
+      put(star, selected ? '★' : '☆');
+      star.setAttribute('aria-pressed', String(selected));
+      star.title = selected ? 'Bỏ khỏi yêu thích' : 'Thêm vào yêu thích';
+      row.hidden = onlyFavorites && !selected;
+      if (!row.hidden) visibleCount++;
+      for (const { mark } of periods) mark.hidden = row.hidden;
+      if (row.hidden && observation?.item === item) {
+        observation = null;
+        courseViewport = null;
+        courseRange.value = 'all';
+        paintObservation();
+      }
+    }
+    $('course-empty').hidden = visibleCount > 0;
+    $('course-demo-action').hidden = onlyFavorites;
+    put($('course-empty-message'), onlyFavorites ? 'Chưa có học phần yêu thích.' : 'Chưa có học phần. Dán JSON để tạo lịch học.');
+  }
+
+  function toggleFavorite(items, id) {
+    if (items.has(id)) items.delete(id);
+    else items.add(id);
+  }
+
+  async function changeCourseFavorite(item, star) {
+    const id = courseId(item);
+    const restoreFocus = document.activeElement === star;
+    if (sample) {
+      toggleFavorite(sampleFavorites, id);
+    } else {
+      star.disabled = true;
+      const save = () => {
+        if (!unsavedFavorites) {
+          try { favorites = readFavorites(); } catch { /* Retain the current tab's choices. */ }
+        }
+        toggleFavorite(favorites, id);
+        try {
+          localStorage.setItem(favoritesKey, JSON.stringify([...favorites]));
+          unsavedFavorites = false;
+        } catch {
+          unsavedFavorites = true;
+          put($('course-message'), 'Chưa lưu được mục yêu thích. Thay đổi chỉ có hiệu lực trong tab này.');
+        }
+      };
+      try {
+        if (navigator.locks) await navigator.locks.request(favoritesKey, save);
+        else save();
+      } catch {
+        put($('course-message'), 'Chưa đổi được mục yêu thích. Vui lòng thử lại.');
+      } finally {
+        star.disabled = false;
+      }
+    }
+    paintFavorites();
+    paintCourseTimeline();
+    if (onlyFavorites && !currentFavorites().has(id)) favoritesFilter.focus();
+    else if (restoreFocus && star.isConnected) star.focus();
+  }
+
+  function courseExtent(today) {
+    let first = markedDay ?? Infinity;
+    let last = markedDay ?? -Infinity;
+    for (const { row, periods } of rendered) {
+      if (row.hidden) continue;
+      for (const { period } of periods) {
+        first = Math.min(first, period.first);
+        last = Math.max(last, period.last);
+      }
+    }
+    if (!Number.isFinite(first)) return { start: today - 7, span: 28 };
+    const start = first - 2;
+    return { start, span: Math.max(12, Math.ceil((last + 3 - start) / 4) * 4) };
+  }
+
+  function courseFrame(today, extent = courseExtent(today)) {
+    if (courseRange.value === 'all') return extent;
+    if (courseRange.value === 'fit' && observation) {
+      const { start, end } = observation.entry.bounds;
+      const duration = end - start;
+      const padding = Math.max(minute / day, duration * .09);
+      const span = duration + 2 * padding;
+      return { start: courseViewport ? courseViewport.center - span / 2 : start - padding, span };
+    }
+    if (courseRange.value === 'week') {
+      const at = courseViewport?.center ?? (observation ? observationPoint() : today);
+      if (courseViewport?.continuous) return { start: at - 3.5, span: 7 };
+      const dayOfWeek = new Date(Math.floor(at) * day).getUTCDay();
+      return { start: Math.floor(at) - (dayOfWeek + 6) % 7, span: 7 };
+    }
+    const span = Number(courseRange.value);
+    if (courseViewport) {
+      const start = courseViewport.center - span / 2;
+      return { start: courseViewport.continuous || observation || span < 1 ? start : Math.round(start), span };
+    }
+    if (observation) {
+      const offset = observation.edge === 'start' ? .25 : .75;
+      return { start: observationPoint() - offset * span, span };
+    }
+    return {
+      start: span < 1 ? courseMoment(Date.now()) - span / 2 : Math.round(today - span / 2),
+      span
+    };
+  }
+
+  function observationPoint() {
+    const { bounds, period } = observation.entry;
+    if (courseRange.value === 'week' && observation.edge === 'end' && bounds.end === period.last + 1) {
+      return period.last;
+    }
+    return bounds[observation.edge];
+  }
+
+  function momentLabel(value) {
+    const ms = Math.round(value * day / minute) * minute;
+    return `${preciseDates.format(ms)} ${tickHours.format(ms)}`;
+  }
+
+  function alignCourseMapCallout() {
+    if (courseView.hidden) return;
+    const rail = courseMapCallout.parentElement.getBoundingClientRect();
+    const brush = courseMapWindow.getBoundingClientRect();
+    const width = courseMapCallout.offsetWidth;
+    const center = brush.left + brush.width / 2 - rail.left;
+    const left = clamp(center - width / 2, 0, Math.max(0, rail.width - width));
+    courseMapCallout.style.left = `${left}px`;
+    courseMapCallout.style.setProperty('--tail-left', `${clamp(center - left, 4, Math.max(4, width - 4))}px`);
+  }
+
+  function paintCourseMapTimes(start, end) {
+    const from = $('course-map-from');
+    const to = $('course-map-to');
+    for (const [field, value] of [[from, start], [to, end]]) {
+      put(field, momentLabel(value));
+      field.dateTime = new Date(Math.round(value * day / minute) * minute).toISOString().slice(0, 16);
+    }
+    courseMap.setAttribute('aria-valuetext', `${from.textContent} đến ${to.textContent}`);
+    alignCourseMapCallout();
+  }
+
+  function courseTimeAt(track, frame, x) {
+    const box = track.getBoundingClientRect();
+    const offset = x == null ? .5 : clamp((x - box.left) / Math.max(1, box.width), 0, 1);
+    return frame.start + offset * frame.span;
+  }
+
+  function paintedCourseFrame(track) {
+    return { start: Number(track.dataset.start), span: Number(track.dataset.span) };
+  }
+
+  function hideCourseCursor() {
+    coursePointer = null;
+    courseCursor.hidden = true;
+  }
+
+  function paintCourseCursor() {
+    if (!coursePointer || courseView.hidden) return;
+    const axis = courseAxis.getBoundingClientRect();
+    if (!axis.width) return;
+    const x = clamp(coursePointer.x - axis.left, 0, axis.width);
+    const frame = paintedCourseFrame(courseAxis);
+    courseCursor.hidden = false;
+    put(courseCursorLabel, momentLabel(frame.start + x / axis.width * frame.span));
+    $('course-cursor-line').style.left = `${clamp(x, 0, axis.width - 1)}px`;
+    courseCursorLabel.style.left = `${clamp(x - courseCursorLabel.offsetWidth / 2, 0, axis.width - courseCursorLabel.offsetWidth)}px`;
+  }
+
+  function bindCourseTimeRuler(track, hover = true) {
+    bindTimelineTooltip(track, (source, event) => {
+      if (!hover && source === 'hover') return;
+      showTimelineTooltip(track, source, event, () => {
+        const time = courseTimeAt(track, paintedCourseFrame(track), activeTooltip.anchorX);
+        put($('tip-name'), 'Mốc thời gian');
+        put($('tip-countdown'), momentLabel(time));
+        $('tip-countdown').removeAttribute('data-state');
+        for (const id of ['tip-date-row', 'tip-course-bounds', 'tip-meta', 'tip-status']) $(id).hidden = true;
+      });
+    }, () => coursePan);
+    track.addEventListener('pointermove', event => {
+      if (activeTooltip?.track !== track || activeTooltip.source !== 'hover') return;
+      activeTooltip.anchorX = event.clientX;
+      activeTooltip.paint();
+      positionDeadlineTooltip();
+    });
+  }
+
+  function paintCourseGuides(button, bounds) {
+    if (button.hidden || !button.isConnected || courseView.hidden) {
+      guideLayer.hidden = true;
+      return;
+    }
+    guideLayer.hidden = false;
+    const frame = paintedCourseFrame(courseAxis);
+    const box = guideLayer.getBoundingClientRect();
+    const bar = button.getBoundingClientRect();
+    const height = bar.top + bar.height / 2 - box.top;
+    const labels = ['start', 'end'].map(edge => {
+      const { line, tag } = guideElements[edge];
+      const position = fraction(bounds[edge], frame);
+      const x = clamp(position * box.width, 0, Math.max(0, box.width - 1));
+      line.style.left = `${x}px`;
+      line.style.height = `${height}px`;
+      line.classList.toggle('clipped', position < 0 || position > 1);
+      const arrow = position < 0 ? '← ' : position > 1 ? '→ ' : '';
+      put(tag, `${arrow}${edge === 'start' ? 'Đầu' : 'Cuối'} · ${bounds[edge + 'Label']}`);
+      const width = tag.offsetWidth;
+      const left = clamp(x - width / 2, 0, Math.max(0, box.width - width));
+      tag.style.left = `${left}px`;
+      return { tag, left, right: left + width };
+    });
+    const [first, last] = labels;
+    first.tag.style.top = '42px';
+    last.tag.style.top = last.left < first.right + 4 ? '70px' : '42px';
+  }
+
+  function paintCourseLanes(lanes, frame, end) {
+    for (const lane of lanes) {
+      const visible = lane.filter(entry => !entry.button.hidden);
+      let left = frame.start;
+      visible.forEach((entry, i) => {
+        const next = visible[i + 1];
+        // Divide the empty gap evenly when two periods share a lane.
+        const right = next ? (entry.bounds.end + next.bounds.start) / 2 : end;
+        entry.target.style.left = percent(fraction(left, frame));
+        entry.target.style.width = percent((right - left) / frame.span);
+        left = right;
+      });
+    }
+  }
+
+  function paintCourseDashboard(now) {
+    let active = 0;
+    let ended = 0;
+    let starred = 0;
+    let minutes = 0;
+    let incomplete = 0;
+    const selected = currentFavorites();
+    for (const { item, periods, study } of rendered) {
+      const states = periods.map(({ bounds }) => phase(bounds, now));
+      if (states.includes('active')) active++;
+      if (states.every(state => state === 'ended')) ended++;
+      if (selected.has(courseId(item))) starred++;
+      minutes += study.minutes;
+      if (study.missing) incomplete++;
+    }
+    put($('course-stat-total'), rendered.length);
+    put($('course-stat-active'), active);
+    put($('course-stat-ended'), ended);
+    put($('course-stat-favorites'), starred);
+    put($('course-stat-hours'), incomplete && !minutes ? 'Chưa đủ lịch' : formatStudyTime(minutes));
+    const note = $('course-stats-note');
+    note.hidden = incomplete === 0;
+    put(note, `${incomplete} học phần có khoảng học chưa đủ thông tin. Tổng giờ chỉ gồm các khoảng tính được.`);
+  }
+
+  function paintCourseNow(timestamp = Date.now(), now = courseMoment(timestamp)) {
+    if (courseView.hidden) return;
+    paintCourseFinish(timestamp);
+    const frame = paintedCourseFrame(courseAxis);
+    const nowPart = fraction(now, frame);
+    courseNowLine.hidden = nowPart < 0 || nowPart >= 1;
+    courseNowLine.style.left = percent(nowPart);
+
+    const width = courseAxis.clientWidth;
+    if (!courseNowLine.hidden) {
+      put(courseNowClock, `Bây giờ · ${liveClock.format(timestamp)}`);
+      const x = width * nowPart;
+      const labelWidth = courseNowClock.offsetWidth;
+      const preferred = x + labelWidth + 4 <= width ? x + 4 : x - labelWidth - 4;
+      courseNowClock.style.left = `${clamp(preferred, 0, Math.max(0, width - labelWidth)) - x}px`;
+    }
+
+    const mapPart = fraction(now, paintedCourseFrame(courseMap));
+    courseMapNow.hidden = mapPart < 0 || mapPart >= 1;
+    courseMapNow.style.left = percent(mapPart);
+    const sameLine = markedDay !== null && Math.abs(now - markedDay) / frame.span * width <= 2;
+    dateLine.classList.toggle('on-today', sameLine);
+  }
+
+  function paintCourseFinish(now) {
+    const label = $('course-finish-countdown');
+    if (lastCourseFinish === null) {
+      put(label, 'Chưa có lịch');
+      return;
+    }
+    const left = lastCourseFinish - now;
+    if (left <= 0) {
+      put(label, 'Đã kết thúc');
+      return;
+    }
+    put(label, `Còn ${left < minute ? `${Math.ceil(left / 1000)} giây` : formatCourseTimeLeft(left)}`);
+  }
+
+  function updateCourseFinishTarget() {
+    let latest = null;
+    for (const { item, periods } of rendered) {
+      for (const { bounds } of periods) {
+        if (!latest || bounds.end > latest.bounds.end) latest = { item, bounds };
+      }
+    }
+    $('course-finish-meta').hidden = !latest;
+    lastCourseFinish = latest ? localCourseTimestamp(latest.bounds.end) : null;
+    if (!latest) return;
+    const name = $('course-finish-name');
+    put(name, latest.item.name);
+    name.title = latest.item.name;
+    const date = $('course-finish-date');
+    put(date, latest.bounds.exact ? latest.bounds.endLabel : `Hết ngày ${latest.bounds.endLabel}`);
+    date.dateTime = new Date(lastCourseFinish).toISOString();
+  }
+
+  function paintCourseTimeline() {
+    if (courseView.hidden) return;
+    const timestamp = Date.now();
+    const now = courseMoment(timestamp);
+    paintDetailCountdown(timestamp);
+    const today = Math.floor(now);
+    const extent = courseExtent(today);
+    const frame = courseFrame(today, extent);
+    const end = frame.start + frame.span;
+    courseAxis.dataset.start = frame.start;
+    courseAxis.dataset.span = frame.span;
+    paintCourseCursor();
+    const mapStart = Math.min(extent.start, frame.start, today);
+    const mapEnd = Math.max(extent.start + extent.span, end, today + 1);
+    const map = { start: mapStart, span: mapEnd - mapStart };
+
+    const singleDay = frame.span === 1 && Number.isInteger(frame.start);
+    const showExactFrame = frame.span < 1 || (!Number.isInteger(frame.start) && (courseViewport?.continuous || Boolean(observation)));
+    const dateWindow = singleDay ? formatCourseDate(frame.start) : `${formatCourseDate(frame.start)} – ${formatCourseDate(Math.ceil(end) - 1)}`;
+    put($('course-window'), showExactFrame ? `${momentLabel(frame.start)} – ${momentLabel(end)}` : dateWindow);
+    const tickFormat = frame.span <= 1 ? tickHours : tickDates;
+    courseTicks.forEach((tick, i) => put(tick, tickFormat.format(Math.round((frame.start + i * frame.span / 4) * day))));
+    const markPart = markedDay === null ? -1 : fraction(markedDay, frame);
+    dateMarker.hidden = markPart < 0 || markPart >= 1;
+    dateLine.style.left = percent(markPart);
+
+    for (const entry of rendered) {
+      if (entry.row.hidden) continue;
+      entry.name.setAttribute('aria-pressed', String(observation?.item === entry.item));
+      for (const { bounds, button, mark, target } of entry.periods) {
+        const start = Math.max(frame.start, bounds.start);
+        const visibleEnd = Math.min(end, bounds.end);
+        target.hidden = button.hidden = visibleEnd <= start;
+        button.style.setProperty('--start', percent(fraction(start, frame)));
+        button.style.setProperty('--width', percent((visibleEnd - start) / frame.span));
+        button.dataset.phase = phase(bounds, now);
+        button.setAttribute('aria-pressed', String(observation?.entry.button === button));
+        mark.style.left = percent(fraction(bounds.start, map));
+        mark.style.width = percent((bounds.end - bounds.start) / map.span);
+      }
+      paintCourseLanes(entry.lanes, frame, end);
+    }
+    paintCourseDashboard(now);
+    put($('course-first'), formatCourseDate(map.start));
+    put($('course-last'), formatCourseDate(Math.ceil(mapEnd) - 1));
+    courseMapWindow.style.left = percent(fraction(frame.start + frame.span / 2, map));
+    courseMapWindow.style.width = percent(frame.span / map.span);
+    courseMap.setAttribute('aria-valuenow', String(Math.round(fraction(frame.start + frame.span / 2, map) * 100)));
+    paintCourseMapTimes(frame.start, end);
+    courseMap.dataset.start = map.start;
+    courseMap.dataset.span = map.span;
+    paintCourseNow(timestamp, now);
+  }
+
+  function makeCourseRow(item) {
+    const row = document.createElement('article');
+    row.className = 'chart-row course-row';
+    const nameCell = document.createElement('div');
+    nameCell.className = 'name cell course-name-cell';
+    const star = document.createElement('button');
+    star.className = 'course-star';
+    star.type = 'button';
+    star.setAttribute('aria-label', `Yêu thích ${item.name}`);
+    star.addEventListener('click', () => changeCourseFavorite(item, star));
+    const name = document.createElement('button');
+    name.className = 'course-name';
+    name.type = 'button';
+    name.textContent = name.title = item.name;
+    name.setAttribute('aria-label', `Quan sát ${item.name}`);
+    const info = document.createElement('span');
+    info.className = 'due';
+    info.textContent = courseDescription(item);
+    info.hidden = !info.textContent;
+    nameCell.append(star, name, info);
+    if (!sample) {
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'reset-button';
+      remove.textContent = 'Xóa';
+      remove.setAttribute('aria-label', `Xóa học phần ${item.name}`);
+      remove.addEventListener('click', () => {
+        pendingRemove = courseId(item);
+        put($('course-remove-name'), item.name);
+        removeDialog.showModal();
+      });
+      actions.append(remove);
+      nameCell.append(actions);
+    }
+    const track = document.createElement('div');
+    track.className = 'course-track cell';
+    row.append(nameCell, track);
+    const laneEnds = [];
+    const lanes = [];
+    const scheduled = item.periods.map(period => {
+      const details = lessonDetails(period);
+      return { period, details, bounds: courseBounds(period, details) };
+    }).sort((a, b) => a.bounds.start - b.bounds.start || a.bounds.end - b.bounds.end);
+    const study = courseStudyTime(scheduled);
+    const total = studyCaption(study);
+    const periods = scheduled.map(({ period, details, bounds }) => {
+      let lane = laneEnds.findIndex(end => end <= bounds.start);
+      if (lane === -1) {
+        lane = lanes.length;
+        lanes.push([]);
+      }
+      laneEnds[lane] = bounds.end;
+      const button = document.createElement('button');
+      button.className = 'course-period';
+      button.type = 'button';
+      const room = period.room ? `Phòng ${period.room}` : '';
+      const extra = [details.lessons, room].filter(Boolean).join(' · ');
+      button.textContent = details.hasTime ? details.title : periodDates(period);
+      button.setAttribute('aria-label', `${item.name} · ${details.title} · ${periodDates(period)}`);
+      bindTimelineTooltip(button, (source, event) => showTimelineTooltip(button, source, event, now => {
+        const kind = phase(bounds, courseMoment(now));
+        put($('tip-name'), item.name);
+        put($('tip-countdown'), details.title);
+        $('tip-countdown').removeAttribute('data-state');
+        const remaining = courseCountdown(bounds, kind, now);
+        $('tip-course-countdown').hidden = !remaining;
+        put($('tip-course-countdown'), remaining);
+        $('tip-study-total').hidden = false;
+        put($('tip-study-total'), total);
+        put($('tip-date-label'), 'Thời gian học');
+        put($('tip-date'), periodDates(period));
+        $('tip-course-bounds').hidden = false;
+        put($('tip-course-bounds'), bounds.caption);
+        $('tip-meta').hidden = !extra;
+        put($('tip-meta'), extra);
+        $('tip-status').hidden = false;
+        $('tip-status').removeAttribute('data-state');
+        put($('tip-status'), phaseNames[kind]);
+        paintCourseGuides(button, bounds);
+      }, () => { guideLayer.hidden = true; }), () => coursePan);
+      const mark = document.createElement('span');
+      mark.className = 'course-map-period';
+      const target = document.createElement('div');
+      target.className = 'course-lane-target';
+      target.setAttribute('aria-hidden', 'true');
+      track.append(target, button);
+      const entry = { period, bounds, button, mark, target, details, extra, total };
+      lanes[lane].push(entry);
+      button.addEventListener('click', () => observeCourse(item, entry));
+      target.addEventListener('click', () => observeCourse(item, entry));
+      return entry;
+    });
+    track.style.setProperty('--lane-size', percent(1 / lanes.length));
+    lanes.forEach((entries, lane) => {
+      for (const { button, target } of entries) {
+        button.style.setProperty('--lane-center', percent((lane + .5) / lanes.length));
+        target.style.setProperty('--lane-top', percent(lane / lanes.length));
+      }
+    });
+    name.addEventListener('click', () => {
+      const now = courseMoment(Date.now());
+      const entry = periods.find(candidate => phase(candidate.bounds, now) === 'active')
+        ?? periods.find(candidate => candidate.bounds.start > now)
+        ?? periods.at(-1);
+      observeCourse(item, entry);
+    });
+    row.style.setProperty('--course-height', `${Math.max(80, lanes.length * 27 + 16)}px`);
+    return { row, name, star, item, periods, lanes, study };
+  }
+
+  function renderCourses() {
+    if (activeTooltip && courseChart.contains(activeTooltip.track)) hideDeadlineTooltip();
+    if (observation) {
+      observation = null;
+      courseViewport = null;
+      courseRange.value = 'all';
+      paintObservation();
+    }
+    for (const { row } of rendered) row.remove();
+    rendered = visibleCourses().map(makeCourseRow);
+    updateCourseFinishTarget();
+    courseChart.append(...rendered.map(({ row }) => row));
+    $('course-map-periods').replaceChildren(...rendered.flatMap(({ periods }) => periods.map(({ mark }) => mark)));
+    $('course-demo-banner').hidden = !sample;
+    paintFavorites();
+    paintCourseTimeline();
+  }
+
+  function chooseView(isCourse) {
+    hideDeadlineTooltip();
+    hideCourseCursor();
+    $('course-view').hidden = !isCourse;
+    $('deadline-view').hidden = $('deadline-tools').hidden = isCourse;
+    $('view-courses').setAttribute('aria-pressed', String(isCourse));
+    $('view-deadlines').setAttribute('aria-pressed', String(!isCourse));
+    if (isCourse) paintCourseTimeline();
+    else update();
+  }
+
+  $('view-courses').addEventListener('click', () => chooseView(true));
+  $('view-deadlines').addEventListener('click', () => chooseView(false));
+  favoritesFilter.addEventListener('click', () => {
+    onlyFavorites = !onlyFavorites;
+    paintFavorites();
+    paintCourseTimeline();
+  });
+  $('course-demo').addEventListener('click', () => {
+    sample = true;
+    onlyFavorites = false;
+    renderCourses();
+  });
+  $('course-close-demo').addEventListener('click', () => {
+    sample = false;
+    onlyFavorites = false;
+    renderCourses();
+  });
+
+  function showCourseDate(newCenter, continuous = false) {
+    if (activeTooltip && courseChart.contains(activeTooltip.track)) hideDeadlineTooltip();
+    if (courseRange.value === 'all') courseRange.value = '30';
+    courseViewport = { center: newCenter, continuous };
+    paintCourseTimeline();
+  }
+  function setCourseMark() {
+    if (!markDate.validity.valid) return;
+    const day = dayFromISO(markDate.value);
+    markedDay = Number.isFinite(day) ? day : null;
+    markClear.disabled = markedDay === null;
+    if (markedDay !== null) {
+      const frame = courseFrame(todayDay());
+      const position = fraction(markedDay, frame);
+      if (position < 0 || position >= 1) {
+        showCourseDate(markedDay);
+        return;
+      }
+    }
+    paintCourseTimeline();
+  }
+  markDate.addEventListener('change', setCourseMark);
+  markDate.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      setCourseMark();
+    }
+  });
+  markClear.addEventListener('click', () => {
+    markDate.value = '';
+    setCourseMark();
+    markDate.focus();
+  });
+  function paintObservation() {
+    $('course-observer').hidden = !observation;
+    $('course-fit-option').hidden = $('course-fit-option').disabled = !observation;
+    if (!observation) return;
+    const isFit = courseRange.value === 'fit';
+    const start = observation.edge === 'start';
+    const { startLabel, endLabel } = observation.entry.bounds;
+    put($('course-observer-name'), observation.item.name);
+    put($('course-observer-anchor'), isFit ? `${startLabel} – ${endLabel}` : `${start ? 'Buổi đầu' : 'Buổi cuối'} · ${start ? startLabel : endLabel}`);
+    $('course-observe-start').setAttribute('aria-pressed', String(!isFit && start));
+    $('course-observe-end').setAttribute('aria-pressed', String(!isFit && !start));
+  }
+  function observeCourse(item, entry) {
+    hideDeadlineTooltip();
+    observation = { item, entry, edge: 'start' };
+    courseViewport = null;
+    $('course-fit-option').hidden = $('course-fit-option').disabled = false;
+    courseRange.value = 'fit';
+    paintObservation();
+    paintCourseTimeline();
+  }
+  function observeEdge(edge) {
+    if (!observation) return;
+    hideDeadlineTooltip();
+    observation.edge = edge;
+    courseViewport = null;
+    if (courseRange.value === 'all' || courseRange.value === 'fit') courseRange.value = '1';
+    paintObservation();
+    paintCourseTimeline();
+  }
+  function moveCourseFrame(direction) {
+    const frame = courseFrame(todayDay());
+    const span = courseRange.value === 'all' ? 30 : frame.span;
+    const step = courseRange.value === 'week' || span === 1 ? span : span / 2;
+    showCourseDate(frame.start + frame.span / 2 + direction * step, courseViewport?.continuous);
+  }
+  courseRange.addEventListener('change', () => {
+    if (observation) courseViewport = null;
+    else if (courseViewport) courseViewport.continuous = false;
+    paintObservation();
+    paintCourseTimeline();
+  });
+  $('course-back').addEventListener('click', () => moveCourseFrame(-1));
+  $('course-forward').addEventListener('click', () => moveCourseFrame(1));
+  $('course-now').addEventListener('click', () => {
+    observation = null;
+    if (courseRange.value === 'fit') courseRange.value = '30';
+    paintObservation();
+    showCourseDate(courseRange.value === '0.25' ? courseMoment(Date.now()) : todayDay());
+  });
+  $('course-observe-start').addEventListener('click', () => observeEdge('start'));
+  $('course-observe-end').addEventListener('click', () => observeEdge('end'));
+  $('course-observe-exit').addEventListener('click', () => {
+    observation = null;
+    courseViewport = null;
+    courseRange.value = 'all';
+    paintObservation();
+    paintCourseTimeline();
+    courseRange.focus();
+  });
+  $('course-observe-details').addEventListener('click', () => {
+    if (!observation) return;
+    const { item, entry: { period, bounds, details, extra, total } } = observation;
+    hideDeadlineTooltip();
+    put($('course-detail-name'), item.name);
+    put($('course-detail-hours'), details.title);
+    put($('course-detail-study'), total);
+    put($('course-detail-dates'), `${periodDates(period)} · ${phaseNames[phase(bounds, courseMoment(Date.now()))]}`);
+    put($('course-detail-bounds'), bounds.caption);
+    $('course-detail-room').hidden = !extra;
+    put($('course-detail-room'), extra);
+    detailDialog.showModal();
+    paintDetailCountdown(Date.now());
+  });
+  bindCourseTimeRuler(courseAxis, false);
+  bindCourseTimeRuler(courseMap);
+  function scrollCourseTimeline(event) {
+    if (event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select')) return;
+    if (!event.shiftKey && Math.abs(event.deltaX) < Math.abs(event.deltaY)) return;
+    const horizontal = event.deltaX || (event.shiftKey ? event.deltaY : 0);
+    if (!horizontal) return;
+
+    event.preventDefault();
+    hideDeadlineTooltip();
+    hideCourseCursor();
+    const frame = paintedCourseFrame(courseAxis);
+    const width = Math.max(1, courseAxis.clientWidth);
+    const span = courseRange.value === 'all' ? 30 : frame.span;
+    const units = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? width : 1;
+    showCourseDate(frame.start + frame.span / 2 + horizontal * units / width * span, true);
+  }
+  courseChart.addEventListener('wheel', scrollCourseTimeline, { passive: false });
+  courseMap.addEventListener('wheel', scrollCourseTimeline, { passive: false });
+  courseMap.addEventListener('click', event => showCourseDate(courseTimeAt(courseMap, paintedCourseFrame(courseMap), event.clientX)));
+  courseMap.addEventListener('keydown', event => {
+    const direction = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
+    if (direction) {
+      event.preventDefault();
+      moveCourseFrame(direction);
+    }
+  });
+  courseChart.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    hideCourseCursor();
+    suppressCourseClick = false;
+    const inChart = event.target.closest('.course-track, #course-axis, .course-name-cell');
+    if (!inChart || event.target.closest('.course-name-cell button:not(.course-name)')) return;
+    const frame = courseFrame(todayDay());
+    hideDeadlineTooltip();
+    coursePan = {
+      id: event.pointerId, x: event.clientX, y: event.clientY, width: Math.max(1, courseAxis.clientWidth),
+      center: frame.start + frame.span / 2, span: frame.span, dragging: false
+    };
+  });
+  courseChart.addEventListener('pointermove', event => {
+    if (coursePan?.id === event.pointerId) return;
+    if (!event.buttons && event.pointerType !== 'touch' && event.target.closest('.course-track, #course-axis')) {
+      coursePointer = { x: event.clientX, y: event.clientY };
+      paintCourseCursor();
+    } else {
+      hideCourseCursor();
+    }
+  });
+  window.addEventListener('pointermove', event => {
+    if (coursePan?.id !== event.pointerId || (event.pointerType === 'mouse' && !(event.buttons & 1))) return;
+    const dx = event.clientX - coursePan.x;
+    if (!coursePan.dragging) {
+      if (Math.abs(dx) < 5 || (event.pointerType === 'touch' && Math.abs(dx) <= Math.abs(event.clientY - coursePan.y))) return;
+      courseChart.setPointerCapture(event.pointerId);
+      coursePan.dragging = true;
+      suppressCourseClick = true;
+      courseChart.classList.add('dragging');
+      if (courseRange.value === 'all') coursePan.span = 30;
+    }
+    showCourseDate(coursePan.center - dx / coursePan.width * coursePan.span, true);
+  });
+  courseChart.addEventListener('pointerleave', hideCourseCursor);
+  window.addEventListener('blur', hideCourseCursor);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') hideCourseCursor(); });
+  const refreshCourseCursor = () => {
+    if (!coursePointer) return;
+    const hit = document.elementFromPoint(coursePointer.x, coursePointer.y);
+    if (hit?.closest('.course-track, #course-axis')) paintCourseCursor();
+    else hideCourseCursor();
+  };
+  window.addEventListener('scroll', refreshCourseCursor, { capture: true, passive: true });
+  window.addEventListener('resize', refreshCourseCursor);
+  courseChart.addEventListener('click', event => {
+    if (suppressCourseClick && event.detail > 0) {
+      event.stopPropagation();
+      event.preventDefault();
+      suppressCourseClick = false;
+    }
+  }, true);
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    window.addEventListener(type, event => {
+      if (coursePan?.id !== event.pointerId || (type === 'lostpointercapture' && event.target !== courseChart)) return;
+      coursePan = null;
+      courseChart.classList.remove('dragging');
+    });
+  }
+
+  $('course-detail-close').addEventListener('click', () => detailDialog.close());
+  for (const [dialog, cancel] of [[importDialog, $('course-import-cancel')], [removeDialog, $('course-remove-cancel')]]) {
+    cancel.addEventListener('click', () => { if (!busy) dialog.close(); });
+    dialog.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
+  }
+  $('course-remove-confirm').addEventListener('click', async () => {
+    if (busy || pendingRemove === null) return;
+    const id = pendingRemove;
+    busy = true;
+    try {
+      await updateCourseStorage(saved => persistCourses(saved.filter(item => courseId(item) !== id)));
+      removeDialog.close();
+      renderCourses();
+      $('course-paste').focus();
+      put($('course-message'), 'Đã xóa học phần khỏi lịch học.');
+    } catch {
+      removeDialog.close();
+      put($('course-message'), 'Chưa xóa được vì dữ liệu đã lưu không đọc được.');
+    } finally {
+      busy = false;
+    }
+  });
+
+  const coursePrompt = `Trích xuất thời khóa biểu học kỳ từ các ảnh đính kèm thành dữ liệu cho Timeline học phần.
+Đọc các cột Mã HP, Tên HP, Nhóm, Tổ TH, Thứ, Tiết BĐ, Số tiết, Phòng và Thời gian học. Với mỗi dòng, lấy ngày đầu và cuối từ Thời gian học, chuyển DD/MM/YYYY thành YYYY-MM-DD và giữ đúng năm của từng mốc.
+Nếu Mã HP, Tên HP, Nhóm hoặc Tổ TH là ô gộp, áp dụng giá trị đó cho các dòng thuộc cùng học phần. Gộp theo mã, nhóm và tổ. Giữ riêng từng dòng trong periods, kể cả khi hai dòng có cùng khoảng ngày nhưng học khác thứ, tiết hoặc phòng.
+Mỗi phần tử periods có "start" và "end" cho ngày, "weekday" cho cột Thứ (số 2 đến 7, Chủ nhật là 8), "first_period" cho Tiết BĐ, "period_count" cho Số tiết, và "room" cho Phòng. Dùng số nguyên cho thứ và tiết, giữ nguyên mã phòng. Dùng null cho giá trị không có hoặc không đọc được.
+Bảng “Tiết 1”, “Tiết 2” là bảng quy đổi giờ. Web đã có bảng tiết trong ảnh và tự tính giờ từ first_period và period_count. Chỉ thêm "start_time" và "end_time" dạng HH:mm nếu ảnh ghi giờ trực tiếp trên dòng học hoặc dùng lịch giờ khác bảng tiết này.
+Chỉ trả về một mảng JSON hợp lệ, không Markdown hay giải thích. Ví dụ:
+[
+  {"name":"Công nghệ phần mềm","code":"ICMP101","group":"Q01","section":null,"periods":[{"start":"2026-11-16","end":"2027-01-17","weekday":3,"first_period":3,"period_count":3,"room":"B-07.09"},{"start":"2026-11-16","end":"2027-01-10","weekday":6,"first_period":3,"period_count":3,"room":"B-07.09"}]}
+]`;
+  bindPromptCopy($('course-copy'), coursePrompt, $('course-message'), 'Đã copy prompt học phần. Dán vào LLM cùng ảnh thời khóa biểu.');
+
+  function clearCourseImport() {
+    importDraft = [];
+    $('course-preview').hidden = true;
+    $('course-save').disabled = true;
+    put($('course-import-error'), '');
+  }
+  $('course-paste').addEventListener('click', () => {
+    $('course-input').value = '';
+    clearCourseImport();
+    importDialog.showModal();
+  });
+  $('course-input').addEventListener('input', clearCourseImport);
+  $('course-read').addEventListener('click', () => {
+    clearCourseImport();
+    try {
+      const source = $('course-input').value.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i, '$1');
+      if (!source) throw new Error('Hãy dán JSON học phần trước.');
+      let data;
+      try { data = JSON.parse(source); } catch { throw new Error('JSON chưa hợp lệ. Dán toàn bộ mảng học phần bắt đầu bằng [ và kết thúc bằng ].'); }
+      const draft = parseCourses(data);
+      const summary = mergeCourses(readCourseStorage(), draft);
+      if (!summary.newPeriods && !summary.updatedPeriods) throw new Error('Các khoảng học và thông tin này đã có trong timeline.');
+      importDraft = draft;
+      $('course-preview-list').replaceChildren(...mergeCourses([], draft).items.map(item => {
+        const entry = document.createElement('li');
+        entry.textContent = item.name;
+        for (const period of item.periods) {
+          const dates = document.createElement('span');
+          dates.textContent = `${periodDates(period)} · ${lessonDetails(period).title}${period.room ? ` · Phòng ${period.room}` : ''}`;
+          entry.append(dates);
+        }
+        return entry;
+      }));
+      put($('course-preview-summary'), `${summary.newCourses} học phần mới · ${summary.newPeriods} khoảng học mới${summary.updatedPeriods ? ` · Bổ sung ${summary.updatedPeriods} khoảng học` : ''}`);
+      $('course-preview').hidden = false;
+      $('course-save').disabled = false;
+    } catch (error) {
+      put($('course-import-error'), error.message);
+    }
+  });
+  $('course-save').addEventListener('click', async () => {
+    if (busy || !importDraft.length) return;
+    busy = true;
+    $('course-save').disabled = true;
+    const draft = importDraft;
+    try {
+      const { newPeriods, updatedPeriods } = await updateCourseStorage(saved => {
+        const result = mergeCourses(saved, draft);
+        if (result.newPeriods || result.updatedPeriods) persistCourses(result.items);
+        else courses = saved;
+        return result;
+      });
+      sample = false;
+      onlyFavorites = false;
+      courseRange.value = 'all';
+      courseViewport = null;
+      importDialog.close();
+      renderCourses();
+      const messages = [];
+      if (newPeriods) messages.push(`Đã thêm ${newPeriods} khoảng học vào timeline.`);
+      if (updatedPeriods) messages.push(`Đã bổ sung thông tin cho ${updatedPeriods} khoảng học.`);
+      put($('course-message'), messages.join(' ') || 'Các khoảng học này đã có trong timeline.');
+    } catch {
+      put($('course-import-error'), 'Không thêm được học phần. Dữ liệu đã lưu có thể không đọc được.');
+      $('course-save').disabled = false;
+    } finally {
+      busy = false;
+    }
+  });
+
+  const startsOnCourses = initialParams.get('view') === 'courses';
+  sample = startsOnCourses && initialParams.has('demo') && !courses.length;
+  renderCourses();
+  chooseView(startsOnCourses);
+  setInterval(paintCourseTimeline, 60_000);
+  setInterval(paintCourseNow, 1_000);
+  window.addEventListener('pageshow', paintCourseTimeline);
+  new ResizeObserver(alignCourseMapCallout).observe(courseMap);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) paintCourseTimeline(); });
+}
+
+$('load-demo').addEventListener('click', loadDemo);
+$('close-demo').addEventListener('click', exitDemo);
+const initialParams = new URLSearchParams(location.search);
+if (!records.length && initialParams.has('demo') && initialParams.get('view') !== 'courses') loadDemo();
+else render();
+initCourseTimeline(initialParams);
+setInterval(update, 1000);
+window.addEventListener('pageshow', update);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
+</script>
+<!--
+Giấy phép font "MC Viet" (dẫn xuất từ Monocraft)
+
+Copyright (c) 2022, Idrees Hassan (https://github.com/IdreesInc/Monocraft)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting - in part or in whole - any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+</body></html>
