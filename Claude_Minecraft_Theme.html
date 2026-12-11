@@ -250,6 +250,8 @@ h2 { font-size: 24px; line-height: 1.4; }
 }
 .course-observer strong { color: var(--yellow); }
 .course-observer .course-window { color: var(--muted); font-size: 12px; }
+#session-live { margin: 5px 0 0; color: #b6ef9c; font-size: 13px; }
+#session-progress { display: block; width: 100%; height: 8px; margin-top: 4px; accent-color: #65df9a; }
 .course-observer button { min-height: 32px; padding: 2px 8px 4px; font-size: 12px; }
 .course-observer button[aria-pressed="true"] { color: var(--yellow); border-color: #fff; background-color: #3c8527; }
 .course-guide-layer { z-index: 5; }
@@ -491,7 +493,12 @@ form .actions { justify-content: end; }
         <button id="session-next" type="button" disabled>Buổi tiếp theo</button>
       </div>
       <div id="course-observer" class="course-observer" hidden="">
-        <div><strong id="course-observer-name"></strong><p id="course-observer-anchor" class="course-window" role="status"></p></div>
+        <div><strong id="course-observer-name"></strong><p id="course-observer-anchor" class="course-window" role="status"></p>
+          <div id="session-live" hidden>
+            <span id="session-live-label"></span>
+            <progress id="session-progress" max="100" value="0" aria-label="Phần trăm buổi học đã trôi qua"></progress>
+          </div>
+        </div>
         <div class="actions">
           <button id="course-observe-start" type="button" aria-pressed="true">Buổi đầu</button>
           <button id="course-observe-end" type="button" aria-pressed="false">Buổi cuối</button>
@@ -2367,6 +2374,15 @@ function initCourseTimeline(initialParams) {
 
   function paintCourseNow(timestamp = Date.now(), now = courseMoment(timestamp)) {
     if (courseView.hidden) return;
+    const bounds = observation?.entry.bounds;
+    const active = sessionMode && bounds && phase(bounds, now) === 'active';
+    $('session-live').hidden = !active;
+    if (active) {
+      const elapsed = (now - bounds.start) / (bounds.end - bounds.start) * 100;
+      const remaining = Math.ceil((bounds.end - now) * 1_440 - 1e-8);
+      put($('session-live-label'), `Còn ${Math.max(1, remaining)} phút · Đã trôi qua ${Math.floor(elapsed)}%`);
+      $('session-progress').value = elapsed;
+    }
     paintCourseFinish(timestamp);
     const frame = paintedCourseFrame(courseAxis);
     const current = sessionMode ? findSession('active', now) : null;
