@@ -83,3 +83,7 @@ Thêm khung viền tím bên dưới khung quan sát. Khung hiển thị tên m�
 ### v1.3.0 — 11/12/2026 16:05 (UTC+7)
 
 Dashboard tab **Buổi học** hiển thị số buổi còn lại hôm nay và trong tuần lịch từ thứ Hai đến Chủ nhật. Buổi đang diễn ra được tính vào số còn lại cho đến lúc kết thúc. Khi có tiết, dashboard hiện dải xanh với tên môn và thời gian còn lại.
+
+### v1.4.0 — 11/12/2026 16:17 (UTC+7)
+
+Gộp khung quan sát buổi học thành một khung vàng khi đang có tiết và tím khi không có tiết. Dùng vùng trái và phải có viền sáng khi rê chuột để đổi buổi. Nút **Nhảy tới timeline** đưa khung thời gian tới buổi đang hiển thị, còn bộ đếm bên cạnh cho biết số lần có thể đi tiếp. Tên môn dùng chung popup với thanh timeline ở cả hai trạng thái.

@@ -252,9 +252,12 @@ h2 { font-size: 24px; line-height: 1.4; }
   margin: 0 14px 12px; padding: 7px 10px; border: 2px solid var(--yellow); background: #1b1b1f; color: #fff; text-shadow: var(--shadow); box-shadow: 0 0 0 2px #000;
 }
 #session-next-count { font-size: 12px; }
-#session-next-card { display: grid; gap: 4px; border-color: #c795ff; overflow-wrap: anywhere; }
-#session-next-card-title, #session-next-countdown { color: #ddb9ff; }
-#session-next-card-title { font-size: 12px; }
+#course-observer.session-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+#course-observer.session-card.upcoming { border-color: #c795ff; }
+.session-card.upcoming #session-name-trigger, #session-next-countdown { color: #ddb9ff; }
+.session-card-header, #course-observer-actions { grid-column: 1 / -1; }
+.session-card .session-step { align-self: stretch; min-width: 36px; background: transparent; border: 1px solid transparent; box-shadow: none; color: #fff; }
+.session-card .session-step:hover:not(:disabled), .session-card .session-step:focus-visible { border-color: #ffffff80; background: #ffffff26; }
 #session-name-trigger { padding: 0; min-height: 0; border: 0; background: none; box-shadow: none; color: var(--yellow); font-size: inherit; text-align: left; white-space: normal; overflow-wrap: anywhere; text-decoration: none; }
 #session-name-trigger.in-lesson { color: #b6ef9c; }
 .course-observer strong { color: var(--yellow); }
@@ -385,7 +388,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.3.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.4.0</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -508,35 +511,29 @@ form .actions { justify-content: end; }
           </select>
         </div>
       </div>
-      <div id="session-shortcuts" class="actions" hidden>
-        <button id="session-current" type="button" disabled>Buổi đang học</button>
-        <button id="session-prev" type="button" disabled>Buổi trước</button>
-        <button id="session-next" type="button" disabled aria-describedby="session-next-count">Buổi tiếp theo</button>
-        <span id="session-next-count">Còn 0 buổi</span>
-      </div>
       <div id="course-observer" class="course-observer" hidden="">
+        <div id="session-card-header" class="actions session-card-header" hidden>
+          <button id="session-jump" type="button">Nhảy tới timeline</button>
+          <span id="session-next-count"></span>
+        </div>
+        <button id="session-prev" class="session-step" type="button" aria-label="Buổi trước" hidden>‹</button>
         <div><strong id="course-observer-name"></strong>
           <button id="session-name-trigger" type="button" hidden></button><p id="course-observer-anchor" class="course-window" role="status"></p>
           <p id="session-observer-number" class="course-window" hidden></p>
+          <p id="session-next-countdown" hidden></p>
           <div id="session-live" hidden>
             <span id="session-live-label"></span>
             <progress id="session-progress" max="100" value="0" aria-label="Phần trăm buổi học đã trôi qua"></progress>
           </div>
         </div>
-        <div class="actions">
+        <button id="session-next" class="session-step" type="button" aria-label="Buổi tiếp theo" hidden>›</button>
+        <div id="course-observer-actions" class="actions">
           <button id="course-observe-start" type="button" aria-pressed="true">Buổi đầu</button>
           <button id="course-observe-end" type="button" aria-pressed="false">Buổi cuối</button>
           <button id="course-observe-details" type="button">Chi tiết</button>
           <button id="course-observe-exit" type="button">Thoát quan sát</button>
         </div>
       </div>
-      <section id="session-next-card" class="course-observer" aria-labelledby="session-next-card-title" hidden>
-        <p id="session-next-card-title">Buổi tiếp theo</p>
-        <p id="session-next-name"></p>
-        <p id="session-next-time" class="course-window"></p>
-        <p id="session-next-number" class="course-window"></p>
-        <p id="session-next-countdown"></p>
-      </section>
       <div class="overview">
         <div class="overview-head"><strong>Tổng quan học kỳ</strong><span>Chọn một mốc để chuyển khung</span></div>
         <div class="course-map-callout-rail">
@@ -1765,6 +1762,9 @@ function initCourseTimeline(initialParams) {
   let unsavedFavorites = false;
   let rendered = [];
   let sessionOrder = [];
+  let sessionSelection = null;
+  let sessionHistory = false;
+  let paintedSession = null;
   let sessionMode = false;
   let lastCourseFinish = null;
   let courseViewport = null;
@@ -2394,10 +2394,15 @@ function initCourseTimeline(initialParams) {
 
   function sessionNavigation(now) {
     const available = sessionOrder.filter(({ entry }) => entry.bounds.end > now);
-    const index = available.findIndex(({ entry }) => entry === observation?.entry);
-    const nextIndex = index >= 0 ? index + 1 : available.findIndex(({ entry }) => entry.bounds.start > now);
+    const selectedIndex = available.findIndex(({ entry }) => entry === sessionSelection);
+    const historical = sessionHistory && selectedIndex < 0
+      ? sessionOrder.find(({ entry }) => entry === sessionSelection)
+      : null;
+    const index = historical ? -1 : Math.max(0, selectedIndex);
+    const nextIndex = index + 1;
     return {
-      remaining: nextIndex >= 0 ? available.length - nextIndex : 0,
+      selected: historical ?? available[index],
+      remaining: Math.max(0, available.length - nextIndex),
       current: available[0]?.entry.bounds.start <= now ? available[0] : null,
       prev: index > 0 ? available[index - 1] : null,
       next: available[nextIndex]
@@ -2439,36 +2444,50 @@ function initCourseTimeline(initialParams) {
     $('session-stat-progress').value = progress;
   }
 
-  function paintCourseNow(timestamp = Date.now(), now = courseMoment(timestamp)) {
-    if (courseView.hidden) return;
-    const bounds = observation?.entry.bounds;
-    const active = sessionMode && bounds && phase(bounds, now) === 'active';
-    $('session-name-trigger').classList.toggle('in-lesson', Boolean(active));
+  function paintSessionCard(navigation, now, timestamp) {
+    const { selected, current, prev, next, remaining } = navigation;
+    const card = $('course-observer');
+    card.hidden = !selected;
+    if (paintedSession !== selected?.entry && activeTooltip?.track === $('session-name-trigger')) {
+      hideDeadlineTooltip();
+    }
+    paintedSession = selected?.entry;
+    card.classList.toggle('upcoming', !current);
+    if (!selected) return;
+    const { item, entry } = selected;
+    const { bounds, number, count } = entry;
+    const active = phase(bounds, now) === 'active';
+    const title = $('session-name-trigger');
+    put(title, item.name);
+    title.classList.toggle('in-lesson', active);
+    put($('course-observer-anchor'), `${bounds.startLabel} – ${bounds.endLabel}`);
+    put($('session-observer-number'), `Buổi ${number} / ${count}`);
+    put($('session-next-count'), `Còn ${remaining} buổi`);
+    $('session-prev').disabled = !prev;
+    $('session-next').disabled = !next;
+    $('course-observer-actions').hidden = observation?.entry !== entry;
     $('session-live').hidden = !active;
+    const countdown = $('session-next-countdown');
+    const ended = phase(bounds, now) === 'ended';
+    countdown.hidden = active || ended;
     if (active) {
       const elapsed = (now - bounds.start) / (bounds.end - bounds.start) * 100;
-      const remaining = Math.ceil((bounds.end - now) * 1_440 - 1e-8);
-      put($('session-live-label'), `Còn ${Math.max(1, remaining)} phút · Đã trôi qua ${Math.floor(elapsed)}%`);
+      const left = localCourseTimestamp(bounds.end) - timestamp;
+      put($('session-live-label'), `Còn ${Math.max(1, Math.ceil(left / minute))} phút · Đã trôi qua ${Math.floor(elapsed)}%`);
       $('session-progress').value = elapsed;
+    } else if (!ended) {
+      put(countdown, `Bắt đầu sau ${formatCourseTimeLeft(localCourseTimestamp(bounds.start) - timestamp)}`);
     }
+  }
+
+  function paintCourseNow(timestamp = Date.now(), now = courseMoment(timestamp)) {
+    if (courseView.hidden) return;
     paintCourseFinish(timestamp);
     const frame = paintedCourseFrame(courseAxis);
     const navigation = sessionMode ? sessionNavigation(now) : null;
-    $('session-next-card').hidden = !navigation?.next;
-    if (sessionMode) {
+    if (navigation) {
       paintSessionDashboard(now, navigation.current, timestamp);
-      put($('session-next-count'), `Còn ${navigation.remaining} buổi`);
-      if (navigation.next) {
-        const { item, entry: { bounds, number, count } } = navigation.next;
-        put($('session-next-name'), item.name);
-        put($('session-next-time'), `${bounds.startLabel} – ${bounds.endLabel}`);
-        put($('session-next-number'), `Buổi ${number} / ${count}`);
-        const untilStart = localCourseTimestamp(bounds.start) - timestamp;
-        put($('session-next-countdown'), untilStart > 0 ? `Bắt đầu sau ${formatCourseTimeLeft(untilStart)}` : 'Buổi này đang diễn ra');
-      }
-      for (const key of ['current', 'prev', 'next']) {
-        $(`session-${key}`).disabled = !navigation[key];
-      }
+      paintSessionCard(navigation, now, timestamp);
     }
     const inLesson = Boolean(navigation?.current);
     courseNowLine.classList.toggle('in-lesson', inLesson);
@@ -2716,6 +2735,8 @@ function initCourseTimeline(initialParams) {
       paintObservation();
     }
     for (const { row } of rendered) row.remove();
+    sessionSelection = null;
+    sessionHistory = false;
     rendered = visibleCourses().map(makeCourseRow);
     sessionOrder = sessionMode
       ? rendered.flatMap(({ item, row, periods }) => periods.map(entry => ({ item, row, entry })))
@@ -2748,7 +2769,13 @@ function initCourseTimeline(initialParams) {
       observation = null;
       courseViewport = null;
       courseRange.value = sessionMode ? '1' : 'all';
-      $('session-shortcuts').hidden = !sessionMode;
+      $('course-observer').classList.toggle('session-card', sessionMode);
+      for (const id of ['session-card-header', 'session-prev', 'session-next', 'session-name-trigger', 'session-observer-number']) {
+        $(id).hidden = !sessionMode;
+      }
+      $('course-observer-name').hidden = sessionMode;
+      $('session-live').hidden = $('session-next-countdown').hidden = true;
+      $('course-observer-actions').hidden = false;
       put($('course-day-option'), sessionMode ? 'Một ngày' : '24 giờ');
       put($('course-fit-option'), sessionMode ? 'Vừa buổi học' : 'Vừa thanh');
       paintObservation();
@@ -2814,7 +2841,7 @@ function initCourseTimeline(initialParams) {
     markDate.focus();
   });
   function paintObservation() {
-    $('course-observer').hidden = !observation;
+    if (!sessionMode) $('course-observer').hidden = !observation;
     $('course-fit-option').hidden = $('course-fit-option').disabled = !observation;
     if (!observation) return;
     const isFit = courseRange.value === 'fit';
@@ -2833,6 +2860,10 @@ function initCourseTimeline(initialParams) {
   }
   function observeCourse(item, entry) {
     hideDeadlineTooltip();
+    if (sessionMode) {
+      sessionSelection = entry;
+      sessionHistory = phase(entry.bounds, courseMoment(Date.now())) === 'ended';
+    }
     observation = { item, entry, edge: 'start' };
     courseViewport = null;
     $('course-fit-option').hidden = $('course-fit-option').disabled = false;
@@ -2846,6 +2877,8 @@ function initCourseTimeline(initialParams) {
     if (sessionMode) {
       const { periods } = rendered.find(({ item }) => item === observation.item);
       observation.entry = edge === 'start' ? periods[0] : periods.at(-1);
+      sessionSelection = observation.entry;
+      sessionHistory = phase(observation.entry.bounds, courseMoment(Date.now())) === 'ended';
     }
     observation.edge = edge;
     courseViewport = null;
@@ -2874,21 +2907,30 @@ function initCourseTimeline(initialParams) {
     paintObservation();
     showCourseDate(courseRange.value === '0.25' ? courseMoment(Date.now()) : todayDay() + (sessionMode ? .5 : 0));
   });
-  for (const key of ['current', 'prev', 'next']) {
+  for (const key of ['prev', 'next']) {
     $(`session-${key}`).addEventListener('click', () => {
       const match = sessionNavigation(courseMoment(Date.now()))[key];
       if (!match) return;
-      if (match.row.hidden) {
-        onlyFavorites = false;
-        paintFavorites();
-      }
-      observeCourse(match.item, match.entry);
-      match.row.scrollIntoView({ block: 'nearest' });
+      hideDeadlineTooltip();
+      sessionSelection = match.entry;
+      sessionHistory = false;
+      paintCourseNow();
     });
   }
+  $('session-jump').addEventListener('click', () => {
+    const match = sessionNavigation(courseMoment(Date.now())).selected;
+    if (!match) return;
+    if (match.row.hidden) {
+      onlyFavorites = false;
+      paintFavorites();
+    }
+    observeCourse(match.item, match.entry);
+    match.entry.button.scrollIntoView({ block: 'nearest' });
+  });
   const sessionNameTrigger = $('session-name-trigger');
   const showObservedSessionTooltip = (source, event) => {
-    if (observation) showCourseTooltip(sessionNameTrigger, observation.item, observation.entry, source, event);
+    const session = sessionNavigation(courseMoment(Date.now())).selected;
+    if (session) showCourseTooltip(sessionNameTrigger, session.item, session.entry, source, event);
   };
   bindTimelineTooltip(sessionNameTrigger, showObservedSessionTooltip, () => coursePan);
   sessionNameTrigger.addEventListener('click', () => {
