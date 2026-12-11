@@ -116,3 +116,7 @@ Khung tím lấy lịch tuần hiện tại (thứ Hai đến Chủ nhật), t�
 ### v1.10.0 — 11/12/2026 21:57 (UTC+7)
 
 Khung tím hiển thị mỗi học phần một mảnh trong tuần đang xem. Mỗi mảnh ưu tiên buổi chưa kết thúc gần nhất, hoặc buổi đã kết thúc gần nhất nếu tuần đó hết lịch. Popup chỉ mở khi rê đúng tên môn. Viền tím đánh dấu môn được chọn sau khi bấm xuống timeline. Mũi tên lật từng tuần, đầu khung hiện tuần ISO trong năm, còn từng mảnh hiện tuần tính từ tuần có buổi đầu tiên của môn.
+
+### v1.11.0 — 11/12/2026 22:08 (UTC+7)
+
+Bỏ nút **Nhảy tới timeline** vì có thể bấm trực tiếp vào mảnh buổi học. Thêm nút **Tuần hiện tại** và đưa tuần của học phần đang xem xuống dưới tuần/năm. Lịch tự bỏ qua tuần trống để đến tuần có buổi học gần nhất theo hướng đang duyệt, kể cả qua học kỳ khác. Nếu không còn lịch phía trước, khung hiện **Không còn buổi học**.

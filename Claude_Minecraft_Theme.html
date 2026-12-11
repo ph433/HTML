@@ -401,7 +401,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.10.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.11.0</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -526,10 +526,13 @@ form .actions { justify-content: end; }
       </div>
       <div id="course-observer" class="course-observer" hidden="">
         <div id="session-card-header" class="actions session-card-header" hidden>
-          <button id="session-jump" type="button">Nhảy tới timeline</button>
           <button id="session-prev" type="button" aria-label="Tuần trước" hidden>‹</button>
-          <span id="session-week-label"></span>
+          <div class="session-week-heading">
+            <div id="session-week-label"></div>
+            <div id="session-course-week-label" class="course-window" hidden></div>
+          </div>
           <button id="session-next" type="button" aria-label="Tuần sau" hidden>›</button>
+          <button id="session-current-week" type="button">Tuần hiện tại</button>
           <button id="session-course-only" type="button" aria-pressed="false">Chỉ môn này</button>
           <select id="session-course-picker" aria-label="Chọn môn còn buổi học"><option value="">Chọn môn</option></select>
           <button id="session-edit" type="button">Sửa buổi học</button>
@@ -550,7 +553,7 @@ form .actions { justify-content: end; }
           <button id="course-observe-details" type="button">Chi tiết</button>
           <button id="course-observe-exit" type="button">Thoát quan sát</button>
         </div>
-        <p id="session-week-empty" hidden>Tuần này không có buổi học trong lịch đang xem.</p>
+        <p id="session-week-empty" hidden>Không còn buổi học trong lịch đang xem.</p>
         <section id="session-preview" aria-label="Các buổi trong tuần này" hidden>
           <ul id="session-preview-list"></ul>
         </section>
@@ -2479,7 +2482,17 @@ function initCourseTimeline(initialParams) {
 
   function sessionNavigation(now) {
     const currentWeek = courseWeekStart(now);
-    const weekStart = sessionWeek ?? currentWeek;
+    const current = sessionOrder.find(({ entry }) => entry.state !== 'cancelled' && phase(entry.bounds, now) === 'active');
+    const requestedWeek = sessionWeek ?? currentWeek;
+    const scheduledWeeks = new Set();
+    for (const { item, entry } of sessionOrder) {
+      if ((!sessionCourseScope || item === sessionCourseScope) && (entry.state !== 'cancelled' || entry === sessionSelection)) {
+        scheduledWeeks.add(courseWeekStart(entry.bounds.start));
+      }
+    }
+    const weeks = [...scheduledWeeks];
+    const weekStart = (current && requestedWeek === currentWeek) || scheduledWeeks.has(requestedWeek)
+      ? requestedWeek : weeks.find(week => week > requestedWeek) ?? requestedWeek;
     const weekly = sessionOrder.filter(({ entry }) => entry.bounds.start >= weekStart && entry.bounds.start < weekStart + 7);
     const upcoming = weekly.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now);
     const byCourse = new Map();
@@ -2493,16 +2506,13 @@ function initCourseTimeline(initialParams) {
       }
     }
     const page = [...byCourse.values()];
-    const current = sessionOrder.find(({ entry }) => entry.state !== 'cancelled' && phase(entry.bounds, now) === 'active');
     const showCurrent = current && weekStart === currentWeek;
-    const first = sessionOrder[0];
-    const last = sessionOrder.at(-1);
     return {
       weekStart, current, upcoming,
       selected: showCurrent ? current : page.find(({ entry }) => entry === sessionSelection) ?? page.find(match => upcoming.includes(match)) ?? page[0],
       page: showCurrent ? [] : page,
-      prev: first && first.entry.bounds.start < weekStart,
-      next: last && last.entry.bounds.start >= weekStart + 7
+      prev: weeks.findLast(week => week < weekStart),
+      next: weeks.find(week => week > weekStart)
     };
   }
 
@@ -2618,11 +2628,14 @@ function initCourseTimeline(initialParams) {
     paintedSession = selected?.entry;
     card.classList.toggle('upcoming', !current || weekStart !== courseWeekStart(now));
     put($('session-week-label'), calendarWeekLabel(weekStart));
-    $('session-prev').hidden = !prev;
-    $('session-next').hidden = !next;
+    const courseWeek = $('session-course-week-label');
+    courseWeek.hidden = !selected;
+    if (selected) put(courseWeek, `${courseWeekLabel(selected.item, weekStart)} · ${selected.item.name}`);
+    $('session-prev').hidden = prev === undefined;
+    $('session-next').hidden = next === undefined;
     $('session-observer-body').hidden = !selected || page.length > 0;
     $('session-week-empty').hidden = Boolean(selected);
-    $('session-jump').hidden = $('session-edit').hidden = !selected;
+    $('session-edit').hidden = !selected;
     $('session-course-only').disabled = !selected && !sessionCourseScope;
     $('session-course-only').setAttribute('aria-pressed', String(Boolean(sessionCourseScope)));
     $('course-observer-actions').hidden = !selected || observation?.entry !== selected.entry;
@@ -3097,13 +3110,13 @@ function initCourseTimeline(initialParams) {
     paintObservation();
     showCourseDate(courseRange.value === '0.25' ? courseMoment(Date.now()) : todayDay() + (sessionMode ? .5 : 0));
   });
-  for (const [key, direction] of [['prev', -1], ['next', 1]]) {
+  for (const key of ['prev', 'next']) {
     $(`session-${key}`).addEventListener('click', () => {
       const now = courseMoment(Date.now());
       const navigation = sessionNavigation(now);
-      if (!navigation[key]) return;
+      const nextWeek = navigation[key];
+      if (nextWeek === undefined) return;
       hideDeadlineTooltip();
-      const nextWeek = navigation.weekStart + direction * 7;
       sessionWeek = nextWeek === courseWeekStart(now) ? null : nextWeek;
       sessionSelection = null;
       paintCourseNow();
@@ -3136,8 +3149,11 @@ function initCourseTimeline(initialParams) {
     match.entry.button.focus({ preventScroll: true });
     match.entry.button.scrollIntoView({ block: 'nearest' });
   }
-  $('session-jump').addEventListener('click', () => {
-    jumpToSession(sessionNavigation(courseMoment(Date.now())).selected);
+  $('session-current-week').addEventListener('click', () => {
+    hideDeadlineTooltip();
+    sessionWeek = null;
+    sessionSelection = null;
+    paintCourseNow();
   });
   const sessionEditState = $('session-edit-state');
   const makeupFields = $('session-makeup-fields');
