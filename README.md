@@ -47,3 +47,7 @@ Vạch **Bây giờ** chuyển xanh khi thời điểm hiện tại nằm trong 
 Khi quan sát một buổi đang diễn ra, khung viền vàng hiển thị số phút còn lại, phần trăm thời lượng đã trôi qua và thanh tiến độ. Các số liệu tự cập nhật trong giờ học.
 
 Dashboard **Buổi học** hiển thị tổng số buổi, số buổi đã kết thúc, số còn lại và phần trăm hoàn thành. Tiến độ được tính bằng số buổi đã kết thúc chia cho tổng số buổi có đủ lịch. Buổi đang học được tính vào số còn lại cho đến khi hết giờ.
+
+### Điều hướng giữa các buổi học — 11/12/2026 15:29 (UTC+7)
+
+Bấm **Buổi tiếp theo** hoặc **Buổi trước** nhiều lần để duyệt lần lượt các buổi. Nút lùi dừng ở buổi đang học hoặc buổi sắp tới gần nhất nếu hiện tại không có tiết. Các nút tự tắt khi hết buổi theo hướng tương ứng. Khung viền vàng hiển thị số thứ tự và tổng số buổi của môn.

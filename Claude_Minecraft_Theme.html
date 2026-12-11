@@ -499,10 +499,12 @@ form .actions { justify-content: end; }
       </div>
       <div id="session-shortcuts" class="actions" hidden>
         <button id="session-current" type="button" disabled>Buổi đang học</button>
+        <button id="session-prev" type="button" disabled>Buổi trước</button>
         <button id="session-next" type="button" disabled>Buổi tiếp theo</button>
       </div>
       <div id="course-observer" class="course-observer" hidden="">
         <div><strong id="course-observer-name"></strong><p id="course-observer-anchor" class="course-window" role="status"></p>
+          <p id="session-observer-number" class="course-window" hidden></p>
           <div id="session-live" hidden>
             <span id="session-live-label"></span>
             <progress id="session-progress" max="100" value="0" aria-label="Phần trăm buổi học đã trôi qua"></progress>
@@ -1742,6 +1744,7 @@ function initCourseTimeline(initialParams) {
   let onlyFavorites = false;
   let unsavedFavorites = false;
   let rendered = [];
+  let sessionOrder = [];
   let sessionMode = false;
   let lastCourseFinish = null;
   let courseViewport = null;
@@ -2369,16 +2372,14 @@ function initCourseTimeline(initialParams) {
     put(note, `${incomplete} học phần có khoảng học chưa đủ thông tin. Tổng giờ chỉ gồm các khoảng tính được.`);
   }
 
-  function findSession(kind, now) {
-    let match = null;
-    for (const { item, periods, row } of rendered) {
-      for (const entry of periods) {
-        if (phase(entry.bounds, now) !== kind) continue;
-        if (!match || entry.bounds.start < match.entry.bounds.start) match = { item, entry, row };
-        break;
-      }
-    }
-    return match;
+  function sessionNavigation(now) {
+    const available = sessionOrder.filter(({ entry }) => entry.bounds.end > now);
+    const index = available.findIndex(({ entry }) => entry === observation?.entry);
+    return {
+      current: available[0]?.entry.bounds.start <= now ? available[0] : null,
+      prev: index > 0 ? available[index - 1] : null,
+      next: index >= 0 ? available[index + 1] : available.find(({ entry }) => entry.bounds.start > now)
+    };
   }
 
   function paintSessionDashboard(now) {
@@ -2411,13 +2412,14 @@ function initCourseTimeline(initialParams) {
     }
     paintCourseFinish(timestamp);
     const frame = paintedCourseFrame(courseAxis);
-    const current = sessionMode ? findSession('active', now) : null;
+    const navigation = sessionMode ? sessionNavigation(now) : null;
     if (sessionMode) {
       paintSessionDashboard(now);
-      $('session-current').disabled = !current;
-      $('session-next').disabled = !findSession('upcoming', now);
+      for (const key of ['current', 'prev', 'next']) {
+        $(`session-${key}`).disabled = !navigation[key];
+      }
     }
-    const inLesson = Boolean(current);
+    const inLesson = Boolean(navigation?.current);
     courseNowLine.classList.toggle('in-lesson', inLesson);
     courseMapNow.classList.toggle('in-lesson', inLesson);
     const nowPart = fraction(now, frame);
@@ -2625,7 +2627,7 @@ function initCourseTimeline(initialParams) {
       target.className = 'course-lane-target';
       target.setAttribute('aria-hidden', 'true');
       track.append(target, button);
-      const entry = { period, bounds, button, mark, target, details, extra, total };
+      const entry = { period, bounds, button, mark, target, details, extra, total, number: index + 1, count: entries.length };
       lanes[lane].push(entry);
       button.addEventListener('click', () => observeCourse(item, entry));
       target.addEventListener('click', () => observeCourse(item, entry));
@@ -2659,6 +2661,10 @@ function initCourseTimeline(initialParams) {
     }
     for (const { row } of rendered) row.remove();
     rendered = visibleCourses().map(makeCourseRow);
+    sessionOrder = sessionMode
+      ? rendered.flatMap(({ item, row, periods }) => periods.map(entry => ({ item, row, entry })))
+        .sort((a, b) => a.entry.bounds.start - b.entry.bounds.start || a.entry.bounds.end - b.entry.bounds.end)
+      : [];
     updateCourseFinishTarget();
     courseChart.append(...rendered.map(({ row }) => row));
     $('course-map-periods').replaceChildren(...rendered.flatMap(({ periods }) => periods.map(({ mark }) => mark)));
@@ -2759,6 +2765,9 @@ function initCourseTimeline(initialParams) {
     const start = observation.edge === 'start';
     const { startLabel, endLabel } = observation.entry.bounds;
     put($('course-observer-name'), observation.item.name);
+    const numberLabel = $('session-observer-number');
+    numberLabel.hidden = !sessionMode;
+    if (sessionMode) put(numberLabel, `Buổi ${observation.entry.number} / ${observation.entry.count}`);
     put($('course-observer-anchor'), isFit ? `${startLabel} – ${endLabel}` : `${start ? 'Buổi đầu' : 'Buổi cuối'} · ${start ? startLabel : endLabel}`);
     $('course-observe-start').setAttribute('aria-pressed', String(!isFit && start));
     $('course-observe-end').setAttribute('aria-pressed', String(!isFit && !start));
@@ -2802,9 +2811,9 @@ function initCourseTimeline(initialParams) {
     paintObservation();
     showCourseDate(courseRange.value === '0.25' ? courseMoment(Date.now()) : todayDay() + (sessionMode ? .5 : 0));
   });
-  for (const [id, kind] of [['session-current', 'active'], ['session-next', 'upcoming']]) {
-    $(id).addEventListener('click', () => {
-      const match = findSession(kind, courseMoment(Date.now()));
+  for (const key of ['current', 'prev', 'next']) {
+    $(`session-${key}`).addEventListener('click', () => {
+      const match = sessionNavigation(courseMoment(Date.now()))[key];
       if (!match) return;
       if (match.row.hidden) {
         onlyFavorites = false;
