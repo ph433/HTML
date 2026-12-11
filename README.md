@@ -144,3 +144,7 @@ Khung tím luôn đánh viền mảnh khớp với môn và số buổi trên ti
 ### v1.14.1 — 11/12/2026 22:55 (UTC+7)
 
 Ba ô quan sát có cùng kích thước, theo thứ tự **Buổi trước**, **Trang tím**, **Buổi kế**. Rê chuột hoặc dùng bàn phím để mở popup của buổi đích từ hai nút ngoài.
+
+### v1.15.0 — 11/12/2026 23:01 (UTC+7)
+
+Nút giữa trên timeline hiện **Tuần này** khi đang xem buổi thuộc tuần khác và có buổi để nhảy về. Nút ưu tiên cùng học phần, rồi đến lịch của môn khác nếu cần. Khi đã xem buổi trong tuần hiện tại hoặc tuần này trống, nút hiện **Trang tím**.

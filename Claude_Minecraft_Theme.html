@@ -411,7 +411,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.14.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.15.0</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -2713,6 +2713,9 @@ function initCourseTimeline(initialParams) {
     const frame = paintedCourseFrame(courseAxis);
     const navigation = sessionMode ? sessionNavigation(now) : null;
     if (navigation) {
+      if (observation) {
+        put($('course-observe-exit'), currentWeekDestination(now) ? 'Tuần này' : 'Trang tím');
+      }
       paintSessionDashboard(now, navigation.current, timestamp);
       paintSessionCard(navigation, now, timestamp);
     }
@@ -3143,6 +3146,16 @@ function initCourseTimeline(initialParams) {
     return null;
   }
 
+  function currentWeekDestination(now) {
+    const week = courseWeekStart(now);
+    if (!observation || courseWeekStart(observation.entry.bounds.start) === week) return null;
+    const scheduled = sessionOrder.filter(({ entry }) =>
+      entry.state !== 'cancelled' && entry.bounds.start >= week && entry.bounds.start < week + 7);
+    const sameCourse = scheduled.filter(({ item }) => item === observation.item);
+    const candidates = sameCourse.length ? sameCourse : scheduled;
+    return candidates.find(({ entry }) => entry.bounds.end > now) ?? candidates.at(-1) ?? null;
+  }
+
   function positionObservedSessionActions() {
     if (!sessionMode || !observation || courseView.hidden) return;
     const actions = $('course-observer-actions');
@@ -3326,6 +3339,13 @@ function initCourseTimeline(initialParams) {
     }, () => coursePan);
   }
   $('course-observe-exit').addEventListener('click', () => {
+    const destination = sessionMode ? currentWeekDestination(courseMoment(Date.now())) : null;
+    if (destination) {
+      sessionWeek = null;
+      if (sessionCourseScope && sessionCourseScope !== destination.item) chooseSessionCourse(null);
+      jumpToSession(destination);
+      return;
+    }
     observation = null;
     courseViewport = null;
     courseRange.value = sessionMode ? '1' : 'all';
