@@ -79,3 +79,7 @@ Thêm đếm ngược cạnh nút **Buổi tiếp theo**. Thời gian tự cập
 ### v1.2.0 — 11/12/2026 16:03 (UTC+7)
 
 Thêm khung viền tím bên dưới khung quan sát. Khung hiển thị tên môn, ngày giờ, số thứ tự của buổi tiếp theo và đếm ngược đến lúc bắt đầu. Nội dung đổi theo nút **Buổi tiếp theo** và tự ẩn khi không còn buổi để đi tiếp.
+
+### v1.3.0 — 11/12/2026 16:05 (UTC+7)
+
+Dashboard tab **Buổi học** hiển thị số buổi còn lại hôm nay và trong tuần lịch từ thứ Hai đến Chủ nhật. Buổi đang diễn ra được tính vào số còn lại cho đến lúc kết thúc. Khi có tiết, dashboard hiện dải xanh với tên môn và thời gian còn lại.

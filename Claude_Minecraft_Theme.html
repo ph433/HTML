@@ -177,6 +177,7 @@ h2 { font-size: 24px; line-height: 1.4; }
 .course-dashboard button.stat[aria-pressed="true"] { background: #f1e08a; box-shadow: 0 0 0 2px var(--yellow); }
 .course-favorite-label { display: flex; justify-content: space-between; gap: 4px; }
 .course-dashboard #course-stat-hours { font-size: 16px; line-height: 2.1; padding: 5px 5px 7px; color: var(--aqua); }
+#session-stat-live { grid-column: 1 / -1; padding: 8px 10px; border: 2px solid #65df9a; background: #142d20; color: #b6ef9c; box-shadow: 0 0 0 2px #000; overflow-wrap: anywhere; }
 .session-dashboard progress { display: block; width: 100%; margin-top: 4px; accent-color: #3c8527; }
 .course-finish-stat strong { overflow: hidden; }
 .course-dashboard #course-finish-countdown { color: var(--gold); font-size: 16px; }
@@ -384,7 +385,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.2.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.3.0</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -480,6 +481,9 @@ form .actions { justify-content: end; }
       </div>
     </div>
     <div id="session-dashboard" class="stats session-dashboard" aria-label="Tiến độ buổi học" hidden>
+      <p id="session-stat-live" hidden></p>
+      <div class="stat"><span>Hôm nay còn</span><strong id="session-stat-today">0 buổi</strong></div>
+      <div class="stat"><span>Tuần này còn</span><strong id="session-stat-week">0 buổi</strong></div>
       <div class="stat stat-total"><span>Tổng số buổi</span><strong id="session-stat-total">0</strong></div>
       <div class="stat"><span>Đã kết thúc</span><strong id="session-stat-ended">0</strong></div>
       <div class="stat"><span>Còn lại</span><strong id="session-stat-left">0</strong></div>
@@ -2400,14 +2404,32 @@ function initCourseTimeline(initialParams) {
     };
   }
 
-  function paintSessionDashboard(now) {
+  function paintSessionDashboard(now, current, timestamp) {
     let total = 0;
     let ended = 0;
+    let todayLeft = 0;
+    let weekLeft = 0;
+    const today = Math.floor(now);
+    const weekday = new Date(today * day).getUTCDay();
+    const nextMonday = today + 7 - (weekday + 6) % 7;
     for (const { periods } of rendered) {
       total += periods.length;
       for (const { bounds } of periods) {
-        if (bounds.end <= now) ended++;
+        if (bounds.end <= now) {
+          ended++;
+        } else {
+          if (bounds.start < today + 1) todayLeft++;
+          if (bounds.start < nextMonday) weekLeft++;
+        }
       }
+    }
+    put($('session-stat-today'), `${todayLeft} buổi`);
+    put($('session-stat-week'), `${weekLeft} buổi`);
+    const live = $('session-stat-live');
+    live.hidden = !current;
+    if (current) {
+      const untilEnd = localCourseTimestamp(current.entry.bounds.end) - timestamp;
+      put(live, `Đang có tiết · ${current.item.name} · Còn ${formatCourseTimeLeft(untilEnd)}`);
     }
     const progress = total ? ended / total * 100 : 0;
     put($('session-stat-total'), total);
@@ -2434,7 +2456,7 @@ function initCourseTimeline(initialParams) {
     const navigation = sessionMode ? sessionNavigation(now) : null;
     $('session-next-card').hidden = !navigation?.next;
     if (sessionMode) {
-      paintSessionDashboard(now);
+      paintSessionDashboard(now, navigation.current, timestamp);
       put($('session-next-count'), `Còn ${navigation.remaining} buổi`);
       if (navigation.next) {
         const { item, entry: { bounds, number, count } } = navigation.next;
