@@ -71,3 +71,7 @@ Tên môn trong khung vàng mở cùng popup Minecraft với thanh buổi học 
 ### v1.0.2 — 11/12/2026 15:54 (UTC+7)
 
 Bỏ gạch chân dưới tên môn trong khung vàng. Tên môn chuyển xanh khi buổi đang xem diễn ra và hiển thị vàng ở các buổi khác.
+
+### v1.1.0 — 11/12/2026 15:57 (UTC+7)
+
+Thêm đếm ngược cạnh nút **Buổi tiếp theo**. Thời gian tự cập nhật đến lúc bắt đầu buổi mà nút sẽ mở và đổi theo buổi đang xem. Dòng đếm ngược ẩn khi không còn buổi để đi tiếp.
