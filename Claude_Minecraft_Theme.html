@@ -238,6 +238,7 @@ h2 { font-size: 24px; line-height: 1.4; }
 .course-date-line.on-today { background: repeating-linear-gradient(to bottom, var(--red) 0 6px, transparent 6px 10px); box-shadow: none; }
 .course-chart .tick { padding-top: 28px; }
 #course-now-line span { top: 74px; }
+#course-now-line.in-lesson, #course-now-line.in-lesson span, #course-map-now.in-lesson { background: #65df9a; }
 .course-cursor-layer { position: absolute; inset: 0; z-index: 6; overflow: hidden; pointer-events: none; }
 .course-cursor-line { position: absolute; top: 22px; bottom: 0; width: 2px; background: #55ffffa0; }
 .course-cursor-label { position: absolute; top: 2px; padding: 0 6px 1px; max-width: 100%; overflow: hidden; border: 2px solid var(--aqua); background: #000; color: var(--aqua); font-size: 12px; line-height: 1.5; white-space: nowrap; }
@@ -389,6 +390,7 @@ form .actions { justify-content: end; }
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true">Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false">Học phần</button>
+    <button id="view-sessions" type="button" aria-controls="course-view" aria-pressed="false">Buổi học</button>
   </nav>
   <div id="deadline-view">
   <div class="hero">
@@ -467,6 +469,7 @@ form .actions { justify-content: end; }
         </p>
       </div>
     </div>
+    <p id="session-note" hidden="">Mỗi đoạn là một buổi học. Lịch thiếu thứ hoặc giờ không được tách thành buổi.</p>
     <p id="course-stats-note" hidden="">0 học phần có khoảng học chưa đủ thông tin. Tổng giờ chỉ gồm các khoảng tính được.</p>
     <div id="course-demo-banner" class="demo" hidden=""><span>Đang xem thời khóa biểu mẫu từ ảnh</span><button id="course-close-demo" type="button">Thoát bản mẫu</button></div>
     <p id="course-message" class="status" role="status"></p>
@@ -1719,6 +1722,7 @@ function initCourseTimeline(initialParams) {
   let onlyFavorites = false;
   let unsavedFavorites = false;
   let rendered = [];
+  let sessionMode = false;
   let lastCourseFinish = null;
   let courseViewport = null;
   let observation = null;
@@ -1739,7 +1743,7 @@ function initCourseTimeline(initialParams) {
 
   const todayDay = () => dayFromISO(inputValues(Date.now()).date);
   const formatCourseDate = value => courseDates.format(value * day);
-  const periodDates = period => `${formatCourseDate(period.first)} – ${formatCourseDate(period.last)}`;
+  const periodDates = period => period.first === period.last ? formatCourseDate(period.first) : `${formatCourseDate(period.first)} – ${formatCourseDate(period.last)}`;
   const sortPeriods = (a, b) => a.first - b.first || a.last - b.last;
   const textField = value => typeof value === 'string' ? value.trim() : '';
   const courseId = item => JSON.stringify([
@@ -1809,6 +1813,31 @@ function initCourseTimeline(initialParams) {
       endLabel,
       caption: `Buổi đầu: ${preciseDates.format(firstLesson * day)} lúc ${details.start}\nBuổi cuối: ${preciseDates.format(lastLesson * day)} lúc ${details.end}`
     };
+  }
+
+  function splitLessons({ period, details, bounds }) {
+    const lessons = [];
+    if (!bounds.exact) return lessons;
+    const startTime = clockMinutes(details.start) / 1_440;
+    const endTime = clockMinutes(details.end) / 1_440;
+    for (let date = Math.floor(bounds.start); date <= Math.floor(bounds.end); date += 7) {
+      const dayLabel = preciseDates.format(date * day);
+      const startLabel = `${dayLabel} ${details.start}`;
+      const endLabel = `${dayLabel} ${details.end}`;
+      lessons.push({
+        period: { ...period, first: date, last: date },
+        details,
+        bounds: {
+          exact: true,
+          start: date + startTime,
+          end: date + endTime,
+          startLabel,
+          endLabel,
+          caption: `${startLabel} → ${endLabel}`
+        }
+      });
+    }
+    return lessons;
   }
 
   function mergedMinutes(windows) {
@@ -2321,13 +2350,17 @@ function initCourseTimeline(initialParams) {
     if (courseView.hidden) return;
     paintCourseFinish(timestamp);
     const frame = paintedCourseFrame(courseAxis);
+    const inLesson = sessionMode && rendered.some(({ periods }) =>
+      periods.some(({ bounds }) => phase(bounds, now) === 'active'));
+    courseNowLine.classList.toggle('in-lesson', inLesson);
+    courseMapNow.classList.toggle('in-lesson', inLesson);
     const nowPart = fraction(now, frame);
     courseNowLine.hidden = nowPart < 0 || nowPart >= 1;
     courseNowLine.style.left = percent(nowPart);
 
     const width = courseAxis.clientWidth;
     if (!courseNowLine.hidden) {
-      put(courseNowClock, `Bây giờ · ${liveClock.format(timestamp)}`);
+      put(courseNowClock, `${inLesson ? "Đang có tiết" : "Bây giờ"} · ${liveClock.format(timestamp)}`);
       const x = width * nowPart;
       const labelWidth = courseNowClock.offsetWidth;
       const preferred = x + labelWidth + 4 <= width ? x + 4 : x - labelWidth - 4;
@@ -2474,7 +2507,15 @@ function initCourseTimeline(initialParams) {
     }).sort((a, b) => a.bounds.start - b.bounds.start || a.bounds.end - b.bounds.end);
     const study = courseStudyTime(scheduled);
     const total = studyCaption(study);
-    const periods = scheduled.map(({ period, details, bounds }) => {
+    const entries = sessionMode
+      ? scheduled.flatMap(splitLessons).sort((a, b) => a.bounds.start - b.bounds.start || a.bounds.end - b.bounds.end)
+      : scheduled;
+    if (!entries.length) {
+      name.disabled = true;
+      put(info, [info.textContent, 'Thiếu thứ hoặc giờ học'].filter(Boolean).join(' · '));
+      info.hidden = false;
+    }
+    const periods = entries.map(({ period, details, bounds }) => {
       let lane = laneEnds.findIndex(end => end <= bounds.start);
       if (lane === -1) {
         lane = lanes.length;
@@ -2557,19 +2598,38 @@ function initCourseTimeline(initialParams) {
     paintCourseTimeline();
   }
 
-  function chooseView(isCourse) {
+  function chooseView(view) {
+    const isCourse = view !== 'deadlines';
+    const nextSessionMode = view === 'sessions';
     hideDeadlineTooltip();
     hideCourseCursor();
-    $('course-view').hidden = !isCourse;
+    courseView.hidden = !isCourse;
     $('deadline-view').hidden = $('deadline-tools').hidden = isCourse;
-    $('view-courses').setAttribute('aria-pressed', String(isCourse));
-    $('view-deadlines').setAttribute('aria-pressed', String(!isCourse));
-    if (isCourse) paintCourseTimeline();
-    else update();
+    for (const tab of ['deadlines', 'courses', 'sessions']) {
+      $(`view-${tab}`).setAttribute('aria-pressed', String(tab === view));
+    }
+    if (!isCourse) {
+      update();
+      return;
+    }
+    if (sessionMode !== nextSessionMode) {
+      sessionMode = nextSessionMode;
+      observation = null;
+      courseViewport = null;
+      courseRange.value = sessionMode ? '7' : 'all';
+      paintObservation();
+      put(courseView.querySelector('h1'), sessionMode ? 'Lịch từng buổi học' : 'Lịch học phần');
+      put($('course-title'), sessionMode ? 'Timeline buổi học' : 'Timeline học phần');
+      $('session-note').hidden = !sessionMode;
+      renderCourses();
+      return;
+    }
+    paintCourseTimeline();
   }
 
-  $('view-courses').addEventListener('click', () => chooseView(true));
-  $('view-deadlines').addEventListener('click', () => chooseView(false));
+  for (const view of ['deadlines', 'courses', 'sessions']) {
+    $(`view-${view}`).addEventListener('click', () => chooseView(view));
+  }
   favoritesFilter.addEventListener('click', () => {
     onlyFavorites = !onlyFavorites;
     paintFavorites();
@@ -2886,10 +2946,11 @@ Chỉ trả về một mảng JSON hợp lệ, không Markdown hay giải thích
     }
   });
 
-  const startsOnCourses = initialParams.get('view') === 'courses';
+  const initialView = initialParams.get('view');
+  const startsOnCourses = ['courses', 'sessions'].includes(initialView);
   sample = startsOnCourses && initialParams.has('demo') && !courses.length;
   renderCourses();
-  chooseView(startsOnCourses);
+  chooseView(startsOnCourses ? initialView : 'deadlines');
   setInterval(paintCourseTimeline, 60_000);
   setInterval(paintCourseNow, 1_000);
   window.addEventListener('pageshow', paintCourseTimeline);
@@ -2900,7 +2961,7 @@ Chỉ trả về một mảng JSON hợp lệ, không Markdown hay giải thích
 $('load-demo').addEventListener('click', loadDemo);
 $('close-demo').addEventListener('click', exitDemo);
 const initialParams = new URLSearchParams(location.search);
-if (!records.length && initialParams.has('demo') && initialParams.get('view') !== 'courses') loadDemo();
+if (!records.length && initialParams.has('demo') && !['courses', 'sessions'].includes(initialParams.get('view'))) loadDemo();
 else render();
 initCourseTimeline(initialParams);
 setInterval(update, 1000);

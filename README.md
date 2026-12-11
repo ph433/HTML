@@ -1,1 +1,45 @@
-# HTML
+# Deadline Tracker
+
+Ứng dụng web theo dõi hạn nộp và lịch học bằng hai timeline riêng. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
+
+## Chạy ứng dụng
+
+Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
+
+## Timeline deadline
+
+- **Quản lý hạn nộp.** Thêm, sửa, đánh dấu hoàn thành hoặc mở lại từng deadline. Có thể xóa từng mục hoặc dùng **Reset tất cả** để xóa toàn bộ deadline sau khi xác nhận. Nếu bỏ trống giờ, hạn mặc định là 23:59 theo giờ địa phương.
+- **Theo dõi thời gian còn lại.** Tên deadline nằm ở cột trái. Chiều dài thanh biểu diễn thời gian còn lại trên cùng trục thời gian. Màu xanh cho hạn còn trên 3 ngày, vàng cho hạn còn trên 24 giờ đến 3 ngày, đỏ cho hạn còn tối đa 24 giờ.
+- **Xem chi tiết.** Rê chuột trực tiếp lên thanh để xem tên, hạn nộp và đếm ngược trong popup kiểu Minecraft. Nút **Tới hạn** đưa khung xem đến mốc của deadline.
+- **Điều chỉnh khung xem.** Chọn 6 giờ, 24 giờ, 3 ngày, 7 ngày, 30 ngày hoặc toàn bộ. Kéo ngang timeline, dùng các nút mũi tên hoặc kéo khung trên thanh tổng quan. Chọn **Bây giờ** để quay về thời điểm hiện tại.
+- **Xem dashboard.** Theo dõi tổng số deadline, số đang theo dõi, đến hạn trong 24 giờ, quá hạn và đã hoàn thành.
+
+## Timeline học phần
+
+- **Xem lịch theo từng học phần.** Khi đủ dữ liệu về thứ và giờ, thanh bắt đầu đúng giờ của buổi đầu và kết thúc đúng giờ của buổi cuối. Nếu thiếu thứ hoặc giờ, timeline dùng mốc theo ngày. Một học phần có nhiều lịch học có thể có nhiều thanh ở các hàng con.
+- **Phóng vào lịch cần xem.** Bấm vào vùng hàng của lịch học, kể cả khoảng trống, để khung xem vừa với thanh tương ứng. Trong chế độ quan sát, có thể chuyển giữa **Buổi đầu** và **Buổi cuối** hoặc đổi độ rộng khung xem. Các khung có sẵn gồm 6 giờ, 24 giờ, 3 ngày, 7 ngày, tuần lịch, 14 ngày, 30 ngày, 60 ngày và toàn bộ.
+- **Đọc ngày giờ trên trục.** Rê chuột trong vùng timeline để xem ngày giờ tại vị trí con trỏ ở trục trên. Rê trực tiếp lên thanh học phần để mở popup và hiện hai đường chiếu tới mốc đầu, cuối. Popup có thông tin lịch học, đếm ngược và tổng thời gian học khi tính được.
+- **Di chuyển và đánh dấu.** Kéo hoặc cuộn ngang để di chuyển. Thanh tổng quan học kỳ luôn hiện hai mốc của vùng đang xem. Vạch vàng chỉ thời điểm hiện tại đến giờ và phút. Chọn **Ngày đánh dấu** để thêm vạch đỏ tại ngày cần đối chiếu.
+- **Xem dashboard và lọc yêu thích.** Bấm dấu sao cạnh tên học phần để lưu yêu thích. Bấm ô **Yêu thích** để lọc. Dashboard hiển thị số học phần, số đang học, số đã kết thúc, tổng giờ theo lịch và đếm ngược đến mốc kết thúc muộn nhất.
+
+## Nhập dữ liệu và sao lưu
+
+1. Chọn **Copy prompt** ở tab Deadline hoặc **Copy prompt học phần** ở tab Học phần. Gửi prompt kèm ảnh lịch hoặc thời khóa biểu cho LLM.
+2. Sao chép kết quả JSON, dán thẳng vào hộp nhập tương ứng trên web và bấm **Đọc dữ liệu**. Kiểm tra bản xem trước rồi xác nhận các mục cần thêm.
+3. Với deadline, thao tác dán JSON bổ sung dữ liệu vào danh sách hiện tại. Các mục có thể trùng được đánh dấu ở bước xem trước. Bạn cũng có thể dùng **Nhập file** và **Xuất JSON** để chuyển hoặc sao lưu danh sách deadline.
+
+Ví dụ JSON tối thiểu cho deadline với giờ mặc định 23:59:
+
+```json
+[
+  { "name": "Nộp báo cáo", "date": "2026-12-15", "time": null }
+]
+```
+
+Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu trình duyệt cho phép. Khi bộ nhớ bị chặn, hãy giữ tab đang làm việc và xuất JSON để giữ lại danh sách deadline.
+
+## Timeline buổi học
+
+Mở tab **Buổi học** để xem từng buổi thành một đoạn riêng, đặt đúng ngày và giờ bắt đầu–kết thúc. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
+
+Vạch **Bây giờ** chuyển xanh khi thời điểm hiện tại nằm trong ít nhất một buổi học và trở lại vàng khi không có tiết. Tab mở với khung 7 ngày để các buổi dễ nhìn. Bạn có thể chọn 24 giờ để soi kỹ một ngày hoặc chọn **Toàn bộ** để xem cả kỳ.
