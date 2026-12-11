@@ -140,3 +140,7 @@ Nút **Tuần hiện tại** bị khóa khi đang xem đúng tuần này. Trong 
 ### v1.14.0 — 11/12/2026 22:49 (UTC+7)
 
 Khung tím luôn đánh viền mảnh khớp với môn và số buổi trên tiêu đề. Cặp mũi tên lật tuần nằm cạnh tuần/năm. Khi quan sát một thanh timeline, ba vùng bằng nhau **Buổi trước**, **Về trang tím**, **Buổi kế** xuất hiện ngay trên hoặc dưới thanh tùy khoảng trống. Hai nút ngoài duyệt các buổi của cùng học phần.
+
+### v1.14.1 — 11/12/2026 22:55 (UTC+7)
+
+Ba ô quan sát có cùng kích thước, theo thứ tự **Buổi trước**, **Trang tím**, **Buổi kế**. Rê chuột hoặc dùng bàn phím để mở popup của buổi đích từ hai nút ngoài.

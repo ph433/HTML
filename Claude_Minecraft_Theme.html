@@ -278,7 +278,7 @@ h2 { font-size: 24px; line-height: 1.4; }
   gap: 3px; padding: 3px; background: #1b1b1f; border: 1px solid #c795ff;
   top: var(--actions-top); left: var(--actions-left); width: var(--actions-width);
 }
-#course-observer-actions.timeline-actions button { padding: 3px; min-width: 0; min-height: 32px; font-size: 12px; white-space: normal; }
+#course-observer-actions.timeline-actions button { padding: 3px; min-width: 0; min-height: 32px; font-size: 12px; white-space: nowrap; }
 .session-card-header, #session-observer-body, #course-observer-actions { grid-column: 1 / -1; }
 #session-name-trigger { padding: 0; min-height: 0; border: 0; background: none; box-shadow: none; color: var(--yellow); font-size: inherit; text-align: left; white-space: normal; overflow-wrap: anywhere; text-decoration: none; }
 #session-name-trigger.in-lesson { color: #b6ef9c; }
@@ -411,7 +411,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.14.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.14.1</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -3028,7 +3028,10 @@ function initCourseTimeline(initialParams) {
       $('course-observe-details').hidden = sessionMode;
       put($('course-observe-start'), sessionMode ? 'Buổi trước' : 'Buổi đầu');
       put($('course-observe-end'), sessionMode ? 'Buổi kế' : 'Buổi cuối');
-      put($('course-observe-exit'), sessionMode ? 'Về trang tím' : 'Thoát quan sát');
+      const exit = $('course-observe-exit');
+      if (sessionMode) $('course-observe-end').before(exit);
+      else actions.append(exit);
+      put(exit, sessionMode ? 'Trang tím' : 'Thoát quan sát');
       for (const id of ['course-observe-start', 'course-observe-end']) $(id).disabled = false;
       put($('course-day-option'), sessionMode ? 'Một ngày' : '24 giờ');
       put($('course-fit-option'), sessionMode ? 'Vừa buổi học' : 'Vừa thanh');
@@ -3313,8 +3316,15 @@ function initCourseTimeline(initialParams) {
   sessionNameTrigger.addEventListener('click', () => {
     jumpToSession(sessionNavigation(courseMoment(Date.now())).selected);
   });
-  $('course-observe-start').addEventListener('click', () => observeEdge('start'));
-  $('course-observe-end').addEventListener('click', () => observeEdge('end'));
+  for (const [edge, direction] of [['start', -1], ['end', 1]]) {
+    const button = $(`course-observe-${edge}`);
+    button.addEventListener('click', () => observeEdge(edge));
+    bindTimelineTooltip(button, (source, event) => {
+      if (!sessionMode) return;
+      const match = adjacentObservedSession(direction);
+      if (match) showCourseTooltip(button, match.item, match.entry, source, event);
+    }, () => coursePan);
+  }
   $('course-observe-exit').addEventListener('click', () => {
     observation = null;
     courseViewport = null;
