@@ -148,3 +148,7 @@ Ba ô quan sát có cùng kích thước, theo thứ tự **Buổi trước**, *
 ### v1.15.0 — 11/12/2026 23:01 (UTC+7)
 
 Nút giữa trên timeline hiện **Tuần này** khi đang xem buổi thuộc tuần khác và có buổi để nhảy về. Nút ưu tiên cùng học phần, rồi đến lịch của môn khác nếu cần. Khi đã xem buổi trong tuần hiện tại hoặc tuần này trống, nút hiện **Trang tím**.
+
+### v1.16.0 — 11/12/2026 23:02 (UTC+7)
+
+Bấm lại đúng buổi đang ở chế độ **Vừa buổi học** để mở bảng **Sửa buổi học** và nhập ghi chú ngay. Thao tác dùng được trên thanh timeline và trên mảnh tương ứng trong khung buổi học.

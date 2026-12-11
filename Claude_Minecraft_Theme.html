@@ -411,7 +411,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.15.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.16.0</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -2942,8 +2942,11 @@ function initCourseTimeline(initialParams) {
       const entry = { key, note, state, period, bounds, button, mark, target, details, extra, total, number: index + 1, count: entries.length };
       bindTimelineTooltip(button, (source, event) => showCourseTooltip(button, item, entry, source, event), () => coursePan);
       lanes[lane].push(entry);
-      button.addEventListener('click', () => observeCourse(item, entry));
-      target.addEventListener('click', () => observeCourse(item, entry));
+      const selectPeriod = () => {
+        if (!editObservedSession(item, entry)) observeCourse(item, entry);
+      };
+      button.addEventListener('click', selectPeriod);
+      target.addEventListener('click', selectPeriod);
       return entry;
     });
     track.style.setProperty('--lane-size', percent(1 / lanes.length));
@@ -3250,8 +3253,14 @@ function initCourseTimeline(initialParams) {
     const match = weekly.find(({ item }) => courseId(item) === sessionCoursePicker.value);
     if (match || !sessionCoursePicker.value) chooseSessionCourse(match?.item ?? null);
   });
+  function editObservedSession(item, entry) {
+    if (!sessionMode || observation?.entry !== entry || courseRange.value !== 'fit') return false;
+    openSessionEditor({ item, entry });
+    return true;
+  }
+
   function jumpToSession(match) {
-    if (!match) return;
+    if (!match || editObservedSession(match.item, match.entry)) return;
     if (match.row.hidden) {
       onlyFavorites = false;
       paintFavorites();
@@ -3272,9 +3281,9 @@ function initCourseTimeline(initialParams) {
   sessionEditState.addEventListener('change', () => {
     makeupFields.hidden = makeupFields.disabled = sessionEditState.value !== 'makeup';
   });
-  $('session-edit').addEventListener('click', () => {
-    editingSession = sessionNavigation(courseMoment(Date.now())).selected;
-    if (!editingSession) return;
+  function openSessionEditor(match) {
+    if (!match || editSessionDialog.open) return;
+    editingSession = match;
     hideDeadlineTooltip();
     const { item, entry } = editingSession;
     put($('session-edit-context'), `${item.name} · Buổi ${entry.number} / ${entry.count}`);
@@ -3286,6 +3295,11 @@ function initCourseTimeline(initialParams) {
     $('session-edit-end').value = entry.details.end;
     sessionEditState.dispatchEvent(new Event('change'));
     editSessionDialog.showModal();
+    $('session-edit-note').focus();
+  }
+
+  $('session-edit').addEventListener('click', () => {
+    openSessionEditor(sessionNavigation(courseMoment(Date.now())).selected);
   });
   $('session-edit-close').addEventListener('click', () => editSessionDialog.close());
   $('session-edit-form').addEventListener('submit', event => {
