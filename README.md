@@ -206,3 +206,7 @@ Chụm hoặc tách hai ngón tay trên timeline dọc để co giãn trục gi�
 ### v1.21.0 — 12/12/2026 09:32 (UTC+7)
 
 Trên laptop, đưa chuột lên timeline dọc rồi giữ **Ctrl** và cuộn lên hoặc xuống để co giãn trục giờ. Hỗ trợ bánh xe chuột hoặc cuộn hai ngón trên touchpad.
+
+### v1.22.0 — 12/12/2026 09:37 (UTC+7)
+
+Thêm nút **− / +** để thu nhỏ và phóng to trục giờ cạnh các nút lịch. Khung buổi học hiện số buổi đang hiển thị bằng nhãn màu tím sáng.

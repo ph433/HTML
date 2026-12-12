@@ -288,6 +288,7 @@ h2 { font-size: 24px; line-height: 1.4; }
 }
 .session-week-heading { display: grid; grid-template-columns: auto auto; align-items: center; gap: 2px 6px; }
 .session-week-arrows { display: flex; gap: 2px; }
+#session-page-count { color: #20152e; background: #e3baff; padding: 2px 5px; font-size: 12px; }
 #session-course-week-label { grid-column: 1 / -1; }
 #course-observer-actions.timeline-actions {
   position: fixed; z-index: 8; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -427,7 +428,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.21.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.22.0</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -560,6 +561,7 @@ form .actions { justify-content: end; }
             </div>
             <div id="session-course-week-label" class="course-window" hidden></div>
           </div>
+          <strong id="session-page-count">0 buổi</strong>
           <button id="session-current-week" type="button">Tuần hiện tại</button>
           <button id="session-course-only" type="button" aria-pressed="false">Chỉ môn này</button>
           <button id="session-edit" type="button">Sửa buổi học</button>
@@ -602,7 +604,12 @@ form .actions { justify-content: end; }
         </div>
         <div class="overview-dates"><span id="course-first"></span><span id="course-last"></span></div>
       </div>
-      <div id="session-calendar-tools" hidden></div>
+      <div id="session-calendar-tools" hidden>
+        <div id="session-zoom-controls" class="actions" role="group" aria-label="Zoom trục giờ">
+          <button id="session-zoom-out" type="button" aria-label="Thu nhỏ trục giờ">−</button>
+          <button id="session-zoom-in" type="button" aria-label="Phóng to trục giờ">+</button>
+        </div>
+      </div>
       <div id="session-calendar" aria-label="Lịch buổi học theo trục giờ dọc" tabindex="0" hidden></div>
       <div id="course-chart" class="chart course-chart">
         <div class="name cell name-head">
@@ -2651,6 +2658,7 @@ function initCourseTimeline(initialParams) {
 
   function paintSessionCard(navigation, now, timestamp) {
     const { selected, current, prev, next, page, weekStart } = navigation;
+    put($('session-page-count'), `${page.length || Number(Boolean(selected))} buổi trên trang`);
     const card = $('course-observer');
     card.hidden = false;
     if (paintedSession !== selected?.entry && activeTooltip?.track === $('session-name-trigger')) {
@@ -2795,8 +2803,18 @@ function initCourseTimeline(initialParams) {
   function zoomSessionCalendar(height, hour, offset) {
     sessionHourHeight = clamp(height, 28, 150);
     sessionCalendar.style.setProperty('--session-hour', `${sessionHourHeight}px`);
+    $('session-zoom-out').disabled = sessionHourHeight <= 28;
+    $('session-zoom-in').disabled = sessionHourHeight >= 150;
     sessionCalendar.scrollTop = hour * sessionHourHeight - offset;
     positionObservedSessionActions();
+  }
+
+  for (const [id, factor] of [['session-zoom-out', 1 / 1.25], ['session-zoom-in', 1.25]]) {
+    $(id).addEventListener('click', () => {
+      const offset = sessionCalendar.clientHeight / 2;
+      const hour = (sessionCalendar.scrollTop + offset) / sessionHourHeight;
+      zoomSessionCalendar(sessionHourHeight * factor, hour, offset);
+    });
   }
 
   sessionCalendar.addEventListener('wheel', event => {
@@ -3187,6 +3205,7 @@ function initCourseTimeline(initialParams) {
       const calendarControls = $('course-calendar-controls');
       const controlsHost = sessionMode ? calendarTools : $('course-title').closest('.panel-head');
       controlsHost.append(calendarControls);
+      if (sessionMode) calendarTools.append($('session-zoom-controls'));
       calendarTools.hidden = !sessionMode;
       sessionCalendar.hidden = !sessionMode;
       courseChart.hidden = sessionMode;
