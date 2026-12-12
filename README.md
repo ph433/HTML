@@ -40,13 +40,13 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 
 ## Timeline buổi học
 
-Mở tab **Buổi học** để xem từng buổi theo cột ngày và trục giờ dọc. Tab mặc định mở **Tuần lịch**. Dùng **Hôm nay** để quay về khoảng chứa hôm nay với khung quan sát đang chọn. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
+Mở tab **Buổi học** để xem từng buổi theo cột ngày và trục giờ dọc. Tab mặc định mở **Tuần lịch**. Cụm **‹ Hôm nay ›**, ô chế độ xem và **Ngày đánh dấu** nằm dưới **Tổng quan học kỳ**. **Hôm nay** giữ chế độ xem đang chọn và tự khóa nếu khoảng đang xem đã chứa thời điểm hiện tại. Đổi khoảng hoặc chế độ xem giữ cụm nút ở cùng vị trí trên màn hình. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
 - **Khung buổi học.** Khi có tiết, viền vàng báo đang có lớp và buổi đang diễn ra hiển thị số phút còn lại, phần trăm đã trôi qua và thanh tiến độ. Khi không có tiết, viền tím hiển thị buổi sắp tới và đếm ngược đến giờ bắt đầu.
 - **Duyệt lịch theo tuần.** Trang tím hiện một mảnh cho mỗi buổi trong tuần đang xem, kể cả các buổi cùng môn. Buổi đã qua có màu xám. Dùng mũi tên để lật qua các tuần có lịch hoặc bấm **Tuần hiện tại** để quay về tuần này. Tiêu đề hiện tuần trong năm, tuần của môn và số thứ tự của buổi đang chọn.
 - **Xem riêng một môn.** Bấm mảnh để chuyển viền tím sang môn đó, rồi bấm **Chỉ môn này** để xem toàn bộ các buổi của môn, kể cả buổi đã kết thúc. Bấm **Hủy chọn** để quay về tuần và mảnh trước đó.
 - **Quan sát trên timeline.** Bấm mảnh đang có viền tím để mở thanh của buổi và giữ khung lịch đang chọn. Dùng **Buổi trước** hoặc **Buổi sau** để chuyển buổi cùng môn, **Hiện tại** để nhảy về buổi trong tuần này, và **Trang tím** để quay lại khung buổi học.
-- **Ghi chú, nghỉ và học bù.** Bấm **Sửa buổi học** hoặc bấm lại đúng thanh đang xem. Popup mở khi rê đúng tên môn hoặc thanh timeline và hiển thị ghi chú màu đỏ. Buổi nghỉ vẫn hiện mờ trên timeline và được bỏ qua khi đếm ngược. Lịch học bù thay ngày giờ của buổi đó. Các chỉnh sửa được lưu trên trình duyệt.
+- **Ghi chú, nghỉ và học bù.** Bấm **Sửa buổi học** hoặc bấm lại đúng thanh đang xem. Popup mở khi rê đúng tên môn hoặc thanh timeline, hiển thị tuần trong năm và ghi chú màu đỏ. Buổi nghỉ vẫn hiện mờ trên timeline và được bỏ qua khi đếm ngược. Lịch học bù thay ngày giờ của buổi đó. Các chỉnh sửa được lưu trên trình duyệt.
 - **Dashboard.** Xem tổng số buổi, số đã kết thúc, số còn lại, tiến độ hoàn thành, số còn hôm nay và số còn trong tuần từ thứ Hai đến Chủ nhật. Buổi đang diễn ra được tính là còn lại cho đến lúc kết thúc. Khi có tiết, dashboard hiện dải xanh với tên môn và thời gian còn lại, đồng thời vạch **Bây giờ** trên timeline chuyển xanh.
 
 ## Lịch sử cập nhật
@@ -194,3 +194,7 @@ Hai mũi tên **‹ ›** giữ cụm nút ở cùng vị trí trên màn hình 
 ### v1.19.4 — 12/12/2026 07:54 (UTC+7)
 
 Tab **Buổi học** mặc định mở **Tuần lịch**. Khi đổi chế độ xem, cụm điều khiển giữ nguyên vị trí trên màn hình, kể cả khi chuyển sang khung giờ ngắn.
+
+### Đưa v1.19.4 lên bản chính — 12/12/2026 07:57 (UTC+7)
+
+Tổng kết PR #4 gồm timeline buổi học theo trục giờ dọc, chế độ Tuần lịch mặc định, từng buổi hiện riêng trong khung tím, tuần trong năm trên popup và cụm điều khiển dưới Tổng quan học kỳ.
