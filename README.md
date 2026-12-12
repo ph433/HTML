@@ -170,3 +170,7 @@ Timeline tab **Buổi học** dùng cột ngày và trục giờ dọc. Chiều 
 ### v1.18.1 — 12/12/2026 07:30 (UTC+7)
 
 Tab **Buổi học** giữ nguyên khung ngày hoặc tuần khi chọn buổi, chuyển buổi hoặc quay về trang tím. Nếu buổi đích nằm ngoài khung, lịch chuyển đến khoảng chứa buổi đó với cùng chế độ xem. Popup và các nút điều hướng cạnh thanh vẫn hoạt động.
+
+### v1.18.2 — 12/12/2026 07:32 (UTC+7)
+
+Nút **Hôm nay** trong tab **Buổi học** tự khóa khi khoảng đang xem đã chứa thời điểm hiện tại và bật lại khi chuyển sang khoảng khác.

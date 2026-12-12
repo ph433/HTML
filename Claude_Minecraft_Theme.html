@@ -424,7 +424,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.18.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.18.2</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -2726,6 +2726,7 @@ function initCourseTimeline(initialParams) {
     courseMapNow.classList.toggle('in-lesson', inLesson);
     const nowPart = fraction(now, frame);
     courseNowLine.hidden = nowPart < 0 || nowPart >= 1;
+    $('course-now').disabled = sessionMode && !courseNowLine.hidden;
     courseNowLine.style.left = percent(nowPart);
 
     const width = courseAxis.clientWidth;
