@@ -210,3 +210,7 @@ Trên laptop, đưa chuột lên timeline dọc rồi giữ **Ctrl** và cuộn 
 ### v1.22.0 — 12/12/2026 09:37 (UTC+7)
 
 Thêm nút **− / +** để thu nhỏ và phóng to trục giờ cạnh các nút lịch. Khung buổi học hiện số buổi đang hiển thị bằng nhãn màu tím sáng.
+
+### v1.23.0 — 12/12/2026 09:41 (UTC+7)
+
+Nút **=** giữa **−** và **+** tự căn trục giờ theo buổi sớm nhất và muộn nhất của khoảng đang xem. Nút bị khóa nếu khung không có buổi học.

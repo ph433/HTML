@@ -428,7 +428,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.22.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.23.0</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -607,6 +607,7 @@ form .actions { justify-content: end; }
       <div id="session-calendar-tools" hidden>
         <div id="session-zoom-controls" class="actions" role="group" aria-label="Zoom trục giờ">
           <button id="session-zoom-out" type="button" aria-label="Thu nhỏ trục giờ">−</button>
+          <button id="session-zoom-fit" type="button" aria-label="Căn vừa tất cả buổi học" disabled>=</button>
           <button id="session-zoom-in" type="button" aria-label="Phóng to trục giờ">+</button>
         </div>
       </div>
@@ -1811,6 +1812,8 @@ function initCourseTimeline(initialParams) {
   let sessionCalendarClock = null;
   let sessionHourHeight = 54;
   let sessionPinch = null;
+  let sessionFitHours = null;
+  const minSessionHour = 12;
   const sessionPixels = hours => `calc(${hours} * var(--session-hour))`;
   let sessionCalendarStartHour = 0;
   const courseMap = $('course-overview');
@@ -2801,9 +2804,9 @@ function initCourseTimeline(initialParams) {
   }
 
   function zoomSessionCalendar(height, hour, offset) {
-    sessionHourHeight = clamp(height, 28, 150);
+    sessionHourHeight = clamp(height, minSessionHour, 150);
     sessionCalendar.style.setProperty('--session-hour', `${sessionHourHeight}px`);
-    $('session-zoom-out').disabled = sessionHourHeight <= 28;
+    $('session-zoom-out').disabled = sessionHourHeight <= minSessionHour;
     $('session-zoom-in').disabled = sessionHourHeight >= 150;
     sessionCalendar.scrollTop = hour * sessionHourHeight - offset;
     positionObservedSessionActions();
@@ -2816,6 +2819,15 @@ function initCourseTimeline(initialParams) {
       zoomSessionCalendar(sessionHourHeight * factor, hour, offset);
     });
   }
+
+  $('session-zoom-fit').addEventListener('click', () => {
+    if (!sessionFitHours) return;
+    const { start, end } = sessionFitHours;
+    const headerHeight = sessionCalendar.querySelector('.session-day-head').offsetHeight;
+    const padding = 18;
+    const available = sessionCalendar.clientHeight - headerHeight - padding * 2;
+    zoomSessionCalendar(available / (end - start), start, padding);
+  });
 
   sessionCalendar.addEventListener('wheel', event => {
     if (!event.ctrlKey || !event.deltaY || !event.cancelable) return;
@@ -2876,6 +2888,8 @@ function initCourseTimeline(initialParams) {
     sessionCalendarKey = key;
     sessionCalendarClock = null;
     sessionCalendarStartHour = startHour;
+    sessionFitHours = null;
+    $('session-zoom-fit').disabled = !sessions.length;
     sessionCalendar.replaceChildren();
     if (!dates.size) {
       const empty = document.createElement('p');
@@ -2915,8 +2929,16 @@ function initCourseTimeline(initialParams) {
         lanes[lane] = bounds.end;
         const from = Math.max(frame.start, bounds.start);
         const to = Math.min(end, bounds.end);
-        button.style.setProperty('--session-top', sessionPixels((from - date) * 24 - startHour));
-        button.style.setProperty('--session-height', `max(18px, ${sessionPixels((to - from) * 24)})`);
+        const startOffset = (from - date) * 24 - startHour;
+        const endOffset = (to - date) * 24 - startHour;
+        if (sessionFitHours) {
+          sessionFitHours.start = Math.min(sessionFitHours.start, startOffset);
+          sessionFitHours.end = Math.max(sessionFitHours.end, endOffset);
+        } else {
+          sessionFitHours = { start: startOffset, end: endOffset };
+        }
+        button.style.setProperty('--session-top', sessionPixels(startOffset));
+        button.style.setProperty('--session-height', `max(18px, ${sessionPixels(endOffset - startOffset)})`);
         put(button, `${item.name} · ${entry.details.start}–${entry.details.end}${entry.state === 'cancelled' ? ' · Nghỉ' : ''}`);
         return { button, lane };
       });
