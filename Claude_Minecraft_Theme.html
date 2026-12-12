@@ -3248,6 +3248,8 @@ function initCourseTimeline(initialParams) {
       if (start < frame.start || end > frame.start + frame.span) {
         const center = frame.span < 1 ? (start + end) / 2 : Math.floor(start) + .5;
         courseViewport = { center, continuous: false };
+      } else if (!courseViewport) {
+        courseViewport = { center: frame.start + frame.span / 2, continuous: courseRange.value !== 'week' };
       }
     } else {
       courseViewport = null;
