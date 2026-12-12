@@ -288,7 +288,7 @@ h2 { font-size: 24px; line-height: 1.4; }
 }
 .session-week-heading { display: grid; grid-template-columns: auto auto; align-items: center; gap: 2px 6px; }
 .session-week-arrows { display: flex; gap: 2px; }
-#session-page-count { color: #20152e; background: #e3baff; padding: 2px 5px; font-size: 12px; }
+#session-page-count { color: #20152e; background: #e3baff; border: 2px solid #000; padding: 2px 6px; font-size: 12px; line-height: 1.4; white-space: nowrap; text-shadow: none; }
 #session-course-week-label { grid-column: 1 / -1; }
 #course-observer-actions.timeline-actions {
   position: fixed; z-index: 8; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -428,7 +428,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.23.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.23.2</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>

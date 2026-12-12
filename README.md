@@ -218,3 +218,7 @@ Nút **=** giữa **−** và **+** tự căn trục giờ theo buổi sớm nh�
 ### v1.23.1 — 12/12/2026 09:47 (UTC+7)
 
 Bấm khoảng trống trên timeline dọc để bỏ chọn buổi và ẩn thanh điều hướng của buổi. Khung lịch và vị trí cuộn được giữ nguyên.
+
+### v1.23.2 — 12/12/2026 09:57 (UTC+7)
+
+Bỏ bóng chữ thừa và thêm viền đen cho nhãn số buổi trên trang trong khung buổi học để chữ rõ nét, dễ đọc hơn.
