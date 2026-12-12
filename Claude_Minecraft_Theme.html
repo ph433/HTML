@@ -424,7 +424,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.18.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.18.1</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -3070,8 +3070,10 @@ function initCourseTimeline(initialParams) {
     if (activeTooltip && courseChart.contains(activeTooltip.track)) hideDeadlineTooltip();
     if (observation) {
       observation = null;
-      courseViewport = null;
-      courseRange.value = sessionMode ? '1' : 'all';
+      if (!sessionMode) {
+        courseViewport = null;
+        courseRange.value = 'all';
+      }
       paintObservation();
     }
     for (const { row } of rendered) row.remove();
@@ -3149,7 +3151,6 @@ function initCourseTimeline(initialParams) {
       put(exit, sessionMode ? 'Trang tím' : 'Thoát quan sát');
       for (const id of ['course-observe-start', 'course-observe-end']) $(id).disabled = false;
       put($('course-day-option'), sessionMode ? 'Một ngày' : '24 giờ');
-      put($('course-fit-option'), sessionMode ? 'Vừa buổi học' : 'Vừa thanh');
       paintObservation();
       put(courseView.querySelector('h1'), sessionMode ? 'Lịch từng buổi học' : 'Lịch học phần');
       put($('course-title'), sessionMode ? 'Timeline buổi học' : 'Timeline học phần');
@@ -3215,7 +3216,7 @@ function initCourseTimeline(initialParams) {
   function paintObservation() {
     if (!sessionMode) $('course-observer').hidden = !observation;
     $('course-observer-actions').hidden = !observation;
-    $('course-fit-option').hidden = $('course-fit-option').disabled = !observation;
+    $('course-fit-option').hidden = $('course-fit-option').disabled = sessionMode || !observation;
     if (!observation) return;
     const isFit = courseRange.value === 'fit';
     const start = observation.edge === 'start';
@@ -3240,13 +3241,25 @@ function initCourseTimeline(initialParams) {
   }
   function observeCourse(item, entry) {
     hideDeadlineTooltip();
-    if (sessionMode) sessionSelection = entry;
+    if (sessionMode) {
+      sessionSelection = entry;
+      const frame = courseFrame(todayDay());
+      const { start, end } = entry.bounds;
+      if (start < frame.start || end > frame.start + frame.span) {
+        const center = frame.span < 1 ? (start + end) / 2 : Math.floor(start) + .5;
+        courseViewport = { center, continuous: false };
+      }
+    } else {
+      courseViewport = null;
+      courseRange.value = 'fit';
+    }
     observation = { item, entry, edge: 'start' };
-    courseViewport = null;
-    $('course-fit-option').hidden = $('course-fit-option').disabled = false;
-    courseRange.value = 'fit';
     paintObservation();
     paintCourseTimeline();
+    if (sessionMode && !entry.button.hidden) {
+      entry.button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      positionObservedSessionActions();
+    }
   }
   function adjacentObservedSession(direction) {
     if (!observation) return null;
@@ -3374,7 +3387,7 @@ function initCourseTimeline(initialParams) {
     else if (selected) chooseSessionCourse(selected.item, selected.entry);
   });
   function editObservedSession(item, entry) {
-    if (!sessionMode || observation?.entry !== entry || courseRange.value !== 'fit') return false;
+    if (!sessionMode || observation?.entry !== entry) return false;
     openSessionEditor({ item, entry });
     return true;
   }
@@ -3387,8 +3400,6 @@ function initCourseTimeline(initialParams) {
     }
     observeCourse(match.item, match.entry);
     match.entry.button.focus({ preventScroll: true });
-    match.entry.button.scrollIntoView({ block: 'nearest' });
-    positionObservedSessionActions();
   }
   $('session-current-week').addEventListener('click', () => {
     hideDeadlineTooltip();
@@ -3481,8 +3492,10 @@ function initCourseTimeline(initialParams) {
       return;
     }
     observation = null;
-    courseViewport = null;
-    courseRange.value = sessionMode ? '1' : 'all';
+    if (!sessionMode) {
+      courseViewport = null;
+      courseRange.value = 'all';
+    }
     paintObservation();
     paintCourseTimeline();
     if (sessionMode) {
