@@ -178,3 +178,7 @@ Nút **Hôm nay** trong tab **Buổi học** tự khóa khi khoảng đang xem �
 ### v1.19.0 — 12/12/2026 07:39 (UTC+7)
 
 Timeline có bốn nút riêng **Buổi trước**, **Hiện tại**, **Buổi sau** và **Trang tím**. Ba nút đầu chỉ bật nếu có buổi đích hợp lệ. **Trang tím** luôn đóng chế độ quan sát và quay lại khung buổi học.
+
+### v1.19.1 — 12/12/2026 07:46 (UTC+7)
+
+Popup trên timeline dọc ưu tiên mở bên cạnh mảnh buổi học. Trên màn hình hẹp, popup chuyển lên trên hoặc xuống dưới và căn theo phần mảnh còn nhìn thấy.

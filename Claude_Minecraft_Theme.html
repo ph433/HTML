@@ -424,7 +424,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.19.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.19.1</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -1115,6 +1115,11 @@ function positionDeadlineTooltip() {
     return;
   }
 
+  if (track.closest('.session-day-body')) {
+    positionSessionTooltip(track, box, { left, top, right, bottom });
+    return;
+  }
+
   const gap = 6;
   const margin = 8;
   const above = Math.max(0, box.top - top - gap - margin);
@@ -1126,6 +1131,52 @@ function positionDeadlineTooltip() {
   const x = anchorX === null ? box.left : clamp(anchorX, box.left, box.right) + gap;
   deadlineTooltip.style.left = `${clamp(x, left + margin, right - margin - deadlineTooltip.offsetWidth)}px`;
   deadlineTooltip.style.top = `${flipUp ? box.top - gap - deadlineTooltip.offsetHeight : box.bottom + gap}px`;
+}
+
+function positionSessionTooltip(track, box, viewport) {
+  const { left, top, right, bottom } = viewport;
+  const calendar = track.closest('#session-calendar');
+  const calendarBox = calendar.getBoundingClientRect();
+  const heading = calendar.querySelector('.session-day-head');
+  const hourAxis = calendar.querySelector('.session-hours');
+  const bar = {
+    left: Math.max(left, box.left, calendarBox.left + (hourAxis?.offsetWidth ?? 0)),
+    right: Math.min(right, box.right, calendarBox.left + calendar.clientWidth),
+    top: Math.max(top, box.top, heading?.getBoundingClientRect().bottom ?? calendarBox.top),
+    bottom: Math.min(bottom, box.bottom, calendarBox.top + calendar.clientHeight)
+  };
+  if (bar.left >= bar.right || bar.top >= bar.bottom) {
+    hideDeadlineTooltip();
+    return;
+  }
+
+  const margin = 8;
+  const gap = 6;
+  deadlineTooltip.style.setProperty('--tip-width', `${Math.max(1, right - left - margin * 2)}px`);
+  deadlineTooltip.style.maxHeight = `${Math.max(1, bottom - top - margin * 2)}px`;
+  const width = deadlineTooltip.offsetWidth;
+  const height = deadlineTooltip.offsetHeight;
+  const pointerY = activeTooltip.pointer?.clientY ?? (bar.top + bar.bottom) / 2;
+  const anchorY = clamp(pointerY, bar.top, bar.bottom);
+  const rightSpace = right - margin - bar.right - gap;
+  const leftSpace = bar.left - gap - left - margin;
+  if (rightSpace >= width || leftSpace >= width) {
+    const x = rightSpace >= width ? bar.right + gap : bar.left - gap - width;
+    deadlineTooltip.style.left = `${x}px`;
+    deadlineTooltip.style.top = `${clamp(anchorY - height / 2, top + margin, bottom - margin - height)}px`;
+    return;
+  }
+
+  const above = bar.top - top - margin - gap;
+  const below = bottom - margin - gap - bar.bottom;
+  const overBar = Math.max(above, below) < height;
+  const upper = overBar ? anchorY : bar.top;
+  const lower = overBar ? anchorY : bar.bottom;
+  const flipUp = bottom - lower < height + gap + margin && upper - top > bottom - lower;
+  const available = flipUp ? upper - top - gap - margin : bottom - lower - gap - margin;
+  deadlineTooltip.style.maxHeight = `${Math.max(1, available)}px`;
+  deadlineTooltip.style.left = `${clamp((bar.left + bar.right - width) / 2, left + margin, right - margin - width)}px`;
+  deadlineTooltip.style.top = `${flipUp ? upper - gap - deadlineTooltip.offsetHeight : lower + gap}px`;
 }
 
 function showDeadlineTooltip(track, item, source, event) {
