@@ -6,11 +6,19 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Đổi giao diện
+
+**Đấu trường** là giao diện mặc định. Bấm **Giao diện** ở góc trên bên phải (biểu tượng áo trên điện thoại) để chuyển giữa **Đấu trường** và **Minecraft**. Bạn có thể đổi ngay khi đang xem lịch. Hai giao diện dùng chung dữ liệu và trình duyệt ghi nhớ lựa chọn nếu cho phép lưu cục bộ.
+
+- Ở tab **Deadline**, dùng **Thêm deadline**, **Dán JSON** và **Copy prompt** dưới tiêu đề. Bấm **⋯** để nhập file, xuất JSON hoặc đặt lại danh sách.
+- Ở tab **Buổi học**, mở **Tổng quan học phần** dưới các chỉ số buổi học để xem giờ học, thời điểm kết thúc kỳ và bộ lọc yêu thích.
+- Tranh nền, biểu tượng và phông chữ đều nằm sẵn trong tệp HTML. Giao diện Đấu trường dùng Manrope và Source Serif 4, có giấy phép SIL Open Font License ở cuối tệp.
+
 ## Timeline deadline
 
 - **Quản lý hạn nộp.** Thêm, sửa, đánh dấu hoàn thành hoặc mở lại từng deadline. Có thể xóa từng mục hoặc dùng **Reset tất cả** để xóa toàn bộ deadline sau khi xác nhận. Nếu bỏ trống giờ, hạn mặc định là 23:59 theo giờ địa phương.
 - **Theo dõi thời gian còn lại.** Tên deadline nằm ở cột trái. Chiều dài thanh biểu diễn thời gian còn lại trên cùng trục thời gian. Màu xanh cho hạn còn trên 3 ngày, vàng cho hạn còn trên 24 giờ đến 3 ngày, đỏ cho hạn còn tối đa 24 giờ.
-- **Xem chi tiết.** Rê chuột trực tiếp lên thanh để xem tên, hạn nộp và đếm ngược trong popup kiểu Minecraft. Nút **Tới hạn** đưa khung xem đến mốc của deadline.
+- **Xem chi tiết.** Rê chuột trực tiếp lên thanh để xem tên, hạn nộp và đếm ngược trong popup theo giao diện đã chọn. Nút **Tới hạn** đưa khung xem đến mốc của deadline.
 - **Điều chỉnh khung xem.** Chọn 6 giờ, 24 giờ, 3 ngày, 7 ngày, 30 ngày hoặc toàn bộ. Kéo ngang timeline, dùng các nút mũi tên hoặc kéo khung trên thanh tổng quan. Chọn **Bây giờ** để quay về thời điểm hiện tại.
 - **Xem dashboard.** Theo dõi tổng số deadline, số đang theo dõi, đến hạn trong 24 giờ, quá hạn và đã hoàn thành.
 
@@ -24,7 +32,7 @@ Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình du
 
 ## Nhập dữ liệu và sao lưu
 
-1. Chọn **Copy prompt** ở tab Deadline hoặc **Copy prompt học phần** ở tab Học phần. Gửi prompt kèm ảnh lịch hoặc thời khóa biểu cho LLM.
+1. Chọn **Copy prompt** trong tab tương ứng. Ở giao diện Minecraft, nút cho thời khóa biểu có tên **Copy prompt học phần**. Gửi prompt kèm ảnh lịch hoặc thời khóa biểu cho LLM.
 2. Sao chép kết quả JSON, dán thẳng vào hộp nhập tương ứng trên web và bấm **Đọc dữ liệu**. Kiểm tra bản xem trước rồi xác nhận các mục cần thêm.
 3. Với deadline, thao tác dán JSON bổ sung dữ liệu vào danh sách hiện tại. Các mục có thể trùng được đánh dấu ở bước xem trước. Bạn cũng có thể dùng **Nhập file** và **Xuất JSON** để chuyển hoặc sao lưu danh sách deadline.
 
@@ -218,3 +226,9 @@ Nút **=** giữa **−** và **+** tự căn trục giờ theo buổi sớm nh�
 ### v1.23.1 — 12/12/2026 09:47 (UTC+7)
 
 Bấm khoảng trống trên timeline dọc để bỏ chọn buổi và ẩn thanh điều hướng của buổi. Khung lịch và vị trí cuộn được giữ nguyên.
+
+### v1.24.0 — 13/12/2026 06:55 (UTC+7)
+
+Thêm giao diện **Đấu trường** lấy cảm hứng từ Liên Quân với ba tranh nền riêng cho ba tab, biểu tượng đồng hồ cát có cánh và bảng thống kê viền vàng. Có thể chuyển về **Minecraft** bằng nút **Giao diện**. Trên điện thoại, các tab nằm dưới tên ứng dụng và các thao tác quản lý file nằm trong menu **⋯**.
+
+Lịch dọc hiển thị thứ cùng ngày, làm nổi bật hôm nay và tách giờ học khỏi tên môn. Tab Buổi học ưu tiên tiến độ buổi học và cho phép mở rộng thống kê học phần. Phần đếm ngược deadline dùng tiếng Việt.
