@@ -198,3 +198,27 @@ Tab **Buổi học** mặc định mở **Tuần lịch**. Khi đổi chế đ�
 ### Đưa v1.19.4 lên bản chính — 12/12/2026 07:57 (UTC+7)
 
 Tổng kết PR #4 gồm timeline buổi học theo trục giờ dọc, chế độ Tuần lịch mặc định, từng buổi hiện riêng trong khung tím, tuần trong năm trên popup và cụm điều khiển dưới Tổng quan học kỳ.
+
+### v1.20.0 — 12/12/2026 09:29 (UTC+7)
+
+Chụm hoặc tách hai ngón tay trên timeline dọc để co giãn trục giờ. Vạch thời điểm hiện tại có nhãn giờ và phút.
+
+### v1.21.0 — 12/12/2026 09:32 (UTC+7)
+
+Trên laptop, đưa chuột lên timeline dọc rồi giữ **Ctrl** và cuộn lên hoặc xuống để co giãn trục giờ. Hỗ trợ bánh xe chuột hoặc cuộn hai ngón trên touchpad.
+
+### v1.22.0 — 12/12/2026 09:37 (UTC+7)
+
+Thêm nút **− / +** để thu nhỏ và phóng to trục giờ cạnh các nút lịch. Khung buổi học hiện số buổi đang hiển thị bằng nhãn màu tím sáng.
+
+### v1.23.0 — 12/12/2026 09:41 (UTC+7)
+
+Nút **=** giữa **−** và **+** tự căn trục giờ theo buổi sớm nhất và muộn nhất của khoảng đang xem. Nút bị khóa nếu khung không có buổi học.
+
+### v1.23.1 — 12/12/2026 09:47 (UTC+7)
+
+Bấm khoảng trống trên timeline dọc để bỏ chọn buổi và ẩn thanh điều hướng của buổi. Khung lịch và vị trí cuộn được giữ nguyên.
+
+### v1.23.2 — 12/12/2026 09:57 (UTC+7)
+
+Bỏ bóng chữ thừa và thêm viền đen cho nhãn số buổi trên trang trong khung buổi học để chữ rõ nét, dễ đọc hơn.
