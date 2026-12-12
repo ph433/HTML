@@ -222,3 +222,7 @@ Bấm khoảng trống trên timeline dọc để bỏ chọn buổi và ẩn th
 ### v1.23.2 — 12/12/2026 09:57 (UTC+7)
 
 Bỏ bóng chữ thừa và thêm viền đen cho nhãn số buổi trên trang trong khung buổi học để chữ rõ nét, dễ đọc hơn.
+
+### v1.24.0 — 12/12/2026 10:40 (UTC+7)
+
+Nâng cấp toàn bộ giao diện sang phong cách **Liên Quân Mobile (Chiến Trường Athanor)**: bảng màu xanh hải quân hoàng gia kết hợp viền giáp vàng ánh kim, biểu tượng khiên đồng hồ cát Athanor, phông chữ **Chakra Petch** và **Be Vietnam Pro** sắc nét, banner Sảnh Athanor với trụ pha lê và khung góc chạm vàng, thẻ thống kê phân màu năng lượng, nút chính ánh kim, bản đồ tổng quan gắn kim cương, popup kiểu trang bị và hộp thoại hệ thống đồng bộ trên cả 3 tab. Đồng thời sửa lưới 6 cột cho bảng tiến độ buổi học, tăng độ tương phản nút vô hiệu hóa và ngăn thanh điều hướng buổi học nổi che thanh công cụ lịch.
