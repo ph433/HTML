@@ -428,7 +428,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.23.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.23.1</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -3603,6 +3603,13 @@ function initCourseTimeline(initialParams) {
     sessionWeek = null;
     if (sessionCourseScope && sessionCourseScope !== destination.item) chooseSessionCourse(null);
     jumpToSession(destination);
+  });
+  sessionCalendar.addEventListener('click', event => {
+    if (!observation || !event.target.matches('.session-day-body:not(.session-hours)')) return;
+    hideDeadlineTooltip();
+    observation = null;
+    paintObservation();
+    paintCourseTimeline();
   });
   $('course-observe-exit').addEventListener('click', () => {
     observation = null;

@@ -214,3 +214,7 @@ Thêm nút **− / +** để thu nhỏ và phóng to trục giờ cạnh các n�
 ### v1.23.0 — 12/12/2026 09:41 (UTC+7)
 
 Nút **=** giữa **−** và **+** tự căn trục giờ theo buổi sớm nhất và muộn nhất của khoảng đang xem. Nút bị khóa nếu khung không có buổi học.
+
+### v1.23.1 — 12/12/2026 09:47 (UTC+7)
+
+Bấm khoảng trống trên timeline dọc để bỏ chọn buổi và ẩn thanh điều hướng của buổi. Khung lịch và vị trí cuộn được giữ nguyên.
