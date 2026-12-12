@@ -287,7 +287,7 @@ h2 { font-size: 24px; line-height: 1.4; }
 .session-week-arrows { display: flex; gap: 2px; }
 #session-course-week-label { grid-column: 1 / -1; }
 #course-observer-actions.timeline-actions {
-  position: fixed; z-index: 8; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: fixed; z-index: 8; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 3px; padding: 3px; background: #1b1b1f; border: 1px solid #c795ff;
   top: var(--actions-top); left: var(--actions-left); width: var(--actions-width);
 }
@@ -424,7 +424,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.18.2</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.19.0</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -573,6 +573,7 @@ form .actions { justify-content: end; }
         </div>
         <div id="course-observer-actions" class="actions">
           <button id="course-observe-start" type="button" aria-pressed="true">Buổi đầu</button>
+          <button id="course-observe-current" type="button" hidden disabled>Hiện tại</button>
           <button id="course-observe-end" type="button" aria-pressed="false">Buổi cuối</button>
           <button id="course-observe-details" type="button">Chi tiết</button>
           <button id="course-observe-exit" type="button">Thoát quan sát</button>
@@ -2709,7 +2710,7 @@ function initCourseTimeline(initialParams) {
     const navigation = sessionMode ? sessionNavigation(now) : null;
     if (navigation) {
       if (observation) {
-        put($('course-observe-exit'), currentWeekDestination(now) ? 'Tuần này' : 'Trang tím');
+        $('course-observe-current').disabled = !currentWeekDestination(now);
       }
       paintSessionDashboard(now, navigation.current, timestamp);
       paintSessionCard(navigation, now, timestamp);
@@ -3145,10 +3146,9 @@ function initCourseTimeline(initialParams) {
       actions.classList.toggle('timeline-actions', sessionMode);
       $('course-observe-details').hidden = sessionMode;
       put($('course-observe-start'), sessionMode ? 'Buổi trước' : 'Buổi đầu');
-      put($('course-observe-end'), sessionMode ? 'Buổi kế' : 'Buổi cuối');
+      put($('course-observe-end'), sessionMode ? 'Buổi sau' : 'Buổi cuối');
+      $('course-observe-current').hidden = !sessionMode;
       const exit = $('course-observe-exit');
-      if (sessionMode) $('course-observe-end').before(exit);
-      else actions.append(exit);
       put(exit, sessionMode ? 'Trang tím' : 'Thoát quan sát');
       for (const id of ['course-observe-start', 'course-observe-end']) $(id).disabled = false;
       put($('course-day-option'), sessionMode ? 'Một ngày' : '24 giờ');
@@ -3297,7 +3297,7 @@ function initCourseTimeline(initialParams) {
       rect.right <= Math.max(0, calendar.left) || rect.left >= Math.min(width, calendar.right);
     if (actions.hidden) return;
     const gap = 5;
-    const toolbarWidth = Math.min(width - 2 * gap, Math.max(190, rect.width));
+    const toolbarWidth = Math.min(width - 2 * gap, Math.max(260, rect.width));
     const left = clamp(rect.left + (rect.width - toolbarWidth) / 2, gap, width - toolbarWidth - gap);
     actions.style.setProperty('--actions-width', `${toolbarWidth}px`);
     actions.style.setProperty('--actions-left', `${left}px`);
@@ -3486,14 +3486,14 @@ function initCourseTimeline(initialParams) {
       if (match) showCourseTooltip(button, match.item, match.entry, source, event);
     }, () => coursePan);
   }
+  $('course-observe-current').addEventListener('click', () => {
+    const destination = currentWeekDestination(courseMoment(Date.now()));
+    if (!destination) return;
+    sessionWeek = null;
+    if (sessionCourseScope && sessionCourseScope !== destination.item) chooseSessionCourse(null);
+    jumpToSession(destination);
+  });
   $('course-observe-exit').addEventListener('click', () => {
-    const destination = sessionMode ? currentWeekDestination(courseMoment(Date.now())) : null;
-    if (destination) {
-      sessionWeek = null;
-      if (sessionCourseScope && sessionCourseScope !== destination.item) chooseSessionCourse(null);
-      jumpToSession(destination);
-      return;
-    }
     observation = null;
     if (!sessionMode) {
       courseViewport = null;
