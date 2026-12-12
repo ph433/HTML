@@ -212,7 +212,8 @@ h2 { font-size: 24px; line-height: 1.4; }
   border: 0; background: var(--grain) 0 0 / 16px 16px, var(--period-fill); font-size: 12px; line-height: 22px; text-align: left;
   box-shadow: inset 4px 0 0 var(--period-edge), inset 0 4px 0 #ffffff30, inset 0 -4px 0 #00000040;
 }
-#session-calendar-tools { width: min(240px, 100%); padding: 6px; }
+#session-calendar-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; padding: 6px; }
+#session-calendar-tools .course-mark-controls { width: min(180px, 100%); }
 #session-calendar { overflow: auto; max-height: min(70vh, 680px); background: var(--slate); }
 .session-calendar-grid { display: grid; grid-template-columns: 54px repeat(var(--days), minmax(134px, 1fr)); width: 100%; }
 .session-day-head { position: sticky; top: 0; z-index: 4; min-height: 34px; padding: 6px; text-align: center; background: #25252c; color: white; border: 1px solid #ffffff30; }
@@ -424,7 +425,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.19.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.19.2</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -538,7 +539,7 @@ form .actions { justify-content: end; }
     <section class="panel" aria-labelledby="course-title">
       <div class="panel-head">
         <div><h2 id="course-title">Timeline học phần</h2><p id="course-window" class="course-window"></p></div>
-        <div class="actions controls" role="group" aria-label="Khung lịch học">
+        <div id="course-calendar-controls" class="actions controls" role="group" aria-label="Khung lịch học">
           <button id="course-back" type="button" class="arrow" aria-label="Lùi lịch học">‹</button>
           <button id="course-now" type="button">Hôm nay</button>
           <button id="course-forward" type="button" class="arrow" aria-label="Tiến lịch học">›</button>
@@ -1115,11 +1116,6 @@ function positionDeadlineTooltip() {
     return;
   }
 
-  if (track.closest('.session-day-body')) {
-    positionSessionTooltip(track, box, { left, top, right, bottom });
-    return;
-  }
-
   const gap = 6;
   const margin = 8;
   const above = Math.max(0, box.top - top - gap - margin);
@@ -1131,52 +1127,6 @@ function positionDeadlineTooltip() {
   const x = anchorX === null ? box.left : clamp(anchorX, box.left, box.right) + gap;
   deadlineTooltip.style.left = `${clamp(x, left + margin, right - margin - deadlineTooltip.offsetWidth)}px`;
   deadlineTooltip.style.top = `${flipUp ? box.top - gap - deadlineTooltip.offsetHeight : box.bottom + gap}px`;
-}
-
-function positionSessionTooltip(track, box, viewport) {
-  const { left, top, right, bottom } = viewport;
-  const calendar = track.closest('#session-calendar');
-  const calendarBox = calendar.getBoundingClientRect();
-  const heading = calendar.querySelector('.session-day-head');
-  const hourAxis = calendar.querySelector('.session-hours');
-  const bar = {
-    left: Math.max(left, box.left, calendarBox.left + (hourAxis?.offsetWidth ?? 0)),
-    right: Math.min(right, box.right, calendarBox.left + calendar.clientWidth),
-    top: Math.max(top, box.top, heading?.getBoundingClientRect().bottom ?? calendarBox.top),
-    bottom: Math.min(bottom, box.bottom, calendarBox.top + calendar.clientHeight)
-  };
-  if (bar.left >= bar.right || bar.top >= bar.bottom) {
-    hideDeadlineTooltip();
-    return;
-  }
-
-  const margin = 8;
-  const gap = 6;
-  deadlineTooltip.style.setProperty('--tip-width', `${Math.max(1, right - left - margin * 2)}px`);
-  deadlineTooltip.style.maxHeight = `${Math.max(1, bottom - top - margin * 2)}px`;
-  const width = deadlineTooltip.offsetWidth;
-  const height = deadlineTooltip.offsetHeight;
-  const pointerY = activeTooltip.pointer?.clientY ?? (bar.top + bar.bottom) / 2;
-  const anchorY = clamp(pointerY, bar.top, bar.bottom);
-  const rightSpace = right - margin - bar.right - gap;
-  const leftSpace = bar.left - gap - left - margin;
-  if (rightSpace >= width || leftSpace >= width) {
-    const x = rightSpace >= width ? bar.right + gap : bar.left - gap - width;
-    deadlineTooltip.style.left = `${x}px`;
-    deadlineTooltip.style.top = `${clamp(anchorY - height / 2, top + margin, bottom - margin - height)}px`;
-    return;
-  }
-
-  const above = bar.top - top - margin - gap;
-  const below = bottom - margin - gap - bar.bottom;
-  const overBar = Math.max(above, below) < height;
-  const upper = overBar ? anchorY : bar.top;
-  const lower = overBar ? anchorY : bar.bottom;
-  const flipUp = bottom - lower < height + gap + margin && upper - top > bottom - lower;
-  const available = flipUp ? upper - top - gap - margin : bottom - lower - gap - margin;
-  deadlineTooltip.style.maxHeight = `${Math.max(1, available)}px`;
-  deadlineTooltip.style.left = `${clamp((bar.left + bar.right - width) / 2, left + margin, right - margin - width)}px`;
-  deadlineTooltip.style.top = `${flipUp ? upper - gap - deadlineTooltip.offsetHeight : lower + gap}px`;
 }
 
 function showDeadlineTooltip(track, item, source, event) {
@@ -3180,6 +3130,9 @@ function initCourseTimeline(initialParams) {
       const markControls = markDate.closest('.course-mark-controls');
       const markHost = sessionMode ? calendarTools : courseChart.querySelector('.name-head');
       markHost.append(markControls);
+      const calendarControls = $('course-calendar-controls');
+      const controlsHost = sessionMode ? calendarTools : $('course-title').closest('.panel-head');
+      controlsHost.append(calendarControls);
       calendarTools.hidden = !sessionMode;
       sessionCalendar.hidden = !sessionMode;
       courseChart.hidden = sessionMode;

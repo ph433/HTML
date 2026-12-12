@@ -182,3 +182,7 @@ Timeline có bốn nút riêng **Buổi trước**, **Hiện tại**, **Buổi s
 ### v1.19.1 — 12/12/2026 07:46 (UTC+7)
 
 Popup trên timeline dọc ưu tiên mở bên cạnh mảnh buổi học. Trên màn hình hẹp, popup chuyển lên trên hoặc xuống dưới và căn theo phần mảnh còn nhìn thấy.
+
+### v1.19.2 — 12/12/2026 07:49 (UTC+7)
+
+Chuyển cụm **‹ Hôm nay ›** và ô chế độ xem xuống cạnh **Ngày đánh dấu**, ngay dưới **Tổng quan học kỳ** ở tab **Buổi học**. Hoàn tác thay đổi vị trí popup của v1.19.1.
