@@ -410,7 +410,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.16.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.17.0</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -2512,21 +2512,11 @@ function initCourseTimeline(initialParams) {
     }
     const weekly = sessionOrder.filter(({ entry }) => entry.bounds.start >= weekStart && entry.bounds.start < weekStart + 7);
     const upcoming = weekly.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now);
-    const byCourse = new Map();
-    for (const match of weekly) {
-      const previous = byCourse.get(match.item);
-      const isPending = entry => entry.state !== 'cancelled' && entry.bounds.end > now;
-      if (!previous || match.entry === sessionSelection ||
-          (previous.entry !== sessionSelection && !isPending(previous.entry) && (isPending(match.entry) || match.entry.state !== 'cancelled'))) {
-        byCourse.set(match.item, match);
-      }
-    }
-    const page = [...byCourse.values()];
     const showCurrent = current && weekStart === currentWeek;
     return {
       weekStart, current,
-      selected: showCurrent ? current : page.find(({ entry }) => entry === sessionSelection) ?? page.find(match => upcoming.includes(match)) ?? page[0],
-      page: showCurrent ? [] : page,
+      selected: showCurrent ? current : weekly.find(({ entry }) => entry === sessionSelection) ?? upcoming[0] ?? weekly[0],
+      page: showCurrent ? [] : weekly,
       prev: weeks.findLast(week => week < weekStart),
       next: weeks.find(week => week > weekStart)
     };
@@ -2827,7 +2817,10 @@ function initCourseTimeline(initialParams) {
         : '';
       put($('tip-study-total'), [progress, total].filter(Boolean).join('\n'));
       put($('tip-date-label'), 'Thời gian học');
-      put($('tip-date'), periodDates(period));
+      const firstWeek = calendarWeekLabel(courseWeekStart(bounds.start));
+      const lastWeek = calendarWeekLabel(courseWeekStart(bounds.exact ? bounds.end : period.last));
+      const weeks = firstWeek === lastWeek ? firstWeek : `${firstWeek} – ${lastWeek}`;
+      put($('tip-date'), `${periodDates(period)} · ${weeks}`);
       $('tip-course-bounds').hidden = false;
       put($('tip-course-bounds'), bounds.caption);
       $('tip-meta').hidden = !extra;

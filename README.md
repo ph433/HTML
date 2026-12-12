@@ -43,7 +43,7 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 Mở tab **Buổi học** để xem từng buổi thành một đoạn riêng, đặt đúng ngày và giờ bắt đầu–kết thúc. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
 - **Khung buổi học.** Khi có tiết, viền vàng báo đang có lớp và buổi đang diễn ra hiển thị số phút còn lại, phần trăm đã trôi qua và thanh tiến độ. Khi không có tiết, viền tím hiển thị buổi sắp tới và đếm ngược đến giờ bắt đầu.
-- **Duyệt lịch theo tuần.** Trang tím hiện một mảnh cho mỗi môn có lịch trong tuần đang xem. Buổi đã qua có màu xám. Dùng mũi tên để lật qua các tuần có lịch hoặc bấm **Tuần hiện tại** để quay về tuần này. Tiêu đề hiện tuần trong năm, tuần của môn và số thứ tự của buổi đang chọn.
+- **Duyệt lịch theo tuần.** Trang tím hiện một mảnh cho mỗi buổi trong tuần đang xem, kể cả các buổi cùng môn. Buổi đã qua có màu xám. Dùng mũi tên để lật qua các tuần có lịch hoặc bấm **Tuần hiện tại** để quay về tuần này. Tiêu đề hiện tuần trong năm, tuần của môn và số thứ tự của buổi đang chọn.
 - **Xem riêng một môn.** Bấm mảnh để chuyển viền tím sang môn đó, rồi bấm **Chỉ môn này** để xem toàn bộ các buổi của môn, kể cả buổi đã kết thúc. Bấm **Hủy chọn** để quay về tuần và mảnh trước đó.
 - **Quan sát trên timeline.** Bấm mảnh đang có viền tím để mở thanh của buổi ở khung **Vừa buổi học**. Hai nút ngoài chuyển đến buổi trước hoặc buổi kế của cùng môn và có popup xem trước. Nút giữa hiện **Trang tím** hoặc **Tuần này** tùy buổi đang xem.
 - **Ghi chú, nghỉ và học bù.** Bấm **Sửa buổi học** hoặc bấm lại đúng thanh đang xem ở khung **Vừa buổi học**. Popup mở khi rê đúng tên môn hoặc thanh timeline và hiển thị ghi chú màu đỏ. Buổi nghỉ vẫn hiện mờ trên timeline và được bỏ qua khi đếm ngược. Lịch học bù thay ngày giờ của buổi đó. Các chỉnh sửa được lưu trên trình duyệt.
@@ -158,3 +158,7 @@ Bấm lại đúng buổi đang ở chế độ **Vừa buổi học** để m�
 ### v1.16.1 — 11/12/2026 23:07 (UTC+7)
 
 Bỏ ô xổ xuống **Chọn môn**. Nút **Chỉ môn này** mở toàn bộ lịch của môn đang có viền tím. Cập nhật hướng dẫn sử dụng tab **Buổi học** để tổng kết các thay đổi đưa lên bản chính trong PR #3.
+
+### v1.17.0 — 12/12/2026 07:13 (UTC+7)
+
+Khung tím hiển thị từng buổi trong tuần, kể cả nhiều buổi của cùng một học phần. Popup lịch học hiển thị tuần ISO trong năm, hoặc khoảng tuần nếu lịch kéo dài qua nhiều tuần.
