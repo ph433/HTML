@@ -198,3 +198,7 @@ Tab **Buổi học** mặc định mở **Tuần lịch**. Khi đổi chế đ�
 ### Đưa v1.19.4 lên bản chính — 12/12/2026 07:57 (UTC+7)
 
 Tổng kết PR #4 gồm timeline buổi học theo trục giờ dọc, chế độ Tuần lịch mặc định, từng buổi hiện riêng trong khung tím, tuần trong năm trên popup và cụm điều khiển dưới Tổng quan học kỳ.
+
+### v1.20.0 — 12/12/2026 09:29 (UTC+7)
+
+Chụm hoặc tách hai ngón tay trên timeline dọc để co giãn trục giờ. Vạch thời điểm hiện tại có nhãn giờ và phút.
