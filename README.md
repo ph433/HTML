@@ -186,3 +186,7 @@ Popup trên timeline dọc ưu tiên mở bên cạnh mảnh buổi học. Trên
 ### v1.19.2 — 12/12/2026 07:49 (UTC+7)
 
 Chuyển cụm **‹ Hôm nay ›** và ô chế độ xem xuống cạnh **Ngày đánh dấu**, ngay dưới **Tổng quan học kỳ** ở tab **Buổi học**. Hoàn tác thay đổi vị trí popup của v1.19.1.
+
+### v1.19.3 — 12/12/2026 07:52 (UTC+7)
+
+Hai mũi tên **‹ ›** giữ cụm nút ở cùng vị trí trên màn hình khi lịch và chiều cao của khung tím thay đổi.

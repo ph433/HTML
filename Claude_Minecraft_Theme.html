@@ -425,7 +425,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.19.2</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.19.3</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -3345,8 +3345,17 @@ function initCourseTimeline(initialParams) {
     paintObservation();
     paintCourseTimeline();
   });
-  $('course-back').addEventListener('click', () => moveCourseFrame(-1));
-  $('course-forward').addEventListener('click', () => moveCourseFrame(1));
+  for (const [id, direction] of [['course-back', -1], ['course-forward', 1]]) {
+    $(id).addEventListener('click', event => {
+      const button = event.currentTarget;
+      const top = sessionMode ? button.getBoundingClientRect().top : null;
+      moveCourseFrame(direction);
+      if (top !== null) {
+        const shift = button.getBoundingClientRect().top - top;
+        if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
+      }
+    });
+  }
   $('course-now').addEventListener('click', () => {
     observation = null;
     sessionWeek = null;
