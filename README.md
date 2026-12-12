@@ -40,7 +40,7 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 
 ## Timeline buổi học
 
-Mở tab **Buổi học** để xem từng buổi thành một đoạn riêng, đặt đúng ngày và giờ bắt đầu–kết thúc. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
+Mở tab **Buổi học** để xem từng buổi theo cột ngày và trục giờ dọc. Dùng **Hôm nay** để quay về khoảng chứa hôm nay với khung quan sát đang chọn. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
 - **Khung buổi học.** Khi có tiết, viền vàng báo đang có lớp và buổi đang diễn ra hiển thị số phút còn lại, phần trăm đã trôi qua và thanh tiến độ. Khi không có tiết, viền tím hiển thị buổi sắp tới và đếm ngược đến giờ bắt đầu.
 - **Duyệt lịch theo tuần.** Trang tím hiện một mảnh cho mỗi buổi trong tuần đang xem, kể cả các buổi cùng môn. Buổi đã qua có màu xám. Dùng mũi tên để lật qua các tuần có lịch hoặc bấm **Tuần hiện tại** để quay về tuần này. Tiêu đề hiện tuần trong năm, tuần của môn và số thứ tự của buổi đang chọn.
@@ -162,3 +162,7 @@ Bỏ ô xổ xuống **Chọn môn**. Nút **Chỉ môn này** mở toàn bộ l
 ### v1.17.0 — 12/12/2026 07:13 (UTC+7)
 
 Khung tím hiển thị từng buổi trong tuần, kể cả nhiều buổi của cùng một học phần. Popup lịch học hiển thị tuần ISO trong năm, hoặc khoảng tuần nếu lịch kéo dài qua nhiều tuần.
+
+### v1.18.0 — 12/12/2026 07:26 (UTC+7)
+
+Timeline tab **Buổi học** dùng cột ngày và trục giờ dọc. Chiều cao của mỗi mảnh thể hiện thời lượng buổi. Các buổi trùng giờ nằm cạnh nhau. Nút **Hôm nay** giữ khung quan sát đã chọn, kể cả **Tuần lịch**, và đưa lịch về khoảng chứa hôm nay. Hai mũi tên điều hướng đồng bộ tuần trên khung tím.
