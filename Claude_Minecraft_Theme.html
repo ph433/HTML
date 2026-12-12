@@ -427,7 +427,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.20.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.21.0</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -2786,12 +2786,33 @@ function initCourseTimeline(initialParams) {
     date.dateTime = new Date(lastCourseFinish).toISOString();
   }
 
-  function sessionPinchMetrics(touches) {
-    const [a, b] = touches;
+  function sessionZoomOffset(clientY) {
     const top = sessionCalendar.getBoundingClientRect().top;
     const headerHeight = sessionCalendar.querySelector('.session-day-head')?.offsetHeight ?? 0;
+    return clientY - top - headerHeight;
+  }
+
+  function zoomSessionCalendar(height, hour, offset) {
+    sessionHourHeight = clamp(height, 28, 150);
+    sessionCalendar.style.setProperty('--session-hour', `${sessionHourHeight}px`);
+    sessionCalendar.scrollTop = hour * sessionHourHeight - offset;
+    positionObservedSessionActions();
+  }
+
+  sessionCalendar.addEventListener('wheel', event => {
+    if (!event.ctrlKey || !event.deltaY || !event.cancelable) return;
+    event.preventDefault();
+    const offset = sessionZoomOffset(event.clientY);
+    const hour = (sessionCalendar.scrollTop + offset) / sessionHourHeight;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? sessionCalendar.clientHeight : 1;
+    hideDeadlineTooltip();
+    zoomSessionCalendar(sessionHourHeight * Math.exp(-event.deltaY * unit * .002), hour, offset);
+  }, { passive: false });
+
+  function sessionPinchMetrics(touches) {
+    const [a, b] = touches;
     return { distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),
-      offset: (a.clientY + b.clientY) / 2 - top - headerHeight };
+      offset: sessionZoomOffset((a.clientY + b.clientY) / 2) };
   }
 
   sessionCalendar.addEventListener('touchstart', event => {
@@ -2805,10 +2826,7 @@ function initCourseTimeline(initialParams) {
     if (!sessionPinch || event.touches.length !== 2 || !event.cancelable) return;
     event.preventDefault();
     const { distance, offset } = sessionPinchMetrics(event.touches);
-    sessionHourHeight = clamp(sessionPinch.height * distance / sessionPinch.distance, 28, 150);
-    sessionCalendar.style.setProperty('--session-hour', `${sessionHourHeight}px`);
-    sessionCalendar.scrollTop = sessionPinch.hour * sessionHourHeight - offset;
-    positionObservedSessionActions();
+    zoomSessionCalendar(sessionPinch.height * distance / sessionPinch.distance, sessionPinch.hour, offset);
   }, { passive: false });
   for (const type of ['touchend', 'touchcancel']) {
     sessionCalendar.addEventListener(type, () => { sessionPinch = null; });

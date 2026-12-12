@@ -202,3 +202,7 @@ Tổng kết PR #4 gồm timeline buổi học theo trục giờ dọc, chế đ
 ### v1.20.0 — 12/12/2026 09:29 (UTC+7)
 
 Chụm hoặc tách hai ngón tay trên timeline dọc để co giãn trục giờ. Vạch thời điểm hiện tại có nhãn giờ và phút.
+
+### v1.21.0 — 12/12/2026 09:32 (UTC+7)
+
+Trên laptop, đưa chuột lên timeline dọc rồi giữ **Ctrl** và cuộn lên hoặc xuống để co giãn trục giờ. Hỗ trợ bánh xe chuột hoặc cuộn hai ngón trên touchpad.
