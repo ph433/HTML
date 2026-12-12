@@ -40,7 +40,7 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 
 ## Timeline buổi học
 
-Mở tab **Buổi học** để xem từng buổi theo cột ngày và trục giờ dọc. Dùng **Hôm nay** để quay về khoảng chứa hôm nay với khung quan sát đang chọn. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
+Mở tab **Buổi học** để xem từng buổi theo cột ngày và trục giờ dọc. Tab mặc định mở **Tuần lịch**. Dùng **Hôm nay** để quay về khoảng chứa hôm nay với khung quan sát đang chọn. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
 - **Khung buổi học.** Khi có tiết, viền vàng báo đang có lớp và buổi đang diễn ra hiển thị số phút còn lại, phần trăm đã trôi qua và thanh tiến độ. Khi không có tiết, viền tím hiển thị buổi sắp tới và đếm ngược đến giờ bắt đầu.
 - **Duyệt lịch theo tuần.** Trang tím hiện một mảnh cho mỗi buổi trong tuần đang xem, kể cả các buổi cùng môn. Buổi đã qua có màu xám. Dùng mũi tên để lật qua các tuần có lịch hoặc bấm **Tuần hiện tại** để quay về tuần này. Tiêu đề hiện tuần trong năm, tuần của môn và số thứ tự của buổi đang chọn.
@@ -190,3 +190,7 @@ Chuyển cụm **‹ Hôm nay ›** và ô chế độ xem xuống cạnh **Ngà
 ### v1.19.3 — 12/12/2026 07:52 (UTC+7)
 
 Hai mũi tên **‹ ›** giữ cụm nút ở cùng vị trí trên màn hình khi lịch và chiều cao của khung tím thay đổi.
+
+### v1.19.4 — 12/12/2026 07:54 (UTC+7)
+
+Tab **Buổi học** mặc định mở **Tuần lịch**. Khi đổi chế độ xem, cụm điều khiển giữ nguyên vị trí trên màn hình, kể cả khi chuyển sang khung giờ ngắn.

@@ -214,7 +214,7 @@ h2 { font-size: 24px; line-height: 1.4; }
 }
 #session-calendar-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; padding: 6px; }
 #session-calendar-tools .course-mark-controls { width: min(180px, 100%); }
-#session-calendar { overflow: auto; max-height: min(70vh, 680px); background: var(--slate); }
+#session-calendar { overflow: auto; height: min(70vh, 680px); background: var(--slate); }
 .session-calendar-grid { display: grid; grid-template-columns: 54px repeat(var(--days), minmax(134px, 1fr)); width: 100%; }
 .session-day-head { position: sticky; top: 0; z-index: 4; min-height: 34px; padding: 6px; text-align: center; background: #25252c; color: white; border: 1px solid #ffffff30; }
 .session-day-head.is-marked { border-color: var(--red); }
@@ -425,7 +425,7 @@ form .actions { justify-content: end; }
 <body>
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.19.3</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.19.4</small></div>
     <div class="actions" id="deadline-tools">
       <button id="paste-open" type="button">Dán JSON</button>
       <button id="copy-prompt" type="button" class="quiet">Copy prompt</button>
@@ -2249,7 +2249,7 @@ function initCourseTimeline(initialParams) {
       if (row.hidden && observation?.item === item) {
         observation = null;
         courseViewport = null;
-        courseRange.value = sessionMode ? '1' : 'all';
+        courseRange.value = sessionMode ? 'week' : 'all';
         paintObservation();
       }
     }
@@ -3124,7 +3124,7 @@ function initCourseTimeline(initialParams) {
       sessionMode = nextSessionMode;
       observation = null;
       courseViewport = null;
-      courseRange.value = sessionMode ? '1' : 'all';
+      courseRange.value = sessionMode ? 'week' : 'all';
       $('course-observer').classList.toggle('session-card', sessionMode);
       const calendarTools = $('session-calendar-tools');
       const markControls = markDate.closest('.course-mark-controls');
@@ -3339,21 +3339,24 @@ function initCourseTimeline(initialParams) {
     }
     showCourseDate(center, courseViewport?.continuous);
   }
-  courseRange.addEventListener('change', () => {
+  function updateCalendarAtControl(control, update) {
+    const top = sessionMode ? control.getBoundingClientRect().top : null;
+    update();
+    if (top !== null) {
+      const shift = control.getBoundingClientRect().top - top;
+      if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
+    }
+  }
+
+  courseRange.addEventListener('change', () => updateCalendarAtControl(courseRange, () => {
     if (observation) courseViewport = null;
     else if (courseViewport) courseViewport.continuous = false;
     paintObservation();
     paintCourseTimeline();
-  });
+  }));
   for (const [id, direction] of [['course-back', -1], ['course-forward', 1]]) {
     $(id).addEventListener('click', event => {
-      const button = event.currentTarget;
-      const top = sessionMode ? button.getBoundingClientRect().top : null;
-      moveCourseFrame(direction);
-      if (top !== null) {
-        const shift = button.getBoundingClientRect().top - top;
-        if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
-      }
+      updateCalendarAtControl(event.currentTarget, () => moveCourseFrame(direction));
     });
   }
   $('course-now').addEventListener('click', () => {
@@ -3715,7 +3718,7 @@ Chỉ trả về một mảng JSON hợp lệ, không Markdown hay giải thích
       });
       sample = false;
       onlyFavorites = false;
-      courseRange.value = sessionMode ? '1' : 'all';
+      courseRange.value = sessionMode ? 'week' : 'all';
       courseViewport = null;
       importDialog.close();
       renderCourses();
