@@ -422,3 +422,11 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.34.1 — 13/12/2026 20:22 (UTC+7)
 
 - Giữ chế độ căn vừa khi chuyển bằng **Buổi trước**, **Hiện tại** hoặc **Buổi sau** trên lịch buổi học.
+
+### v1.38.4 — 13/12/2026 22:40 (UTC+7)
+
+- Tránh cập nhật lại tùy chọn **Chỉ môn này** mỗi giây khi trạng thái giữ nguyên, để menu chọn buổi không bị làm mới liên tục.
+
+### v1.38.5 — 13/12/2026 22:46 (UTC+7)
+
+- Khi khóa cuộn dọc trong lịch buổi học, vuốt dọc trên lịch vẫn cuộn được trang để về bảng tím hoặc dashboard.
