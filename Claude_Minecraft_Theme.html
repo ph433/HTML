@@ -910,8 +910,6 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 #session-course-week-label { font-size:13px; color:#eee8fa; font-weight:550; text-shadow:1px 1px #161427,0 0 4px #161427; }
 #session-view-controls { display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:0; }
 #session-view-mode { max-width:100%; min-height:34px; font-size:13px; }
-#session-view-limit { width:7em; min-height:34px; }
-#session-page-count { color:#ffdf91; font-size:12px; }
 .lesson-status::before {
   content:""; flex:none; height:7px; width:7px; margin-inline:2px; transform:rotate(45deg);
   background:currentColor; box-shadow:inset 2px 2px #ffffff69,inset -2px -2px #120d353d,0 0 0 1px #0b1026;
@@ -1001,7 +999,6 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
   #session-card-header button { min-height:34px; padding-inline:6px; }
   #session-week-label { font-size:16px; }
   #session-course-week-label { font-size:12px; padding:2px 4px; background:#17132994; }
-  #session-page-count { font-size:12px; padding:4px 7px; }
   #session-preview-list .lesson-tile { font-size:12px; padding:9px 8px 0; }
   .tile-heading { display:grid; grid-template-columns:30px minmax(0,1fr); gap:2px 9px; min-height:0; }
   .lesson-title { display:contents; }
@@ -1227,7 +1224,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.32.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.32.2</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -1411,10 +1408,8 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
               <option value="week">Buổi trong tuần</option>
               <option value="all">Toàn bộ buổi</option>
               <option value="upcoming">Tất cả buổi sắp tới</option>
-              <option value="limit">Số buổi sắp tới</option>
+              <option value="ended">Toàn bộ buổi đã kết thúc</option>
             </select>
-            <input id="session-view-limit" aria-label="Số buổi sắp tới muốn xem" type="number" min="1" step="1" value="5" hidden>
-            <strong id="session-page-count"></strong>
           </div>
           <button id="session-current-week" type="button">Tuần hiện tại</button>
           <button id="session-course-only" type="button" aria-pressed="false">Chỉ môn này</button>
@@ -3040,8 +3035,7 @@ function initCourseTimeline(initialParams) {
   let sessionSelection = null;
   let sessionWeek = null;
   const sessionViewMode = $('session-view-mode');
-  const sessionViewLimit = $('session-view-limit');
-  let upcomingLimit = sessionViewLimit.valueAsNumber;
+  const sessionViewOptions = [...sessionViewMode.options].map(option => ({ option, label: option.textContent }));
   let sessionFirstWeek = new Map();
   let sessionCourseScope = null;
   let selectionBeforeCourse = null;
@@ -3713,6 +3707,15 @@ function initCourseTimeline(initialParams) {
     }
     const weeks = [...scheduledWeeks];
     const weekStart = requestedWeek;
+    const lists = {
+      week: sessionOrder.filter(({ entry }) => entry.bounds.start >= weekStart && entry.bounds.start < weekStart + 7),
+      all: sessionOrder,
+      upcoming: sessionOrder.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.start > now),
+      ended: sessionOrder.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end <= now)
+    };
+    for (const { option, label } of sessionViewOptions) {
+      put(option, label + ' (' + lists[option.value].length + ')');
+    }
     if (sessionCourseScope) {
       const page = sessionOrder.filter(({ item }) => item === sessionCourseScope);
       const selected = page.find(({ entry }) => entry === sessionSelection)
@@ -3720,14 +3723,12 @@ function initCourseTimeline(initialParams) {
       return { weekStart, current, page, selected };
     }
     if (sessionViewMode.value !== 'week') {
-      const upcoming = sessionOrder.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.start > now);
-      let page = sessionViewMode.value === 'all' ? sessionOrder : upcoming;
-      if (sessionViewMode.value === 'limit') page = page.slice(0, upcomingLimit);
+      const page = lists[sessionViewMode.value];
       const selected = page.find(({ entry }) => entry === sessionSelection)
         ?? (page.includes(current) ? current : page.find(({ entry }) => entry.state !== 'cancelled' && entry.bounds.start > now) ?? page.at(-1));
       return { weekStart: currentWeek, current, selected, page };
     }
-    const weekly = sessionOrder.filter(({ entry }) => entry.bounds.start >= weekStart && entry.bounds.start < weekStart + 7);
+    const weekly = lists.week;
     const upcoming = weekly.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now);
     const showCurrent = current && weekStart === currentWeek;
     return {
@@ -3856,7 +3857,6 @@ function initCourseTimeline(initialParams) {
 
   function paintSessionCard(navigation, now, timestamp) {
     const { selected, current, prev, next, page, weekStart } = navigation;
-    put($('session-page-count'), `${page.length} buổi`);
     const card = $('course-observer');
     card.hidden = false;
     if (paintedSession !== selected?.entry && activeTooltip?.track === $('session-name-trigger')) {
@@ -3869,7 +3869,7 @@ function initCourseTimeline(initialParams) {
     card.classList.toggle('upcoming', !showLive);
     const firstWeek = !weekly && page.length ? courseWeekStart(page[0].entry.bounds.start) : weekStart;
     const lastWeek = !weekly && page.length ? courseWeekStart(page.at(-1).entry.bounds.start) : firstWeek;
-    put($('session-week-label'), !weekly && !page.length ? 'Không có buổi sắp tới' : firstWeek === lastWeek ? calendarWeekLabel(firstWeek)
+    put($('session-week-label'), !weekly && !page.length ? 'Không có buổi phù hợp' : firstWeek === lastWeek ? calendarWeekLabel(firstWeek)
       : `${calendarWeekLabel(firstWeek)} – ${calendarWeekLabel(lastWeek)}`);
     const courseWeek = $('session-course-week-label');
     courseWeek.hidden = !selected;
@@ -3882,7 +3882,6 @@ function initCourseTimeline(initialParams) {
     $('session-current-week').hidden = scoped;
     $('session-current-week').disabled = weekly && weekStart === courseWeekStart(now);
     sessionViewMode.disabled = scoped;
-    sessionViewLimit.hidden = scoped || sessionViewMode.value !== 'limit';
     $('session-prev').hidden = prev === undefined;
     $('session-next').hidden = next === undefined;
     $('session-observer-body').hidden = !showLive;
@@ -4803,15 +4802,6 @@ function initCourseTimeline(initialParams) {
     sessionWeek = null;
     sessionSelection = null;
     paintCourseNow();
-    if (!sessionViewLimit.hidden) sessionViewLimit.focus();
-  });
-  sessionViewLimit.addEventListener('input', () => {
-    if (!sessionViewLimit.validity.valid || !Number.isInteger(sessionViewLimit.valueAsNumber)) return;
-    upcomingLimit = sessionViewLimit.valueAsNumber;
-    paintCourseNow();
-  });
-  sessionViewLimit.addEventListener('change', () => {
-    sessionViewLimit.value = upcomingLimit;
   });
   $('session-current-week').addEventListener('click', () => {
     sessionViewMode.value = 'week';

@@ -300,3 +300,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.32.1 — 13/12/2026 19:56 (UTC+7)
 
 - Các nút lùi, tiến và **Hôm nay** trên lịch buổi học tự căn trục giờ để xem vừa các buổi trong khung mới, giống nút **=**.
+
+### v1.32.2 — 13/12/2026 20:01 (UTC+7)
+
+- Hiển thị số buổi trong từng tùy chọn của bảng tuần. Thay chế độ nhập số lượng bằng **Toàn bộ buổi đã kết thúc**.
