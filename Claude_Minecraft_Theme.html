@@ -1093,7 +1093,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 #session-zoom-controls { gap:4px; }
 #session-zoom-controls button { font:17px/1 var(--pixel); min-width:36px; padding-inline:7px; color:#ffde98; }
 #session-zoom-fit:enabled { background-color:#503f79; border-color:#9381cb; }
-#session-calendar.scroll-locked { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+#session-calendar.scroll-locked { overflow-x:auto; overflow-y:hidden; touch-action:pan-x pan-y; }
 #session-calendar.dragging, #session-calendar.dragging * { cursor:grabbing; user-select:none; }
 .course-range-controls { display:inline-flex; align-items:center; gap:5px; max-width:100%; }
 #session-lock[aria-pressed=true] { color:#ffdf91; border-color:#c99c53; background-color:#594126; }
@@ -1498,7 +1498,7 @@ input:focus, textarea:focus, select:focus-visible { box-shadow:0 0 0 3px #ffda78
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.38.4</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.38.5</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
