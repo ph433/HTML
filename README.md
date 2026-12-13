@@ -328,3 +328,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.33.1 — 13/12/2026 20:15 (UTC+7)
 
 - Đặt ba nút chuyển tuần trên tiêu đề tuần và giữ vị trí từng nút khi tuần thay đổi.
+
+### v1.33.2 — 13/12/2026 20:16 (UTC+7)
+
+- Khi đổi chế độ xem lịch buổi học, tự căn trục giờ từ buổi đầu đến buổi cuối trong khung mới.
