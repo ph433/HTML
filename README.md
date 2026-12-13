@@ -6,11 +6,53 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Tiny Town trên cả ba timeline · v1.31.0 — 13/12/2026 19:16 (UTC+7)
+
+Mở `?demo=all&view=sessions` để thử với thời khóa biểu mẫu. Bấm đồng hồ cạnh **Sổ tay** để đổi cảnh ngày và đêm cho làng, nền trang và bản đồ tổng quan.
+
+- **Buổi học** dùng bảng tuần có nền lâu đài tím. Mỗi thẻ ghi tên môn, số buổi, tuần của môn, ngày giờ, phòng nếu có và thời gian còn lại. Buổi đã qua chuyển xám. Buổi đang chọn có viền tím và cờ vàng. Khi đang học, khung vàng hiển thị tiến độ của buổi đó.
+- **Trên bảng tuần**, rê chuột lên tên môn để xem chi tiết. Bấm thẻ để chọn, bấm lại thẻ đang chọn để tới ô lịch. Trong lịch, bấm lại ô đang chọn để ghi chú, đánh dấu nghỉ hoặc nhập lịch học bù.
+- **Trong lịch dọc**, cột hôm nay có dấu kim cương. Vạch giờ chuyển xanh khi có tiết. Bấm **−**, **=** hoặc **+** để thu nhỏ, xem vừa các buổi hoặc phóng to. Các ô hẹp ưu tiên tên môn, còn chi tiết đầy đủ có trong popup.
+- **Học phần** dùng cùng chân dung với bảng tuần, Sổ tay và popup. Mã môn hoặc tên môn quyết định chân dung. Nhiều môn có thể dùng chung một nhân vật.
+- **Deadline** dùng biểu tượng vật phẩm và thanh chia vạch theo trạng thái. Kéo khung vàng trên bản đồ tổng quan để di chuyển vùng xem.
+
+## Sổ tay Tiny Town · v1.30.0 — 13/12/2026 17:36 (UTC+7)
+
+Bấm **thẻ nhân vật** trong làng để đi thẳng tới ô trên timeline. Ô vừa mở sáng viền vàng trong giây lát. Khi cuộn xuống, bấm **Về làng** để quay lại đầu trang.
+
+| Tab | Mốc trên thẻ | Nội dung Sổ tay |
+| --- | --- | --- |
+| Deadline | Hạn sắp tới gần nhất. Nếu đã hết hạn sắp tới, thẻ ưu tiên việc quá hạn gần nhất chưa xong. | Lọc việc cần làm và đã xong. Các việc quá hạn có nhãn đỏ. |
+| Học phần | Lần bắt đầu hoặc kết thúc gần nhất của các môn đang xem. Lịch thiếu giờ chỉ hiện ngày. | Mỗi học phần hiện một lần, có mã môn và nhóm nếu đã nhập. |
+| Buổi học | Buổi đang học kèm thời gian còn lại, sau đó đến buổi kế tiếp. Lịch học bù dùng giờ mới. | Xem các buổi còn lại, đã qua và nghỉ riêng. Tìm theo tên, phòng hoặc ghi chú. |
+
+Bấm **Sổ tay** cạnh đồng hồ khi có dữ liệu. Có thể tìm không dấu, ví dụ gõ `giai tich` để tìm “Giải tích”. Khi bật lọc yêu thích, Sổ tay học phần và buổi học cũng thu gọn theo bộ lọc. Chọn một kết quả để mở đúng mốc, kể cả khi tên bị trùng.
+
+Để thử cả ba tab, chọn **Khám phá lịch mẫu** trên trang trống hoặc **Dữ liệu → Xem toàn bộ dữ liệu mẫu**. Liên kết `?demo=all` cũng mở đủ ba tab. Nút **Thoát bản mẫu** ở Deadline trả lại danh sách riêng. Hai tab lịch học dùng chung nút thoát. Khi đang xem deadline mẫu, nút reset danh sách thật được khóa.
+
+## Tiny Town · v1.28.0 — 13/12/2026 12:40 (UTC+7)
+
+Mỗi tab có một cảnh pixel riêng. Tab **Deadline** mở ra ngôi làng bên sông, **Học phần** có cổng thành và **Buổi học** có rừng cây mùa thu. Bấm **đồng hồ ở góc phải** để bật đèn trong làng hoặc trở về ban ngày. Trình duyệt nhớ lựa chọn này nếu cho phép lưu cục bộ.
+
+Thanh cạnh rương tính theo tab đang mở. Với deadline, thanh tăng khi bạn bấm **Xong**. Với học phần và buổi học, thanh dùng số mục đã kết thúc trên dashboard. Rương mở khi danh sách có dữ liệu và đạt 100%. Bấm **Thống kê học phần** trong tab **Buổi học** để xem thêm tổng giờ, môn yêu thích và đếm ngược đến cuối kỳ.
+
+### Nguồn đồ họa
+
+Mã Canvas trong tệp HTML vẽ cảnh núi, rừng và lâu đài. Khung cửa sổ dùng SVG và CSS. Các nhân vật và vật phẩm lấy từ bộ hình Kenney đã nhúng trong trang.
+
+| Tài nguyên | Dùng trong giao diện | Giấy phép |
+| --- | --- | --- |
+| [Tiny Town 1.1 của Kenney](https://opengameart.org/content/tiny-town) | Nhà, cây, cổng thành, hàng rào và đường làng | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Tiny Dungeon 1.0 của Kenney](https://opengameart.org/content/tiny-dungeon) | Nhân vật, rương tiến độ, cờ và vật phẩm | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| MC Viet, phông chữ đã chỉnh sửa từ Monocraft của Idrees Hassan | Tiêu đề và chữ số | [SIL OFL 1.1](https://openfontlicense.org/open-font-license-official-text/), kèm toàn văn ở cuối tệp HTML |
+
+Bản đồ được ghép bằng Canvas. Các biểu tượng điều hướng và thống kê được vẽ bằng SVG. Mọi tài nguyên cần hiển thị đều được nhúng trong tệp HTML. CC0 trong bảng áp dụng cho hai bộ hình của Kenney.
+
 ## Timeline deadline
 
-- **Quản lý hạn nộp.** Thêm, sửa, đánh dấu hoàn thành hoặc mở lại từng deadline. Có thể xóa từng mục hoặc dùng **Reset tất cả** để xóa toàn bộ deadline sau khi xác nhận. Nếu bỏ trống giờ, hạn mặc định là 23:59 theo giờ địa phương.
+- **Quản lý hạn nộp.** Thêm, sửa, đánh dấu hoàn thành hoặc mở lại từng deadline. Có thể xóa từng mục hoặc dùng **Dữ liệu → Reset tất cả** để xóa toàn bộ deadline sau khi xác nhận. Nếu bỏ trống giờ, hạn mặc định là 23:59 theo giờ địa phương.
 - **Theo dõi thời gian còn lại.** Tên deadline nằm ở cột trái. Chiều dài thanh biểu diễn thời gian còn lại trên cùng trục thời gian. Màu xanh cho hạn còn trên 3 ngày, vàng cho hạn còn trên 24 giờ đến 3 ngày, đỏ cho hạn còn tối đa 24 giờ.
-- **Xem chi tiết.** Rê chuột trực tiếp lên thanh để xem tên, hạn nộp và đếm ngược trong popup kiểu Minecraft. Nút **Tới hạn** đưa khung xem đến mốc của deadline.
+- **Xem chi tiết.** Rê chuột trực tiếp lên thanh để xem tên, hạn nộp và đếm ngược trong popup chi tiết. Nút **Tới hạn** đưa khung xem đến mốc của deadline.
 - **Điều chỉnh khung xem.** Chọn 6 giờ, 24 giờ, 3 ngày, 7 ngày, 30 ngày hoặc toàn bộ. Kéo ngang timeline, dùng các nút mũi tên hoặc kéo khung trên thanh tổng quan. Chọn **Bây giờ** để quay về thời điểm hiện tại.
 - **Xem dashboard.** Theo dõi tổng số deadline, số đang theo dõi, đến hạn trong 24 giờ, quá hạn và đã hoàn thành.
 
@@ -24,9 +66,9 @@ Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình du
 
 ## Nhập dữ liệu và sao lưu
 
-1. Chọn **Copy prompt** ở tab Deadline hoặc **Copy prompt học phần** ở tab Học phần. Gửi prompt kèm ảnh lịch hoặc thời khóa biểu cho LLM.
-2. Sao chép kết quả JSON, dán thẳng vào hộp nhập tương ứng trên web và bấm **Đọc dữ liệu**. Kiểm tra bản xem trước rồi xác nhận các mục cần thêm.
-3. Với deadline, thao tác dán JSON bổ sung dữ liệu vào danh sách hiện tại. Các mục có thể trùng được đánh dấu ở bước xem trước. Bạn cũng có thể dùng **Nhập file** và **Xuất JSON** để chuyển hoặc sao lưu danh sách deadline.
+1. Chọn **Dữ liệu → Copy prompt** ở tab Deadline hoặc **Copy prompt** ở tab Học phần hay Buổi học. Gửi prompt kèm ảnh lịch hoặc thời khóa biểu cho LLM.
+2. Sao chép kết quả JSON. Mở **Dữ liệu → Dán JSON** ở tab Deadline hoặc **Dán JSON** ở hai tab lịch học, dán kết quả và bấm **Đọc dữ liệu**. Kiểm tra bản xem trước rồi xác nhận các mục cần thêm.
+3. Với deadline, thao tác dán JSON bổ sung dữ liệu vào danh sách hiện tại. Các mục có thể trùng được đánh dấu ở bước xem trước. Bạn cũng có thể mở **Dữ liệu** rồi chọn **Nhập file** hoặc **Xuất JSON** để chuyển hoặc sao lưu danh sách deadline.
 
 Ví dụ JSON tối thiểu cho deadline với giờ mặc định 23:59:
 
@@ -198,3 +240,54 @@ Tab **Buổi học** mặc định mở **Tuần lịch**. Khi đổi chế đ�
 ### Đưa v1.19.4 lên bản chính — 12/12/2026 07:57 (UTC+7)
 
 Tổng kết PR #4 gồm timeline buổi học theo trục giờ dọc, chế độ Tuần lịch mặc định, từng buổi hiện riêng trong khung tím, tuần trong năm trên popup và cụm điều khiển dưới Tổng quan học kỳ.
+
+### v1.20.0 — 12/12/2026 09:29 (UTC+7)
+
+Chụm hoặc tách hai ngón tay trên timeline dọc để co giãn trục giờ. Vạch thời điểm hiện tại có nhãn giờ và phút.
+
+### v1.21.0 — 12/12/2026 09:32 (UTC+7)
+
+Trên laptop, đưa chuột lên timeline dọc rồi giữ **Ctrl** và cuộn lên hoặc xuống để co giãn trục giờ. Hỗ trợ bánh xe chuột hoặc cuộn hai ngón trên touchpad.
+
+### v1.22.0 — 12/12/2026 09:37 (UTC+7)
+
+Thêm nút **− / +** để thu nhỏ và phóng to trục giờ cạnh các nút lịch. Khung buổi học hiện số buổi đang hiển thị bằng nhãn màu tím sáng.
+
+### v1.23.0 — 12/12/2026 09:41 (UTC+7)
+
+Nút **=** giữa **−** và **+** tự căn trục giờ theo buổi sớm nhất và muộn nhất của khoảng đang xem. Nút bị khóa nếu khung không có buổi học.
+
+### v1.23.1 — 12/12/2026 09:47 (UTC+7)
+
+Bấm khoảng trống trên timeline dọc để bỏ chọn buổi và ẩn thanh điều hướng của buổi. Khung lịch và vị trí cuộn được giữ nguyên.
+
+### v1.23.2 — 12/12/2026 09:57 (UTC+7)
+
+Bỏ bóng chữ thừa và thêm viền đen cho nhãn số buổi trên trang trong khung buổi học để chữ rõ nét, dễ đọc hơn.
+
+### v1.28.0 — 13/12/2026 12:40 (UTC+7)
+
+- Thêm giao diện Tiny Town cho cả ba tab, hai cảnh ngày và đêm, thanh tiến độ và rương mở khi hoàn tất. Giao diện tự căn cảnh làng theo chiều rộng màn hình.
+- Đưa thao tác dán JSON, sao chép prompt, nhập file, xuất JSON và reset deadline vào menu **Dữ liệu**. Tab Buổi học có nút mở rộng **Thống kê học phần**.
+- Ghi nguồn hai bộ hình CC0 của Kenney. Giữ nguyên định dạng JSON và các khóa lưu deadline, học phần, ghi chú.
+
+### v1.28.1 — 13/12/2026 13:59 (UTC+7)
+
+Hoàn thiện khả năng truy cập cho toàn bộ giao diện Tiny Town: bản đồ được gắn nhãn cho trình đọc màn hình, tiến độ rương thông báo thay đổi trực tiếp và menu **Dữ liệu** sử dụng cấu trúc điều hướng bàn phím chuẩn.
+
+### v1.29.0 — 13/12/2026 14:22 (UTC+7)
+
+Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để tải deadline, học phần và buổi học cùng lúc. Menu mẫu hỗ trợ mở bằng bàn phím, điều hướng bằng mũi tên và đóng bằng Escape. Liên kết `?demo=all` hoặc `?demo=all&view=sessions` tự mở dữ liệu mẫu tương ứng.
+
+### v1.30.0 — 13/12/2026 17:36 (UTC+7)
+
+- Thêm thẻ pháp sư với đếm ngược theo thời gian thực, mở đúng mốc trên timeline và nút **Về làng**. Thanh deadline hiển thị thời gian còn lại bằng tiếng Việt.
+- Thêm **Sổ tay** theo tab, tìm không dấu và lọc trạng thái. Tách buổi nghỉ, cập nhật giờ học bù và giữ đúng chế độ xem khi mở một buổi.
+- Sửa `?demo=all` để mở cả thời khóa biểu từ tab Deadline. Dùng lại dữ liệu mẫu trong bộ nhớ và khóa reset khi xem mẫu.
+
+### v1.31.0 — 13/12/2026 19:16 (UTC+7)
+
+- Đồng bộ giao diện Tiny Town trên bảng tuần, ba timeline, bản đồ tổng quan, bảng thống kê, Sổ tay, popup và các hộp thoại.
+- Thêm nhân vật theo học phần, cờ đánh dấu buổi được chọn và biểu tượng ghi chú. Bảng tuần hiển thị thêm phòng học nếu có.
+- Lịch dọc hiển thị thứ, ngày, giờ, số buổi và phòng theo kích thước ô. Khi mở lịch giữa buổi, lịch đưa cột đang học và vạch giờ vào vùng xem.
+- Giữ nhãn nghỉ hoặc học bù khi thu nhỏ, sửa lời đếm ngược của từng buổi và mở rộng bốn nút điều hướng để chữ không chồng nhau.
