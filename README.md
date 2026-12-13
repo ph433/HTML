@@ -6,6 +6,20 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Sổ tay Tiny Town · v1.30.0 — 13/12/2026 17:36 (UTC+7)
+
+Bấm **thẻ pháp sư** trong làng để đi thẳng tới ô trên timeline. Ô vừa mở sáng viền vàng trong giây lát. Khi cuộn xuống, bấm **Về làng** để quay lại đầu trang.
+
+| Tab | Mốc trên thẻ | Nội dung Sổ tay |
+| --- | --- | --- |
+| Deadline | Hạn sắp tới gần nhất. Nếu đã hết hạn sắp tới, thẻ ưu tiên việc quá hạn gần nhất chưa xong. | Lọc việc cần làm và đã xong. Các việc quá hạn có nhãn đỏ. |
+| Học phần | Lần bắt đầu hoặc kết thúc gần nhất của các môn đang xem. Lịch thiếu giờ chỉ hiện ngày. | Mỗi học phần hiện một lần, có mã môn và nhóm nếu đã nhập. |
+| Buổi học | Buổi đang học kèm thời gian còn lại, sau đó đến buổi kế tiếp. Lịch học bù dùng giờ mới. | Xem các buổi còn lại, đã qua và nghỉ riêng. Tìm theo tên, phòng hoặc ghi chú. |
+
+Bấm **Sổ tay** cạnh đồng hồ khi có dữ liệu. Có thể tìm không dấu, ví dụ gõ `giai tich` để tìm “Giải tích”. Khi bật lọc yêu thích, Sổ tay học phần và buổi học cũng thu gọn theo bộ lọc. Chọn một kết quả để mở đúng mốc, kể cả khi tên bị trùng.
+
+Để thử cả ba tab, chọn **Khám phá lịch mẫu** trên trang trống hoặc **Dữ liệu → Xem toàn bộ dữ liệu mẫu**. Liên kết `?demo=all` cũng mở đủ ba tab. Nút **Thoát bản mẫu** ở Deadline trả lại danh sách riêng. Hai tab lịch học dùng chung nút thoát. Khi đang xem deadline mẫu, nút reset danh sách thật được khóa.
+
 ## Tiny Town · v1.28.0 — 13/12/2026 12:40 (UTC+7)
 
 Mỗi tab có một cảnh pixel riêng. Tab **Deadline** mở ra ngôi làng bên sông, **Học phần** có cổng thành và **Buổi học** có rừng cây mùa thu. Bấm **đồng hồ ở góc phải** để bật đèn trong làng hoặc trở về ban ngày. Trình duyệt nhớ lựa chọn này nếu cho phép lưu cục bộ.
@@ -252,3 +266,9 @@ Hoàn thiện khả năng truy cập cho toàn bộ giao diện Tiny Town: bản
 ### v1.29.0 — 13/12/2026 14:22 (UTC+7)
 
 Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để tải deadline, học phần và buổi học cùng lúc. Menu mẫu hỗ trợ mở bằng bàn phím, điều hướng bằng mũi tên và đóng bằng Escape. Liên kết `?demo=all` hoặc `?demo=all&view=sessions` tự mở dữ liệu mẫu tương ứng.
+
+### v1.30.0 — 13/12/2026 17:36 (UTC+7)
+
+- Thêm thẻ pháp sư với đếm ngược theo thời gian thực, mở đúng mốc trên timeline và nút **Về làng**. Thanh deadline hiển thị thời gian còn lại bằng tiếng Việt.
+- Thêm **Sổ tay** theo tab, tìm không dấu và lọc trạng thái. Tách buổi nghỉ, cập nhật giờ học bù và giữ đúng chế độ xem khi mở một buổi.
+- Sửa `?demo=all` để mở cả thời khóa biểu từ tab Deadline. Dùng lại dữ liệu mẫu trong bộ nhớ và khóa reset khi xem mẫu.
