@@ -1256,7 +1256,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.36.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.36.1</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4080,23 +4080,61 @@ function initCourseTimeline(initialParams) {
     return clamp(available / (sessionFitHours.end - sessionFitHours.start), minSessionHour, 150);
   }
 
+  function isSessionTodayVisible(todayHead) {
+    if (!todayHead) return false;
+    const cal = sessionCalendar.getBoundingClientRect();
+    const head = todayHead.getBoundingClientRect();
+    const gutter = sessionCalendar.querySelector('.session-hours')?.offsetWidth ?? 0;
+    return head.right > cal.left + gutter + 4 && head.left < cal.right - 4;
+  }
+
   function fitSessionCalendar(focusWhenFitted = false) {
-    const height = fittedSessionHourHeight();
-    if (height === null) return;
-    if (focusWhenFitted && scrollLeftBeforeClockFocus === null &&
-        Math.abs(height - sessionHourHeight) < 0.01 &&
-        sessionCalendarClock && !sessionCalendarClock.line.hidden) {
-      scrollLeftBeforeClockFocus = sessionCalendar.scrollLeft;
-      const calendar = sessionCalendar.getBoundingClientRect();
-      const headerHeight = sessionCalendar.querySelector('.session-day-head').offsetHeight;
-      const clock = sessionCalendarClock.label.getBoundingClientRect();
-      const gutterWidth = sessionCalendar.querySelector('.session-hours').offsetWidth;
-      sessionCalendar.scrollBy({
-        left: clock.left + clock.width / 2 - calendar.left - (sessionCalendar.clientWidth + gutterWidth) / 2,
-        top: clock.top + clock.height / 2 - calendar.top - (sessionCalendar.clientHeight + headerHeight) / 2
-      });
+    if (focusWhenFitted) {
+      let todayHead = sessionCalendarClock?.heading ?? sessionCalendar.querySelector('.session-day-head.is-today');
+      if (!todayHead) {
+        observation = null;
+        courseViewport = null;
+        if (['all', 'fit', 'custom'].includes(courseRange.value)) courseRange.value = 'week';
+        paintObservation();
+        paintCourseTimeline();
+        todayHead = sessionCalendarClock?.heading ?? sessionCalendar.querySelector('.session-day-head.is-today');
+        const h = fittedSessionHourHeight();
+        if (h !== null) zoomSessionCalendar(h, sessionFitHours.start, sessionFitPadding);
+        if (todayHead && !isSessionTodayVisible(todayHead)) {
+          const gutter = sessionCalendar.querySelector('.session-hours')?.offsetWidth ?? 0;
+          sessionCalendar.scrollLeft = Math.max(0, todayHead.offsetLeft - gutter);
+        }
+        return;
+      }
+      const height = fittedSessionHourHeight();
+      if (height === null) return;
+      const fitted = Math.abs(height - sessionHourHeight) < 0.01;
+      if (!isSessionTodayVisible(todayHead) || (!fitted && scrollLeftBeforeClockFocus === null)) {
+        zoomSessionCalendar(height, sessionFitHours.start, sessionFitPadding);
+        if (!isSessionTodayVisible(todayHead)) {
+          const gutter = sessionCalendar.querySelector('.session-hours')?.offsetWidth ?? 0;
+          sessionCalendar.scrollLeft = Math.max(0, todayHead.offsetLeft - gutter);
+        }
+        return;
+      }
+      if (scrollLeftBeforeClockFocus === null && sessionCalendarClock && !sessionCalendarClock.line.hidden) {
+        scrollLeftBeforeClockFocus = sessionCalendar.scrollLeft;
+        const calendar = sessionCalendar.getBoundingClientRect();
+        const headerHeight = sessionCalendar.querySelector('.session-day-head').offsetHeight;
+        const clock = sessionCalendarClock.label.getBoundingClientRect();
+        const gutterWidth = sessionCalendar.querySelector('.session-hours').offsetWidth;
+        sessionCalendar.scrollBy({
+          left: clock.left + clock.width / 2 - calendar.left - (sessionCalendar.clientWidth + gutterWidth) / 2,
+          top: clock.top + clock.height / 2 - calendar.top - (sessionCalendar.clientHeight + headerHeight) / 2
+        });
+        return;
+      }
+      if (scrollLeftBeforeClockFocus !== null) sessionCalendar.scrollLeft = scrollLeftBeforeClockFocus;
+      zoomSessionCalendar(height, sessionFitHours.start, sessionFitPadding);
       return;
     }
+    const height = fittedSessionHourHeight();
+    if (height === null) return;
     if (scrollLeftBeforeClockFocus !== null) sessionCalendar.scrollLeft = scrollLeftBeforeClockFocus;
     zoomSessionCalendar(height, sessionFitHours.start, sessionFitPadding);
   }

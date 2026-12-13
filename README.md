@@ -6,6 +6,11 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Nút = đưa về hôm nay và chuyển qua lại thanh vàng · v1.36.1 — 13/12/2026 20:54 (UTC+7)
+
+- Khi cột ngày hôm nay chưa hiển thị hoặc lịch chưa căn vừa, bấm nút **=** (`#session-zoom-fit`) sẽ đưa về vùng quan sát vừa chứa ngày hôm nay.
+- Bấm tiếp **=** để nhảy tới quan sát thanh giờ vàng hiện tại, và bấm lại lần nữa để quay về vùng chứa ngày hôm nay.
+
 ## Thanh chấm chuyển nhanh khu vực · v1.36.0 — 13/12/2026 20:52 (UTC+7)
 
 - Thêm thanh chấm dọc cố định bên lề trái (`#section-rail`) hoạt động giống thanh nhảy mục của khung chat: hiển thị các phần đang có (**Dashboard**, **Khung tím**, **Lịch**), tự sáng chấm của phần đang xem và bấm để cuộn tới đầu phần đó vừa màn hình.
