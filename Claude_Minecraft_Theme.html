@@ -1193,6 +1193,9 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 }
 .section-dot:is(:hover,:focus-visible)::after { opacity:1; transform:translateY(-50%) translateX(0); }
 @media (max-width:760px) { .section-rail { display:none; } }
+#session-dashboard button.stat { text-align:left; text-shadow:none; cursor:pointer; }
+#session-dashboard button.stat:hover { border-color:var(--yellow); background:#253450; }
+@media (max-width:760px) { #session-dashboard button.stat { text-align:center; } }
 </style>
 </head>
 <body data-view="deadlines">
@@ -1256,7 +1259,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.36.5</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.37.0</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -1381,11 +1384,11 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
   <div id="course-view" hidden="">
     <div id="session-dashboard" class="stats session-dashboard" aria-label="Tiến độ buổi học" hidden>
       <p id="session-stat-live" hidden></p>
-      <div class="stat"><svg class="pixel" aria-hidden="true"><use href="#sun"/></svg><span>Hôm nay còn</span><strong id="session-stat-today">0 buổi</strong></div>
-      <div class="stat"><svg class="pixel" aria-hidden="true"><use href="#calendar"/></svg><span>Tuần này còn</span><strong id="session-stat-week">0 buổi</strong></div>
-      <div class="stat stat-total"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg><span>Tổng số buổi</span><strong id="session-stat-total">0</strong></div>
-      <div class="stat"><svg class="pixel" aria-hidden="true"><use href="#gem"/></svg><span>Đã kết thúc</span><strong id="session-stat-ended">0</strong></div>
-      <div class="stat"><svg class="pixel" aria-hidden="true"><use href="#sand"/></svg><span>Còn lại</span><strong id="session-stat-left">0</strong></div>
+      <button type="button" class="stat" data-session-view="today"><svg class="pixel" aria-hidden="true"><use href="#sun"/></svg><span>Hôm nay còn</span><strong id="session-stat-today">0 buổi</strong></button>
+      <button type="button" class="stat" data-session-view="week"><svg class="pixel" aria-hidden="true"><use href="#calendar"/></svg><span>Tuần này còn</span><strong id="session-stat-week">0 buổi</strong></button>
+      <button type="button" class="stat stat-total" data-session-view="all"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg><span>Tổng số buổi</span><strong id="session-stat-total">0</strong></button>
+      <button type="button" class="stat" data-session-view="ended"><svg class="pixel" aria-hidden="true"><use href="#gem"/></svg><span>Đã kết thúc</span><strong id="session-stat-ended">0</strong></button>
+      <button type="button" class="stat" data-session-view="upcoming"><svg class="pixel" aria-hidden="true"><use href="#sand"/></svg><span>Còn lại</span><strong id="session-stat-left">0</strong></button>
       <div class="stat"><svg class="pixel" aria-hidden="true"><use href="#star"/></svg><span>Tiến độ hoàn thành</span><strong id="session-stat-percent">—</strong>
         <progress id="session-stat-progress" max="100" value="0" aria-label="Tiến độ hoàn thành theo số buổi"></progress>
       </div>
@@ -1443,6 +1446,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
           <div id="session-view-controls">
             <select id="session-view-mode" aria-label="Chế độ xem buổi">
               <option value="week">Buổi trong tuần</option>
+              <option value="today">Buổi hôm nay</option>
               <option value="all">Toàn bộ buổi</option>
               <option value="upcoming">Tất cả buổi sắp tới</option>
               <option value="ended">Toàn bộ buổi đã kết thúc</option>
@@ -3749,8 +3753,10 @@ function initCourseTimeline(initialParams) {
     }
     const weeks = [...scheduledWeeks];
     const weekStart = requestedWeek;
+    const dayStart = Math.floor(now);
     const lists = {
       week: sessionOrder.filter(({ entry }) => entry.bounds.start >= weekStart && entry.bounds.start < weekStart + 7),
+      today: sessionOrder.filter(({ entry }) => entry.bounds.start < dayStart + 1 && entry.bounds.end > dayStart),
       all: sessionOrder,
       upcoming: sessionOrder.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.start > now),
       ended: sessionOrder.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end <= now),
@@ -5113,6 +5119,12 @@ function initCourseTimeline(initialParams) {
   }
   $('session-current-week').addEventListener('click', resetSessionViewToCurrentWeek);
   $('session-view-reset').addEventListener('click', resetSessionViewToCurrentWeek);
+  for (const button of $('session-dashboard').querySelectorAll('button.stat[data-session-view]')) {
+    button.addEventListener('click', () => {
+      sessionViewMode.value = button.dataset.sessionView;
+      sessionViewMode.dispatchEvent(new Event('change'));
+    });
+  }
   $('session-card-header').addEventListener('click', event => {
     if (event.target.closest('button, select, input, a, textarea, label')) return;
     focusSessionCard();

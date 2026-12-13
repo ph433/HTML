@@ -6,6 +6,11 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Bấm thẻ dashboard chuyển nhanh chế độ xem buổi · v1.37.0 — 13/12/2026 21:18 (UTC+7)
+
+- Thêm tùy chọn **Buổi hôm nay** (`today`) vào menu chế độ xem buổi học ở khung tím (`#session-view-mode`).
+- Biến 5 thẻ thống kê trên dashboard buổi học thành nút bấm nhanh: **Hôm nay còn** → *Buổi hôm nay*, **Tuần này còn** → *Buổi trong tuần*, **Tổng số buổi** → *Toàn bộ buổi*, **Đã kết thúc** → *Toàn bộ buổi đã kết thúc*, **Còn lại** → *Tất cả buổi sắp tới*, kèm tự căn khung tím vừa màn hình.
+
 ## Căn header lịch khi nhảy buổi & focus thanh đầu trang · v1.36.5 — 13/12/2026 21:11 (UTC+7)
 
 - Khi nhảy tới lịch từ thẻ trong khung tím hoặc thẻ **Buổi kế tiếp** (`! Buổi kế tiếp`), ngoài việc căn vừa khung giờ lịch dọc còn tự động cuộn trang tới đầu phần **Tổng quan học kỳ** để hiển thị trọn vẹn phần lịch.
