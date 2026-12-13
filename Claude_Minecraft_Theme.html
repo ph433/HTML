@@ -1498,7 +1498,7 @@ input:focus, textarea:focus, select:focus-visible { box-shadow:0 0 0 3px #ffda78
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.38.3</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.38.4</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4027,7 +4027,9 @@ function initCourseTimeline(initialParams) {
     const courseTarget = sessionCourseScope ?? result.selected?.item ?? null;
     for (const { option, label } of sessionViewOptions) {
       if (option.value === 'course') {
-        option.disabled = !courseTarget;
+        const disabled = !courseTarget;
+        // Rewriting an unchanged option can refresh Android's open native picker.
+        if (option.disabled !== disabled) option.disabled = disabled;
         const count = courseTarget ? sessionOrder.filter(({ item }) => item === courseTarget).length : 0;
         put(option, courseTarget ? `${label} (${count})` : label);
       } else {
