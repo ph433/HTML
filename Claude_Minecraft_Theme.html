@@ -302,18 +302,15 @@ h2 { font:22px/1.5 var(--pixel); color:#fff0c4; text-shadow:2px 2px #0b1324; }
 #course-observer.session-card.upcoming { border-color: #c795ff; }
 .session-card.upcoming #session-name-trigger, #session-next-countdown { color: #ddb9ff; }
 #session-preview { grid-column: 1 / -1; width: 100%; min-width: 0; }
-#session-preview-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
-#session-preview-list li { min-width: 0; }
-#session-preview-list button { width: 100%; height: 100%; padding: 6px; text-align: left; white-space: normal; overflow-wrap: anywhere; background: transparent; border: 1px solid transparent; box-shadow: none; color: #fff; }
-#session-preview-list button:hover { background: #ffffff18; }
-#session-preview-list button:focus-visible, #session-preview-list button[aria-pressed="true"] { background: #ffffff18; border-color: #c795ff; }
-#session-preview-list b, #session-preview-list span { display: block; }
-#session-preview-list b { color: #ddb9ff; }
-#session-preview-list button.is-past, #session-preview-list button.is-past b { color: #b5b5b5; }
+
+
+
+
+
+
+
+
 #session-week-empty { grid-column: 1 / -1; }
-@media (max-width: 480px) {
-  #session-preview-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 .session-week-heading { display: grid; grid-template-columns: auto auto; align-items: center; gap: 2px 6px; }
 .session-week-arrows { display: flex; gap: 2px; }
 #session-page-count { color: #20152e; background: #e3baff; border: 2px solid #000; padding: 2px 6px; font-size: 12px; line-height: 1.4; white-space: nowrap; text-shadow: none; }
@@ -323,7 +320,7 @@ h2 { font:22px/1.5 var(--pixel); color:#fff0c4; text-shadow:2px 2px #0b1324; }
   gap: 3px; padding: 3px; background: #1b1b1f; border: 1px solid #c795ff;
   top: var(--actions-top); left: var(--actions-left); width: var(--actions-width);
 }
-#course-observer-actions.timeline-actions button { padding: 3px; min-width: 0; min-height: 32px; font-size: 12px; white-space: nowrap; }
+#course-observer-actions.timeline-actions button { padding: 3px; min-width: 0; min-height: 36px; font-size: 12px; line-height: 1.2; white-space: normal; }
 .session-card-header, #session-observer-body, #course-observer-actions { grid-column: 1 / -1; }
 #session-name-trigger { padding: 0; min-height: 0; border: 0; background: none; box-shadow: none; color: var(--yellow); font-size: inherit; text-align: left; white-space: normal; overflow-wrap: anywhere; text-decoration: none; }
 #session-name-trigger.in-lesson { color: #b6ef9c; }
@@ -431,12 +428,12 @@ form .actions { justify-content: end; }
 .course-observer { background:#161e31; border-radius:6px; box-shadow:inset 0 2px #0002; padding:12px; }
 #course-observer.upcoming { background:linear-gradient(135deg,#31254c,#201e3e); border-color:#916bb9; }
 .course-observer button[aria-pressed="true"] { border-color:#b29ade; background:#524079; color:white; }
-#session-preview-list { gap:9px; }
-#session-preview-list button { padding:10px 12px; border:1px solid #594778; background:#18193477; text-shadow:none; font-size:13px; font-weight:500; }
-#session-preview-list button[aria-pressed="true"] { border-color:#cea1ff; background:#ac7af126; box-shadow:inset 3px 0 #d2a7ff; }
-#session-preview-list button:hover { background:#b587fa35; }
-#session-preview-list button b { font-size:14px; margin-bottom:3px; }
-#session-preview-list button.is-past, #session-preview-list button.is-past b { color:#bab6cd; }
+
+
+
+
+
+
 #session-card-header { gap:8px; }
 #session-page-count { border-radius:4px; box-shadow:none; color:#2d1c4b; text-shadow:none; border-color:#e3baff; }
 #session-calendar-tools { padding:0 14px 14px; }
@@ -503,7 +500,7 @@ input:focus, textarea:focus { border-color:var(--yellow); }
   .hero { height:186px; }
   .landscape { width:950px; right:-60px; }
   .hero::before { background:linear-gradient(90deg,#101f32f7,#0e192bd4 30%,#16253940 59%,transparent 90%); }
-  #session-preview-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+
 }
 @media (max-width:800px) {
   .wrap { width:calc(100% - 24px); }
@@ -533,7 +530,7 @@ input:focus, textarea:focus { border-color:var(--yellow); }
   .overview { margin-inline:9px; padding:9px; }
   .course-observer { margin-inline:8px; padding:9px; }
   #session-calendar-tools { padding:0 9px 9px; }
-  #session-preview-list button { padding:8px; }
+
   .dialog-panel,form { padding:14px; gap:12px; }
 }
 @media (max-width:600px) {
@@ -588,9 +585,9 @@ input:focus, textarea:focus { border-color:var(--yellow); }
   .overview-head strong { font-size:13px; }
   .overview-head span { font-size:11px; text-align:right; }
   .session-week-heading { width:100%; grid-template-columns:auto 1fr; }
-  #session-preview-list { gap:6px; }
-  #session-preview-list button { font-size:12px; padding:7px; }
-  #session-preview-list button b { font-size:13px; }
+
+
+
   .import-row { grid-template-columns:auto minmax(0,1fr) minmax(0,1fr); }
   .import-name { grid-column:2/-1; }
   .import-date { grid-column:2; }
@@ -618,7 +615,7 @@ input:focus, textarea:focus { border-color:var(--yellow); }
   .stat > span, :is(.course-dashboard,.session-dashboard) .stat > span { font-size:11px; }
   .controls button { padding-inline:8px; }
   .course-map-callout { font-size:10px; }
-  #session-preview-list { grid-template-columns:1fr; }
+
   #town-title { font-size:22px; }
   #quest-progress { width:66px; }
   .name .actions { gap:2px; }
@@ -777,6 +774,399 @@ body:has(#journal[open]) { overflow:hidden; }
   #journal-filters { margin-top:5px; }
   .journal-foot { padding-block:6px; }
 }
+
+
+/* Tiny Town • shared scenery, panel corners, item slots and controls */
+:root {
+  --brass:#ffc672; --brass-shade:#9c643f;
+  --recess:inset 0 2px #070f22,inset 2px 0 #0f1628,inset 0 -2px #ffffff0c;
+  --raised:inset 0 2px #ffffff1f,inset 2px 0 #ffffff0c,inset 0 -3px #080e2359,0 2px #090d1c;
+  --frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='%23091222' stroke-width='4' d='M2 2H26V26H2Z'/%3E%3Cpath fill='none' stroke='%236c83a4' d='M1.5 1.5H26.5V26.5H1.5Z'/%3E%3Cg id='c'%3E%3Cpath fill='%23131a2c' d='M0 0h7v4H4v3H0z'/%3E%3Cpath fill='%23b37846' d='M1 1h6v2H3v4H1z'/%3E%3Cpath fill='%23ffdc88' d='M1 1h5v1H2v4H1z'/%3E%3Cpath fill='%23fff2b7' d='M4 4h1v1H4z'/%3E%3C/g%3E%3Cuse href='%23c' transform='translate(28 0) scale(-1 1)'/%3E%3Cuse href='%23c' transform='translate(0 28) scale(1 -1)'/%3E%3Cuse href='%23c' transform='translate(28 28) scale(-1 -1)'/%3E%3C/svg%3E");
+}
+body { --hills:var(--valley); isolation:isolate; background:#111c32; }
+body.night { --hills:var(--moonlight); }
+body::before {
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; image-rendering:pixelated;
+  background:linear-gradient(#0a142a7a,#0a132bca 45%,#0a132b94),var(--hills) center bottom / auto 100% repeat-x;
+}
+.topbar { background:linear-gradient(#1a2b46,#111b31); border-bottom-color:#7c6448; box-shadow:inset 0 -2px #2a3a52,0 3px #0c1028aa; }
+.app-nav button[aria-pressed=true]::before {
+  content:""; width:8px; height:8px; position:absolute; bottom:-4px; z-index:1;
+  transform:rotate(45deg); background:#ffed9f; box-shadow:inset -2px -2px #e49b4a,0 0 0 2px #362536;
+}
+.hero, .stat, .panel, .demo, .status, .overview, .app-version, #data-actions,
+button, input, textarea, select, #guide, #journal, .journal-entry, dialog, .deadline-gui { border-radius:1px; }
+.hero, dialog, .deadline-gui, #journal, #data-actions {
+  border-image:var(--frame) 7 / 13px / 2px stretch; box-shadow:0 4px #090f21,0 6px 18px #070e1d55;
+}
+#data-actions { padding:10px; }
+:is(.controls,.dialog-panel,.demo,.top-inner>.actions,.course-observer,#session-calendar-tools,.empty,form) button:where(:not(.lesson-tile,.primary,.danger,:disabled,#session-name-trigger)),
+:is(#show-summary,#journal-open,#sky-switch,#return-town):enabled, select:enabled {
+  box-shadow:var(--raised); border-color:#61789a #435775 #32435f;
+}
+:where(.controls,.dialog-panel,.demo,.top-inner>.actions,.course-observer,#session-calendar-tools,.empty,form) button:where(:not(.lesson-tile,.primary,.danger,:disabled,#session-name-trigger)) {
+  background-image:linear-gradient(#ffffff09 49%, #00000008 49%);
+}
+button:enabled:active:not(.app-nav button,.mark,.lesson-tile,.course-period,.course-name,.course-star,#session-name-trigger) { box-shadow:var(--recess); }
+input:not([type=checkbox]), textarea { box-shadow:var(--recess); background-color:#0e172a; }
+#guide, #journal-open, #sky-switch, #return-town, .guide-portrait, #guide-badge, .journal-entry, .journal-date { border-radius:1px; }
+.stat, .panel, dialog, #journal { border-color:#577090 #344967 #22334f; box-shadow:var(--raised),0 0 0 1px #0d1527; }
+.stat {
+  background:linear-gradient(130deg,color-mix(in srgb,var(--tone) 11%,#17253e),#18263e 70%);
+  position:relative;
+}
+.stat::after {
+  content:""; position:absolute; right:4px; top:4px; width:4px; height:4px;
+  background:var(--tone); box-shadow:-4px 0 color-mix(in srgb,var(--tone) 40%,transparent),0 4px color-mix(in srgb,var(--tone) 40%,transparent);
+}
+.stat>.pixel { padding:3px; background:#101d32; box-shadow:0 0 0 2px #7885a254,var(--recess); }
+.stat>span { color:#dbe4f1; }
+.demo, .status { background:#262735; border-color:#b18854; box-shadow:inset 0 2px #514037,0 2px #11182c; }
+.demo>span, .panel-head h2 { display:flex; align-items:center; gap:9px; }
+.demo>span::before, .panel-head h2::before, .resident::before, #course-chart .course-period::before,
+#session-observer-body::before, #tip-name::before, #guide[data-resident] .guide-portrait::before,
+.journal-entry[data-resident] strong::before, dialog:not(#journal) h2::before, #chart .name strong::before {
+  content:""; display:inline-block; flex:none; width:var(--icon-size,26px); height:var(--icon-size,26px);
+  background-image:var(--atlas,var(--people)); background-repeat:no-repeat; background-size:1200% 1100%;
+  background-position:calc(var(--tile-x,0) * 100% / 11) calc(var(--tile-y,7) * 10%);
+  image-rendering:pixelated; filter:drop-shadow(0 2px #0a1125aa); pointer-events:none;
+}
+.demo>span::before { --atlas:var(--buildings); --tile-x:11; --tile-y:6; }
+.panel-head h2::before { --tile-x:5; --tile-y:2; --icon-size:32px; }
+#timeline-title::before { --tile-x:7; --tile-y:7; }
+.panel-head { background:linear-gradient(90deg,#243858,transparent 80%); }
+.panel-head p { color:#cddbf0; }
+.panel-foot { color:#ccd8ea; background:#17253c; border-top:2px solid #354c6b; }
+.empty {
+  background:linear-gradient(90deg,#111b32aa,#10192fe6 36% 64%,#111b32aa),
+    var(--hills) center bottom / auto 100% repeat-x; image-rendering:pixelated; color:#eef2fa;
+}
+footer { text-shadow:1px 2px #080f21; color:#c2cfe2; }
+dialog::backdrop { background:#090d21bf; }
+dialog, #journal { background:linear-gradient(150deg,#233655,#17253e 58%); }
+dialog :is(h2,h3) { color:#ffe8a6; }
+.journal-entry { box-shadow:var(--raised); }
+.deadline-tooltip {
+  border-radius:0; background:linear-gradient(135deg,#302348,#1a1830 76%);
+  box-shadow:inset 0 0 0 2px #493765,0 0 0 2px #0b1021,0 5px 0 #080d1eb3;
+}
+#tip-name { display:flex; align-items:center; gap:8px; line-height:1.35; }
+#tip-name::before { --icon-size:32px; background-color:#14172b; box-shadow:0 0 0 2px #675181; }
+.deadline-tooltip:not([data-resident]) #tip-name::before { --tile-x:7; --tile-y:7; }
+:is(#session-stat-progress,#session-progress,#quest-progress) {
+  appearance:none; border:2px solid #10182d; border-radius:0; height:12px; background:#0e192c;
+}
+progress::-webkit-progress-bar { background:#0e192c; }
+progress::-webkit-progress-value { background:repeating-linear-gradient(90deg,#64e9a5 0 11px,#279269 11px 13px); box-shadow:inset 0 2px #bbfca4,inset 0 -2px #299266; }
+progress::-moz-progress-bar { background:repeating-linear-gradient(90deg,#64e9a5 0 11px,#279269 11px 13px); }
+@media (max-width:640px) {
+  .stat>.pixel { padding:0; box-shadow:none; background:none; }
+  .panel-head h2::before { --icon-size:26px; }
+  .demo>span { gap:6px; }
+  .demo>span::before { --icon-size:20px; }
+  .demo { padding:7px 9px; font-size:13px; }
+  .demo button { flex-shrink:0; }
+}
+
+#guide[data-resident] .guide-portrait img { display:none; }
+#guide[data-resident] .guide-portrait::before { --icon-size:40px; }
+.journal-entry[data-resident] strong::before { --icon-size:24px; vertical-align:-5px; margin-right:6px; }
+.journal-date, .journal-date span, .import-row, .empty { border-radius:0; }
+dialog h2 { display:flex; align-items:center; gap:10px; overflow-wrap:anywhere; }
+dialog h2::before { --icon-size:32px; }
+dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
+#editor h2::before { --tile-x:5; --tile-y:2; }
+:is(#delete-dialog,#reset-dialog,#course-remove-dialog) h2::before { --tile-x:7; --tile-y:9; }
+#session-stat-progress::-webkit-progress-bar { border-radius:0; }
+#session-stat-progress::-webkit-progress-value, #quest-progress::-webkit-progress-value {
+  background:repeating-linear-gradient(90deg,#67e6a1 0 11px,#289875 11px 13px);
+  box-shadow:inset 0 2px #b9ffc4,inset 0 -2px #2da076;
+}
+@media (max-width:640px) {
+  #guide[data-resident] .guide-portrait::before { --icon-size:34px; }
+  dialog h2::before { --icon-size:26px; }
+}
+/* The weekly board. Navigation and the selected lesson share the skyline. */
+#course-observer {
+  --sky:var(--hills); --trim:#ebbd6c; --edge:#725837; --board:#14223b;
+  border-radius:0; border-color:var(--trim); background:var(--board);
+  box-shadow:inset 0 0 0 3px var(--edge),0 0 0 2px #0d1127,0 4px #0b1324;
+  padding:14px; overflow-wrap:anywhere;
+}
+#course-observer.session-card { gap:12px; }
+#course-observer.session-card.upcoming {
+  --sky:var(--twilight); --trim:#c699fb; --edge:#543e86; --board:#241e40;
+  border-color:var(--trim); background:linear-gradient(145deg,#312653,#1d1934 75%);
+}
+#session-card-header {
+  padding:14px 16px; margin:-11px -11px 0; min-height:100px;
+  border-bottom:2px solid var(--edge); box-shadow:0 2px #0b1226;
+  background:linear-gradient(90deg,var(--board),transparent 46% 58%,var(--board)),
+    linear-gradient(transparent 35%,#0d1027c9),var(--sky) center 61% / auto 145px repeat-x;
+  image-rendering:pixelated;
+}
+.session-week-heading { flex:1 1 330px; min-width:0; grid-template-columns:auto minmax(0,1fr); gap:6px 12px; }
+.session-week-arrows { gap:5px; }
+.session-week-arrows button { min-width:34px; font:700 22px/1 system-ui,sans-serif; }
+#session-week-label { font:19px/1.5 var(--pixel); color:#ffecb1; text-shadow:2px 2px #151124; }
+#session-course-week-label { font-size:13px; color:#eee8fa; font-weight:550; text-shadow:1px 1px #161427,0 0 4px #161427; }
+#session-page-count {
+  display:inline-flex; align-items:center; gap:7px; padding:5px 9px;
+  background:#382751; border:2px solid var(--trim); box-shadow:var(--raised);
+  color:#fff0b6; text-shadow:1px 1px #181128; font-size:13px;
+}
+#session-page-count::before, .lesson-status::before {
+  content:""; flex:none; height:7px; width:7px; margin-inline:2px; transform:rotate(45deg);
+  background:currentColor; box-shadow:inset 2px 2px #ffffff69,inset -2px -2px #120d353d,0 0 0 1px #0b1026;
+}
+#session-card-header button:enabled { background-color:#41355f; border-color:#947ac5 #695592 #4e416e; }
+#session-card-header button:is(:hover,[aria-pressed=true]):enabled { background-color:#614992; border-color:#ddbaff; }
+#session-edit:enabled { color:#ffe5a0; }
+#session-week-empty { color:#ddd3f5; padding:14px; text-align:center; }
+#session-preview-list {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px;
+  margin:0; padding:0; list-style:none;
+}
+#session-preview-list li { min-width:0; }
+#session-preview-list .lesson-tile {
+  --slot-bg:#302952; --slot-tone:#d7b4ff; --slot-edge:#675292;
+  display:grid; grid-template-columns:minmax(0,1fr); gap:2px; grid-template-rows:1fr auto auto auto;
+  position:relative; padding:11px 13px 0; width:100%; height:100%; text-align:left;
+  white-space:normal; overflow-wrap:anywhere; font:500 13px/1.4 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; text-shadow:1px 1px #15122b; color:#f5f1ff;
+  background:linear-gradient(115deg,#ffffff08,transparent 55%),var(--slot-bg);
+  border:2px solid var(--slot-edge); box-shadow:inset 0 2px #ffffff12,0 0 0 2px #121027,0 4px #100e24;
+}
+#session-preview-list .is-past { --slot-bg:#25293e; --slot-tone:#b8bfd2; --slot-edge:#414961; color:#bcc5d9; }
+#session-preview-list .is-live { --slot-bg:#183c41; --slot-tone:#8aefae; --slot-edge:#519887; }
+#session-preview-list .lesson-tile:hover { background-color:color-mix(in srgb,var(--slot-bg),#8872d2 16%); border-color:#a288d4; }
+#session-preview-list .lesson-tile[aria-pressed=true] {
+  border-color:#ebcaff; background-color:color-mix(in srgb,var(--slot-bg),#985ced 22%);
+  box-shadow:inset 0 0 0 2px #965bd6,0 0 0 2px #824cc3,0 4px #110c26;
+}
+.lesson-tile[aria-pressed=true]::after {
+  content:""; position:absolute; right:9px; top:-5px; width:14px; height:18px; background:#ffd679;
+  box-shadow:inset 3px 0 #ffecad,inset -3px 0 #c48644;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);
+}
+.tile-heading { display:flex; gap:12px; align-items:flex-start; padding-bottom:7px; min-height:58px; }
+.lesson-title { min-width:0; }
+.lesson-title b { display:block; width:fit-content; font-size:15px; line-height:1.32; color:#f4e7ff; }
+.lesson-meta { display:block; margin-top:3px; color:var(--slot-tone); font-size:12px; }
+.resident {
+  --icon-size:42px; display:inline-grid; flex:none; place-items:center; width:var(--icon-size); height:var(--icon-size);
+  background:linear-gradient(#221e43 64%,#453568 64% 74%,#322852 74%);
+  box-shadow:0 0 0 2px var(--slot-edge),inset 0 2px #100f28;
+}
+.is-past .resident, .course-period[data-phase=ended] .resident { filter:saturate(.42); }
+.is-past .lesson-title b { color:#ced2e0; }
+.lesson-date { color:var(--slot-tone); }
+.lesson-time { font-weight:650; }
+.lesson-status {
+  display:flex; align-items:center; gap:7px; margin:7px -10px 3px; padding:6px 10px;
+  color:#ffdf91; background:#0b0b234d; font-size:12px; font-weight:650; border-top:1px solid #ffffff10;
+}
+.is-past .lesson-status { color:#b7c0d3; }
+.is-live .lesson-status { color:#93efb1; }
+.lesson-tile[data-state=cancelled] .lesson-status { color:#ff99a2; }
+.lesson-tile.has-note .lesson-status::after, .course-period.has-note .period-top::after {
+  content:""; margin-left:auto; width:8px; height:10px; flex:none; background:#ff8185; box-shadow:inset -2px -2px #b64262;
+}
+#session-observer-body {
+  min-width:0; flex:1 1 310px; position:relative; padding:6px 10px 6px 80px; min-height:70px;
+}
+#session-observer-body::before {
+  --icon-size:58px; position:absolute; left:4px; top:6px; background-color:#11182c;
+  box-shadow:0 0 0 2px var(--trim),0 0 0 4px #080c1f;
+}
+#session-name-trigger, #course-observer-name { font:17px/1.5 var(--pixel); text-shadow:2px 2px #071524; }
+#session-name-trigger.in-lesson { color:#87ffb2; }
+#session-live-label { color:#9cf5bd; font-weight:650; }
+#session-observer-body .course-window { font-size:13px; color:#d2d9f2; }
+#session-observer-body #session-card-note { color:#ff9a9f; }
+#course-observer-actions.timeline-actions {
+  background:#1b1733; border:2px solid #c598ff; box-shadow:0 3px #090e24; padding:4px; gap:4px;
+}
+#course-observer-actions.timeline-actions button:enabled { background-color:#493769; border-color:#786198; }
+#course-observer-actions.timeline-actions button:enabled:hover { border-color:#efcaff; }
+@media (min-width:1051px) {
+  #session-preview-list:has(>li:nth-child(9):not([hidden])):not(:has(>li:nth-child(10):not([hidden]))) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:1050px) { #session-preview-list { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:830px) {
+  #session-preview-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  #session-card-header { padding:12px; background-position:center,center,26% 54%; }
+  .session-week-heading { flex-basis:100%; }
+}
+@media (max-width:620px) {
+  #course-observer { padding:11px; }
+  #session-card-header { margin:-8px -8px 0; gap:7px; padding:10px; background-size:auto,auto,auto 190px; background-position:center,center,27% 50%; }
+  #session-card-header button { min-height:34px; padding-inline:6px; }
+  #session-week-label { font-size:16px; }
+  #session-course-week-label { font-size:12px; padding:2px 4px; background:#17132994; }
+  #session-page-count { font-size:12px; padding:4px 7px; }
+  #session-preview-list .lesson-tile { font-size:12px; padding:9px 8px 0; }
+  .tile-heading { display:grid; grid-template-columns:30px minmax(0,1fr); gap:2px 9px; min-height:0; }
+  .lesson-title { display:contents; }
+  .tile-heading .resident { --icon-size:30px; margin:1px; }
+  .lesson-title b { font-size:13px; }
+  .lesson-meta { font-size:11px; grid-column:1/-1; }
+  .lesson-status { margin:5px -6px 2px; padding:5px; font-size:11px; }
+  #session-observer-body { padding:4px 0 4px 53px; }
+  #session-observer-body::before { --icon-size:38px; }
+  #session-live { margin:8px 0 0 -52px; }
+}
+@media (max-width:374px) {
+  #session-preview-list { grid-template-columns:minmax(0,1fr); }
+  .tile-heading { display:flex; gap:8px; }
+  .lesson-title { display:block; }
+  .tile-heading .resident { margin:2px; }
+}
+
+#course-observer:not(.session-card) { padding:8px 12px; }
+#course-observer:not(.session-card) #session-observer-body { min-height:38px; padding:0 0 0 50px; }
+#course-observer:not(.session-card) #session-observer-body::before { --icon-size:33px; top:2px; }
+#course-observer-name { font:700 15px/1.3 system-ui,sans-serif; }
+@media (min-width:621px) {
+  #session-preview-list:has(>li:nth-child(2):not([hidden])):not(:has(>li:nth-child(3):not([hidden]))) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:620px) {
+  .session-week-arrows { gap:6px; }
+  .lesson-tile[aria-pressed=true]::after { width:10px; height:13px; right:6px; }
+}
+/* The map is decorative. Track, brush and marker coordinates remain unscaled. */
+.overview {
+  border:1px solid #8a754f; border-radius:0; box-shadow:inset 0 0 0 3px #0f172b,0 2px #0e1529;
+  background:linear-gradient(#0c142cdd,#0c142c3d 44%,#080f2999 72%,#10192eea),
+    var(--hills) center 50% / auto 175px repeat-x;
+  image-rendering:pixelated;
+}
+#deadline-view .overview { background-size:auto,auto 136px; }
+.overview-head strong { font:15px/1.45 var(--pixel); color:#ffecaf; text-shadow:2px 2px #0b1327; }
+.overview-head span, .overview-dates { color:#eef6ff; font-weight:550; }
+.overview-track::before { height:5px; background:#87734e; box-shadow:inset 0 2px #d4b472,0 0 0 2px #10162a; }
+.mark::after { border:2px solid #172237; box-shadow:inset 2px 2px #ffffff76,0 0 0 1px #152033; }
+.course-map-period { height:10px; top:calc(50% - 5px); background:#65e9ca; box-shadow:0 0 0 1px #0b2031,inset 0 2px #c2ffdc,inset 0 -2px #30a78a; }
+.brush { background:#ffc23a26; border-radius:0; border-color:#ffde72; box-shadow:0 0 0 2px #171832,inset 0 0 0 1px #171832; }
+.course-map-callout { background:#131a30; border-radius:0; box-shadow:0 0 0 2px #101527,inset 0 2px #604e36; }
+.mini-now, .now-line { box-shadow:0 0 0 1px #3c2a1fd6,0 0 8px #ffcf4180; }
+.now-line span, .session-calendar-now time { font-weight:750; box-shadow:inset 0 2px #fff3, inset 0 -2px #793c162b; }
+.chart { border-color:#677b9b; }
+.cell.name { background:linear-gradient(90deg,#233451,#19273e); box-shadow:inset 0 1px #ffffff0e; }
+.cell.name-head, .axis, .session-day-head {
+  background:linear-gradient(#304766 0 3px,#233751 3px 54%,#20314a 54%);
+  box-shadow:inset 0 -3px #142238;
+}
+.cell.name-head { color:var(--yellow); }
+#chart .name-head { font:15px/1.4 var(--pixel); }
+.tick { color:#d1dff1; border-left-color:#8c9ab04d; }
+.tick time { color:#ffe8b6; }
+.track, .course-track {
+  background:linear-gradient(to right,#61749b4d 1px,transparent 1px) 0 0 / 25% 100%,
+    linear-gradient(to bottom,transparent calc(100% - 1px),#47588044 0) 0 0 / 100% var(--lane-size,100%),
+    linear-gradient(90deg,#364b7029 2px,transparent 2px) 0 50% / 12px 2px repeat-x,#101b30;
+}
+#chart .chart-row { --tile-x:8; --tile-y:9; }
+#chart .chart-row[data-state=steady] { --tile-x:6; }
+#chart .chart-row[data-state=soon] { --tile-x:5; }
+#chart .chart-row:is([data-state=urgent],[data-state=late]) { --tile-x:7; }
+#chart .chart-row[data-state=done] { --tile-x:8; --tile-y:7; }
+#chart .name strong::before { --icon-size:22px; margin-right:5px; vertical-align:-5px; }
+#chart .name button { box-shadow:inset 0 1px #ffffff17,inset 0 -2px #132239,0 1px #0c1327; }
+.bar {
+  border-radius:0;
+  background:repeating-linear-gradient(90deg,transparent 0 18px,#060d252e 18px 20px),var(--bar);
+  box-shadow:inset 0 2px #ffffff63,inset 0 5px #ffffff18,inset 0 -4px #0f183b50,0 0 0 2px #0b1122;
+}
+.count { text-shadow:1px 2px #081126c9,0 0 3px #000; }
+#course-chart .course-period, .session-day-body .course-period {
+  --trim-line:inset 0 0 0 1px #070f2380;
+  background:linear-gradient(125deg,#ffffff10,transparent 70%),var(--period-fill);
+  border-radius:0; box-shadow:var(--trim-line),inset 4px 0 var(--period-edge),inset 0 3px #ffffff30,inset 0 -3px #0c162959;
+}
+#course-chart .course-period::before { --icon-size:20px; vertical-align:-5px; margin-right:5px; }
+#course-chart .course-period[aria-pressed=true], .session-day-body .course-period[aria-pressed=true] {
+  --trim-line:inset 0 0 0 2px var(--yellow),inset 0 0 0 3px #271e2f;
+}
+.course-period.session-cancelled { --period-fill:#553246; --period-edge:#ff949d; opacity:1; }
+.course-name[aria-pressed=true] { color:var(--yellow); }
+.course-guide-tag, .course-cursor-tag { border-radius:0; box-shadow:0 2px #090e1e; }
+
+/* Vertical timetable. Only the content inside a lesson changes as the user zooms. */
+#session-calendar-tools { align-items:end; }
+#session-zoom-controls { gap:4px; }
+#session-zoom-controls button { font:17px/1 var(--pixel); min-width:36px; padding-inline:7px; color:#ffde98; }
+#session-zoom-fit:enabled { background-color:#503f79; border-color:#9381cb; }
+#session-calendar { scroll-padding:56px 0 0 56px; border-top:2px solid #4c6481; background:#101b30; }
+.session-calendar-grid { position:relative; }
+.session-day-head {
+  display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:54px;
+  gap:1px; padding:5px; border:0; border-right:1px solid #4c6481; border-bottom:1px solid #495d80;
+  color:#e5edff; font-size:12px;
+}
+.session-day-head.session-hours { z-index:6; font:13px/1.5 var(--pixel); color:#ffeaaf; }
+.session-day-head b { color:#ffe7b5; font:14px/1.5 var(--pixel); }
+.session-day-head.is-today {
+  background:linear-gradient(#835a34,#543853); box-shadow:inset 0 3px #ffe2a2,inset 0 -3px #ffc761;
+}
+.session-day-head.is-today b::before { content:"◆"; color:#ffdf76; font:12px system-ui; padding-right:5px; }
+.session-day-head.is-marked { box-shadow:inset 0 0 0 3px var(--red); }
+.session-day-body {
+  --column:#111c32; border-color:#415576;
+  background:linear-gradient(#495d7a91 1px,transparent 1px) 0 0 / 100% var(--session-hour),
+    radial-gradient(circle,#7896bf50 .8px,transparent 1px) 0 0 / 8px var(--session-hour),
+    var(--column);
+}
+.session-day-body.is-today { --column:#28263a; box-shadow:inset 2px 0 #d1974355,inset -2px 0 #d1974355; }
+.session-day-body.session-hours { --column:#20314b; color:#c5d7ea; box-shadow:2px 0 #0a1324; }
+.session-hours span { font-weight:650; left:8px; }
+.session-day-body .course-period {
+  container:lesson / size; isolation:isolate; text-shadow:1px 1px #10152da6;
+  text-decoration:none; padding:0; display:flex; align-items:stretch;
+}
+.period-info, .period-info * { pointer-events:none; }
+.period-info { width:100%; padding:8px 8px 6px 10px; display:flex; flex-direction:column; gap:5px; overflow:hidden; }
+.period-top { display:flex; align-items:center; gap:7px; color:#ffefbd; }
+.period-clock { white-space:nowrap; font-size:12px; font-weight:750; }
+.period-top .resident { --icon-size:26px; --slot-edge:#ffffff54; background:#0e193952; box-shadow:0 0 0 1px var(--slot-edge); }
+.period-info b { line-height:1.28; overflow:hidden; }
+.period-caption { color:#f1f5ff; font-size:11px; font-weight:550; }
+.session-cancelled .period-info b { text-decoration:line-through; }
+.session-cancelled .period-caption { color:#ffb6b9; }
+.session-calendar-now { box-shadow:0 0 0 1px #0f182c,0 0 6px #ffdc5266; }
+.session-calendar-now time { right:0; padding:2px 5px; box-shadow:0 0 0 1px #0f182c; }
+.session-calendar-now::before { content:""; background:inherit; position:absolute; width:8px; height:8px; top:-3px; left:1px; transform:rotate(45deg); }
+@container lesson (max-height:108px) or (max-width:125px) {
+  .period-top .resident { display:none; }
+  .period-info { gap:2px; padding:5px 4px 4px 7px; font-size:12px; }
+  .period-clock { font-size:11px; }
+}
+@container lesson (max-height:74px) or (max-width:94px) {
+  .period-caption { display:none; }
+  .period-clock { font-size:10px; }
+}
+@container lesson (max-height:44px) or (max-width:74px) {
+  .period-info { padding:2px 4px 1px 6px; justify-content:center; }
+  .period-top { display:none; }
+  .period-info b { display:block; white-space:nowrap; text-overflow:ellipsis; font-size:11px; }
+}
+.session-day-body .course-period::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1; inset:3px 3px 4px 5px;
+  background:var(--hills) calc(50% + (var(--tile-x) - 2) * 56px) bottom / auto 112px repeat-x;
+  mask-image:linear-gradient(transparent max(52%,100% - 82px),#0009);
+  image-rendering:pixelated;
+}
+.session-day-body .course-period[data-phase=ended]::before { filter:grayscale(1); opacity:.6; }
+.session-day-body .course-period[data-phase=active]::before { filter:hue-rotate(-60deg); }
+.period-info b, .period-caption { text-shadow:1px 1px #111a33,0 0 4px #142445; }
+@media (max-width:640px) {
+  #chart .name strong::before { --icon-size:18px; margin-right:3px; }
+  #session-zoom-controls { gap:3px; }
+  #chart .name-head { font-size:13px; }
+  .overview-head strong { font-size:12px; }
+  .overview-head span { max-width:47%; }
+  .overview-head { gap:4px; }
+}
 </style>
 </head>
 <body data-view="deadlines">
@@ -840,7 +1230,7 @@ body:has(#journal[open]) { overflow:hidden; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.30.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.31.0</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -1101,7 +1491,10 @@ body:has(#journal[open]) { overflow:hidden; }
         <p id="course-empty-message">Chưa có học phần. Dán JSON để tạo lịch học.</p>
         <div id="course-demo-action" class="actions"><button id="course-demo" type="button">Xem thời khóa biểu mẫu</button></div>
       </div>
-      <div class="panel-foot"><span>Kéo, vuốt ngang hoặc Shift + lăn chuột để lướt · Bấm dải học để xem vừa khung</span></div>
+      <div class="panel-foot">
+        <span id="course-hint">Kéo, vuốt ngang hoặc Shift + lăn chuột để lướt · Bấm dải học để xem vừa khung</span>
+        <span id="calendar-hint" hidden>Chọn một buổi để xem các nút điều hướng · Bấm lần nữa để ghi chú · Nhấn = để xem vừa lịch</span>
+      </div>
     </section>
   </div>
   <footer>Tiny Town <span aria-hidden="true">◆</span> Đồ họa CC0 của Kenney</footer>
@@ -1277,6 +1670,27 @@ body:has(#journal[open]) { overflow:hidden; }
     <div class="actions"><button id="prompt-close" type="button">Đóng</button></div>
   </div>
 </dialog>
+
+<template id="week-slot">
+  <li>
+    <button type="button" class="lesson-tile">
+      <span class="tile-heading">
+        <span class="resident" aria-hidden="true"></span>
+        <span class="lesson-title"><b></b><span class="lesson-meta"></span></span>
+      </span>
+      <span class="lesson-date"></span>
+      <span class="lesson-time"></span>
+      <span class="lesson-status"></span>
+    </button>
+  </li>
+</template>
+<template id="calendar-slot">
+  <span class="period-info">
+    <span class="period-top"><span class="resident" aria-hidden="true"></span><span class="period-clock"></span></span>
+    <b></b>
+    <span class="period-caption"></span>
+  </span>
+</template>
 
 <template id="row-template">
   <article class="chart-row">
@@ -1548,8 +1962,9 @@ function update() {
   });
 
   const counts = { steady: 0, soon: 0, urgent: 0, late: 0, done: 0 };
-  for (const { item, bar, count } of rows) {
+  for (const { item, row, bar, count } of rows) {
     const kind = state(item, now);
+    if (row.dataset.state !== kind) row.dataset.state = kind;
     counts[kind]++;
     const left = clamp(nowPart, 0, 1);
     const due = fraction(item.due, frame);
@@ -1639,6 +2054,7 @@ function positionDeadlineTooltip() {
 }
 
 function showDeadlineTooltip(track, item, source, event) {
+  delete deadlineTooltip.dataset.resident;
   showTimelineTooltip(track, source, event, now => {
     put($('tip-name'), item.name);
     put($('tip-date-label'), 'Hạn chót');
@@ -2403,6 +2819,8 @@ function createTownGuide() {
     const welcome = !current && view === 'deadlines' && !data?.demo;
     guide.hidden = !current && !welcome;
     $('journal-open').hidden = !entries.length;
+    if (current && view !== 'deadlines') showResident(guide, current.item);
+    else delete guide.dataset.resident;
     if (welcome) {
       guide.dataset.mood = 'gold';
       put($('guide-status'), 'Chào mừng đến Tiny Town');
@@ -2462,6 +2880,7 @@ function createTownGuide() {
     for (const entry of results) {
       const { item, date, mood, status, detail } = entry;
       const row = $('journal-row').content.firstElementChild.cloneNode(true);
+      if (view !== 'deadlines') showResident(row, item);
       const d = new Date(date);
       row.dataset.mood = mood;
       put(row.querySelector('.journal-date b'), String(d.getDate()).padStart(2,'0'));
@@ -2818,6 +3237,10 @@ function initCourseTimeline(initialParams) {
     if (kind === 'ended') return '';
     const starting = kind === 'upcoming';
     const left = localCourseTimestamp(bounds[starting ? 'start' : 'end']) - now;
+    if (sessionMode) {
+      const action = starting ? 'đến khi bắt đầu' : 'đến khi kết thúc';
+      return 'Còn ' + formatCourseTimeLeft(left) + ' ' + action + ' buổi học';
+    }
     const end = bounds.exact ? (starting ? 'buổi đầu' : 'hết buổi cuối')
       : (starting ? 'ngày bắt đầu' : 'hết ngày cuối');
     return `Còn ${formatCourseTimeLeft(left)} đến ${end}`;
@@ -3167,6 +3590,7 @@ function initCourseTimeline(initialParams) {
       if (!hover && source === 'hover') return;
       showTimelineTooltip(track, source, event, () => {
         const time = courseTimeAt(track, paintedCourseFrame(track), activeTooltip.anchorX);
+        delete deadlineTooltip.dataset.resident;
         put($('tip-name'), 'Mốc thời gian');
         put($('tip-countdown'), momentLabel(time));
         $('tip-countdown').removeAttribute('data-state');
@@ -3336,16 +3760,21 @@ function initCourseTimeline(initialParams) {
   }
 
   const previewSlots = [];
+  function weekdayLabel(position) {
+    const weekday = new Date(Math.floor(position) * day).getUTCDay();
+    return weekday ? 'Thứ ' + (weekday + 1) : 'Chủ nhật';
+  }
+
   function makeSessionPreview() {
-    const slot = document.createElement('li');
-    const button = document.createElement('button');
-    button.type = 'button';
-    const fields = ['b', 'span', 'span', 'span', 'span'].map(tag => document.createElement(tag));
-    button.append(...fields);
-    slot.append(button);
+    const slot = $('week-slot').content.firstElementChild.cloneNode(true);
+    const button = slot.firstElementChild;
+    const title = button.querySelector('b');
     $('session-preview-list').append(slot);
-    const preview = { slot, button, fields, match: null };
-    const title = fields[0];
+    const preview = {
+      slot, button, title, match:null,
+      date:button.querySelector('.lesson-date'), time:button.querySelector('.lesson-time'),
+      meta:button.querySelector('.lesson-meta'), status:button.querySelector('.lesson-status')
+    };
     bindTimelineTooltip(title, (source, event) => {
       const match = preview.match;
       if (match) showCourseTooltip(title, match.item, match.entry, source, event);
@@ -3376,23 +3805,36 @@ function initCourseTimeline(initialParams) {
     $('session-preview').hidden = !page.length;
     while (previewSlots.length < page.length) previewSlots.push(makeSessionPreview());
     previewSlots.forEach((preview, index) => {
-      const { slot, fields, button } = preview;
+      const { slot, title, button } = preview;
       const match = page[index];
-      if (preview.match !== match && (activeTooltip?.track === button || activeTooltip?.track === fields[0])) hideDeadlineTooltip();
-      preview.match = match;
+      if (preview.match !== match && (activeTooltip?.track === button || activeTooltip?.track === title)) hideDeadlineTooltip();
       slot.hidden = !match;
-      if (!match) return;
-      const { item, entry: { bounds, number, count, state } } = match;
+      if (!match) {
+        preview.match = null;
+        button.removeAttribute('aria-pressed');
+        return;
+      }
+      const { item, entry: { bounds, details, period, number, count, state, note } } = match;
+      if (preview.match !== match) {
+        preview.match = match;
+        showResident(button, item);
+        put(title, item.name);
+        const week = courseWeekStart(bounds.start);
+        const ordinal = 1 + (week - sessionFirstWeek.get(item)) / 7;
+        put(preview.meta, `Buổi ${number} / ${count} · Tuần ${ordinal}`);
+        put(preview.date, weekdayLabel(bounds.start) + ' · ' + preciseDates.format(Math.floor(bounds.start) * day));
+        put(preview.time, details.start + '–' + details.end + (period.room ? ' · ' + period.room : ''));
+        button.dataset.state = state;
+        button.classList.toggle('has-note', Boolean(note));
+      }
       const ended = bounds.end <= now;
-      button.classList.toggle('is-past', ended || state === 'cancelled');
-      button.setAttribute('aria-pressed', String(match === selected));
       const untilStart = localCourseTimestamp(bounds.start) - timestamp;
-      put(fields[0], item.name);
-      put(fields[1], `${bounds.startLabel} – ${bounds.endLabel}`);
-      put(fields[2], `Buổi ${number} / ${count}`);
-      put(fields[3], state === 'cancelled' ? 'Nghỉ buổi này' : ended ? 'Đã kết thúc'
-        : untilStart > 0 ? `Bắt đầu sau ${formatCourseTimeLeft(untilStart)}` : 'Đang diễn ra');
-      put(fields[4], courseWeekLabel(item, courseWeekStart(bounds.start)));
+      button.classList.toggle('is-past', ended || state === 'cancelled');
+      button.classList.toggle('is-live', state !== 'cancelled' && !ended && untilStart <= 0);
+      button.setAttribute('aria-pressed', String(match === selected));
+      put(preview.status, state === 'cancelled' ? 'Nghỉ buổi này' : ended ? 'Đã kết thúc'
+        : untilStart > 0 ? (state === 'makeup' ? 'Học bù sau ' : 'Còn ') + formatCourseTimeLeft(untilStart)
+        : 'Đang diễn ra');
     });
   }
 
@@ -3416,6 +3858,7 @@ function initCourseTimeline(initialParams) {
     if (selected) {
       const label = scoped ? `Tuần môn học 1–${1 + (lastWeek - firstWeek) / 7}` : courseWeekLabel(selected.item, weekStart);
       const { item, entry: { number, count } } = selected;
+      showResident(card, item);
       put(courseWeek, `${label} · ${item.name} · Buổi ${number} / ${count}`);
     }
     $('session-current-week').hidden = scoped;
@@ -3655,10 +4098,16 @@ function initCourseTimeline(initialParams) {
       const heading = document.createElement('div');
       heading.className = 'session-day-head';
       heading.classList.toggle('is-marked', markedDay === date);
-      put(heading, formatCourseDate(date));
+      heading.classList.toggle('is-today', date === today);
+      const weekday = document.createElement('b');
+      const calendarDate = document.createElement('span');
+      put(weekday, weekdayLabel(date));
+      put(calendarDate, formatCourseDate(date));
+      heading.append(weekday, calendarDate);
       const column = document.createElement('div');
       column.className = 'session-day-body';
       const lanes = [];
+      column.classList.toggle('is-today', date === today);
       const placements = matches.map(({ item, entry }) => {
         const { bounds, button } = entry;
         let lane = lanes.findIndex(until => until <= bounds.start);
@@ -3676,7 +4125,17 @@ function initCourseTimeline(initialParams) {
         }
         button.style.setProperty('--session-top', sessionPixels(startOffset));
         button.style.setProperty('--session-height', `max(18px, ${sessionPixels(endOffset - startOffset)})`);
-        put(button, `${item.name} · ${entry.details.start}–${entry.details.end}${entry.state === 'cancelled' ? ' · Nghỉ' : ''}`);
+        // Keep the text nodes intact while panning and zooming, including on touch.
+        if (!button.firstElementChild) {
+          const info = $('calendar-slot').content.firstElementChild.cloneNode(true);
+          put(info.querySelector('.period-clock'), entry.details.start + '–' + entry.details.end);
+          const prefix = entry.state === 'cancelled' ? 'Nghỉ · ' : entry.state === 'makeup' ? 'Học bù · ' : '';
+          put(info.querySelector('b'), prefix + item.name);
+          const badge = 'Buổi ' + entry.number;
+          put(info.querySelector('.period-caption'), [badge, entry.period.room].filter(Boolean).join(' · '));
+          button.classList.toggle('has-note', Boolean(entry.note));
+          button.replaceChildren(info);
+        }
         return { button, lane };
       });
       for (const { button, lane } of placements) {
@@ -3698,10 +4157,15 @@ function initCourseTimeline(initialParams) {
     const top = sessionCalendar.scrollTop;
     grid.append(...headings, ...columns);
     sessionCalendar.append(grid);
-    const focusTime = observation?.entry.bounds.start ?? sessions[0]?.entry.bounds.start;
+    const live = !observation && sessionCalendarClock && sessions.find(({entry}) =>
+      entry.state !== 'cancelled' && entry.bounds.start <= now && now < entry.bounds.end);
+    // Leave the top of the lesson visible unless the current time would be below the fold.
+    const visibleHours = (sessionCalendar.clientHeight - corner.offsetHeight) / sessionHourHeight;
+    const focusTime = live ? Math.max(live.entry.bounds.start, now - Math.max(0, visibleHours - 2) / 24)
+      : observation?.entry.bounds.start ?? sessions[0]?.entry.bounds.start;
     sessionCalendar.scrollTop = focusTime === undefined ? top
       : Math.max(0, ((focusTime - Math.floor(focusTime)) * 24 - startHour - 1) * sessionHourHeight);
-    sessionCalendar.scrollLeft = 0;
+    sessionCalendar.scrollLeft = live ? sessionCalendarClock.heading.offsetLeft - corner.offsetWidth : 0;
   }
 
   function paintCourseTimeline() {
@@ -3761,6 +4225,7 @@ function initCourseTimeline(initialParams) {
   }
 
   function showCourseTooltip(anchor, item, entry, source, event) {
+    showResident(deadlineTooltip, item);
     const { period, details, bounds, number, count, total, extra, button } = entry;
     showTimelineTooltip(anchor, source, event, now => {
       const kind = phase(bounds, courseMoment(now));
@@ -3796,6 +4261,7 @@ function initCourseTimeline(initialParams) {
   function makeCourseRow(item) {
     const row = document.createElement('article');
     row.className = 'chart-row course-row';
+    showResident(row, item);
     const nameCell = document.createElement('div');
     nameCell.className = 'name cell course-name-cell';
     const star = document.createElement('button');
@@ -3860,6 +4326,7 @@ function initCourseTimeline(initialParams) {
       laneEnds[lane] = bounds.end;
       const button = document.createElement('button');
       button.className = 'course-period';
+      showResident(button, item);
       button.classList.toggle('session-cancelled', state === 'cancelled');
       button.type = 'button';
       const room = period.room ? `Phòng ${period.room}` : '';
@@ -3929,7 +4396,7 @@ function initCourseTimeline(initialParams) {
       const start = localCourseTimestamp(first.bounds.start);
       const end = localCourseTimestamp(last.bounds.end);
       items.push({
-        name:item.name, row, start, end,
+        name:item.name, code:item.code, row, start, end,
         startByDay:!first.bounds.exact, endByDay:!last.bounds.exact,
         extra:courseDescription(item),
         locate() {
@@ -4011,6 +4478,8 @@ function initCourseTimeline(initialParams) {
       controlsHost.append(calendarControls);
       if (sessionMode) calendarTools.append($('session-zoom-controls'));
       calendarTools.hidden = !sessionMode;
+      $('course-hint').hidden = sessionMode;
+      $('calendar-hint').hidden = !sessionMode;
       sessionCalendar.hidden = !sessionMode;
       courseChart.hidden = sessionMode;
       for (const id of ['session-card-header', 'session-name-trigger', 'session-observer-number']) {
@@ -4129,6 +4598,7 @@ function initCourseTimeline(initialParams) {
     }
   }
   function observeCourse(item, entry) {
+    showResident($('course-observer'), item);
     hideDeadlineTooltip();
     if (sessionMode) {
       sessionSelection = entry;
@@ -4185,7 +4655,7 @@ function initCourseTimeline(initialParams) {
       rect.right <= Math.max(0, calendar.left) || rect.left >= Math.min(width, calendar.right);
     if (actions.hidden) return;
     const gap = 5;
-    const toolbarWidth = Math.min(width - 2 * gap, Math.max(260, rect.width));
+    const toolbarWidth = Math.min(width - 2 * gap, Math.max(340, rect.width));
     const left = clamp(rect.left + (rect.width - toolbarWidth) / 2, gap, width - toolbarWidth - gap);
     actions.style.setProperty('--actions-width', `${toolbarWidth}px`);
     actions.style.setProperty('--actions-left', `${left}px`);
@@ -4328,6 +4798,7 @@ function initCourseTimeline(initialParams) {
     $('session-edit-start').value = entry.details.start;
     $('session-edit-end').value = entry.details.end;
     sessionEditState.dispatchEvent(new Event('change'));
+    showResident(editSessionDialog, item);
     editSessionDialog.showModal();
     $('session-edit-note').focus();
   }
@@ -4420,6 +4891,7 @@ function initCourseTimeline(initialParams) {
     if (!observation) return;
     const { item, entry: { period, bounds, details, extra, total } } = observation;
     hideDeadlineTooltip();
+    showResident($('course-detail-dialog'), item);
     put($('course-detail-name'), item.name);
     put($('course-detail-hours'), details.title);
     put($('course-detail-study'), total);
@@ -4643,6 +5115,135 @@ Chỉ trả về một mảng JSON hợp lệ, không Markdown hay giải thích
 
 $('load-demo').addEventListener('click', loadDemo);
 $('close-demo').addEventListener('click', exitDemo);
+// A shared, low-resolution panorama for the week, the minimap and the page.
+// Draw each palette only once. The timeline itself stays in CSS pixel coordinates.
+function prepareTownScenery() {
+  const root = document.documentElement.style;
+  root.setProperty('--people', 'url("' + $('town-people').src + '")');
+  root.setProperty('--buildings', 'url("' + $('town-tiles').src + '")');
+  const canvas = document.createElement('canvas');
+  canvas.width = 576;
+  canvas.height = 112;
+  const g = canvas.getContext('2d');
+  if (!g) return;
+  function landscape(palette) {
+    const [sky, horizon, far, near, rock, front, wall, shade, roof, glint, moon] = palette;
+    let seed = 76;
+    const rand = n => (seed = seed * 16807 % 2147483647) % n;
+    const box = (x,y,w,h,color) => { g.fillStyle = color; g.fillRect(x,y,w,h); };
+    const gradient = g.createLinearGradient(0,0,0,90);
+    gradient.addColorStop(0,sky);
+    gradient.addColorStop(1,horizon);
+    box(0,0,576,112,gradient);
+    for (let i=0;i<178;i++) {
+      const x=rand(576), y=rand(68);
+      box(x,y,1,1,moon + (i%3 ? 'b0' : '60'));
+      if (i%14===0) {
+        box(x-1,y,3,1,moon);
+        box(x,y-1,1,3,moon);
+      }
+    }
+    const glow=g.createRadialGradient(244,40,9,244,40,45);
+    glow.addColorStop(0,moon+'56');
+    glow.addColorStop(1,moon+'00');
+    box(198,0,92,96,glow);
+    for (let i=-13;i<=13;i++) {
+      const half=Math.round(Math.sqrt(183-i*i));
+      box(244-half,40+i,2*half+1,1,moon);
+    }
+    for (let i=0;i<28;i++) {
+      const x=rand(560), y=16+rand(45);
+      box(x,y,13+rand(38),2,far+'95');
+      box(x+6,y-2,6+rand(19),2,far+'80');
+      box(x+rand(24),y+3,9,1,moon+'66');
+    }
+    // Two staggered ridgelines with a few lit facets.
+    for (const [base,depth,color] of [[64,28,far],[79,23,near]]) {
+      for (let x=-18;x<602;x+=24+rand(37)) {
+        const top=base-rand(depth), rise=base-top+6;
+        for (let i=0;i<=rise;i++) {
+          const edge=Math.round(i*1.2)+rand(3);
+          box(x-edge,top+i,edge*2+2,112-top-i,color);
+          if (i<9) box(x-edge,top+i,2+rand(5),1,moon+'43');
+        }
+      }
+    }
+    function spire(x,y,w,h) {
+      box(x-1,y,w+2,h,rock);
+      box(x,y,w,h,wall);
+      box(x+Math.floor(w*.55),y,Math.ceil(w*.45),h,shade);
+      box(x-2,y,w+4,2,rock);
+      const mid=x+Math.floor(w/2);
+      const r=Math.floor(w*.8);
+      for (let i=0;i<r;i++) {
+        const half=Math.round(i*.8);
+        box(mid-half,y-r+i,2*half+1,1,roof);
+        box(mid-half,y-r+i,2,1,glint);
+      }
+      box(mid,y-r-7,1,8,rock);
+      box(mid+1,y-r-7,6,3,'#fa8a64');
+      box(mid+4,y-r-6,5,3,'#c45064');
+      for(let k=5;k<h-4;k+=8) {
+        box(x+2,y+k,2,4,'#ffca71');
+        box(x+w-4,y+k,2,4,rock);
+      }
+    }
+    for(const [x,y] of [[28,79],[298,70],[522,83]]) {
+      box(x-30,y,62,46,rock);
+      for(let i=0;i<14;i++) box(x-30+i*5,y-2,3,4,shade);
+      spire(x-9,y-21,16,33);
+      spire(x-26,y-9,11,23);
+      spire(x+14,y-13,12,27);
+      box(x-13,y+2,27,14,shade);
+      for(let i=-11;i<=10;i+=5) box(x+i,y+4,2,3,'#ffd47d');
+    }
+    function pine(x,y,h,color) {
+      for(let i=0;i<h;i++) {
+        const half=Math.floor(i*.26 + i%6*.44);
+        box(x-half,y+i,half*2+1,1,color);
+      }
+    }
+    for(let i=0;i<115;i++) {
+      const x=rand(576), y=80+rand(12);
+      pine(x,y-rand(23),32,rock);
+    }
+    for(let i=0;i<34;i++) {
+      const x=rand(560), y=82+rand(16);
+      box(x,y,12,14,shade);
+      for(let j=0;j<6;j++) box(x+4-j,y-6+j,6+2*j,1,roof);
+      box(x+2,y+2,2,3,'#ffcc84');
+      box(x+7,y+2,2,3,'#ffeb9f');
+    }
+    for(let x=0;x<576;x+=4) {
+      const y=Math.round(100+5*Math.sin(x/35));
+      box(x,y,4,20,front);
+      if(!rand(3)) {
+        const height=10+rand(20);
+        pine(x,y-height+3,height,front);
+      }
+    }
+    return 'url("' + canvas.toDataURL() + '")';
+  }
+  root.setProperty('--valley',landscape(['#172e59','#77b5c9','#46639b','#344979','#1d3053','#0c192f','#8091af','#526088','#4d426c','#f09772','#fff4ca']));
+  root.setProperty('--twilight',landscape(['#271953','#d688c7','#825dae','#594187','#302657','#181735','#a092d7','#5c538e','#402d71','#d8a5f6','#fff4cc']));
+  root.setProperty('--moonlight',landscape(['#0e1534','#5477b2','#324679','#273866','#152647','#0a142b','#617ab2','#364e7c','#1e2b55','#929edb','#a9eafa']));
+}
+
+// Reuse the same Kenney character for a subject wherever it is displayed.
+const townResidents = [84,97,88,99,112,100,86,85,109,98,87,96,111];
+function residentIndex(item) {
+  let id = 0;
+  for (const ch of (item.code || item.name)) id = (id*101 + ch.codePointAt(0)) >>> 0;
+  return townResidents[id % townResidents.length];
+}
+function showResident(node, item) {
+  const tile = residentIndex(item);
+  if (node.dataset.resident === String(tile)) return;
+  node.dataset.resident = String(tile);
+  node.style.setProperty('--tile-x', tile % 12);
+  node.style.setProperty('--tile-y', Math.floor(tile / 12));
+}
+
 // Tiny Town + Tiny Dungeon tiles by Kenney, CC0. Each tile is 16 x 16.
 // Draw once at native resolution. CSS scales the scene, including on high-DPI phones.
 function setupTown() {
@@ -4763,6 +5364,7 @@ function setupTown() {
   }
   const switcher = $('sky-switch');
   function setNight(night) {
+    document.body.classList.toggle('night',night);
     map.classList.toggle('night',night);
     switcher.setAttribute('aria-pressed',String(night));
     switcher.title = night ? 'Chuyển sang ban ngày' : 'Chuyển sang ban đêm';
@@ -4844,6 +5446,7 @@ function setupDataMenu() {
     }
   });
 }
+prepareTownScenery();
 const townGuide = createTownGuide();
 const drawTown = setupTown();
 setupDataMenu();
