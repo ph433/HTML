@@ -336,3 +336,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.34.0 — 13/12/2026 20:19 (UTC+7)
 
 - Thêm nút **Khóa cuộn** cạnh chế độ xem lịch buổi học. Khi bật, lịch chặn cuộn và thu phóng bằng chuột hoặc cảm ứng. Các nút chuyển lịch và căn vừa vẫn dùng được.
+
+### v1.34.1 — 13/12/2026 20:22 (UTC+7)
+
+- Giữ chế độ căn vừa khi chuyển bằng **Buổi trước**, **Hiện tại** hoặc **Buổi sau** trên lịch buổi học.

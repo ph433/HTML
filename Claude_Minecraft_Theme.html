@@ -1229,7 +1229,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.34.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.34.1</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4034,18 +4034,23 @@ function initCourseTimeline(initialParams) {
     });
   }
 
-  function fitSessionCalendar(focusWhenFitted = false) {
-    if (!sessionFitHours) return;
-    const { start, end } = sessionFitHours;
+  const sessionFitPadding = 18;
+  function fittedSessionHourHeight() {
+    if (!sessionFitHours) return null;
     const headerHeight = sessionCalendar.querySelector('.session-day-head').offsetHeight;
-    const padding = 18;
-    const available = sessionCalendar.clientHeight - headerHeight - padding * 2;
-    const height = clamp(available / (end - start), minSessionHour, 150);
+    const available = sessionCalendar.clientHeight - headerHeight - sessionFitPadding * 2;
+    return clamp(available / (sessionFitHours.end - sessionFitHours.start), minSessionHour, 150);
+  }
+
+  function fitSessionCalendar(focusWhenFitted = false) {
+    const height = fittedSessionHourHeight();
+    if (height === null) return;
     if (focusWhenFitted && scrollLeftBeforeClockFocus === null &&
         Math.abs(height - sessionHourHeight) < 0.01 &&
         sessionCalendarClock && !sessionCalendarClock.line.hidden) {
       scrollLeftBeforeClockFocus = sessionCalendar.scrollLeft;
       const calendar = sessionCalendar.getBoundingClientRect();
+      const headerHeight = sessionCalendar.querySelector('.session-day-head').offsetHeight;
       const clock = sessionCalendarClock.label.getBoundingClientRect();
       const gutterWidth = sessionCalendar.querySelector('.session-hours').offsetWidth;
       sessionCalendar.scrollBy({
@@ -4055,7 +4060,7 @@ function initCourseTimeline(initialParams) {
       return;
     }
     if (scrollLeftBeforeClockFocus !== null) sessionCalendar.scrollLeft = scrollLeftBeforeClockFocus;
-    zoomSessionCalendar(height, start, padding);
+    zoomSessionCalendar(height, sessionFitHours.start, sessionFitPadding);
   }
   $('session-zoom-fit').addEventListener('click', () => fitSessionCalendar(true));
 
@@ -4734,7 +4739,7 @@ function initCourseTimeline(initialParams) {
   function observeEdge(edge) {
     if (!observation) return;
     if (sessionMode) {
-      jumpToSession(adjacentObservedSession(edge === 'start' ? -1 : 1));
+      jumpToSession(adjacentObservedSession(edge === 'start' ? -1 : 1), true);
       return;
     }
     hideDeadlineTooltip();
@@ -4832,13 +4837,16 @@ function initCourseTimeline(initialParams) {
     return true;
   }
 
-  function jumpToSession(match) {
+  function jumpToSession(match, preserveFit = false) {
     if (!match || editObservedSession(match.item, match.entry)) return;
     if (match.row.hidden) {
       onlyFavorites = false;
       paintFavorites();
     }
+    const fittedHeight = preserveFit ? fittedSessionHourHeight() : null;
+    const wasFitted = fittedHeight !== null && Math.abs(fittedHeight - sessionHourHeight) < 0.01;
     observeCourse(match.item, match.entry);
+    if (wasFitted) fitSessionCalendar();
     match.entry.button.focus({ preventScroll: true });
   }
   sessionViewMode.addEventListener('change', () => {
@@ -4944,7 +4952,7 @@ function initCourseTimeline(initialParams) {
     if (!destination) return;
     sessionWeek = null;
     if (sessionCourseScope && sessionCourseScope !== destination.item) chooseSessionCourse(null);
-    jumpToSession(destination);
+    jumpToSession(destination, true);
   });
   sessionCalendar.addEventListener('click', event => {
     if (!observation || !event.target.matches('.session-day-body:not(.session-hours)')) return;
