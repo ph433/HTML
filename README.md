@@ -316,3 +316,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.32.5 — 13/12/2026 20:10 (UTC+7)
 
 - Giữ vị trí nhìn khi lưu chỉnh sửa buổi học. Nếu giờ học giữ nguyên, lịch giữ cả vị trí cuộn ngang và dọc.
+
+### v1.32.6 — 13/12/2026 20:11 (UTC+7)
+
+- Nút **=** chuyển qua lại giữa căn vừa lịch buổi học và cuộn đến vạch giờ hiện tại. Khi quay lại chế độ căn vừa, lịch khôi phục vị trí cuộn ngang trước đó.
