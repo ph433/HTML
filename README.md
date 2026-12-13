@@ -6,6 +6,68 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Bấm thẻ dashboard chuyển nhanh chế độ xem buổi · v1.37.0 — 13/12/2026 21:18 (UTC+7)
+
+- Thêm tùy chọn **Buổi hôm nay** (`today`) vào menu chế độ xem buổi học ở khung tím (`#session-view-mode`).
+- Biến 5 thẻ thống kê trên dashboard buổi học thành nút bấm nhanh: **Hôm nay còn** → *Buổi hôm nay*, **Tuần này còn** → *Buổi trong tuần*, **Tổng số buổi** → *Toàn bộ buổi*, **Đã kết thúc** → *Toàn bộ buổi đã kết thúc*, **Còn lại** → *Tất cả buổi sắp tới*, kèm tự căn khung tím vừa màn hình.
+
+## Căn header lịch khi nhảy buổi & focus thanh đầu trang · v1.36.5 — 13/12/2026 21:11 (UTC+7)
+
+- Khi nhảy tới lịch từ thẻ trong khung tím hoặc thẻ **Buổi kế tiếp** (`! Buổi kế tiếp`), ngoài việc căn vừa khung giờ lịch dọc còn tự động cuộn trang tới đầu phần **Tổng quan học kỳ** để hiển thị trọn vẹn phần lịch.
+- Bấm vào vùng trống trên thanh banner đầu trang (`.hero`) để focus và cuộn mượt lên đầu màn hình.
+
+## Căn vừa toàn bộ lịch khi nhảy từ thẻ khung tím · v1.36.4 — 13/12/2026 21:05 (UTC+7)
+
+- Khi bấm vào một thẻ buổi học trong khung tím để nhảy tới ô trên lịch dọc, tự động căn lịch ở chế độ xem vừa toàn bộ (`fitSessionCalendar`) và đưa ô buổi học vào vùng nhìn thấy.
+
+## Kéo khung vàng di chuyển vùng xem · v1.36.3 — 13/12/2026 21:04 (UTC+7)
+
+- Khi bấm và kéo bên trong khung vàng (`#course-map-window`) trên thanh **Tổng quan học kỳ**, di chuyển cả khung sang trái/phải giữ nguyên độ rộng thay vì đặt lại vùng A–B; kéo ở ngoài khung vàng vẫn chọn vùng mới từ A tới B.
+
+## Đặt nút Hủy xem cạnh menu chế độ xem · v1.36.2 — 13/12/2026 21:01 (UTC+7)
+
+- Chuyển nút **Hủy xem** (`#session-view-reset`) sang ngay bên cạnh menu xổ xuống **Chế độ xem buổi** (`#session-view-mode`), còn nút **Tuần hiện tại** chỉ hiện khi đang xem theo tuần.
+
+## Nút = đưa về hôm nay và chuyển qua lại thanh vàng · v1.36.1 — 13/12/2026 20:54 (UTC+7)
+
+- Khi cột ngày hôm nay chưa hiển thị hoặc lịch chưa căn vừa, bấm nút **=** (`#session-zoom-fit`) sẽ đưa về vùng quan sát vừa chứa ngày hôm nay.
+- Bấm tiếp **=** để nhảy tới quan sát thanh giờ vàng hiện tại, và bấm lại lần nữa để quay về vùng chứa ngày hôm nay.
+
+## Thanh chấm chuyển nhanh khu vực · v1.36.0 — 13/12/2026 20:52 (UTC+7)
+
+- Thêm thanh chấm dọc cố định bên lề trái (`#section-rail`) hoạt động giống thanh nhảy mục của khung chat: hiển thị các phần đang có (**Dashboard**, **Khung tím**, **Lịch**), tự sáng chấm của phần đang xem và bấm để cuộn tới đầu phần đó vừa màn hình.
+
+## Căn thanh header tím lên đầu màn hình · v1.35.3 — 13/12/2026 20:47 (UTC+7)
+
+- Khi bấm vùng trống trên phần đầu bảng tím hoặc đổi chế độ xem buổi học, luôn căn mép trên của bảng tím sát đầu màn hình thay vì căn giữa khi ít buổi.
+
+## Khóa cuộn chỉ khóa dọc · v1.35.2 — 13/12/2026 20:41 (UTC+7)
+
+- Chế độ **Khóa cuộn** trên lịch dọc (`#session-calendar`) nay chỉ khóa cuộn và zoom theo chiều dọc, vẫn cho phép cuộn ngang (`overflow-x: auto`, `touch-action: pan-x`, `Shift + cuộn`).
+- Hỗ trợ giữ chuột trái và kéo để cuộn ngang trên lịch dọc (và kéo cả hai chiều khi mở khóa cuộn).
+
+## Nút Hủy xem & tự căn khung khi đổi chế độ · v1.35.1 — 13/12/2026 20:40 (UTC+7)
+
+- Khi chọn chế độ xem trong menu **Chế độ xem buổi** (`#session-view-mode`), tự động focus và căn khung bảng tím vừa màn hình.
+- Đổi nút **Tuần hiện tại** thành **Hủy xem** ở các chế độ không theo tuần (**Toàn bộ buổi**, **Tất cả buổi sắp tới**, **Toàn bộ buổi đã kết thúc**, **Có ghi chú**, **Chỉ môn này**) để quay nhanh về chế độ **Buổi trong tuần** hiện tại.
+
+## Kéo chọn vùng trên thanh tổng quan & focus · v1.35.0 — 13/12/2026 20:37 (UTC+7)
+
+- Kéo chuột từ điểm A tới điểm B trên thanh thời gian **Tổng quan học kỳ** (`#course-overview`) để quan sát đúng khoảng thời gian vừa chọn.
+- Bấm vào vùng trống trong khung **Tổng quan học kỳ** để focus và cuộn phần tổng quan cùng lịch bên dưới vừa màn hình.
+
+## Gộp Chỉ môn này vào menu chế độ xem · v1.34.4 — 13/12/2026 20:34 (UTC+7)
+
+- Chuyển tùy chọn **Chỉ môn này** vào menu xổ xuống chế độ xem buổi học (`#session-view-mode`), bỏ nút riêng bên cạnh.
+
+## Focus bảng tím khi bấm vùng trống · v1.34.3 — 13/12/2026 20:30 (UTC+7)
+
+- Bấm vào vùng trống trên phần đầu nền lâu đài tím của bảng tuần (**Buổi học**) để focus và căn khung bảng tím vừa màn hình.
+
+## Khóa cuộn mặc định · v1.34.2 — 13/12/2026 20:27 (UTC+7)
+
+- Bật sẵn chế độ **Khóa cuộn** ở chế độ xem lịch dọc của tab **Buổi học** để tránh cuộn hoặc zoom nhầm khi lướt trang; bấm nút **Khóa cuộn** để mở khóa khi cần.
+
 ## Tiny Town trên cả ba timeline · v1.31.0 — 13/12/2026 19:16 (UTC+7)
 
 Mở `?demo=all&view=sessions` để thử với thời khóa biểu mẫu. Bấm đồng hồ cạnh **Sổ tay** để đổi cảnh ngày và đêm cho làng, nền trang và bản đồ tổng quan.

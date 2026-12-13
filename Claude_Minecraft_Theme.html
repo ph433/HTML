@@ -1093,7 +1093,8 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 #session-zoom-controls { gap:4px; }
 #session-zoom-controls button { font:17px/1 var(--pixel); min-width:36px; padding-inline:7px; color:#ffde98; }
 #session-zoom-fit:enabled { background-color:#503f79; border-color:#9381cb; }
-#session-calendar.scroll-locked { overflow:hidden; touch-action:none; }
+#session-calendar.scroll-locked { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+#session-calendar.dragging, #session-calendar.dragging * { cursor:grabbing; user-select:none; }
 .course-range-controls { display:inline-flex; align-items:center; gap:5px; max-width:100%; }
 #session-lock[aria-pressed=true] { color:#ffdf91; border-color:#c99c53; background-color:#594126; }
 #session-calendar { scrollbar-gutter:stable; scroll-padding:56px 0 0 56px; border-top:2px solid #4c6481; background:#101b30; }
@@ -1166,6 +1167,35 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
   .overview-head span { max-width:47%; }
   .overview-head { gap:4px; }
 }
+.section-rail {
+  position:fixed; left:max(6px,calc(50% - 672px)); top:50%; transform:translateY(-50%); z-index:25;
+  display:flex; flex-direction:column; align-items:center; gap:6px; padding:7px 4px; border-radius:999px;
+  background:#0d1629b8; border:1px solid #3c537399; box-shadow:0 4px 14px #060b1680; backdrop-filter:blur(4px);
+}
+.section-rail[hidden] { display:none; }
+.section-dot {
+  position:relative; width:22px; height:22px; padding:0; border:0; background:transparent; cursor:pointer;
+  display:grid; place-items:center;
+}
+.section-dot::before {
+  content:""; width:9px; height:9px; border-radius:50%; background:#677ea1;
+  box-shadow:0 0 0 1px #0c1425; transition:transform .15s, background-color .15s, box-shadow .15s;
+}
+.section-dot:is(:hover,:focus-visible)::before { background:#b9cff0; transform:scale(1.22); }
+.section-dot[aria-current="location"]::before {
+  background:#ffdf8c; transform:scale(1.3); box-shadow:0 0 0 2px #0c1425,0 0 8px #ffdf8c88;
+}
+.section-dot::after {
+  content:attr(data-label); position:absolute; left:calc(100% + 8px); top:50%;
+  transform:translateY(-50%) translateX(-4px); padding:3px 8px; border:1px solid #536b8e;
+  background:#101b30eb; color:#eef5ff; font:600 12px/1.3 system-ui,sans-serif; white-space:nowrap;
+  pointer-events:none; opacity:0; transition:opacity .15s, transform .15s;
+}
+.section-dot:is(:hover,:focus-visible)::after { opacity:1; transform:translateY(-50%) translateX(0); }
+@media (max-width:760px) { .section-rail { display:none; } }
+#session-dashboard button.stat { text-align:left; text-shadow:none; cursor:pointer; }
+#session-dashboard button.stat:hover { border-color:var(--yellow); background:#253450; }
+@media (max-width:760px) { #session-dashboard button.stat { text-align:center; } }
 </style>
 </head>
 <body data-view="deadlines">
@@ -1229,7 +1259,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.34.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.37.0</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -1257,7 +1287,8 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
   </div>
 </header>
 <main class="wrap">
-  <div class="hero">
+  <nav id="section-rail" class="section-rail" aria-label="Chuyển nhanh khu vực" hidden></nav>
+  <div class="hero" tabindex="-1">
     <!-- Kenney, Tiny Town 1.1 and Tiny Dungeon 1.0, CC0 1.0. See README for links. -->
     <img hidden id="town-tiles" alt="" src="data:image/png;base64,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">
     <img hidden id="town-people" alt="" src="data:image/png;base64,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">
@@ -1313,7 +1344,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
   <div id="demo-banner" class="demo" hidden=""><span>Đang xem deadline mẫu</span><button id="close-demo" type="button">Thoát bản mẫu</button></div>
   <p id="message" class="status" role="status"></p>
   <p id="storage-note" class="status" role="status"></p>
-  <section class="panel" aria-labelledby="timeline-title">
+  <section class="panel" aria-labelledby="timeline-title" tabindex="-1">
     <div class="panel-head">
       <div><h2 id="timeline-title">Timeline</h2><p id="window-label"></p></div>
       <div class="actions controls" role="group" aria-label="Khung thời gian">
@@ -1353,11 +1384,11 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
   <div id="course-view" hidden="">
     <div id="session-dashboard" class="stats session-dashboard" aria-label="Tiến độ buổi học" hidden>
       <p id="session-stat-live" hidden></p>
-      <div class="stat"><svg class="pixel" aria-hidden="true"><use href="#sun"/></svg><span>Hôm nay còn</span><strong id="session-stat-today">0 buổi</strong></div>
-      <div class="stat"><svg class="pixel" aria-hidden="true"><use href="#calendar"/></svg><span>Tuần này còn</span><strong id="session-stat-week">0 buổi</strong></div>
-      <div class="stat stat-total"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg><span>Tổng số buổi</span><strong id="session-stat-total">0</strong></div>
-      <div class="stat"><svg class="pixel" aria-hidden="true"><use href="#gem"/></svg><span>Đã kết thúc</span><strong id="session-stat-ended">0</strong></div>
-      <div class="stat"><svg class="pixel" aria-hidden="true"><use href="#sand"/></svg><span>Còn lại</span><strong id="session-stat-left">0</strong></div>
+      <button type="button" class="stat" data-session-view="today"><svg class="pixel" aria-hidden="true"><use href="#sun"/></svg><span>Hôm nay còn</span><strong id="session-stat-today">0 buổi</strong></button>
+      <button type="button" class="stat" data-session-view="week"><svg class="pixel" aria-hidden="true"><use href="#calendar"/></svg><span>Tuần này còn</span><strong id="session-stat-week">0 buổi</strong></button>
+      <button type="button" class="stat stat-total" data-session-view="all"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg><span>Tổng số buổi</span><strong id="session-stat-total">0</strong></button>
+      <button type="button" class="stat" data-session-view="ended"><svg class="pixel" aria-hidden="true"><use href="#gem"/></svg><span>Đã kết thúc</span><strong id="session-stat-ended">0</strong></button>
+      <button type="button" class="stat" data-session-view="upcoming"><svg class="pixel" aria-hidden="true"><use href="#sand"/></svg><span>Còn lại</span><strong id="session-stat-left">0</strong></button>
       <div class="stat"><svg class="pixel" aria-hidden="true"><use href="#star"/></svg><span>Tiến độ hoàn thành</span><strong id="session-stat-percent">—</strong>
         <progress id="session-stat-progress" max="100" value="0" aria-label="Tiến độ hoàn thành theo số buổi"></progress>
       </div>
@@ -1395,9 +1426,9 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
           <button id="course-forward" type="button" class="arrow" aria-label="Tiến lịch học">›</button>
           <div class="course-range-controls">
             <select id="course-range" aria-label="Độ rộng khung lịch học">
-              <option value="all">Toàn bộ</option><option id="course-fit-option" value="fit" hidden="" disabled="">Vừa thanh</option><option value="0.25">6 giờ</option><option id="course-day-option" value="1">24 giờ</option><option value="3">3 ngày</option><option value="7">7 ngày</option><option value="week">Tuần lịch</option><option value="14">14 ngày</option><option value="30">30 ngày</option><option value="60">60 ngày</option>
+              <option value="all">Toàn bộ</option><option id="course-fit-option" value="fit" hidden="" disabled="">Vừa thanh</option><option id="course-custom-option" value="custom" hidden="" disabled="">Theo vùng</option><option value="0.25">6 giờ</option><option id="course-day-option" value="1">24 giờ</option><option value="3">3 ngày</option><option value="7">7 ngày</option><option value="week">Tuần lịch</option><option value="14">14 ngày</option><option value="30">30 ngày</option><option value="60">60 ngày</option>
             </select>
-            <button id="session-lock" type="button" aria-pressed="false" hidden>Khóa cuộn</button>
+            <button id="session-lock" type="button" aria-pressed="true" hidden>Khóa cuộn</button>
           </div>
         </div>
       </div>
@@ -1415,13 +1446,15 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
           <div id="session-view-controls">
             <select id="session-view-mode" aria-label="Chế độ xem buổi">
               <option value="week">Buổi trong tuần</option>
+              <option value="today">Buổi hôm nay</option>
               <option value="all">Toàn bộ buổi</option>
               <option value="upcoming">Tất cả buổi sắp tới</option>
               <option value="ended">Toàn bộ buổi đã kết thúc</option>
               <option value="noted">Có ghi chú</option>
+              <option value="course">Chỉ môn này</option>
             </select>
+            <button id="session-view-reset" type="button" hidden>Hủy xem</button>
           </div>
-          <button id="session-course-only" type="button" aria-pressed="false">Chỉ môn này</button>
           <button id="session-edit" type="button">Sửa buổi học</button>
         </div>
         <div id="session-observer-body"><strong id="course-observer-name"></strong>
@@ -1446,7 +1479,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
           <ul id="session-preview-list"></ul>
         </section>
       </div>
-      <div class="overview">
+      <div class="overview" tabindex="-1">
         <div class="overview-head"><strong>Tổng quan học kỳ</strong><span>Chọn một mốc để chuyển khung</span></div>
         <div class="course-map-callout-rail">
           <div id="course-map-callout" class="course-map-callout" aria-label="Vùng thời gian đang xem" style="left: 345.5px; --tail-left: 112.5px;">
@@ -1469,7 +1502,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
           <button id="session-zoom-in" type="button" aria-label="Phóng to trục giờ">+</button>
         </div>
       </div>
-      <div id="session-calendar" aria-label="Lịch buổi học theo trục giờ dọc" tabindex="0" hidden></div>
+      <div id="session-calendar" class="scroll-locked" aria-label="Lịch buổi học theo trục giờ dọc" tabindex="0" hidden></div>
       <div id="course-chart" class="chart course-chart">
         <div class="name cell name-head">
           <span>Học phần</span>
@@ -2923,7 +2956,7 @@ function createTownGuide() {
     const target = entry.item.locate();
     if (!target?.isConnected) return;
     target.focus({ preventScroll:true });
-    target.scrollIntoView({ block:'center', inline:'center' });
+    if (!target.closest('#session-calendar')) target.scrollIntoView({ block:'center', inline:'center' });
     const highlight = target.closest('.chart-row') || target;
     highlight.classList.add('town-target');
     setTimeout(() => highlight.classList.remove('town-target'), 2400);
@@ -3505,6 +3538,9 @@ function initCourseTimeline(initialParams) {
       const start = Math.min(today, extent.start);
       return { start, span: Math.max(today + 1, extent.start + extent.span) - start };
     }
+    if (courseRange.value === 'custom' && courseViewport?.span > 0) {
+      return { start: courseViewport.center - courseViewport.span / 2, span: courseViewport.span };
+    }
     if (courseRange.value === 'fit' && observation) {
       const { start, end } = observation.entry.bounds;
       const duration = end - start;
@@ -3717,38 +3753,49 @@ function initCourseTimeline(initialParams) {
     }
     const weeks = [...scheduledWeeks];
     const weekStart = requestedWeek;
+    const dayStart = Math.floor(now);
     const lists = {
       week: sessionOrder.filter(({ entry }) => entry.bounds.start >= weekStart && entry.bounds.start < weekStart + 7),
+      today: sessionOrder.filter(({ entry }) => entry.bounds.start < dayStart + 1 && entry.bounds.end > dayStart),
       all: sessionOrder,
       upcoming: sessionOrder.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.start > now),
       ended: sessionOrder.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end <= now),
       noted: sessionOrder.filter(({ entry }) => Boolean(entry.note))
     };
-    for (const { option, label } of sessionViewOptions) {
-      put(option, label + ' (' + lists[option.value].length + ')');
-    }
+    let result;
     if (sessionCourseScope) {
       const page = sessionOrder.filter(({ item }) => item === sessionCourseScope);
       const selected = page.find(({ entry }) => entry === sessionSelection)
         ?? page.find(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now) ?? page.at(-1);
-      return { weekStart, current, page, selected };
-    }
-    if (sessionViewMode.value !== 'week') {
+      result = { weekStart, current, page, selected };
+    } else if (sessionViewMode.value !== 'week' && lists[sessionViewMode.value]) {
       const page = lists[sessionViewMode.value];
       const selected = page.find(({ entry }) => entry === sessionSelection)
         ?? (page.includes(current) ? current : page.find(({ entry }) => entry.state !== 'cancelled' && entry.bounds.start > now) ?? page.at(-1));
-      return { weekStart: currentWeek, current, selected, page };
+      result = { weekStart: currentWeek, current, selected, page };
+    } else {
+      const weekly = lists.week;
+      const upcoming = weekly.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now);
+      const showCurrent = current && weekStart === currentWeek;
+      result = {
+        weekStart, current,
+        selected: weekly.find(({ entry }) => entry === sessionSelection) ?? (showCurrent ? current : upcoming[0] ?? weekly[0]),
+        page: weekly,
+        prev: weeks.findLast(week => week < weekStart),
+        next: weeks.find(week => week > weekStart)
+      };
     }
-    const weekly = lists.week;
-    const upcoming = weekly.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now);
-    const showCurrent = current && weekStart === currentWeek;
-    return {
-      weekStart, current,
-      selected: weekly.find(({ entry }) => entry === sessionSelection) ?? (showCurrent ? current : upcoming[0] ?? weekly[0]),
-      page: weekly,
-      prev: weeks.findLast(week => week < weekStart),
-      next: weeks.find(week => week > weekStart)
-    };
+    const courseTarget = sessionCourseScope ?? result.selected?.item ?? null;
+    for (const { option, label } of sessionViewOptions) {
+      if (option.value === 'course') {
+        option.disabled = !courseTarget;
+        const count = courseTarget ? sessionOrder.filter(({ item }) => item === courseTarget).length : 0;
+        put(option, courseTarget ? `${label} (${count})` : label);
+      } else {
+        put(option, label + ' (' + lists[option.value].length + ')');
+      }
+    }
+    return result;
   }
 
   function paintSessionDashboard(now, current, timestamp) {
@@ -3819,7 +3866,7 @@ function initCourseTimeline(initialParams) {
       const match = preview.match;
       if (!match) return;
       if (sessionNavigation(courseMoment(Date.now())).selected?.entry === match.entry) {
-        jumpToSession(match);
+        jumpToSession(match, 'fit');
         return;
       }
       hideDeadlineTooltip();
@@ -3890,9 +3937,9 @@ function initCourseTimeline(initialParams) {
       showResident(card, item);
       put(courseWeek, `${label} · ${item.name} · Buổi ${number} / ${count}`);
     }
-    $('session-current-week').hidden = scoped;
-    $('session-current-week').disabled = weekly && weekStart === courseWeekStart(now);
-    sessionViewMode.disabled = scoped;
+    $('session-current-week').hidden = !weekly;
+    $('session-current-week').disabled = weekStart === courseWeekStart(now);
+    $('session-view-reset').hidden = weekly;
     $('session-prev').hidden = prev === undefined;
     $('session-next').hidden = next === undefined;
     $('session-observer-body').hidden = !showLive;
@@ -3901,9 +3948,6 @@ function initCourseTimeline(initialParams) {
       ? 'Chưa có buổi học nào có ghi chú.'
       : 'Không còn buổi học trong lịch đang xem.');
     $('session-edit').hidden = !selected;
-    $('session-course-only').disabled = !selected && !sessionCourseScope;
-    $('session-course-only').setAttribute('aria-pressed', String(scoped));
-    put($('session-course-only'), scoped ? 'Hủy chọn' : 'Chỉ môn này');
     paintSessionPreviews(navigation, now, timestamp);
     if (!selected) return;
     const { item, entry } = selected;
@@ -4042,23 +4086,61 @@ function initCourseTimeline(initialParams) {
     return clamp(available / (sessionFitHours.end - sessionFitHours.start), minSessionHour, 150);
   }
 
+  function isSessionTodayVisible(todayHead) {
+    if (!todayHead) return false;
+    const cal = sessionCalendar.getBoundingClientRect();
+    const head = todayHead.getBoundingClientRect();
+    const gutter = sessionCalendar.querySelector('.session-hours')?.offsetWidth ?? 0;
+    return head.right > cal.left + gutter + 4 && head.left < cal.right - 4;
+  }
+
   function fitSessionCalendar(focusWhenFitted = false) {
-    const height = fittedSessionHourHeight();
-    if (height === null) return;
-    if (focusWhenFitted && scrollLeftBeforeClockFocus === null &&
-        Math.abs(height - sessionHourHeight) < 0.01 &&
-        sessionCalendarClock && !sessionCalendarClock.line.hidden) {
-      scrollLeftBeforeClockFocus = sessionCalendar.scrollLeft;
-      const calendar = sessionCalendar.getBoundingClientRect();
-      const headerHeight = sessionCalendar.querySelector('.session-day-head').offsetHeight;
-      const clock = sessionCalendarClock.label.getBoundingClientRect();
-      const gutterWidth = sessionCalendar.querySelector('.session-hours').offsetWidth;
-      sessionCalendar.scrollBy({
-        left: clock.left + clock.width / 2 - calendar.left - (sessionCalendar.clientWidth + gutterWidth) / 2,
-        top: clock.top + clock.height / 2 - calendar.top - (sessionCalendar.clientHeight + headerHeight) / 2
-      });
+    if (focusWhenFitted) {
+      let todayHead = sessionCalendarClock?.heading ?? sessionCalendar.querySelector('.session-day-head.is-today');
+      if (!todayHead) {
+        observation = null;
+        courseViewport = null;
+        if (['all', 'fit', 'custom'].includes(courseRange.value)) courseRange.value = 'week';
+        paintObservation();
+        paintCourseTimeline();
+        todayHead = sessionCalendarClock?.heading ?? sessionCalendar.querySelector('.session-day-head.is-today');
+        const h = fittedSessionHourHeight();
+        if (h !== null) zoomSessionCalendar(h, sessionFitHours.start, sessionFitPadding);
+        if (todayHead && !isSessionTodayVisible(todayHead)) {
+          const gutter = sessionCalendar.querySelector('.session-hours')?.offsetWidth ?? 0;
+          sessionCalendar.scrollLeft = Math.max(0, todayHead.offsetLeft - gutter);
+        }
+        return;
+      }
+      const height = fittedSessionHourHeight();
+      if (height === null) return;
+      const fitted = Math.abs(height - sessionHourHeight) < 0.01;
+      if (!isSessionTodayVisible(todayHead) || (!fitted && scrollLeftBeforeClockFocus === null)) {
+        zoomSessionCalendar(height, sessionFitHours.start, sessionFitPadding);
+        if (!isSessionTodayVisible(todayHead)) {
+          const gutter = sessionCalendar.querySelector('.session-hours')?.offsetWidth ?? 0;
+          sessionCalendar.scrollLeft = Math.max(0, todayHead.offsetLeft - gutter);
+        }
+        return;
+      }
+      if (scrollLeftBeforeClockFocus === null && sessionCalendarClock && !sessionCalendarClock.line.hidden) {
+        scrollLeftBeforeClockFocus = sessionCalendar.scrollLeft;
+        const calendar = sessionCalendar.getBoundingClientRect();
+        const headerHeight = sessionCalendar.querySelector('.session-day-head').offsetHeight;
+        const clock = sessionCalendarClock.label.getBoundingClientRect();
+        const gutterWidth = sessionCalendar.querySelector('.session-hours').offsetWidth;
+        sessionCalendar.scrollBy({
+          left: clock.left + clock.width / 2 - calendar.left - (sessionCalendar.clientWidth + gutterWidth) / 2,
+          top: clock.top + clock.height / 2 - calendar.top - (sessionCalendar.clientHeight + headerHeight) / 2
+        });
+        return;
+      }
+      if (scrollLeftBeforeClockFocus !== null) sessionCalendar.scrollLeft = scrollLeftBeforeClockFocus;
+      zoomSessionCalendar(height, sessionFitHours.start, sessionFitPadding);
       return;
     }
+    const height = fittedSessionHourHeight();
+    if (height === null) return;
     if (scrollLeftBeforeClockFocus !== null) sessionCalendar.scrollLeft = scrollLeftBeforeClockFocus;
     zoomSessionCalendar(height, sessionFitHours.start, sessionFitPadding);
   }
@@ -4073,7 +4155,11 @@ function initCourseTimeline(initialParams) {
 
   sessionCalendar.addEventListener('wheel', event => {
     if (sessionCalendar.classList.contains('scroll-locked')) {
-      event.preventDefault();
+      if (event.shiftKey && event.deltaY && !event.deltaX && event.cancelable) {
+        event.preventDefault();
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? sessionCalendar.clientHeight : 1;
+        sessionCalendar.scrollLeft += event.deltaY * unit;
+      }
       return;
     }
     if (!event.ctrlKey || !event.deltaY || !event.cancelable) return;
@@ -4084,6 +4170,54 @@ function initCourseTimeline(initialParams) {
     hideDeadlineTooltip();
     zoomSessionCalendar(sessionHourHeight * Math.exp(-event.deltaY * unit * .002), hour, offset);
   }, { passive: false });
+
+  let sessionCalendarPan = null;
+  let suppressSessionCalendarClick = false;
+  sessionCalendar.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || event.pointerType === 'touch') return;
+    suppressSessionCalendarClick = false;
+    sessionCalendarPan = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      scrollLeft: sessionCalendar.scrollLeft,
+      scrollTop: sessionCalendar.scrollTop,
+      dragging: false
+    };
+  });
+  window.addEventListener('pointermove', event => {
+    if (sessionCalendarPan?.id !== event.pointerId || (event.pointerType === 'mouse' && !(event.buttons & 1))) return;
+    const dx = event.clientX - sessionCalendarPan.x;
+    const dy = event.clientY - sessionCalendarPan.y;
+    const locked = sessionCalendar.classList.contains('scroll-locked');
+    if (!sessionCalendarPan.dragging) {
+      const moved = locked ? Math.abs(dx) >= 5 : Math.hypot(dx, dy) >= 5;
+      if (!moved) return;
+      sessionCalendarPan.dragging = true;
+      suppressSessionCalendarClick = true;
+      sessionCalendar.setPointerCapture(event.pointerId);
+      sessionCalendar.classList.add('dragging');
+      hideDeadlineTooltip();
+    }
+    sessionCalendar.scrollLeft = sessionCalendarPan.scrollLeft - dx;
+    if (!locked) sessionCalendar.scrollTop = sessionCalendarPan.scrollTop - dy;
+  });
+  function stopSessionCalendarPan(event) {
+    if (sessionCalendarPan?.id !== event.pointerId) return;
+    const wasDragging = sessionCalendarPan.dragging;
+    sessionCalendarPan = null;
+    sessionCalendar.classList.remove('dragging');
+    if (wasDragging) setTimeout(() => { suppressSessionCalendarClick = false; }, 0);
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    sessionCalendar.addEventListener(type, stopSessionCalendarPan);
+  }
+  sessionCalendar.addEventListener('click', event => {
+    if (!suppressSessionCalendarClick) return;
+    suppressSessionCalendarClick = false;
+    event.stopPropagation();
+    event.preventDefault();
+  }, true);
 
   function sessionPinchMetrics(touches) {
     const [a, b] = touches;
@@ -4287,8 +4421,11 @@ function initCourseTimeline(initialParams) {
     paintCourseMapTimes(frame.start, end);
     courseMap.dataset.start = map.start;
     courseMap.dataset.span = map.span;
+    const customOption = $('course-custom-option');
+    if (customOption) customOption.hidden = customOption.disabled = courseRange.value !== 'custom';
     paintCourseNow(timestamp, now);
     positionObservedSessionActions();
+    paintSectionRail();
   }
 
   function showCourseTooltip(anchor, item, entry, source, event) {
@@ -4448,7 +4585,7 @@ function initCourseTimeline(initialParams) {
         locate() {
           if (sessionCourseScope && sessionCourseScope !== item) chooseSessionCourse(null);
           sessionWeek = courseWeekStart(entry.bounds.start);
-          observeCourse(item, entry);
+          jumpToSession({ item, row, entry }, 'fit');
           requestAnimationFrame(positionObservedSessionActions);
           return entry.button;
         }
@@ -4501,6 +4638,7 @@ function initCourseTimeline(initialParams) {
     sessionSelection = sessionOrder.find(({ entry }) => entry.key === selectedKey)?.entry ?? null;
     selectionBeforeCourse = sessionOrder.find(({ entry }) => entry.key === previousKey)?.entry ?? null;
     sessionCourseScope = sessionOrder.find(({ item }) => scopeKey && courseId(item) === scopeKey)?.item ?? null;
+    if (!sessionCourseScope && sessionViewMode.value === 'course') sessionViewMode.value = 'week';
     sessionFirstWeek = new Map();
     for (const { item, entry } of sessionOrder) {
       if (!sessionFirstWeek.has(item)) sessionFirstWeek.set(item, courseWeekStart(entry.bounds.start));
@@ -4528,6 +4666,7 @@ function initCourseTimeline(initialParams) {
     }
     if (!isCourse) {
       update();
+      paintSectionRail();
       return;
     }
     if (sessionMode !== nextSessionMode) {
@@ -4606,10 +4745,17 @@ function initCourseTimeline(initialParams) {
     renderCourses();
   });
 
-  function showCourseDate(newCenter, continuous = false) {
+  function showCourseDate(newCenter, continuous = false, customSpan = courseRange.value === 'custom' ? courseViewport?.span : undefined) {
     if (activeTooltip && courseChart.contains(activeTooltip.track)) hideDeadlineTooltip();
-    if (courseRange.value === 'all') courseRange.value = '30';
-    courseViewport = { center: newCenter, continuous };
+    if (customSpan > 0) {
+      const customOption = $('course-custom-option');
+      customOption.hidden = customOption.disabled = false;
+      courseRange.value = 'custom';
+      courseViewport = { center: newCenter, span: customSpan, continuous: true };
+    } else {
+      if (courseRange.value === 'all') courseRange.value = '30';
+      courseViewport = { center: newCenter, continuous };
+    }
     paintCourseTimeline();
   }
   function setCourseMark() {
@@ -4772,7 +4918,10 @@ function initCourseTimeline(initialParams) {
 
   courseRange.addEventListener('change', () => updateCalendarAtControl(courseRange, () => {
     if (observation) courseViewport = null;
-    else if (courseViewport) courseViewport.continuous = false;
+    else if (courseViewport) {
+      delete courseViewport.span;
+      courseViewport.continuous = false;
+    }
     paintObservation();
     paintCourseTimeline();
     if (sessionMode) fitSessionCalendar();
@@ -4818,19 +4967,16 @@ function initCourseTimeline(initialParams) {
     if (item) {
       if (!sessionCourseScope) selectionBeforeCourse = sessionSelection;
       sessionSelection = entry ?? null;
+      sessionViewMode.value = 'course';
     } else {
       sessionSelection = selectionBeforeCourse;
       selectionBeforeCourse = null;
+      if (sessionViewMode.value === 'course') sessionViewMode.value = 'week';
     }
     sessionCourseScope = item;
     paintCourseNow();
   }
 
-  $('session-course-only').addEventListener('click', () => {
-    const { selected } = sessionNavigation(courseMoment(Date.now()));
-    if (sessionCourseScope) chooseSessionCourse(null);
-    else if (selected) chooseSessionCourse(selected.item, selected.entry);
-  });
   function editObservedSession(item, entry) {
     if (!sessionMode || observation?.entry !== entry) return false;
     openSessionEditor({ item, entry });
@@ -4843,24 +4989,145 @@ function initCourseTimeline(initialParams) {
       onlyFavorites = false;
       paintFavorites();
     }
-    const fittedHeight = preserveFit ? fittedSessionHourHeight() : null;
+    const fittedHeight = preserveFit === true ? fittedSessionHourHeight() : null;
     const wasFitted = fittedHeight !== null && Math.abs(fittedHeight - sessionHourHeight) < 0.01;
-    observeCourse(match.item, match.entry);
-    if (wasFitted) fitSessionCalendar();
+    observeCourse(match.item, match.entry, preserveFit !== 'fit');
+    if (preserveFit === 'fit' || wasFitted) {
+      fitSessionCalendar();
+      if (sessionMode && !match.entry.button.hidden) {
+        const cal = sessionCalendar.getBoundingClientRect();
+        const btn = match.entry.button.getBoundingClientRect();
+        const gutter = sessionCalendar.querySelector('.session-hours')?.offsetWidth ?? 0;
+        if (btn.left < cal.left + gutter || btn.right > cal.right) {
+          sessionCalendar.scrollLeft += btn.left + btn.width / 2 - cal.left - (sessionCalendar.clientWidth + gutter) / 2;
+        }
+        positionObservedSessionActions();
+      }
+      if (preserveFit === 'fit') {
+        const overviewEl = courseView.querySelector('.overview');
+        if (overviewEl && overviewEl.offsetParent !== null) {
+          overviewEl.focus({ preventScroll: true });
+          overviewEl.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+        }
+      }
+    }
     match.entry.button.focus({ preventScroll: true });
   }
+  const heroBanner = document.querySelector('.hero');
+  heroBanner.addEventListener('click', event => {
+    if (event.target.closest('button, select, input, a, textarea, label')) return;
+    heroBanner.focus({ preventScroll: true });
+    heroBanner.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+  });
+  function focusSessionCard() {
+    const observer = $('course-observer');
+    if (observer.hidden) return;
+    observer.focus({ preventScroll: true });
+    observer.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+  }
+  const sectionRail = $('section-rail');
+  let railTargets = [];
+  function sectionListForView() {
+    if (!courseView.hidden) {
+      const items = [{ label: 'Dashboard', el: document.querySelector('.hero') }];
+      if (!$('course-observer').hidden) {
+        items.push({ label: sessionMode ? 'Khung tím' : 'Khung đang xem', el: $('course-observer') });
+      }
+      const overviewEl = courseView.querySelector('.overview');
+      if (overviewEl && overviewEl.offsetParent !== null) {
+        items.push({ label: 'Lịch', el: overviewEl });
+      }
+      return items;
+    }
+    const items = [{ label: 'Dashboard', el: document.querySelector('.hero') }];
+    const panelEl = $('deadline-view').querySelector('.panel');
+    if (panelEl && panelEl.offsetParent !== null) {
+      items.push({ label: 'Timeline', el: panelEl });
+    }
+    return items;
+  }
+  function updateActiveSectionDot() {
+    if (!railTargets.length) return;
+    const threshold = window.innerHeight * 0.35;
+    let activeIndex = 0;
+    for (let i = 0; i < railTargets.length; i++) {
+      if (railTargets[i].el.getBoundingClientRect().top <= threshold) activeIndex = i;
+    }
+    for (let i = 0; i < railTargets.length; i++) {
+      if (i === activeIndex) railTargets[i].dot.setAttribute('aria-current', 'location');
+      else railTargets[i].dot.removeAttribute('aria-current');
+    }
+  }
+  function paintSectionRail() {
+    const items = sectionListForView();
+    if (items.length <= 1) {
+      sectionRail.hidden = true;
+      railTargets = [];
+      return;
+    }
+    sectionRail.hidden = false;
+    const same = items.length === railTargets.length &&
+      items.every((item, i) => item.label === railTargets[i].label && item.el === railTargets[i].el);
+    if (!same) {
+      railTargets = items.map(({ label, el }) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'section-dot';
+        dot.dataset.label = label;
+        dot.setAttribute('aria-label', `Chuyển tới ${label}`);
+        dot.addEventListener('click', () => {
+          el.focus({ preventScroll: true });
+          el.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+        });
+        return { label, el, dot };
+      });
+      sectionRail.replaceChildren(...railTargets.map(({ dot }) => dot));
+    }
+    updateActiveSectionDot();
+  }
+  window.addEventListener('scroll', updateActiveSectionDot, { passive: true });
+  window.addEventListener('resize', updateActiveSectionDot, { passive: true });
+  paintSectionRail();
   sessionViewMode.addEventListener('change', () => {
     hideDeadlineTooltip();
+    if (sessionViewMode.value === 'course') {
+      const { selected } = sessionNavigation(courseMoment(Date.now()));
+      if (selected) {
+        chooseSessionCourse(selected.item, selected.entry);
+        focusSessionCard();
+      } else {
+        sessionViewMode.value = 'week';
+      }
+      return;
+    }
+    sessionCourseScope = null;
+    selectionBeforeCourse = null;
     sessionWeek = null;
     sessionSelection = null;
     paintCourseNow();
+    focusSessionCard();
   });
-  $('session-current-week').addEventListener('click', () => {
+  function resetSessionViewToCurrentWeek() {
     sessionViewMode.value = 'week';
+    sessionCourseScope = null;
+    selectionBeforeCourse = null;
     hideDeadlineTooltip();
     sessionWeek = null;
     sessionSelection = null;
     paintCourseNow();
+    focusSessionCard();
+  }
+  $('session-current-week').addEventListener('click', resetSessionViewToCurrentWeek);
+  $('session-view-reset').addEventListener('click', resetSessionViewToCurrentWeek);
+  for (const button of $('session-dashboard').querySelectorAll('button.stat[data-session-view]')) {
+    button.addEventListener('click', () => {
+      sessionViewMode.value = button.dataset.sessionView;
+      sessionViewMode.dispatchEvent(new Event('change'));
+    });
+  }
+  $('session-card-header').addEventListener('click', event => {
+    if (event.target.closest('button, select, input, a, textarea, label')) return;
+    focusSessionCard();
   });
   const sessionEditState = $('session-edit-state');
   const makeupFields = $('session-makeup-fields');
@@ -5014,7 +5281,73 @@ function initCourseTimeline(initialParams) {
   }
   courseChart.addEventListener('wheel', scrollCourseTimeline, { passive: false });
   courseMap.addEventListener('wheel', scrollCourseTimeline, { passive: false });
-  courseMap.addEventListener('click', event => showCourseDate(courseTimeAt(courseMap, paintedCourseFrame(courseMap), event.clientX)));
+  let courseMapDrag = null;
+  let suppressCourseMapClick = false;
+  courseMap.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressCourseMapClick = false;
+    const mapFrame = paintedCourseFrame(courseMap);
+    const startTime = courseTimeAt(courseMap, mapFrame, event.clientX);
+    const brushRect = courseMapWindow.getBoundingClientRect();
+    const inBrush = courseRange.value !== 'all' && event.clientX >= brushRect.left && event.clientX <= brushRect.right;
+    const frame = courseFrame(todayDay());
+    courseMapDrag = {
+      id: event.pointerId,
+      x: event.clientX,
+      mapFrame,
+      startTime,
+      mode: inBrush ? 'move' : 'select',
+      offset: inBrush ? startTime - (frame.start + frame.span / 2) : 0,
+      dragging: false
+    };
+  });
+  courseMap.addEventListener('pointermove', event => {
+    if (courseMapDrag?.id !== event.pointerId || (event.pointerType === 'mouse' && !(event.buttons & 1))) return;
+    const dx = event.clientX - courseMapDrag.x;
+    if (!courseMapDrag.dragging) {
+      if (Math.abs(dx) < 5) return;
+      courseMapDrag.dragging = true;
+      suppressCourseMapClick = true;
+      courseMap.setPointerCapture(event.pointerId);
+      courseMap.classList.add('dragging');
+      hideDeadlineTooltip();
+    }
+    const endTime = courseTimeAt(courseMap, courseMapDrag.mapFrame, event.clientX);
+    if (courseMapDrag.mode === 'move') {
+      showCourseDate(endTime - courseMapDrag.offset, true);
+      return;
+    }
+    const a = Math.min(courseMapDrag.startTime, endTime);
+    const b = Math.max(courseMapDrag.startTime, endTime);
+    const span = Math.max(b - a, 1 / 24);
+    showCourseDate((a + b) / 2, true, span);
+  });
+  function stopCourseMapDrag(event) {
+    if (courseMapDrag?.id !== event.pointerId) return;
+    const wasDragging = courseMapDrag.dragging;
+    courseMapDrag = null;
+    courseMap.classList.remove('dragging');
+    if (wasDragging) {
+      if (sessionMode) fitSessionCalendar();
+      setTimeout(() => { suppressCourseMapClick = false; }, 0);
+    }
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    courseMap.addEventListener(type, stopCourseMapDrag);
+  }
+  courseMap.addEventListener('click', event => {
+    if (suppressCourseMapClick) {
+      suppressCourseMapClick = false;
+      return;
+    }
+    showCourseDate(courseTimeAt(courseMap, paintedCourseFrame(courseMap), event.clientX));
+  });
+  const courseOverviewBox = courseView.querySelector('.overview');
+  courseOverviewBox.addEventListener('click', event => {
+    if (suppressCourseMapClick || event.target.closest('#course-overview, button, select, input, a, textarea, label')) return;
+    courseOverviewBox.focus({ preventScroll: true });
+    courseOverviewBox.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+  });
   courseMap.addEventListener('keydown', event => {
     const direction = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
     if (direction) {
