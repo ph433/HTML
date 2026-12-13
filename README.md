@@ -6,6 +6,20 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Tiny Town trên đảo nổi · v1.39.0 — 13/12/2026 23:13 (UTC+7)
+
+Ba tab mở ra ba cảnh pixel trên mây. **Deadline** có tháp đồng hồ, **Học phần** có học viện và các viên pha lê, **Buổi học** có vườn anh đào. Bấm đồng hồ ở góc phải để chuyển giữa ngày và đêm. Khinh khí cầu và ánh sao đứng yên nếu thiết bị bật chế độ giảm chuyển động.
+
+### Chọn buổi từ hàng bảy ngày
+
+1. Vào **Buổi học** và chọn **Buổi trong tuần**. Dưới mỗi ngày, từng dấu màu đại diện cho một buổi. Ngày trống được làm mờ.
+2. Bấm một ngày để chọn buổi đầu tiên. Nếu ngày đó đã được chọn, bấm tiếp để lần lượt xem các buổi cùng ngày. Khung tím cập nhật môn, số buổi và khung giờ. Lịch dọc bên dưới giữ nguyên vị trí và mức zoom.
+3. Bấm thẻ đã chọn để tới lịch. Nếu đang quan sát đúng buổi đó trên lịch, bấm lại để sửa ghi chú, đánh dấu nghỉ hoặc đặt lịch học bù.
+
+Màu trên dấu ngày và thẻ giúp nhận ra từng môn sắp học. Buổi đã qua chuyển xám, buổi đang học chuyển xanh lá và buổi nghỉ có dấu đỏ. Dải nhỏ dưới tên môn cho biết vị trí của buổi trong chuỗi buổi của môn. **Tiến độ** trên dashboard vẫn tính theo số buổi đã kết thúc.
+
+Khi mở lịch buổi học lần đầu, ứng dụng căn theo khung giờ có tiết. Trên màn hình hẹp, lịch tuần ưu tiên hiển thị trọn cột hôm nay. Bật **Khóa cuộn** để giữ trục giờ cố định khi vuốt dọc trang.
+
 ## Hiện đủ các thứ khi xem dài ngày · v1.38.3 — 13/12/2026 22:25 (UTC+7)
 
 - Khi xem lịch dọc ở khung dài ngày (**14 ngày**, **30 ngày**, **60 ngày**, **Toàn bộ** hoặc **Theo vùng**), hiển thị đầy đủ các cột ngày liên tiếp kể cả ngày trống thay vì ẩn mất các thứ không có tiết.
@@ -120,11 +134,11 @@ Thanh cạnh rương tính theo tab đang mở. Với deadline, thanh tăng khi 
 
 ### Nguồn đồ họa
 
-Mã Canvas trong tệp HTML vẽ cảnh núi, rừng và lâu đài. Khung cửa sổ dùng SVG và CSS. Các nhân vật và vật phẩm lấy từ bộ hình Kenney đã nhúng trong trang.
+Mã Canvas trong tệp HTML vẽ cảnh núi, rừng, lâu đài, đảo nổi và khinh khí cầu. Khung cửa sổ dùng SVG và CSS. Các nhân vật và vật phẩm lấy từ bộ hình Kenney đã nhúng trong trang.
 
 | Tài nguyên | Dùng trong giao diện | Giấy phép |
 | --- | --- | --- |
-| [Tiny Town 1.1 của Kenney](https://opengameart.org/content/tiny-town) | Nhà, cây, cổng thành, hàng rào và đường làng | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [Tiny Town 1.1 của Kenney](https://opengameart.org/content/tiny-town) | Biển chỉ dẫn của lịch mẫu và bản đồ làng ở các phiên bản trước | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Tiny Dungeon 1.0 của Kenney](https://opengameart.org/content/tiny-dungeon) | Nhân vật, rương tiến độ, cờ và vật phẩm | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | MC Viet, phông chữ đã chỉnh sửa từ Monocraft của Idrees Hassan | Tiêu đề và chữ số | [SIL OFL 1.1](https://openfontlicense.org/open-font-license-official-text/), kèm toàn văn ở cuối tệp HTML |
 
@@ -430,3 +444,10 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.38.5 — 13/12/2026 22:46 (UTC+7)
 
 - Khi khóa cuộn dọc trong lịch buổi học, vuốt dọc trên lịch vẫn cuộn được trang để về bảng tím hoặc dashboard.
+
+### v1.39.0 — 13/12/2026 23:13 (UTC+7)
+
+- Vẽ lại cảnh Tiny Town trên đảo nổi và đồng bộ giao diện ba tab, dashboard, sổ tay, popup, hộp sửa và màn hình khi chưa có dữ liệu.
+- Thêm hàng bảy ngày vào bảng tuần. Bấm lặp trên một ngày để chọn lần lượt các buổi, kể cả khi một môn có nhiều buổi trong ngày.
+- Dùng màu theo môn, tách giờ học và phòng trên thẻ, thêm dải biểu thị số thứ tự buổi. Điện thoại hẹp hiển thị mỗi thẻ một hàng.
+- Căn lịch dọc lần đầu theo giờ có tiết và đưa cột hôm nay vào tầm nhìn trong tuần hiện tại. Giữ định dạng JSON và các khóa lưu dữ liệu cũ.
