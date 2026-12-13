@@ -1093,7 +1093,10 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 #session-zoom-controls { gap:4px; }
 #session-zoom-controls button { font:17px/1 var(--pixel); min-width:36px; padding-inline:7px; color:#ffde98; }
 #session-zoom-fit:enabled { background-color:#503f79; border-color:#9381cb; }
-#session-calendar { scroll-padding:56px 0 0 56px; border-top:2px solid #4c6481; background:#101b30; }
+#session-calendar.scroll-locked { overflow:hidden; touch-action:none; }
+.course-range-controls { display:inline-flex; align-items:center; gap:5px; max-width:100%; }
+#session-lock[aria-pressed=true] { color:#ffdf91; border-color:#c99c53; background-color:#594126; }
+#session-calendar { scrollbar-gutter:stable; scroll-padding:56px 0 0 56px; border-top:2px solid #4c6481; background:#101b30; }
 .session-calendar-grid { position:relative; }
 .session-day-head {
   display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:54px;
@@ -1226,7 +1229,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.33.2</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.34.0</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -1390,9 +1393,12 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
           <button id="course-back" type="button" class="arrow" aria-label="Lùi lịch học">‹</button>
           <button id="course-now" type="button">Hôm nay</button>
           <button id="course-forward" type="button" class="arrow" aria-label="Tiến lịch học">›</button>
-          <select id="course-range" aria-label="Độ rộng khung lịch học">
-            <option value="all">Toàn bộ</option><option id="course-fit-option" value="fit" hidden="" disabled="">Vừa thanh</option><option value="0.25">6 giờ</option><option id="course-day-option" value="1">24 giờ</option><option value="3">3 ngày</option><option value="7">7 ngày</option><option value="week">Tuần lịch</option><option value="14">14 ngày</option><option value="30">30 ngày</option><option value="60">60 ngày</option>
-          </select>
+          <div class="course-range-controls">
+            <select id="course-range" aria-label="Độ rộng khung lịch học">
+              <option value="all">Toàn bộ</option><option id="course-fit-option" value="fit" hidden="" disabled="">Vừa thanh</option><option value="0.25">6 giờ</option><option id="course-day-option" value="1">24 giờ</option><option value="3">3 ngày</option><option value="7">7 ngày</option><option value="week">Tuần lịch</option><option value="14">14 ngày</option><option value="30">30 ngày</option><option value="60">60 ngày</option>
+            </select>
+            <button id="session-lock" type="button" aria-pressed="false" hidden>Khóa cuộn</button>
+          </div>
         </div>
       </div>
       <div id="course-observer" class="course-observer" tabindex="-1" hidden="">
@@ -4053,7 +4059,18 @@ function initCourseTimeline(initialParams) {
   }
   $('session-zoom-fit').addEventListener('click', () => fitSessionCalendar(true));
 
+  const sessionLock = $('session-lock');
+  sessionLock.addEventListener('click', () => {
+    const locked = sessionCalendar.classList.toggle('scroll-locked');
+    sessionLock.setAttribute('aria-pressed', String(locked));
+    sessionPinch = null;
+  });
+
   sessionCalendar.addEventListener('wheel', event => {
+    if (sessionCalendar.classList.contains('scroll-locked')) {
+      event.preventDefault();
+      return;
+    }
     if (!event.ctrlKey || !event.deltaY || !event.cancelable) return;
     event.preventDefault();
     const offset = sessionZoomOffset(event.clientY);
@@ -4070,7 +4087,7 @@ function initCourseTimeline(initialParams) {
   }
 
   sessionCalendar.addEventListener('touchstart', event => {
-    if (event.touches.length !== 2) return;
+    if (sessionCalendar.classList.contains('scroll-locked') || event.touches.length !== 2) return;
     const { distance, offset } = sessionPinchMetrics(event.touches);
     sessionPinch = { distance: Math.max(distance, 1), height: sessionHourHeight,
       hour: (sessionCalendar.scrollTop + offset) / sessionHourHeight };
@@ -4521,6 +4538,7 @@ function initCourseTimeline(initialParams) {
       const calendarControls = $('course-calendar-controls');
       const controlsHost = sessionMode ? calendarTools : $('course-title').closest('.panel-head');
       controlsHost.append(calendarControls);
+      sessionLock.hidden = !sessionMode;
       if (sessionMode) calendarTools.append($('session-zoom-controls'));
       calendarTools.hidden = !sessionMode;
       $('course-hint').hidden = sessionMode;

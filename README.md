@@ -332,3 +332,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.33.2 — 13/12/2026 20:16 (UTC+7)
 
 - Khi đổi chế độ xem lịch buổi học, tự căn trục giờ từ buổi đầu đến buổi cuối trong khung mới.
+
+### v1.34.0 — 13/12/2026 20:19 (UTC+7)
+
+- Thêm nút **Khóa cuộn** cạnh chế độ xem lịch buổi học. Khi bật, lịch chặn cuộn và thu phóng bằng chuột hoặc cảm ứng. Các nút chuyển lịch và căn vừa vẫn dùng được.
