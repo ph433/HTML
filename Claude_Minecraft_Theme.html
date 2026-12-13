@@ -1229,7 +1229,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.34.2</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.34.3</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4861,6 +4861,13 @@ function initCourseTimeline(initialParams) {
     sessionWeek = null;
     sessionSelection = null;
     paintCourseNow();
+  });
+  $('session-card-header').addEventListener('click', event => {
+    if (event.target.closest('button, select, input, a, textarea, label')) return;
+    const observer = $('course-observer');
+    observer.focus({ preventScroll: true });
+    const fits = observer.getBoundingClientRect().height <= window.innerHeight - 16;
+    observer.scrollIntoView({ behavior: 'smooth', block: fits ? 'center' : 'start', inline: 'nearest' });
   });
   const sessionEditState = $('session-edit-state');
   const makeupFields = $('session-makeup-fields');

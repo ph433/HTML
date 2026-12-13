@@ -6,6 +6,10 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Focus bảng tím khi bấm vùng trống · v1.34.3 — 13/12/2026 20:30 (UTC+7)
+
+- Bấm vào vùng trống trên phần đầu nền lâu đài tím của bảng tuần (**Buổi học**) để focus và căn khung bảng tím vừa màn hình.
+
 ## Khóa cuộn mặc định · v1.34.2 — 13/12/2026 20:27 (UTC+7)
 
 - Bật sẵn chế độ **Khóa cuộn** ở chế độ xem lịch dọc của tab **Buổi học** để tránh cuộn hoặc zoom nhầm khi lướt trang; bấm nút **Khóa cuộn** để mở khóa khi cần.
