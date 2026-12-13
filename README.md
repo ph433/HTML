@@ -244,3 +244,7 @@ Bỏ bóng chữ thừa và thêm viền đen cho nhãn số buổi trên trang 
 - Thêm giao diện Tiny Town cho cả ba tab, hai cảnh ngày và đêm, thanh tiến độ và rương mở khi hoàn tất. Giao diện tự căn cảnh làng theo chiều rộng màn hình.
 - Đưa thao tác dán JSON, sao chép prompt, nhập file, xuất JSON và reset deadline vào menu **Dữ liệu**. Tab Buổi học có nút mở rộng **Thống kê học phần**.
 - Ghi nguồn hai bộ hình CC0 của Kenney. Giữ nguyên định dạng JSON và các khóa lưu deadline, học phần, ghi chú.
+
+### v1.28.1 — 13/12/2026 13:59 (UTC+7)
+
+Hoàn thiện khả năng truy cập cho toàn bộ giao diện Tiny Town: bản đồ được gắn nhãn cho trình đọc màn hình, tiến độ rương thông báo thay đổi trực tiếp và menu **Dữ liệu** sử dụng cấu trúc điều hướng bàn phím chuẩn.
