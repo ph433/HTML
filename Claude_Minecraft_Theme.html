@@ -1225,7 +1225,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.32.4</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.32.5</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4630,7 +4630,7 @@ function initCourseTimeline(initialParams) {
       $('course-observe-end').setAttribute('aria-pressed', String(!isFit && !start));
     }
   }
-  function observeCourse(item, entry) {
+  function observeCourse(item, entry, reveal = true) {
     showResident($('course-observer'), item);
     hideDeadlineTooltip();
     if (sessionMode) {
@@ -4651,7 +4651,7 @@ function initCourseTimeline(initialParams) {
     paintObservation();
     paintCourseTimeline();
     if (sessionMode && !entry.button.hidden) {
-      entry.button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (reveal) entry.button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       positionObservedSessionActions();
     }
   }
@@ -4853,7 +4853,7 @@ function initCourseTimeline(initialParams) {
   $('session-edit-form').addEventListener('submit', event => {
     event.preventDefault();
     if (!editingSession) return;
-    const key = editingSession.entry.key;
+    const { key, bounds: originalBounds } = editingSession.entry;
     const state = sessionEditState.value;
     const note = $('session-edit-note').value.trim();
     const date = $('session-edit-date').value;
@@ -4877,10 +4877,18 @@ function initCourseTimeline(initialParams) {
     }
     edits.clear();
     for (const [id, edit] of updated) edits.set(id, edit);
-    editSessionDialog.close();
-    renderCourses();
-    const match = sessionOrder.find(({ entry }) => entry.key === key);
-    if (match) observeCourse(match.item, match.entry);
+    const { scrollLeft, scrollTop } = sessionCalendar;
+    updateCalendarAtControl($('session-calendar-tools'), () => {
+      editSessionDialog.close();
+      renderCourses();
+      const match = sessionOrder.find(({ entry }) => entry.key === key);
+      const moved = match && (match.entry.bounds.start !== originalBounds.start || match.entry.bounds.end !== originalBounds.end);
+      if (match) observeCourse(match.item, match.entry, moved);
+      if (!moved) {
+        sessionCalendar.scrollTo(scrollLeft, scrollTop);
+        positionObservedSessionActions();
+      }
+    });
   });
   const sessionNameTrigger = $('session-name-trigger');
   const showObservedSessionTooltip = (source, event) => {
