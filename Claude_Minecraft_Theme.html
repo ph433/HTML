@@ -1227,7 +1227,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.32.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.32.1</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4020,14 +4020,15 @@ function initCourseTimeline(initialParams) {
     });
   }
 
-  $('session-zoom-fit').addEventListener('click', () => {
+  function fitSessionCalendar() {
     if (!sessionFitHours) return;
     const { start, end } = sessionFitHours;
     const headerHeight = sessionCalendar.querySelector('.session-day-head').offsetHeight;
     const padding = 18;
     const available = sessionCalendar.clientHeight - headerHeight - padding * 2;
     zoomSessionCalendar(available / (end - start), start, padding);
-  });
+  }
+  $('session-zoom-fit').addEventListener('click', fitSessionCalendar);
 
   sessionCalendar.addEventListener('wheel', event => {
     if (!event.ctrlKey || !event.deltaY || !event.cancelable) return;
@@ -4730,10 +4731,13 @@ function initCourseTimeline(initialParams) {
   }));
   for (const [id, direction] of [['course-back', -1], ['course-forward', 1]]) {
     $(id).addEventListener('click', event => {
-      updateCalendarAtControl(event.currentTarget, () => moveCourseFrame(direction));
+      updateCalendarAtControl(event.currentTarget, () => {
+        moveCourseFrame(direction);
+        if (sessionMode) fitSessionCalendar();
+      });
     });
   }
-  $('course-now').addEventListener('click', () => {
+  $('course-now').addEventListener('click', event => updateCalendarAtControl(event.currentTarget, () => {
     observation = null;
     sessionWeek = null;
     sessionSelection = null;
@@ -4746,9 +4750,9 @@ function initCourseTimeline(initialParams) {
     if (sessionMode && sessionCalendarClock) {
       const { heading } = sessionCalendarClock;
       sessionCalendar.scrollLeft = heading.offsetLeft - heading.parentElement.firstElementChild.offsetWidth;
-      sessionCalendar.scrollTop = Math.max(0, ((now - Math.floor(now)) * 24 - sessionCalendarStartHour - 1) * sessionHourHeight);
     }
-  });
+    if (sessionMode) fitSessionCalendar();
+  }));
   for (const key of ['prev', 'next']) {
     $(`session-${key}`).addEventListener('click', () => {
       const now = courseMoment(Date.now());

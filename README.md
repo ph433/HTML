@@ -296,3 +296,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 
 - Thêm bốn chế độ xem bên cạnh nút **Tuần hiện tại**. Bảng mặc định hiển thị tất cả buổi trong tuần. Có thể xem cả lịch, chỉ xem buổi chưa bắt đầu hoặc nhập số buổi sắp tới muốn xem.
 - Tiêu đề hiển thị tuần hoặc khoảng tuần của danh sách. Buổi đã kết thúc vẫn có màu xám.
+
+### v1.32.1 — 13/12/2026 19:56 (UTC+7)
+
+- Các nút lùi, tiến và **Hôm nay** trên lịch buổi học tự căn trục giờ để xem vừa các buổi trong khung mới, giống nút **=**.
