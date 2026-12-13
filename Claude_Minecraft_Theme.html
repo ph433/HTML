@@ -1920,7 +1920,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.39.5</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.40.0</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -2108,6 +2108,8 @@ dialog p { overflow-wrap:anywhere; }
               <option value="week">Buổi trong tuần</option>
               <option value="today">Buổi hôm nay</option>
               <option value="all">Toàn bộ buổi</option>
+              <option value="first">Buổi đầu mỗi môn</option>
+              <option value="last">Buổi cuối mỗi môn</option>
               <option value="upcoming">Tất cả buổi sắp tới</option>
               <option value="ended">Toàn bộ buổi đã kết thúc</option>
               <option value="noted">Có ghi chú</option>
@@ -4445,6 +4447,8 @@ function initCourseTimeline(initialParams) {
       week: sessionOrder.filter(({ entry }) => entry.bounds.start >= weekStart && entry.bounds.start < weekStart + 7),
       today: sessionOrder.filter(({ entry }) => entry.bounds.start < dayStart + 1 && entry.bounds.end > dayStart),
       all: sessionOrder,
+      first: sessionOrder.filter(({ entry }) => entry.number === 1),
+      last: sessionOrder.filter(({ entry }) => entry.number === entry.count),
       upcoming: sessionOrder.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.start > now),
       ended: sessionOrder.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end <= now),
       noted: sessionOrder.filter(({ entry }) => Boolean(entry.note))

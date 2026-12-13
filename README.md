@@ -474,3 +474,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.39.5 — 14/12/2026 06:41 (UTC+7)
 
 - Thẻ buổi học ở trang tím và lịch dọc nhấc nhẹ khi rê chuột. Tôn trọng tùy chọn giảm chuyển động.
+
+### v1.40.0 — 14/12/2026 06:44 (UTC+7)
+
+- Trang tím có hai bộ lọc Buổi đầu mỗi môn và Buổi cuối mỗi môn, kèm số buổi khớp. Học phần chỉ có một buổi xuất hiện ở cả hai bộ lọc.
