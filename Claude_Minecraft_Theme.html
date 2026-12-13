@@ -1229,7 +1229,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.34.4</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.35.0</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -1395,7 +1395,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
           <button id="course-forward" type="button" class="arrow" aria-label="Tiến lịch học">›</button>
           <div class="course-range-controls">
             <select id="course-range" aria-label="Độ rộng khung lịch học">
-              <option value="all">Toàn bộ</option><option id="course-fit-option" value="fit" hidden="" disabled="">Vừa thanh</option><option value="0.25">6 giờ</option><option id="course-day-option" value="1">24 giờ</option><option value="3">3 ngày</option><option value="7">7 ngày</option><option value="week">Tuần lịch</option><option value="14">14 ngày</option><option value="30">30 ngày</option><option value="60">60 ngày</option>
+              <option value="all">Toàn bộ</option><option id="course-fit-option" value="fit" hidden="" disabled="">Vừa thanh</option><option id="course-custom-option" value="custom" hidden="" disabled="">Theo vùng</option><option value="0.25">6 giờ</option><option id="course-day-option" value="1">24 giờ</option><option value="3">3 ngày</option><option value="7">7 ngày</option><option value="week">Tuần lịch</option><option value="14">14 ngày</option><option value="30">30 ngày</option><option value="60">60 ngày</option>
             </select>
             <button id="session-lock" type="button" aria-pressed="true" hidden>Khóa cuộn</button>
           </div>
@@ -1446,7 +1446,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
           <ul id="session-preview-list"></ul>
         </section>
       </div>
-      <div class="overview">
+      <div class="overview" tabindex="-1">
         <div class="overview-head"><strong>Tổng quan học kỳ</strong><span>Chọn một mốc để chuyển khung</span></div>
         <div class="course-map-callout-rail">
           <div id="course-map-callout" class="course-map-callout" aria-label="Vùng thời gian đang xem" style="left: 345.5px; --tail-left: 112.5px;">
@@ -3505,6 +3505,9 @@ function initCourseTimeline(initialParams) {
       const start = Math.min(today, extent.start);
       return { start, span: Math.max(today + 1, extent.start + extent.span) - start };
     }
+    if (courseRange.value === 'custom' && courseViewport?.span > 0) {
+      return { start: courseViewport.center - courseViewport.span / 2, span: courseViewport.span };
+    }
     if (courseRange.value === 'fit' && observation) {
       const { start, end } = observation.entry.bounds;
       const duration = end - start;
@@ -4292,6 +4295,8 @@ function initCourseTimeline(initialParams) {
     paintCourseMapTimes(frame.start, end);
     courseMap.dataset.start = map.start;
     courseMap.dataset.span = map.span;
+    const customOption = $('course-custom-option');
+    if (customOption) customOption.hidden = customOption.disabled = courseRange.value !== 'custom';
     paintCourseNow(timestamp, now);
     positionObservedSessionActions();
   }
@@ -4612,10 +4617,17 @@ function initCourseTimeline(initialParams) {
     renderCourses();
   });
 
-  function showCourseDate(newCenter, continuous = false) {
+  function showCourseDate(newCenter, continuous = false, customSpan = courseRange.value === 'custom' ? courseViewport?.span : undefined) {
     if (activeTooltip && courseChart.contains(activeTooltip.track)) hideDeadlineTooltip();
-    if (courseRange.value === 'all') courseRange.value = '30';
-    courseViewport = { center: newCenter, continuous };
+    if (customSpan > 0) {
+      const customOption = $('course-custom-option');
+      customOption.hidden = customOption.disabled = false;
+      courseRange.value = 'custom';
+      courseViewport = { center: newCenter, span: customSpan, continuous: true };
+    } else {
+      if (courseRange.value === 'all') courseRange.value = '30';
+      courseViewport = { center: newCenter, continuous };
+    }
     paintCourseTimeline();
   }
   function setCourseMark() {
@@ -4778,7 +4790,10 @@ function initCourseTimeline(initialParams) {
 
   courseRange.addEventListener('change', () => updateCalendarAtControl(courseRange, () => {
     if (observation) courseViewport = null;
-    else if (courseViewport) courseViewport.continuous = false;
+    else if (courseViewport) {
+      delete courseViewport.span;
+      courseViewport.continuous = false;
+    }
     paintObservation();
     paintCourseTimeline();
     if (sessionMode) fitSessionCalendar();
@@ -5037,7 +5052,63 @@ function initCourseTimeline(initialParams) {
   }
   courseChart.addEventListener('wheel', scrollCourseTimeline, { passive: false });
   courseMap.addEventListener('wheel', scrollCourseTimeline, { passive: false });
-  courseMap.addEventListener('click', event => showCourseDate(courseTimeAt(courseMap, paintedCourseFrame(courseMap), event.clientX)));
+  let courseMapDrag = null;
+  let suppressCourseMapClick = false;
+  courseMap.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppressCourseMapClick = false;
+    const mapFrame = paintedCourseFrame(courseMap);
+    courseMapDrag = {
+      id: event.pointerId,
+      x: event.clientX,
+      mapFrame,
+      startTime: courseTimeAt(courseMap, mapFrame, event.clientX),
+      dragging: false
+    };
+  });
+  courseMap.addEventListener('pointermove', event => {
+    if (courseMapDrag?.id !== event.pointerId || (event.pointerType === 'mouse' && !(event.buttons & 1))) return;
+    const dx = event.clientX - courseMapDrag.x;
+    if (!courseMapDrag.dragging) {
+      if (Math.abs(dx) < 5) return;
+      courseMapDrag.dragging = true;
+      suppressCourseMapClick = true;
+      courseMap.setPointerCapture(event.pointerId);
+      courseMap.classList.add('dragging');
+      hideDeadlineTooltip();
+    }
+    const endTime = courseTimeAt(courseMap, courseMapDrag.mapFrame, event.clientX);
+    const a = Math.min(courseMapDrag.startTime, endTime);
+    const b = Math.max(courseMapDrag.startTime, endTime);
+    const span = Math.max(b - a, 1 / 24);
+    showCourseDate((a + b) / 2, true, span);
+  });
+  function stopCourseMapDrag(event) {
+    if (courseMapDrag?.id !== event.pointerId) return;
+    const wasDragging = courseMapDrag.dragging;
+    courseMapDrag = null;
+    courseMap.classList.remove('dragging');
+    if (wasDragging) {
+      if (sessionMode) fitSessionCalendar();
+      setTimeout(() => { suppressCourseMapClick = false; }, 0);
+    }
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    courseMap.addEventListener(type, stopCourseMapDrag);
+  }
+  courseMap.addEventListener('click', event => {
+    if (suppressCourseMapClick) {
+      suppressCourseMapClick = false;
+      return;
+    }
+    showCourseDate(courseTimeAt(courseMap, paintedCourseFrame(courseMap), event.clientX));
+  });
+  const courseOverviewBox = courseView.querySelector('.overview');
+  courseOverviewBox.addEventListener('click', event => {
+    if (suppressCourseMapClick || event.target.closest('#course-overview, button, select, input, a, textarea, label')) return;
+    courseOverviewBox.focus({ preventScroll: true });
+    courseOverviewBox.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+  });
   courseMap.addEventListener('keydown', event => {
     const direction = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
     if (direction) {
