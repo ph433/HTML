@@ -1851,6 +1851,12 @@ dialog p { overflow-wrap:anywhere; }
 @media(forced-colors:active) {
   .lesson-tile[aria-pressed=true],#week-strip [aria-pressed=true] { outline:2px solid Highlight; }
 }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #session-preview-list .lesson-tile:hover,
+  #session-calendar .course-period:hover {
+    transform:translateY(-2px);
+  }
+}
 </style>
 </head>
 <body data-view="deadlines">
@@ -1914,7 +1920,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.39.4</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.39.5</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>

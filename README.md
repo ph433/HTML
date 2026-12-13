@@ -470,3 +470,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.39.4 — 14/12/2026 06:38 (UTC+7)
 
 - Bỏ ô Ngày đánh dấu và nút × khỏi thanh công cụ của tab Buổi học.
+
+### v1.39.5 — 14/12/2026 06:41 (UTC+7)
+
+- Thẻ buổi học ở trang tím và lịch dọc nhấc nhẹ khi rê chuột. Tôn trọng tùy chọn giảm chuyển động.
