@@ -304,3 +304,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.32.2 — 13/12/2026 20:01 (UTC+7)
 
 - Hiển thị số buổi trong từng tùy chọn của bảng tuần. Thay chế độ nhập số lượng bằng **Toàn bộ buổi đã kết thúc**.
+
+### v1.32.3 — 13/12/2026 20:06 (UTC+7)
+
+- Đặt nút **Tuần hiện tại** giữa hai mũi tên chuyển tuần trên bảng tím.

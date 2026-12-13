@@ -903,9 +903,10 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
     linear-gradient(transparent 35%,#0d1027c9),var(--sky) center 61% / auto 145px repeat-x;
   image-rendering:pixelated;
 }
-.session-week-heading { flex:1 1 330px; min-width:0; grid-template-columns:auto minmax(0,1fr); gap:6px 12px; }
+.session-week-heading { flex:1 1 330px; min-width:0; display:flex; flex-wrap:wrap; gap:6px 12px; }
 .session-week-arrows { gap:5px; }
-.session-week-arrows button { min-width:34px; font:700 22px/1 system-ui,sans-serif; }
+#session-course-week-label { flex-basis:100%; }
+.session-week-arrows button:not(#session-current-week) { min-width:34px; font:700 22px/1 system-ui,sans-serif; }
 #session-week-label { font:19px/1.5 var(--pixel); color:#ffecb1; text-shadow:2px 2px #151124; }
 #session-course-week-label { font-size:13px; color:#eee8fa; font-weight:550; text-shadow:1px 1px #161427,0 0 4px #161427; }
 #session-view-controls { display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:0; }
@@ -1224,7 +1225,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.32.2</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.32.3</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -1399,6 +1400,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
             <div id="session-week-label"></div>
             <div class="session-week-arrows">
               <button id="session-prev" type="button" aria-label="Tuần trước" hidden>‹</button>
+              <button id="session-current-week" type="button">Tuần hiện tại</button>
               <button id="session-next" type="button" aria-label="Tuần sau" hidden>›</button>
             </div>
             <div id="session-course-week-label" class="course-window" hidden></div>
@@ -1411,7 +1413,6 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
               <option value="ended">Toàn bộ buổi đã kết thúc</option>
             </select>
           </div>
-          <button id="session-current-week" type="button">Tuần hiện tại</button>
           <button id="session-course-only" type="button" aria-pressed="false">Chỉ môn này</button>
           <button id="session-edit" type="button">Sửa buổi học</button>
         </div>
