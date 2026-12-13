@@ -1256,7 +1256,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.36.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.36.2</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -1449,6 +1449,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
               <option value="noted">Có ghi chú</option>
               <option value="course">Chỉ môn này</option>
             </select>
+            <button id="session-view-reset" type="button" hidden>Hủy xem</button>
           </div>
           <button id="session-edit" type="button">Sửa buổi học</button>
         </div>
@@ -3930,10 +3931,9 @@ function initCourseTimeline(initialParams) {
       showResident(card, item);
       put(courseWeek, `${label} · ${item.name} · Buổi ${number} / ${count}`);
     }
-    const weekResetBtn = $('session-current-week');
-    weekResetBtn.hidden = false;
-    weekResetBtn.disabled = weekly && weekStart === courseWeekStart(now);
-    put(weekResetBtn, weekly ? 'Tuần hiện tại' : 'Hủy xem');
+    $('session-current-week').hidden = !weekly;
+    $('session-current-week').disabled = weekStart === courseWeekStart(now);
+    $('session-view-reset').hidden = weekly;
     $('session-prev').hidden = prev === undefined;
     $('session-next').hidden = next === undefined;
     $('session-observer-body').hidden = !showLive;
@@ -5077,7 +5077,7 @@ function initCourseTimeline(initialParams) {
     paintCourseNow();
     focusSessionCard();
   });
-  $('session-current-week').addEventListener('click', () => {
+  function resetSessionViewToCurrentWeek() {
     sessionViewMode.value = 'week';
     sessionCourseScope = null;
     selectionBeforeCourse = null;
@@ -5086,7 +5086,9 @@ function initCourseTimeline(initialParams) {
     sessionSelection = null;
     paintCourseNow();
     focusSessionCard();
-  });
+  }
+  $('session-current-week').addEventListener('click', resetSessionViewToCurrentWeek);
+  $('session-view-reset').addEventListener('click', resetSessionViewToCurrentWeek);
   $('session-card-header').addEventListener('click', event => {
     if (event.target.closest('button, select, input, a, textarea, label')) return;
     focusSessionCard();
