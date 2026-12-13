@@ -6,6 +6,10 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Thanh chấm chuyển nhanh khu vực · v1.36.0 — 13/12/2026 20:52 (UTC+7)
+
+- Thêm thanh chấm dọc cố định bên lề trái (`#section-rail`) hoạt động giống thanh nhảy mục của khung chat: hiển thị các phần đang có (**Dashboard**, **Khung tím**, **Lịch**), tự sáng chấm của phần đang xem và bấm để cuộn tới đầu phần đó vừa màn hình.
+
 ## Căn thanh header tím lên đầu màn hình · v1.35.3 — 13/12/2026 20:47 (UTC+7)
 
 - Khi bấm vùng trống trên phần đầu bảng tím hoặc đổi chế độ xem buổi học, luôn căn mép trên của bảng tím sát đầu màn hình thay vì căn giữa khi ít buổi.
