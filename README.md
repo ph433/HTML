@@ -6,6 +6,10 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Kéo khung vàng di chuyển vùng xem · v1.36.3 — 13/12/2026 21:04 (UTC+7)
+
+- Khi bấm và kéo bên trong khung vàng (`#course-map-window`) trên thanh **Tổng quan học kỳ**, di chuyển cả khung sang trái/phải giữ nguyên độ rộng thay vì đặt lại vùng A–B; kéo ở ngoài khung vàng vẫn chọn vùng mới từ A tới B.
+
 ## Đặt nút Hủy xem cạnh menu chế độ xem · v1.36.2 — 13/12/2026 21:01 (UTC+7)
 
 - Chuyển nút **Hủy xem** (`#session-view-reset`) sang ngay bên cạnh menu xổ xuống **Chế độ xem buổi** (`#session-view-mode`), còn nút **Tuần hiện tại** chỉ hiện khi đang xem theo tuần.
