@@ -6,6 +6,14 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Nâng cấp toàn diện giao diện Tiny Town · v1.38.0 — 13/12/2026 21:47 (UTC+7)
+
+- **Thanh điều hướng dính & hiệu ứng kính mờ:** Thanh trên cùng cố định trên màn hình desktop với nền kính mờ, vạch sáng tab đang mở và `scroll-margin-top` đồng bộ để khi nhảy mục không bị che phần đầu.
+- **Hero & thẻ dẫn đường:** Tăng độ tương phản khung chữ trên nền làng, làm sắc nét thanh tiến độ rương XP, nâng cấp thẻ dẫn đường (`#guide`) với badge trạng thái và hiệu ứng chuyển động mượt.
+- **Dashboard tương tác rõ ràng:** Thẻ KPI có chiều sâu lớp và hốc biểu tượng phát sáng dịu; thẻ đang lọc trên dashboard buổi học sáng viền đồng bộ (`aria-pressed="true"`) với chế độ xem trong khung tím, kèm chấm nhịp xanh khi đang có tiết.
+- **Khung tím, timeline & lịch dọc:** Căn khít mép dải trạng thái dưới chân mỗi thẻ buổi học, tách riêng viền trong cho thẻ đang chọn, tạo màu riêng nổi bật cho nút **Hủy xem**, và sửa vạch **Bây giờ** không còn cắt ngang chữ mốc giờ hay nhãn trên thanh thời gian.
+- **Thanh chấm chuyển nhanh & hộp thoại:** Chấm đang xem kéo dài thành viên thuốc vàng phát sáng (tự ẩn dưới `1240px` để tránh đè khung), hộp thoại có hiệu ứng xuất hiện mượt cùng nền làm mờ.
+
 ## Bấm thẻ dashboard chuyển nhanh chế độ xem buổi · v1.37.0 — 13/12/2026 21:18 (UTC+7)
 
 - Thêm tùy chọn **Buổi hôm nay** (`today`) vào menu chế độ xem buổi học ở khung tím (`#session-view-mode`).

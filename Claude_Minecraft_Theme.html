@@ -960,11 +960,11 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 .lesson-date { color:var(--slot-tone); }
 .lesson-time { font-weight:650; }
 .lesson-status {
-  display:flex; align-items:center; gap:7px; margin:7px -10px 3px; padding:6px 10px;
-  color:#ffdf91; background:#0b0b234d; font-size:12px; font-weight:650; border-top:1px solid #ffffff10;
+  display:flex; align-items:center; gap:7px; margin:8px -13px 0; padding:7px 13px;
+  color:#ffdf91; background:#090a1f66; font-size:12px; font-weight:650; border-top:1px solid #ffffff16;
 }
-.is-past .lesson-status { color:#b7c0d3; }
-.is-live .lesson-status { color:#93efb1; }
+.is-past .lesson-status { color:#c3cce0; }
+.is-live .lesson-status { color:#93efb1; background:#0b2a2680; }
 .lesson-tile[data-state=cancelled] .lesson-status { color:#ff99a2; }
 .lesson-tile.has-note .lesson-status::after, .course-period.has-note .period-top::after {
   content:""; margin-left:auto; width:8px; height:10px; flex:none; background:#ff8185; box-shadow:inset -2px -2px #b64262;
@@ -1007,7 +1007,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
   .tile-heading .resident { --icon-size:30px; margin:1px; }
   .lesson-title b { font-size:13px; }
   .lesson-meta { font-size:11px; grid-column:1/-1; }
-  .lesson-status { margin:5px -6px 2px; padding:5px; font-size:11px; }
+  .lesson-status { margin:6px -8px 0; padding:5px 8px; font-size:11px; }
   #session-observer-body { padding:4px 0 4px 53px; }
   #session-observer-body::before { --icon-size:38px; }
   #session-live { margin:8px 0 0 -52px; }
@@ -1167,34 +1167,270 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
   .overview-head span { max-width:47%; }
   .overview-head { gap:4px; }
 }
+/* ===== Visual Elevation & Polish ===== */
+body { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+::-webkit-scrollbar { width:9px; height:9px; }
+::-webkit-scrollbar-track { background:#0c1424; }
+::-webkit-scrollbar-thumb { background:#3c5273; border:2px solid #0c1424; border-radius:999px; }
+::-webkit-scrollbar-thumb:hover { background:#5976a1; }
+
+@media (prefers-reduced-motion:no-preference) {
+  button, select, .stat, .lesson-tile, .journal-entry, #guide, .course-period, .bar, .section-dot::before, .section-dot::after {
+    transition:background-color .16s ease, border-color .16s ease, color .16s ease, transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s ease, filter .16s ease, opacity .16s ease, height .18s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes menu-pop { from { opacity:0; transform:translateY(-4px) scale(.98); } to { opacity:1; transform:none; } }
+  @keyframes dialog-pop { from { opacity:0; transform:translateY(8px) scale(.975); } to { opacity:1; transform:none; } }
+  @keyframes live-beacon { 0%,100% { box-shadow:0 0 0 0 #65df9a66; } 60% { box-shadow:0 0 0 6px #65df9a00; } }
+  #data-actions:not([hidden]) { animation:menu-pop .16s cubic-bezier(.22,1,.36,1); }
+  dialog[open] { animation:dialog-pop .18s cubic-bezier(.22,1,.36,1); }
+}
+
+/* Sticky frosted topbar & anchor clearance */
+@media (min-width:801px) {
+  .topbar {
+    position:sticky; top:0; z-index:30;
+    background:linear-gradient(180deg,#182844ef,#0e182be8);
+    backdrop-filter:blur(12px) saturate(135%);
+    border-bottom:1px solid #6e88ae4d;
+    box-shadow:inset 0 -1px #ffffff0e,0 8px 24px #050a148c;
+  }
+  .hero, #course-observer, #course-view .overview, #deadline-view .panel { scroll-margin-top:92px; }
+}
+@media (max-width:800px) {
+  .hero, #course-observer, #course-view .overview, #deadline-view .panel { scroll-margin-top:12px; }
+}
+.sigil { filter:drop-shadow(0 2px 5px #050a1499); }
+.app-version {
+  background:#15243c; border-color:#4e698f; color:#c8daf3; letter-spacing:.02em;
+  box-shadow:inset 0 1px #ffffff12;
+}
+.app-nav button { border-radius:4px 4px 0 0; }
+.app-nav button:focus-visible { outline-offset:-3px; }
+.app-nav button:hover:not(:disabled) { background-color:#263f6188; color:#fff; }
+.app-nav button[aria-pressed="true"] {
+  background:linear-gradient(180deg,transparent 15%,#ffcf6b1c);
+  text-shadow:0 0 12px #ffcf6b40;
+}
+.app-nav button[aria-pressed="true"]::after {
+  bottom:0; height:3px; box-shadow:0 0 10px #ffcf6b66;
+}
+.app-nav button[aria-pressed="true"]::before { bottom:-3px; }
+.primary:hover:not(:disabled) { transform:translateY(-1px); box-shadow:inset 0 -3px #df8e38,inset 0 2px #fff2ba,0 5px 14px #ffb84d33; }
+button:enabled:active:not(.app-nav button,.mark,.lesson-tile,.course-period,.course-name,.course-star,#session-name-trigger) { transform:translateY(1px); }
+#data-actions {
+  background:linear-gradient(180deg,#182843f7,#101c31fa); backdrop-filter:blur(10px);
+  border-color:#5b779e; box-shadow:0 14px 32px #040914cc,inset 0 1px #ffffff1c; padding:6px; gap:2px;
+}
+#data-actions button { border-radius:4px; padding:7px 11px; min-height:36px; font-size:13px; }
+#data-actions button:hover:not(:disabled) { background:#2a4164; transform:translateX(2px); }
+#data-actions .reset-button:hover:not(:disabled) { background:#592732; color:#ffd1ca; }
+
+/* Hero banner & RPG HUD */
+.hero {
+  border-color:#5e7699; box-shadow:0 10px 28px #050b1799,0 4px #060f1e;
+}
+.hero::before {
+  background:linear-gradient(90deg,#0b1627fa,#0f1f36ef 24%,#112238bd 40%,#0e223526 58%,transparent 74%),
+    linear-gradient(180deg,#0811224d,transparent 26% 78%,#0a142694);
+}
+#town-title { letter-spacing:.01em; text-shadow:0 3px 0 #091224,0 6px 18px #050c19aa; }
+#quest-progress {
+  height:14px; border:1.5px solid #516a8f; border-radius:2px;
+  box-shadow:inset 0 2px #050c18,0 0 0 1px #081020;
+}
+#town-hud.is-complete #quest-progress { border-color:#ffd778; box-shadow:0 0 12px #ffd77844,inset 0 2px #050c18; }
+#journal-open, #sky-switch {
+  backdrop-filter:blur(8px); box-shadow:0 4px 12px #050c1a88,inset 0 1px #ffffff24;
+}
+#journal-open:hover, #sky-switch:hover { transform:translateY(-1px); }
+body.night #sky-switch { border-color:#8cb8ff99; color:#dcebff; background:#0d1a33ee; }
+#guide {
+  background:linear-gradient(130deg,#1c2f4ff0,#0f1b31f5);
+  backdrop-filter:blur(10px); border-radius:4px;
+  box-shadow:0 8px 22px #050b18b8,0 0 0 1px #0c1528,inset 0 1px #ffffff22;
+}
+#guide:hover {
+  transform:translateY(-2px); border-color:#fff;
+  background:linear-gradient(130deg,#243b61f5,#14233ef7);
+  box-shadow:0 12px 26px #040914cc,0 0 16px color-mix(in srgb,var(--accent) 28%,transparent),inset 0 1px #ffffff30;
+}
+#guide:hover .guide-arrow { transform:translateX(2px) rotate(45deg); border-color:#fff; }
+#guide-status {
+  padding:1px 7px; border-radius:3px; font-size:11px; font-weight:700; letter-spacing:.01em;
+  background:color-mix(in srgb,var(--accent) 16%,#0b1425);
+  border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
+}
+
+/* Dashboard KPI cards */
+.stat {
+  background:linear-gradient(155deg,color-mix(in srgb,var(--tone) 13%,#1d304e),#121e33 82%);
+  border:1px solid #476084;
+  box-shadow:inset 0 2px color-mix(in srgb,var(--tone) 48%,#ffffff1a),inset 0 -2px #070e1c88,0 5px 14px #060b1670;
+}
+.stat>.pixel {
+  border-radius:4px; padding:4px;
+  background:radial-gradient(circle,color-mix(in srgb,var(--tone) 20%,#101d34),#0b1425);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--tone) 34%,#496184),inset 0 2px #070e1d;
+}
+#session-dashboard button.stat, #course-favorites {
+  position:relative; cursor:pointer;
+}
+#session-dashboard button.stat:hover:not(:disabled), #course-favorites:hover:not(:disabled) {
+  transform:translateY(-2px); border-color:var(--tone);
+  background:linear-gradient(155deg,color-mix(in srgb,var(--tone) 22%,#21375a),#15233c 84%);
+  box-shadow:inset 0 2px color-mix(in srgb,var(--tone) 70%,#ffffff26),0 8px 18px #050a1499,0 0 14px color-mix(in srgb,var(--tone) 22%,transparent);
+}
+#session-dashboard button.stat[aria-pressed="true"], #course-favorites[aria-pressed="true"] {
+  border-color:var(--tone);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 24%,#233a5e),#16243d 85%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 55%,transparent),inset 0 2px var(--tone),0 6px 16px color-mix(in srgb,var(--tone) 18%,#050a14);
+}
+#session-stat-live {
+  display:flex; align-items:center; gap:9px; border-radius:4px; font-weight:650;
+  border:1px solid #59d696; background:linear-gradient(90deg,#143a2a,#102822);
+  box-shadow:inset 0 1px #9effcb24,0 4px 12px #07120e88;
+}
+#session-stat-live::before {
+  content:""; width:8px; height:8px; border-radius:50%; flex:none; background:#74ffb2;
+  animation:live-beacon 1.8s ease-out infinite;
+}
+
+/* Banners, Panels & Purple Weekly Board */
+.demo, .status {
+  background:linear-gradient(90deg,#ffb94718,#18263d99 55%);
+  border:1px solid #b88b4899; box-shadow:inset 3px 0 #ffc760,0 3px 10px #060c1866;
+}
+.panel {
+  border:1px solid #486186; background:linear-gradient(180deg,#1a2a44,#142035 120px,#121d30);
+  box-shadow:inset 0 1px #ffffff16,0 10px 28px #050a1499;
+}
+.panel-head {
+  background:linear-gradient(90deg,#253b5e,#1a2b46 58%,#16243b);
+  border-bottom:1px solid #354c6b;
+}
+.panel-foot { background:#121e33; border-top:1px solid #304563; color:#bed0e8; }
+
+#course-observer {
+  box-shadow:inset 0 0 0 3px var(--edge),0 0 0 2px #0d1127,0 10px 26px #070a18a8;
+}
+#session-card-header {
+  background:linear-gradient(90deg,var(--board),#1b163580 46% 58%,var(--board)),
+    linear-gradient(transparent 32%,#0d1027d9),var(--sky) center 61% / auto 145px repeat-x;
+}
+#session-view-mode {
+  background-color:#1c2947; border-color:#687fb0 #485b86 #354569;
+}
+#session-view-reset:enabled {
+  background-color:#532c44; border-color:#d48594 #9a5163 #693344; color:#ffe3df;
+}
+#session-view-reset:enabled:hover {
+  background-color:#6e3857; border-color:#ffb6c1; color:#fff;
+}
+#session-preview-list .lesson-tile {
+  padding:12px 13px 0;
+  background:linear-gradient(145deg,#ffffff0d,transparent 58%),var(--slot-bg);
+  box-shadow:inset 0 1px #ffffff1c,0 0 0 1px #0f0d22,0 5px 14px #09071a80;
+}
+#session-preview-list .lesson-tile:hover {
+  transform:translateY(-2px);
+  background-color:color-mix(in srgb,var(--slot-bg),#8d75db 18%);
+  border-color:#b297e6;
+  box-shadow:inset 0 1px #ffffff2a,0 8px 18px #09071ab3;
+}
+#session-preview-list .lesson-tile[aria-pressed=true] {
+  border-color:#f0d4ff;
+  box-shadow:0 0 0 2px #7e49be,0 8px 20px #150b2eb8;
+}
+#session-preview-list .lesson-tile[aria-pressed=true]::before {
+  content:""; position:absolute; inset:0; border:2px solid #9e63de; pointer-events:none; z-index:1;
+}
+#session-preview-list .is-live {
+  box-shadow:inset 0 1px #8aefae2a,0 0 0 1px #245e53,0 6px 16px #0b241d99;
+}
+
+/* Overview Scrubber & Callout */
+.overview {
+  border-color:#8f7851;
+  box-shadow:inset 0 0 0 3px #0e162a,0 6px 18px #060b1680;
+}
+.brush {
+  border-color:#ffe17a; background:#ffc54729;
+  box-shadow:0 0 0 2px #141730,inset 0 0 0 1px #141730,0 0 12px #ffcf4d2e;
+}
+.brush::before, .brush::after { width:3px; height:16px; top:calc(50% - 8px); border-radius:1px; background:#ffe999; }
+.course-map-callout {
+  background:#0f182cf2; border:1.5px solid #ffd46a;
+  box-shadow:0 6px 16px #050a14b3,inset 0 1px #ffffff1a;
+}
+
+/* Fix "Now" vertical beam overlapping tick/bar labels + Chart & Calendar polish */
+.now-line { top:37px; background:linear-gradient(180deg,var(--yellow) 0 22px,#ffda7852 22px); box-shadow:none; }
+.now-line span { top:0; box-shadow:inset 0 2px #fff5,0 2px 6px #070d1c88; }
+#course-now-line { top:72px; }
+#course-now-line span { top:0; }
+#course-now-line.in-lesson { background:linear-gradient(180deg,#65df9a 0 22px,#65df9a5e 22px); }
+.chart-row:hover .cell.name { background:linear-gradient(90deg,#293e60,#1d2e49); }
+.bar:hover, #course-chart .course-period:hover { filter:brightness(1.12); }
+
+#session-calendar-tools { padding:10px 14px 12px; background:#13203799; border-top:1px solid #304666; }
+#session-calendar { border-top:1px solid #486186; }
+.session-day-head.is-today {
+  background:linear-gradient(180deg,#946539,#583a56);
+  box-shadow:inset 0 3px #ffe8b0,inset 0 -3px #ffc761,0 0 12px #ffca5b22;
+}
+.session-day-body .course-period::before { opacity:.42; }
+.session-day-body .course-period[data-phase=ended]::before { opacity:.26; }
+.session-day-body .course-period:hover:not(:disabled) {
+  filter:brightness(1.13); box-shadow:var(--trim-line),inset 4px 0 var(--period-edge),0 4px 12px #060c1a88;
+}
+
+/* Section Rail & Floating Return Button */
 .section-rail {
-  position:fixed; left:max(6px,calc(50% - 672px)); top:50%; transform:translateY(-50%); z-index:25;
-  display:flex; flex-direction:column; align-items:center; gap:6px; padding:7px 4px; border-radius:999px;
-  background:#0d1629b8; border:1px solid #3c537399; box-shadow:0 4px 14px #060b1680; backdrop-filter:blur(4px);
+  position:fixed; left:max(6px,calc(50% - 674px)); top:50%; transform:translateY(-50%); z-index:25;
+  display:flex; flex-direction:column; align-items:center; gap:7px; padding:8px 5px; border-radius:999px;
+  background:#0d1629cc; border:1px solid #4c668d99; box-shadow:0 8px 22px #050b1699,inset 0 1px #ffffff1c;
+  backdrop-filter:blur(8px);
 }
 .section-rail[hidden] { display:none; }
 .section-dot {
-  position:relative; width:22px; height:22px; padding:0; border:0; background:transparent; cursor:pointer;
-  display:grid; place-items:center;
+  position:relative; width:20px; height:20px; padding:0; border:0; background:transparent; cursor:pointer;
+  display:grid; place-items:center; box-shadow:none; min-height:20px;
 }
 .section-dot::before {
-  content:""; width:9px; height:9px; border-radius:50%; background:#677ea1;
-  box-shadow:0 0 0 1px #0c1425; transition:transform .15s, background-color .15s, box-shadow .15s;
+  content:""; width:8px; height:8px; border-radius:999px; background:#6981a6;
+  box-shadow:0 0 0 1px #0b1324;
 }
-.section-dot:is(:hover,:focus-visible)::before { background:#b9cff0; transform:scale(1.22); }
+.section-dot:is(:hover,:focus-visible)::before { background:#c6daf7; transform:scale(1.22); }
+.section-dot[aria-current="location"] { height:24px; }
 .section-dot[aria-current="location"]::before {
-  background:#ffdf8c; transform:scale(1.3); box-shadow:0 0 0 2px #0c1425,0 0 8px #ffdf8c88;
+  width:8px; height:18px; background:#ffe08c;
+  box-shadow:0 0 0 1.5px #0c1425,0 0 10px #ffdf8c88;
 }
 .section-dot::after {
-  content:attr(data-label); position:absolute; left:calc(100% + 8px); top:50%;
-  transform:translateY(-50%) translateX(-4px); padding:3px 8px; border:1px solid #536b8e;
-  background:#101b30eb; color:#eef5ff; font:600 12px/1.3 system-ui,sans-serif; white-space:nowrap;
-  pointer-events:none; opacity:0; transition:opacity .15s, transform .15s;
+  content:attr(data-label); position:absolute; left:calc(100% + 10px); top:50%;
+  transform:translateY(-50%) translateX(-4px); padding:4px 9px; border-radius:4px;
+  border:1px solid #59749c; background:#0f1a30f2; color:#eef5ff;
+  font:600 12px/1.3 system-ui,sans-serif; white-space:nowrap; box-shadow:0 4px 12px #050a1499;
+  pointer-events:none; opacity:0;
 }
 .section-dot:is(:hover,:focus-visible)::after { opacity:1; transform:translateY(-50%) translateX(0); }
-@media (max-width:760px) { .section-rail { display:none; } }
+@media (max-width:1240px) { .section-rail { display:none; } }
+
+#return-town {
+  background:#14233de8; backdrop-filter:blur(8px); border-color:#d8b76e; border-radius:4px;
+  box-shadow:0 6px 18px #050a14a6,inset 0 1px #ffffff20;
+}
+#return-town:hover { transform:translateY(-2px); border-color:#ffe7a6; background:#1c3054f2; }
+
+/* Dialogs, Journal & Focus Rings */
+dialog::backdrop { background:#040916bf; backdrop-filter:blur(4px); }
+dialog, #journal { box-shadow:0 20px 50px #030712cc,0 0 0 2px #0e1629; }
+input:focus, textarea:focus, select:focus-visible { box-shadow:0 0 0 3px #ffda782e; }
+.journal-entry { border-radius:4px; }
+.journal-entry:hover:not(:disabled) { transform:translateX(2px); }
+
+/* Dashboard clickable cards & responsive alignment */
 #session-dashboard button.stat { text-align:left; text-shadow:none; cursor:pointer; }
-#session-dashboard button.stat:hover { border-color:var(--yellow); background:#253450; }
 @media (max-width:760px) { #session-dashboard button.stat { text-align:center; } }
 </style>
 </head>
@@ -1259,7 +1495,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.37.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.38.0</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -1480,7 +1716,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
         </section>
       </div>
       <div class="overview" tabindex="-1">
-        <div class="overview-head"><strong>Tổng quan học kỳ</strong><span>Chọn một mốc để chuyển khung</span></div>
+        <div class="overview-head"><strong>Tổng quan học kỳ</strong><span>Kéo khung vàng hoặc quét từ A tới B</span></div>
         <div class="course-map-callout-rail">
           <div id="course-map-callout" class="course-map-callout" aria-label="Vùng thời gian đang xem" style="left: 345.5px; --tail-left: 112.5px;">
             <span class="map-bound"><span>Từ</span><time id="course-map-from" datetime="2026-09-05T00:00"></time></span>
@@ -3940,6 +4176,10 @@ function initCourseTimeline(initialParams) {
     $('session-current-week').hidden = !weekly;
     $('session-current-week').disabled = weekStart === courseWeekStart(now);
     $('session-view-reset').hidden = weekly;
+    const activeDashView = scoped ? '' : (weekly && weekStart !== courseWeekStart(now) ? '' : sessionViewMode.value);
+    for (const button of $('session-dashboard').querySelectorAll('button.stat[data-session-view]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.sessionView === activeDashView));
+    }
     $('session-prev').hidden = prev === undefined;
     $('session-next').hidden = next === undefined;
     $('session-observer-body').hidden = !showLive;
