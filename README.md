@@ -4,11 +4,19 @@
 
 ## Chạy ứng dụng
 
-Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
+Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Để thử với dữ liệu mẫu, bấm **START** rồi chọn **Xem mẫu** trong Sổ nhiệm vụ. Trên từng timeline trống cũng có nút mở dữ liệu mẫu.
+
+## Sảnh Đấu trường và Sổ nhiệm vụ
+
+- Bấm **START** để mở Sổ nhiệm vụ. Ba chân dung ở sảnh đưa thẳng tới nhóm **Deadline**, **Học phần** hoặc **Buổi học** trong sổ. Các nút cùng tên ở mép dưới mở trực tiếp timeline.
+- Đồng hồ cát, sách và tinh thể ở góc trên lần lượt cho biết số deadline chưa xong, số học phần và số deadline đã xong. Bấm vào một số để xem danh sách tương ứng.
+- Chọn nhóm bên trái rồi lọc theo trạng thái ở hàng trên. Bấm một ô để đọc thông tin, sau đó bấm **Xem timeline** để đi tới đúng mốc. Trên điện thoại dọc, các nhóm nằm phía trên và chi tiết nằm dưới danh sách.
+- Trong timeline, bấm biểu tượng túi để mở lại sổ hoặc mũi tên vàng để về sảnh. Khi đánh dấu **Xong**, một dải thông báo hiện tên công việc rồi tự ẩn.
+- Có thể mở thẳng từng màn hình bằng cách thêm `?view=lobby`, `?view=book`, `?view=deadlines`, `?view=courses` hoặc `?view=sessions` vào cuối địa chỉ. Dùng `?view=lobby&demo=1` để thử cả sảnh và sổ. Dữ liệu mẫu chỉ được nạp cho nhóm chưa có dữ liệu thật.
 
 ## Đổi giao diện
 
-**Đấu trường** là giao diện mặc định. Bấm **Giao diện** ở góc trên bên phải (biểu tượng áo trên điện thoại) để chuyển giữa **Đấu trường** và **Minecraft**. Bạn có thể đổi ngay khi đang xem lịch. Hai giao diện dùng chung dữ liệu và trình duyệt ghi nhớ lựa chọn nếu cho phép lưu cục bộ.
+**Đấu trường** là giao diện mặc định. Bấm biểu tượng áo ở góc trên bên phải để chuyển giữa **Đấu trường** và **Minecraft**. Bạn có thể đổi ngay khi đang xem lịch. Hai giao diện dùng chung dữ liệu và trình duyệt ghi nhớ lựa chọn nếu cho phép lưu cục bộ.
 
 - Ở tab **Deadline**, dùng **Thêm deadline**, **Dán JSON** và **Copy prompt** dưới tiêu đề. Bấm **⋯** để nhập file, xuất JSON hoặc đặt lại danh sách.
 - Ở tab **Buổi học**, mở **Tổng quan học phần** dưới các chỉ số buổi học để xem giờ học, thời điểm kết thúc kỳ và bộ lọc yêu thích.
@@ -232,3 +240,9 @@ Bấm khoảng trống trên timeline dọc để bỏ chọn buổi và ẩn th
 Thêm giao diện **Đấu trường** lấy cảm hứng từ Liên Quân với ba tranh nền riêng cho ba tab, biểu tượng đồng hồ cát có cánh và bảng thống kê viền vàng. Có thể chuyển về **Minecraft** bằng nút **Giao diện**. Trên điện thoại, các tab nằm dưới tên ứng dụng và các thao tác quản lý file nằm trong menu **⋯**.
 
 Lịch dọc hiển thị thứ cùng ngày, làm nổi bật hôm nay và tách giờ học khỏi tên môn. Tab Buổi học ưu tiên tiến độ buổi học và cho phép mở rộng thống kê học phần. Phần đếm ngược deadline dùng tiếng Việt.
+
+### v1.25.0 — 13/12/2026 07:21 (UTC+7)
+
+Thêm sảnh toàn màn hình với lối tắt tới từng timeline, số liệu từ lịch hiện có và nút **START**. Sổ nhiệm vụ hiển thị deadline, học phần và từng buổi học dạng lưới. Có thể lọc theo trạng thái, đọc ghi chú, xem lịch nghỉ hoặc học bù và chuyển tới mục đã chọn trên timeline.
+
+Đổi nền và hộp thoại sang tông chàm, dùng màu vàng để đánh dấu lựa chọn và thêm thông báo khi hoàn thành deadline. Bố cục tự điều chỉnh khi xoay điện thoại. Giao diện Minecraft và dữ liệu đã lưu được giữ nguyên.
