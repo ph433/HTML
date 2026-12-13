@@ -6,6 +6,10 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Căn thanh header tím lên đầu màn hình · v1.35.3 — 13/12/2026 20:47 (UTC+7)
+
+- Khi bấm vùng trống trên phần đầu bảng tím hoặc đổi chế độ xem buổi học, luôn căn mép trên của bảng tím sát đầu màn hình thay vì căn giữa khi ít buổi.
+
 ## Khóa cuộn chỉ khóa dọc · v1.35.2 — 13/12/2026 20:41 (UTC+7)
 
 - Chế độ **Khóa cuộn** trên lịch dọc (`#session-calendar`) nay chỉ khóa cuộn và zoom theo chiều dọc, vẫn cho phép cuộn ngang (`overflow-x: auto`, `touch-action: pan-x`, `Shift + cuộn`).
