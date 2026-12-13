@@ -308,3 +308,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.32.3 — 13/12/2026 20:06 (UTC+7)
 
 - Đặt nút **Tuần hiện tại** giữa hai mũi tên chuyển tuần trên bảng tím.
+
+### v1.32.4 — 13/12/2026 20:08 (UTC+7)
+
+- Khi lịch buổi học đã căn vừa, bấm **=** để cuộn đến vạch giờ hiện tại nếu vạch nằm trong khung lịch đang xem.

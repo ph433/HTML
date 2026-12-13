@@ -1225,7 +1225,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.32.3</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.32.4</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -1457,7 +1457,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
       <div id="session-calendar-tools" hidden>
         <div id="session-zoom-controls" class="actions" role="group" aria-label="Zoom trục giờ">
           <button id="session-zoom-out" type="button" aria-label="Thu nhỏ trục giờ">−</button>
-          <button id="session-zoom-fit" type="button" aria-label="Căn vừa tất cả buổi học" disabled>=</button>
+          <button id="session-zoom-fit" type="button" aria-label="Căn vừa lịch hoặc đến giờ hiện tại" disabled>=</button>
           <button id="session-zoom-in" type="button" aria-label="Phóng to trục giờ">+</button>
         </div>
       </div>
@@ -4020,15 +4020,27 @@ function initCourseTimeline(initialParams) {
     });
   }
 
-  function fitSessionCalendar() {
+  function fitSessionCalendar(focusWhenFitted = false) {
     if (!sessionFitHours) return;
     const { start, end } = sessionFitHours;
     const headerHeight = sessionCalendar.querySelector('.session-day-head').offsetHeight;
     const padding = 18;
     const available = sessionCalendar.clientHeight - headerHeight - padding * 2;
-    zoomSessionCalendar(available / (end - start), start, padding);
+    const height = clamp(available / (end - start), minSessionHour, 150);
+    if (focusWhenFitted && Math.abs(height - sessionHourHeight) < 0.01) {
+      if (!sessionCalendarClock || sessionCalendarClock.line.hidden) return;
+      const calendar = sessionCalendar.getBoundingClientRect();
+      const clock = sessionCalendarClock.label.getBoundingClientRect();
+      const gutterWidth = sessionCalendar.querySelector('.session-hours').offsetWidth;
+      sessionCalendar.scrollBy({
+        left: clock.left + clock.width / 2 - calendar.left - (sessionCalendar.clientWidth + gutterWidth) / 2,
+        top: clock.top + clock.height / 2 - calendar.top - (sessionCalendar.clientHeight + headerHeight) / 2
+      });
+      return;
+    }
+    zoomSessionCalendar(height, start, padding);
   }
-  $('session-zoom-fit').addEventListener('click', fitSessionCalendar);
+  $('session-zoom-fit').addEventListener('click', () => fitSessionCalendar(true));
 
   sessionCalendar.addEventListener('wheel', event => {
     if (!event.ctrlKey || !event.deltaY || !event.cancelable) return;
