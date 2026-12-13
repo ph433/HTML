@@ -233,7 +233,6 @@ h2 { font:22px/1.5 var(--pixel); color:#fff0c4; text-shadow:2px 2px #0b1324; }
   box-shadow: inset 4px 0 0 var(--period-edge), inset 0 4px 0 #ffffff30, inset 0 -4px 0 #00000040;
 }
 #session-calendar-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; padding: 6px; }
-#session-calendar-tools .course-mark-controls { width: min(180px, 100%); }
 @property --session-hour { syntax: "<length>"; inherits: false; initial-value: 54px; }
 #session-calendar { --session-hour: 54px; contain: layout paint; touch-action: pan-x pan-y; overflow: auto; height: min(70vh, 680px); background: var(--well); }
 /* The calendar owns the zoom level. Only this row depends on it. */
@@ -579,7 +578,6 @@ input:focus, textarea:focus { border-color:var(--yellow); }
   .import-name { grid-column:2/-1; }
   .import-date { grid-column:2; }
   #session-calendar-tools { gap:6px; }
-  #session-calendar-tools .course-mark-controls { width:calc(100% - 134px); }
   #session-zoom-controls { order:1; margin-left:auto; gap:3px; }
   #session-zoom-controls button { min-width:35px; min-height:36px; padding:1px 7px; }
   #session-calendar-tools .controls { order:2; width:100%; }
@@ -1748,12 +1746,10 @@ button:disabled,select:disabled { background-color:#1a1b32; color:#a3a6be; borde
   #session-calendar-tools .course-range-controls { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; }
   #session-calendar-tools #course-range { width:100%; max-width:none; }
   #session-calendar-tools button { padding-inline:6px; }
-  #session-calendar-tools .course-mark-controls { width:calc(100% - 122px); }
   #session-calendar-tools input { min-width:0; }
   #session-calendar-tools #session-zoom-controls button { min-width:36px; }
 }
 @media(max-width:360px) {
-  #session-calendar-tools .course-mark-controls { width:100%; }
   #session-zoom-controls { width:100%; }
   #session-zoom-controls button { flex:1; }
 }
@@ -1918,7 +1914,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.39.3</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.39.4</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -5529,9 +5525,6 @@ function initCourseTimeline(initialParams) {
       courseRange.value = sessionMode ? 'week' : 'all';
       $('course-observer').classList.toggle('session-card', sessionMode);
       const calendarTools = $('session-calendar-tools');
-      const markControls = markDate.closest('.course-mark-controls');
-      const markHost = sessionMode ? calendarTools : courseChart.querySelector('.name-head');
-      markHost.append(markControls);
       const calendarControls = $('course-calendar-controls');
       const controlsHost = sessionMode ? calendarTools : $('course-title').closest('.panel-head');
       controlsHost.append(calendarControls);

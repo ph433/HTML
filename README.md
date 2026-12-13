@@ -466,3 +466,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.39.3 — 14/12/2026 06:33 (UTC+7)
 
 - Bấm một lần vào thẻ buổi học trên trang tím để nhảy thẳng tới ô lịch. Các nút điều hướng cũng chuyển ngay tới vị trí đã chọn.
+
+### v1.39.4 — 14/12/2026 06:38 (UTC+7)
+
+- Bỏ ô Ngày đánh dấu và nút × khỏi thanh công cụ của tab Buổi học.
