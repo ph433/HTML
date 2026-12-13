@@ -1498,7 +1498,7 @@ input:focus, textarea:focus, select:focus-visible { box-shadow:0 0 0 3px #ffda78
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.38.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.38.2</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -5557,7 +5557,7 @@ function initCourseTimeline(initialParams) {
     }
     const endTime = courseTimeAt(courseMap, courseMapDrag.mapFrame, event.clientX);
     if (courseMapDrag.mode === 'move') {
-      showCourseDate(endTime - courseMapDrag.offset, true);
+      showCourseDate(endTime - courseMapDrag.offset, courseRange.value !== 'week');
       return;
     }
     const a = Math.min(courseMapDrag.startTime, endTime);

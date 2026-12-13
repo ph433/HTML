@@ -6,6 +6,10 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Giữ đúng tuần lịch khi kéo khung vàng · v1.38.2 — 13/12/2026 22:17 (UTC+7)
+
+- Khi đang ở chế độ **Tuần lịch**, kéo khung vàng trên thanh **Tổng quan học kỳ** sẽ tự động bắt theo từng tuần lịch chuẩn (Thứ 2 00:00 → Thứ 2 tuần kế 00:00) thay vì trượt lệch giờ giữa tuần.
+
 ## Sửa khoảng cách cuộn dưới thanh trên cùng · v1.38.1 — 13/12/2026 22:09 (UTC+7)
 
 - Tự động tính `scroll-margin-top` theo chiều cao thực tế của thanh `.topbar` (`--topbar-clear`) để khi nhảy tới 3 khu vực (**Dashboard**, **Khung tím**, **Lịch**) không bị cắt mép trên ở mọi độ rộng màn hình.
