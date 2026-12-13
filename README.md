@@ -230,3 +230,14 @@ Nâng cấp toàn bộ giao diện sang phong cách **Liên Quân Mobile (Chiế
 ### v1.25.0 — 12/12/2026 15:27 (UTC+7)
 
 Dựng lại toàn bộ bố cục theo sảnh và màn Cửa hàng **Liên Quân Mobile**: trải liền mạch tranh Athanor phía sau cả thanh đầu trang và vùng tiêu đề, đặt cụm hồ sơ người chơi ở góc trên trái, giờ địa phương và nhóm công cụ phụ (thu gọn vào menu **Công cụ** trên màn hình hẹp) ở góc trên phải, nút hành động chính kiểu **START** vàng champagne vát hai đầu ở góc dưới phải và thanh menu 3 tab có icon nét đồng nhất bám mép dưới sảnh. Gom số liệu thành dải thống kê thấp nền xanh đen (màu đỏ cho quá hạn, hổ phách cho sắp đến hạn), đưa timeline xuất hiện ngay ở màn hình đầu trên laptop với nền xanh than đặc, hàng sát nhau sáng nổi khi chọn và đồng bộ cho lịch Buổi học lẫn hộp thoại.
+
+### v1.26.0 — 13/12/2026 11:23 (UTC+7)
+
+Hoàn thiện trải nghiệm **Đấu trường Liên Quân Mobile** đa màn hình kèm bộ chuyển giao diện trực tiếp trong một tệp HTML duy nhất (~662 KB):
+- **Sảnh Đấu trường toàn màn hình (`#arena-lobby`):** Nền cảnh sảnh Athanor toàn khung với HUD bám bốn cạnh (hồ sơ người chơi, bộ đếm Hạn / Môn / Buổi, nút đổi giao diện, đồng hồ, cột lối tắt bên trái, thẻ sự kiện bên phải, thanh điều hướng đáy, hai nút hình thoi **Dán JSON / Thêm hạn**, huy hiệu tiến độ và nút **START** vát cạnh mở Sổ nhiệm vụ).
+- **Linh vật & 2 Rương hạn (`#al-mascot-btn`):** Bấm linh vật ở sảnh để bật mở 2 thẻ rương hiển thị 2 deadline gần nhất; bấm trực tiếp từng rương để nhảy thẳng tới đúng hạn trên timeline.
+- **Sổ nhiệm vụ kiểu Cửa hàng 3 cột (`#arena-book`):** Cột trái chọn nhóm **Deadline / Học phần / Buổi học** và nút mở nhanh **Timeline**, cột giữa lọc trạng thái kết hợp lưới thẻ chân dung tướng minh họa, cột phải hiển thị chi tiết (tổng giờ học, phòng, ghi chú, nghỉ/học bù), thao tác trực tiếp (sửa, hoàn thành, yêu thích, xóa) và nút **Xem timeline** nhảy thẳng tới đúng hạn, học phần hoặc buổi học (tự cuộn tới đúng khối trên lịch dọc kể cả khác tuần).
+- **Thông báo hoàn thành chiến thắng (`#completion-toast`):** Hiện dải chúc mừng vàng ngọc lục bảo khi đánh dấu hoàn thành deadline và cập nhật tiến độ ngay lập tức.
+- **Đổi giao diện trực tiếp Đấu trường ↔ Minecraft (`#theme-dialog`):** Chuyển tức thì giữa **Đấu trường (Liên Quân)** và **Minecraft cổ điển** (giữ nguyên phông `MC Viet`, vân đất/đá/cỏ và đồng bộ độ tương phản cho cả 3 tab), lưu lựa chọn vào `localStorage` và chia sẻ 100% dữ liệu không cần tải lại trang.
+- **Tối ưu đa tỉ lệ khung hình:** Kiểm thử mượt mà không lỗi console trên laptop `1440×900`, màn 4:3 `1024×768`, điện thoại dọc `390×844` và điện thoại xoay ngang `844×390`.
+
