@@ -1498,7 +1498,7 @@ input:focus, textarea:focus, select:focus-visible { box-shadow:0 0 0 3px #ffda78
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.38.2</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.38.3</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4490,7 +4490,7 @@ function initCourseTimeline(initialParams) {
     const sessions = sessionOrder.filter(({ row, entry }) =>
       !row.hidden && entry.bounds.start < end && entry.bounds.end > frame.start);
     const dates = new Map();
-    if (Math.ceil(end) - Math.floor(frame.start) <= 7) {
+    if (Math.ceil(end) - Math.floor(frame.start) <= 366) {
       for (let date = Math.floor(frame.start); date < end; date++) dates.set(date, []);
     }
     const today = Math.floor(now);
