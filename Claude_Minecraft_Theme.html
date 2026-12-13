@@ -302,18 +302,15 @@ h2 { font:22px/1.5 var(--pixel); color:#fff0c4; text-shadow:2px 2px #0b1324; }
 #course-observer.session-card.upcoming { border-color: #c795ff; }
 .session-card.upcoming #session-name-trigger, #session-next-countdown { color: #ddb9ff; }
 #session-preview { grid-column: 1 / -1; width: 100%; min-width: 0; }
-#session-preview-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
-#session-preview-list li { min-width: 0; }
-#session-preview-list button { width: 100%; height: 100%; padding: 6px; text-align: left; white-space: normal; overflow-wrap: anywhere; background: transparent; border: 1px solid transparent; box-shadow: none; color: #fff; }
-#session-preview-list button:hover { background: #ffffff18; }
-#session-preview-list button:focus-visible, #session-preview-list button[aria-pressed="true"] { background: #ffffff18; border-color: #c795ff; }
-#session-preview-list b, #session-preview-list span { display: block; }
-#session-preview-list b { color: #ddb9ff; }
-#session-preview-list button.is-past, #session-preview-list button.is-past b { color: #b5b5b5; }
+
+
+
+
+
+
+
+
 #session-week-empty { grid-column: 1 / -1; }
-@media (max-width: 480px) {
-  #session-preview-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 .session-week-heading { display: grid; grid-template-columns: auto auto; align-items: center; gap: 2px 6px; }
 .session-week-arrows { display: flex; gap: 2px; }
 #session-page-count { color: #20152e; background: #e3baff; border: 2px solid #000; padding: 2px 6px; font-size: 12px; line-height: 1.4; white-space: nowrap; text-shadow: none; }
@@ -323,7 +320,7 @@ h2 { font:22px/1.5 var(--pixel); color:#fff0c4; text-shadow:2px 2px #0b1324; }
   gap: 3px; padding: 3px; background: #1b1b1f; border: 1px solid #c795ff;
   top: var(--actions-top); left: var(--actions-left); width: var(--actions-width);
 }
-#course-observer-actions.timeline-actions button { padding: 3px; min-width: 0; min-height: 32px; font-size: 12px; white-space: nowrap; }
+#course-observer-actions.timeline-actions button { padding: 3px; min-width: 0; min-height: 36px; font-size: 12px; line-height: 1.2; white-space: normal; }
 .session-card-header, #session-observer-body, #course-observer-actions { grid-column: 1 / -1; }
 #session-name-trigger { padding: 0; min-height: 0; border: 0; background: none; box-shadow: none; color: var(--yellow); font-size: inherit; text-align: left; white-space: normal; overflow-wrap: anywhere; text-decoration: none; }
 #session-name-trigger.in-lesson { color: #b6ef9c; }
@@ -431,12 +428,12 @@ form .actions { justify-content: end; }
 .course-observer { background:#161e31; border-radius:6px; box-shadow:inset 0 2px #0002; padding:12px; }
 #course-observer.upcoming { background:linear-gradient(135deg,#31254c,#201e3e); border-color:#916bb9; }
 .course-observer button[aria-pressed="true"] { border-color:#b29ade; background:#524079; color:white; }
-#session-preview-list { gap:9px; }
-#session-preview-list button { padding:10px 12px; border:1px solid #594778; background:#18193477; text-shadow:none; font-size:13px; font-weight:500; }
-#session-preview-list button[aria-pressed="true"] { border-color:#cea1ff; background:#ac7af126; box-shadow:inset 3px 0 #d2a7ff; }
-#session-preview-list button:hover { background:#b587fa35; }
-#session-preview-list button b { font-size:14px; margin-bottom:3px; }
-#session-preview-list button.is-past, #session-preview-list button.is-past b { color:#bab6cd; }
+
+
+
+
+
+
 #session-card-header { gap:8px; }
 #session-page-count { border-radius:4px; box-shadow:none; color:#2d1c4b; text-shadow:none; border-color:#e3baff; }
 #session-calendar-tools { padding:0 14px 14px; }
@@ -503,7 +500,7 @@ input:focus, textarea:focus { border-color:var(--yellow); }
   .hero { height:186px; }
   .landscape { width:950px; right:-60px; }
   .hero::before { background:linear-gradient(90deg,#101f32f7,#0e192bd4 30%,#16253940 59%,transparent 90%); }
-  #session-preview-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+
 }
 @media (max-width:800px) {
   .wrap { width:calc(100% - 24px); }
@@ -533,7 +530,7 @@ input:focus, textarea:focus { border-color:var(--yellow); }
   .overview { margin-inline:9px; padding:9px; }
   .course-observer { margin-inline:8px; padding:9px; }
   #session-calendar-tools { padding:0 9px 9px; }
-  #session-preview-list button { padding:8px; }
+
   .dialog-panel,form { padding:14px; gap:12px; }
 }
 @media (max-width:600px) {
@@ -588,9 +585,9 @@ input:focus, textarea:focus { border-color:var(--yellow); }
   .overview-head strong { font-size:13px; }
   .overview-head span { font-size:11px; text-align:right; }
   .session-week-heading { width:100%; grid-template-columns:auto 1fr; }
-  #session-preview-list { gap:6px; }
-  #session-preview-list button { font-size:12px; padding:7px; }
-  #session-preview-list button b { font-size:13px; }
+
+
+
   .import-row { grid-template-columns:auto minmax(0,1fr) minmax(0,1fr); }
   .import-name { grid-column:2/-1; }
   .import-date { grid-column:2; }
@@ -618,7 +615,7 @@ input:focus, textarea:focus { border-color:var(--yellow); }
   .stat > span, :is(.course-dashboard,.session-dashboard) .stat > span { font-size:11px; }
   .controls button { padding-inline:8px; }
   .course-map-callout { font-size:10px; }
-  #session-preview-list { grid-template-columns:1fr; }
+
   #town-title { font-size:22px; }
   #quest-progress { width:66px; }
   .name .actions { gap:2px; }
@@ -626,6 +623,550 @@ input:focus, textarea:focus { border-color:var(--yellow); }
   .tick { font-size:10px; }
 }
 
+
+/* The town messenger and searchable field journal */
+#journal-open {
+  position:absolute; z-index:1; top:14px; right:143px; display:flex; align-items:center; gap:7px;
+  min-height:40px; padding:6px 12px; background:#101a30f5; border-color:#ffdf9a;
+  color:#ffecb6; box-shadow:0 3px #08122377;
+}
+#journal-open:hover { background:#3b3042; border-color:#fff1ba; }
+#sky-switch { width:116px; height:40px; justify-content:center; }
+[data-mood] { --accent:#ffda80; }
+[data-mood="purple"] { --accent:#d8bbff; }
+[data-mood="green"] { --accent:#77efad; }
+[data-mood="red"] { --accent:#ff928a; }
+[data-mood="blue"] { --accent:#8edfff; }
+[data-mood="gray"] { --accent:#b6c2da; }
+#guide {
+  position:absolute; right:16px; bottom:14px; width:clamp(338px,29%,380px); text-align:left;
+  display:grid; grid-template-columns:46px minmax(0,1fr) 9px; align-items:center; gap:12px;
+  padding:10px 14px 10px 10px; background:linear-gradient(110deg,#1e3049fa,#101d33f7);
+  border:2px solid var(--accent); color:#fff; border-radius:6px;
+  box-shadow:0 3px #080e1eb3,0 0 0 2px #101b30a8,inset 0 0 0 2px #ffffff0f;
+}
+#guide:hover { background:#253857; border-color:white; }
+.guide-portrait {
+  position:relative; display:grid; place-items:end center; height:48px; image-rendering:pixelated;
+  background:radial-gradient(ellipse at bottom,#614982,#292848); border:2px solid #846b99;
+  box-shadow:0 2px #090e20; border-radius:4px;
+}
+.guide-portrait img { image-rendering:pixelated; }
+#guide-badge {
+  position:absolute; top:-8px; right:-6px; min-width:17px; padding:1px; text-align:center;
+  font:13px/1.15 var(--pixel); color:#242035; background:var(--accent); border:1px solid #141e30;
+  text-shadow:none; box-shadow:0 2px #070f22; border-radius:3px;
+}
+.guide-heading { display:flex; justify-content:space-between; align-items:center; gap:4px; font-size:12px; font-weight:600; }
+#guide-status { color:var(--accent); }
+#guide-timer { color:#ebf4ff; font-size:12px; }
+#guide-name, #guide-when { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#guide-name { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; overflow-wrap:anywhere; margin-block:2px; font-size:16px; color:#fff6db; line-height:1.28; }
+#guide-when { font-size:12px; color:#c4d7eb; font-weight:500; }
+.guide-arrow { width:8px; height:8px; transform:rotate(45deg); border:solid var(--accent); border-width:2px 2px 0 0; }
+#return-town {
+  position:fixed; z-index:7; right:18px; bottom:max(14px,env(safe-area-inset-bottom));
+  color:#ffe5aa; border-color:#cfaf6a; background:#162641f5; box-shadow:0 4px #0a111f8c;
+}
+#return-town:hover { color:white; }
+#return-town span { font:16px/1 var(--pixel); }
+.town-target:not(.chart-row), .town-target > .cell {
+  outline:2px solid #ffe09d; outline-offset:-2px;
+}
+.town-target > .name { background-color:#4e4335; }
+@media (prefers-reduced-motion:no-preference) {
+  #guide-badge { animation:guide-alert 2.8s steps(3) infinite; }
+  @keyframes guide-alert { 0%,30%,100%{transform:none} 15%{transform:translateY(-3px)} }
+}
+#journal {
+  --paper:#17263f;
+  width:min(560px,calc(100% - 24px)); height:min(670px,calc(100dvh - 40px)); max-height:calc(100dvh - 28px);
+  background:var(--paper); border:2px solid #93764e; overflow:hidden; box-shadow:0 0 0 3px #10182b,0 8px 0 3px #0912218f;
+}
+#journal[open] { display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; }
+body:has(#journal[open]) { overflow:hidden; }
+.journal-heading, .journal-foot { display:flex; align-items:center; gap:12px; padding:16px 20px; background:#101c31; }
+.journal-heading { border-bottom:1px solid #394e68; }
+.journal-heading .pixel { width:44px; height:44px; }
+.journal-heading h2 { margin:0; }
+#journal-context { font-size:12px; font-weight:600; color:#bfcde4; }
+#journal-close { margin-left:auto; font-size:22px; line-height:1; width:38px; padding:0 0 3px; }
+.journal-tools { padding:14px 18px 10px; }
+#journal-search { padding:7px 12px; }
+#journal-filters { display:flex; gap:7px; margin-top:10px; }
+#journal-filters button { flex:auto; padding:6px 5px; min-height:36px; box-shadow:none; font-size:13px; }
+#journal-filters [aria-pressed="true"] { color:#ffe197; background:#403329; border-color:#d9ad63; }
+#journal-list { padding:2px 18px 12px; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+#journal-list > p { padding:30px 5px; text-align:center; color:var(--muted); }
+.journal-entry {
+  display:grid; grid-template-columns:50px minmax(0,1fr) 10px; text-align:left; gap:14px; width:100%;
+  align-items:center; padding:12px; border:1px solid #344b69; background:#101e34;
+  box-shadow:0 2px #0d1b2f; text-shadow:none; margin-bottom:8px;
+}
+.journal-entry:hover:not(:disabled) { background:#213753; border-color:var(--accent); }
+.journal-entry:focus-visible { outline-offset:-2px; }
+.journal-date { border:1px solid #445a76; color:var(--accent); border-radius:5px; text-align:center; padding-top:5px; background:#21334e; }
+.journal-date b { display:block; font:18px/1.4 var(--pixel); }
+.journal-date span { display:block; margin-top:4px; font-size:11px; color:#101b30; background:var(--accent); border-radius:0 0 3px 3px; }
+.entry-info { display:grid; gap:2px; overflow-wrap:anywhere; }
+.entry-meta { color:var(--accent); font-size:12px; }
+.entry-info strong { font-size:16px; line-height:1.3; }
+.entry-detail, .entry-note { font-size:13px; color:#c0d1e5; font-weight:500; }
+.entry-note { color:#ffa09a; white-space:pre-line; }
+.entry-note:empty { display:none; }
+.journal-foot { justify-content:space-between; font-size:12px; color:var(--muted); padding-block:12px; }
+#journal-count { color:var(--yellow); font-weight:650; flex:none; }
+
+@media (max-width:1000px) {
+  #guide { bottom:10px; right:10px; padding:7px 11px 7px 8px; width:320px; gap:9px; }
+  #guide-name { font-size:15px; }
+  #guide-timer { font-size:11px; }
+  #journal-open { right:140px; }
+}
+@media (max-width:800px) {
+  #journal-open { right:132px; top:8px; }
+  #guide { width:302px; grid-template-columns:40px minmax(0,1fr) 7px; }
+  #guide-name { font-size:14px; }
+  .guide-portrait { height:43px; }
+  .guide-portrait img { width:36px; height:36px; }
+}
+@media (max-width:700px) {
+  .hero:has(#guide:not([hidden])) {
+    height:auto; min-height:252px; display:grid; align-content:end; padding:90px 12px 12px; gap:8px;
+    grid-template-columns:minmax(0,1fr);
+  }
+  .hero:has(#guide:not([hidden]))::before {
+    background:linear-gradient(180deg,transparent 40px,#111f3373 72px,#111f33db 100px,#111f33 158px);
+  }
+  .hero:has(#guide:not([hidden])) .landscape { width:902px; height:177px; right:calc(50% - 280px); top:-21px; }
+  .town-copy { min-width:0; }
+  #guide { position:relative; bottom:auto; right:auto; width:100%; }
+  #guide #guide-status { font-size:12px; }
+  #journal-open { top:8px; left:8px; right:auto; padding:4px 8px; font-size:13px; min-height:36px; }
+  #journal-open .pixel { width:20px; height:20px; }
+  #sky-switch { width:auto; min-height:36px; height:36px; }
+  #town-hud { margin:0; }
+  .hero #town-title { font-size:24px; }
+  .hero .today { font-size:12px; margin-bottom:0; }
+  #return-town { right:10px; padding:6px 10px; font-size:13px; }
+  .journal-heading { padding:12px 14px; gap:8px; }
+  .journal-heading .pixel { width:32px; height:32px; }
+  #journal { height:min(660px,calc(100dvh - 32px)); }
+  .journal-tools { padding:10px 10px 8px; }
+  #journal-list { padding:2px 10px 12px; }
+  .journal-entry { grid-template-columns:42px minmax(0,1fr) 8px; gap:10px; padding:10px; }
+  .entry-info strong { font-size:15px; }
+  .journal-foot { padding:10px 12px; }
+}
+@media (max-width:380px) {
+  .hero:has(#guide:not([hidden])) { padding:90px 8px 8px; min-height:0; }
+  .hero #town-title { font-size:22px; }
+  #guide { gap:7px; padding:7px 8px; grid-template-columns:34px minmax(0,1fr) 7px; }
+  #guide-timer, #guide #guide-status, #guide-when { font-size:11px; }
+  .guide-portrait img { width:32px; height:32px; }
+  #journal-filters button { font-size:12px; padding-inline:2px; }
+  #journal-filters { gap:4px; }
+  .journal-foot { font-size:11px; }
+}
+@media (max-height:500px) {
+  .journal-heading, .journal-tools { padding-block:6px; }
+  .journal-heading .pixel, #journal-context { display:none; }
+  #journal-filters { margin-top:5px; }
+  .journal-foot { padding-block:6px; }
+}
+
+
+/* Tiny Town • shared scenery, panel corners, item slots and controls */
+:root {
+  --brass:#ffc672; --brass-shade:#9c643f;
+  --recess:inset 0 2px #070f22,inset 2px 0 #0f1628,inset 0 -2px #ffffff0c;
+  --raised:inset 0 2px #ffffff1f,inset 2px 0 #ffffff0c,inset 0 -3px #080e2359,0 2px #090d1c;
+  --frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' shape-rendering='crispEdges'%3E%3Cpath fill='none' stroke='%23091222' stroke-width='4' d='M2 2H26V26H2Z'/%3E%3Cpath fill='none' stroke='%236c83a4' d='M1.5 1.5H26.5V26.5H1.5Z'/%3E%3Cg id='c'%3E%3Cpath fill='%23131a2c' d='M0 0h7v4H4v3H0z'/%3E%3Cpath fill='%23b37846' d='M1 1h6v2H3v4H1z'/%3E%3Cpath fill='%23ffdc88' d='M1 1h5v1H2v4H1z'/%3E%3Cpath fill='%23fff2b7' d='M4 4h1v1H4z'/%3E%3C/g%3E%3Cuse href='%23c' transform='translate(28 0) scale(-1 1)'/%3E%3Cuse href='%23c' transform='translate(0 28) scale(1 -1)'/%3E%3Cuse href='%23c' transform='translate(28 28) scale(-1 -1)'/%3E%3C/svg%3E");
+}
+body { --hills:var(--valley); isolation:isolate; background:#111c32; }
+body.night { --hills:var(--moonlight); }
+body::before {
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; image-rendering:pixelated;
+  background:linear-gradient(#0a142a7a,#0a132bca 45%,#0a132b94),var(--hills) center bottom / auto 100% repeat-x;
+}
+.topbar { background:linear-gradient(#1a2b46,#111b31); border-bottom-color:#7c6448; box-shadow:inset 0 -2px #2a3a52,0 3px #0c1028aa; }
+.app-nav button[aria-pressed=true]::before {
+  content:""; width:8px; height:8px; position:absolute; bottom:-4px; z-index:1;
+  transform:rotate(45deg); background:#ffed9f; box-shadow:inset -2px -2px #e49b4a,0 0 0 2px #362536;
+}
+.hero, .stat, .panel, .demo, .status, .overview, .app-version, #data-actions,
+button, input, textarea, select, #guide, #journal, .journal-entry, dialog, .deadline-gui { border-radius:1px; }
+.hero, dialog, .deadline-gui, #journal, #data-actions {
+  border-image:var(--frame) 7 / 13px / 2px stretch; box-shadow:0 4px #090f21,0 6px 18px #070e1d55;
+}
+#data-actions { padding:10px; }
+:is(.controls,.dialog-panel,.demo,.top-inner>.actions,.course-observer,#session-calendar-tools,.empty,form) button:where(:not(.lesson-tile,.primary,.danger,:disabled,#session-name-trigger)),
+:is(#show-summary,#journal-open,#sky-switch,#return-town):enabled, select:enabled {
+  box-shadow:var(--raised); border-color:#61789a #435775 #32435f;
+}
+:where(.controls,.dialog-panel,.demo,.top-inner>.actions,.course-observer,#session-calendar-tools,.empty,form) button:where(:not(.lesson-tile,.primary,.danger,:disabled,#session-name-trigger)) {
+  background-image:linear-gradient(#ffffff09 49%, #00000008 49%);
+}
+button:enabled:active:not(.app-nav button,.mark,.lesson-tile,.course-period,.course-name,.course-star,#session-name-trigger) { box-shadow:var(--recess); }
+input:not([type=checkbox]), textarea { box-shadow:var(--recess); background-color:#0e172a; }
+#guide, #journal-open, #sky-switch, #return-town, .guide-portrait, #guide-badge, .journal-entry, .journal-date { border-radius:1px; }
+.stat, .panel, dialog, #journal { border-color:#577090 #344967 #22334f; box-shadow:var(--raised),0 0 0 1px #0d1527; }
+.stat {
+  background:linear-gradient(130deg,color-mix(in srgb,var(--tone) 11%,#17253e),#18263e 70%);
+  position:relative;
+}
+.stat::after {
+  content:""; position:absolute; right:4px; top:4px; width:4px; height:4px;
+  background:var(--tone); box-shadow:-4px 0 color-mix(in srgb,var(--tone) 40%,transparent),0 4px color-mix(in srgb,var(--tone) 40%,transparent);
+}
+.stat>.pixel { padding:3px; background:#101d32; box-shadow:0 0 0 2px #7885a254,var(--recess); }
+.stat>span { color:#dbe4f1; }
+.demo, .status { background:#262735; border-color:#b18854; box-shadow:inset 0 2px #514037,0 2px #11182c; }
+.demo>span, .panel-head h2 { display:flex; align-items:center; gap:9px; }
+.demo>span::before, .panel-head h2::before, .resident::before, #course-chart .course-period::before,
+#session-observer-body::before, #tip-name::before, #guide[data-resident] .guide-portrait::before,
+.journal-entry[data-resident] strong::before, dialog:not(#journal) h2::before, #chart .name strong::before {
+  content:""; display:inline-block; flex:none; width:var(--icon-size,26px); height:var(--icon-size,26px);
+  background-image:var(--atlas,var(--people)); background-repeat:no-repeat; background-size:1200% 1100%;
+  background-position:calc(var(--tile-x,0) * 100% / 11) calc(var(--tile-y,7) * 10%);
+  image-rendering:pixelated; filter:drop-shadow(0 2px #0a1125aa); pointer-events:none;
+}
+.demo>span::before { --atlas:var(--buildings); --tile-x:11; --tile-y:6; }
+.panel-head h2::before { --tile-x:5; --tile-y:2; --icon-size:32px; }
+#timeline-title::before { --tile-x:7; --tile-y:7; }
+.panel-head { background:linear-gradient(90deg,#243858,transparent 80%); }
+.panel-head p { color:#cddbf0; }
+.panel-foot { color:#ccd8ea; background:#17253c; border-top:2px solid #354c6b; }
+.empty {
+  background:linear-gradient(90deg,#111b32aa,#10192fe6 36% 64%,#111b32aa),
+    var(--hills) center bottom / auto 100% repeat-x; image-rendering:pixelated; color:#eef2fa;
+}
+footer { text-shadow:1px 2px #080f21; color:#c2cfe2; }
+dialog::backdrop { background:#090d21bf; }
+dialog, #journal { background:linear-gradient(150deg,#233655,#17253e 58%); }
+dialog :is(h2,h3) { color:#ffe8a6; }
+.journal-entry { box-shadow:var(--raised); }
+.deadline-tooltip {
+  border-radius:0; background:linear-gradient(135deg,#302348,#1a1830 76%);
+  box-shadow:inset 0 0 0 2px #493765,0 0 0 2px #0b1021,0 5px 0 #080d1eb3;
+}
+#tip-name { display:flex; align-items:center; gap:8px; line-height:1.35; }
+#tip-name::before { --icon-size:32px; background-color:#14172b; box-shadow:0 0 0 2px #675181; }
+.deadline-tooltip:not([data-resident]) #tip-name::before { --tile-x:7; --tile-y:7; }
+:is(#session-stat-progress,#session-progress,#quest-progress) {
+  appearance:none; border:2px solid #10182d; border-radius:0; height:12px; background:#0e192c;
+}
+progress::-webkit-progress-bar { background:#0e192c; }
+progress::-webkit-progress-value { background:repeating-linear-gradient(90deg,#64e9a5 0 11px,#279269 11px 13px); box-shadow:inset 0 2px #bbfca4,inset 0 -2px #299266; }
+progress::-moz-progress-bar { background:repeating-linear-gradient(90deg,#64e9a5 0 11px,#279269 11px 13px); }
+@media (max-width:640px) {
+  .stat>.pixel { padding:0; box-shadow:none; background:none; }
+  .panel-head h2::before { --icon-size:26px; }
+  .demo>span { gap:6px; }
+  .demo>span::before { --icon-size:20px; }
+  .demo { padding:7px 9px; font-size:13px; }
+  .demo button { flex-shrink:0; }
+}
+
+#guide[data-resident] .guide-portrait img { display:none; }
+#guide[data-resident] .guide-portrait::before { --icon-size:40px; }
+.journal-entry[data-resident] strong::before { --icon-size:24px; vertical-align:-5px; margin-right:6px; }
+.journal-date, .journal-date span, .import-row, .empty { border-radius:0; }
+dialog h2 { display:flex; align-items:center; gap:10px; overflow-wrap:anywhere; }
+dialog h2::before { --icon-size:32px; }
+dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
+#editor h2::before { --tile-x:5; --tile-y:2; }
+:is(#delete-dialog,#reset-dialog,#course-remove-dialog) h2::before { --tile-x:7; --tile-y:9; }
+#session-stat-progress::-webkit-progress-bar { border-radius:0; }
+#session-stat-progress::-webkit-progress-value, #quest-progress::-webkit-progress-value {
+  background:repeating-linear-gradient(90deg,#67e6a1 0 11px,#289875 11px 13px);
+  box-shadow:inset 0 2px #b9ffc4,inset 0 -2px #2da076;
+}
+@media (max-width:640px) {
+  #guide[data-resident] .guide-portrait::before { --icon-size:34px; }
+  dialog h2::before { --icon-size:26px; }
+}
+/* The weekly board. Navigation and the selected lesson share the skyline. */
+#course-observer {
+  --sky:var(--hills); --trim:#ebbd6c; --edge:#725837; --board:#14223b;
+  border-radius:0; border-color:var(--trim); background:var(--board);
+  box-shadow:inset 0 0 0 3px var(--edge),0 0 0 2px #0d1127,0 4px #0b1324;
+  padding:14px; overflow-wrap:anywhere;
+}
+#course-observer.session-card { gap:12px; }
+#course-observer.session-card.upcoming {
+  --sky:var(--twilight); --trim:#c699fb; --edge:#543e86; --board:#241e40;
+  border-color:var(--trim); background:linear-gradient(145deg,#312653,#1d1934 75%);
+}
+#session-card-header {
+  padding:14px 16px; margin:-11px -11px 0; min-height:100px;
+  border-bottom:2px solid var(--edge); box-shadow:0 2px #0b1226;
+  background:linear-gradient(90deg,var(--board),transparent 46% 58%,var(--board)),
+    linear-gradient(transparent 35%,#0d1027c9),var(--sky) center 61% / auto 145px repeat-x;
+  image-rendering:pixelated;
+}
+.session-week-heading { flex:1 1 330px; min-width:0; grid-template-columns:auto minmax(0,1fr); gap:6px 12px; }
+.session-week-arrows { gap:5px; }
+.session-week-arrows button { min-width:34px; font:700 22px/1 system-ui,sans-serif; }
+#session-week-label { font:19px/1.5 var(--pixel); color:#ffecb1; text-shadow:2px 2px #151124; }
+#session-course-week-label { font-size:13px; color:#eee8fa; font-weight:550; text-shadow:1px 1px #161427,0 0 4px #161427; }
+#session-page-count {
+  display:inline-flex; align-items:center; gap:7px; padding:5px 9px;
+  background:#382751; border:2px solid var(--trim); box-shadow:var(--raised);
+  color:#fff0b6; text-shadow:1px 1px #181128; font-size:13px;
+}
+#session-page-count::before, .lesson-status::before {
+  content:""; flex:none; height:7px; width:7px; margin-inline:2px; transform:rotate(45deg);
+  background:currentColor; box-shadow:inset 2px 2px #ffffff69,inset -2px -2px #120d353d,0 0 0 1px #0b1026;
+}
+#session-card-header button:enabled { background-color:#41355f; border-color:#947ac5 #695592 #4e416e; }
+#session-card-header button:is(:hover,[aria-pressed=true]):enabled { background-color:#614992; border-color:#ddbaff; }
+#session-edit:enabled { color:#ffe5a0; }
+#session-week-empty { color:#ddd3f5; padding:14px; text-align:center; }
+#session-preview-list {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px;
+  margin:0; padding:0; list-style:none;
+}
+#session-preview-list li { min-width:0; }
+#session-preview-list .lesson-tile {
+  --slot-bg:#302952; --slot-tone:#d7b4ff; --slot-edge:#675292;
+  display:grid; grid-template-columns:minmax(0,1fr); gap:2px; grid-template-rows:1fr auto auto auto;
+  position:relative; padding:11px 13px 0; width:100%; height:100%; text-align:left;
+  white-space:normal; overflow-wrap:anywhere; font:500 13px/1.4 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; text-shadow:1px 1px #15122b; color:#f5f1ff;
+  background:linear-gradient(115deg,#ffffff08,transparent 55%),var(--slot-bg);
+  border:2px solid var(--slot-edge); box-shadow:inset 0 2px #ffffff12,0 0 0 2px #121027,0 4px #100e24;
+}
+#session-preview-list .is-past { --slot-bg:#25293e; --slot-tone:#b8bfd2; --slot-edge:#414961; color:#bcc5d9; }
+#session-preview-list .is-live { --slot-bg:#183c41; --slot-tone:#8aefae; --slot-edge:#519887; }
+#session-preview-list .lesson-tile:hover { background-color:color-mix(in srgb,var(--slot-bg),#8872d2 16%); border-color:#a288d4; }
+#session-preview-list .lesson-tile[aria-pressed=true] {
+  border-color:#ebcaff; background-color:color-mix(in srgb,var(--slot-bg),#985ced 22%);
+  box-shadow:inset 0 0 0 2px #965bd6,0 0 0 2px #824cc3,0 4px #110c26;
+}
+.lesson-tile[aria-pressed=true]::after {
+  content:""; position:absolute; right:9px; top:-5px; width:14px; height:18px; background:#ffd679;
+  box-shadow:inset 3px 0 #ffecad,inset -3px 0 #c48644;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);
+}
+.tile-heading { display:flex; gap:12px; align-items:flex-start; padding-bottom:7px; min-height:58px; }
+.lesson-title { min-width:0; }
+.lesson-title b { display:block; width:fit-content; font-size:15px; line-height:1.32; color:#f4e7ff; }
+.lesson-meta { display:block; margin-top:3px; color:var(--slot-tone); font-size:12px; }
+.resident {
+  --icon-size:42px; display:inline-grid; flex:none; place-items:center; width:var(--icon-size); height:var(--icon-size);
+  background:linear-gradient(#221e43 64%,#453568 64% 74%,#322852 74%);
+  box-shadow:0 0 0 2px var(--slot-edge),inset 0 2px #100f28;
+}
+.is-past .resident, .course-period[data-phase=ended] .resident { filter:saturate(.42); }
+.is-past .lesson-title b { color:#ced2e0; }
+.lesson-date { color:var(--slot-tone); }
+.lesson-time { font-weight:650; }
+.lesson-status {
+  display:flex; align-items:center; gap:7px; margin:7px -10px 3px; padding:6px 10px;
+  color:#ffdf91; background:#0b0b234d; font-size:12px; font-weight:650; border-top:1px solid #ffffff10;
+}
+.is-past .lesson-status { color:#b7c0d3; }
+.is-live .lesson-status { color:#93efb1; }
+.lesson-tile[data-state=cancelled] .lesson-status { color:#ff99a2; }
+.lesson-tile.has-note .lesson-status::after, .course-period.has-note .period-top::after {
+  content:""; margin-left:auto; width:8px; height:10px; flex:none; background:#ff8185; box-shadow:inset -2px -2px #b64262;
+}
+#session-observer-body {
+  min-width:0; flex:1 1 310px; position:relative; padding:6px 10px 6px 80px; min-height:70px;
+}
+#session-observer-body::before {
+  --icon-size:58px; position:absolute; left:4px; top:6px; background-color:#11182c;
+  box-shadow:0 0 0 2px var(--trim),0 0 0 4px #080c1f;
+}
+#session-name-trigger, #course-observer-name { font:17px/1.5 var(--pixel); text-shadow:2px 2px #071524; }
+#session-name-trigger.in-lesson { color:#87ffb2; }
+#session-live-label { color:#9cf5bd; font-weight:650; }
+#session-observer-body .course-window { font-size:13px; color:#d2d9f2; }
+#session-observer-body #session-card-note { color:#ff9a9f; }
+#course-observer-actions.timeline-actions {
+  background:#1b1733; border:2px solid #c598ff; box-shadow:0 3px #090e24; padding:4px; gap:4px;
+}
+#course-observer-actions.timeline-actions button:enabled { background-color:#493769; border-color:#786198; }
+#course-observer-actions.timeline-actions button:enabled:hover { border-color:#efcaff; }
+@media (min-width:1051px) {
+  #session-preview-list:has(>li:nth-child(9):not([hidden])):not(:has(>li:nth-child(10):not([hidden]))) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:1050px) { #session-preview-list { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:830px) {
+  #session-preview-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  #session-card-header { padding:12px; background-position:center,center,26% 54%; }
+  .session-week-heading { flex-basis:100%; }
+}
+@media (max-width:620px) {
+  #course-observer { padding:11px; }
+  #session-card-header { margin:-8px -8px 0; gap:7px; padding:10px; background-size:auto,auto,auto 190px; background-position:center,center,27% 50%; }
+  #session-card-header button { min-height:34px; padding-inline:6px; }
+  #session-week-label { font-size:16px; }
+  #session-course-week-label { font-size:12px; padding:2px 4px; background:#17132994; }
+  #session-page-count { font-size:12px; padding:4px 7px; }
+  #session-preview-list .lesson-tile { font-size:12px; padding:9px 8px 0; }
+  .tile-heading { display:grid; grid-template-columns:30px minmax(0,1fr); gap:2px 9px; min-height:0; }
+  .lesson-title { display:contents; }
+  .tile-heading .resident { --icon-size:30px; margin:1px; }
+  .lesson-title b { font-size:13px; }
+  .lesson-meta { font-size:11px; grid-column:1/-1; }
+  .lesson-status { margin:5px -6px 2px; padding:5px; font-size:11px; }
+  #session-observer-body { padding:4px 0 4px 53px; }
+  #session-observer-body::before { --icon-size:38px; }
+  #session-live { margin:8px 0 0 -52px; }
+}
+@media (max-width:374px) {
+  #session-preview-list { grid-template-columns:minmax(0,1fr); }
+  .tile-heading { display:flex; gap:8px; }
+  .lesson-title { display:block; }
+  .tile-heading .resident { margin:2px; }
+}
+
+#course-observer:not(.session-card) { padding:8px 12px; }
+#course-observer:not(.session-card) #session-observer-body { min-height:38px; padding:0 0 0 50px; }
+#course-observer:not(.session-card) #session-observer-body::before { --icon-size:33px; top:2px; }
+#course-observer-name { font:700 15px/1.3 system-ui,sans-serif; }
+@media (min-width:621px) {
+  #session-preview-list:has(>li:nth-child(2):not([hidden])):not(:has(>li:nth-child(3):not([hidden]))) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:620px) {
+  .session-week-arrows { gap:6px; }
+  .lesson-tile[aria-pressed=true]::after { width:10px; height:13px; right:6px; }
+}
+/* The map is decorative. Track, brush and marker coordinates remain unscaled. */
+.overview {
+  border:1px solid #8a754f; border-radius:0; box-shadow:inset 0 0 0 3px #0f172b,0 2px #0e1529;
+  background:linear-gradient(#0c142cdd,#0c142c3d 44%,#080f2999 72%,#10192eea),
+    var(--hills) center 50% / auto 175px repeat-x;
+  image-rendering:pixelated;
+}
+#deadline-view .overview { background-size:auto,auto 136px; }
+.overview-head strong { font:15px/1.45 var(--pixel); color:#ffecaf; text-shadow:2px 2px #0b1327; }
+.overview-head span, .overview-dates { color:#eef6ff; font-weight:550; }
+.overview-track::before { height:5px; background:#87734e; box-shadow:inset 0 2px #d4b472,0 0 0 2px #10162a; }
+.mark::after { border:2px solid #172237; box-shadow:inset 2px 2px #ffffff76,0 0 0 1px #152033; }
+.course-map-period { height:10px; top:calc(50% - 5px); background:#65e9ca; box-shadow:0 0 0 1px #0b2031,inset 0 2px #c2ffdc,inset 0 -2px #30a78a; }
+.brush { background:#ffc23a26; border-radius:0; border-color:#ffde72; box-shadow:0 0 0 2px #171832,inset 0 0 0 1px #171832; }
+.course-map-callout { background:#131a30; border-radius:0; box-shadow:0 0 0 2px #101527,inset 0 2px #604e36; }
+.mini-now, .now-line { box-shadow:0 0 0 1px #3c2a1fd6,0 0 8px #ffcf4180; }
+.now-line span, .session-calendar-now time { font-weight:750; box-shadow:inset 0 2px #fff3, inset 0 -2px #793c162b; }
+.chart { border-color:#677b9b; }
+.cell.name { background:linear-gradient(90deg,#233451,#19273e); box-shadow:inset 0 1px #ffffff0e; }
+.cell.name-head, .axis, .session-day-head {
+  background:linear-gradient(#304766 0 3px,#233751 3px 54%,#20314a 54%);
+  box-shadow:inset 0 -3px #142238;
+}
+.cell.name-head { color:var(--yellow); }
+#chart .name-head { font:15px/1.4 var(--pixel); }
+.tick { color:#d1dff1; border-left-color:#8c9ab04d; }
+.tick time { color:#ffe8b6; }
+.track, .course-track {
+  background:linear-gradient(to right,#61749b4d 1px,transparent 1px) 0 0 / 25% 100%,
+    linear-gradient(to bottom,transparent calc(100% - 1px),#47588044 0) 0 0 / 100% var(--lane-size,100%),
+    linear-gradient(90deg,#364b7029 2px,transparent 2px) 0 50% / 12px 2px repeat-x,#101b30;
+}
+#chart .chart-row { --tile-x:8; --tile-y:9; }
+#chart .chart-row[data-state=steady] { --tile-x:6; }
+#chart .chart-row[data-state=soon] { --tile-x:5; }
+#chart .chart-row:is([data-state=urgent],[data-state=late]) { --tile-x:7; }
+#chart .chart-row[data-state=done] { --tile-x:8; --tile-y:7; }
+#chart .name strong::before { --icon-size:22px; margin-right:5px; vertical-align:-5px; }
+#chart .name button { box-shadow:inset 0 1px #ffffff17,inset 0 -2px #132239,0 1px #0c1327; }
+.bar {
+  border-radius:0;
+  background:repeating-linear-gradient(90deg,transparent 0 18px,#060d252e 18px 20px),var(--bar);
+  box-shadow:inset 0 2px #ffffff63,inset 0 5px #ffffff18,inset 0 -4px #0f183b50,0 0 0 2px #0b1122;
+}
+.count { text-shadow:1px 2px #081126c9,0 0 3px #000; }
+#course-chart .course-period, .session-day-body .course-period {
+  --trim-line:inset 0 0 0 1px #070f2380;
+  background:linear-gradient(125deg,#ffffff10,transparent 70%),var(--period-fill);
+  border-radius:0; box-shadow:var(--trim-line),inset 4px 0 var(--period-edge),inset 0 3px #ffffff30,inset 0 -3px #0c162959;
+}
+#course-chart .course-period::before { --icon-size:20px; vertical-align:-5px; margin-right:5px; }
+#course-chart .course-period[aria-pressed=true], .session-day-body .course-period[aria-pressed=true] {
+  --trim-line:inset 0 0 0 2px var(--yellow),inset 0 0 0 3px #271e2f;
+}
+.course-period.session-cancelled { --period-fill:#553246; --period-edge:#ff949d; opacity:1; }
+.course-name[aria-pressed=true] { color:var(--yellow); }
+.course-guide-tag, .course-cursor-tag { border-radius:0; box-shadow:0 2px #090e1e; }
+
+/* Vertical timetable. Only the content inside a lesson changes as the user zooms. */
+#session-calendar-tools { align-items:end; }
+#session-zoom-controls { gap:4px; }
+#session-zoom-controls button { font:17px/1 var(--pixel); min-width:36px; padding-inline:7px; color:#ffde98; }
+#session-zoom-fit:enabled { background-color:#503f79; border-color:#9381cb; }
+#session-calendar { scroll-padding:56px 0 0 56px; border-top:2px solid #4c6481; background:#101b30; }
+.session-calendar-grid { position:relative; }
+.session-day-head {
+  display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:54px;
+  gap:1px; padding:5px; border:0; border-right:1px solid #4c6481; border-bottom:1px solid #495d80;
+  color:#e5edff; font-size:12px;
+}
+.session-day-head.session-hours { z-index:6; font:13px/1.5 var(--pixel); color:#ffeaaf; }
+.session-day-head b { color:#ffe7b5; font:14px/1.5 var(--pixel); }
+.session-day-head.is-today {
+  background:linear-gradient(#835a34,#543853); box-shadow:inset 0 3px #ffe2a2,inset 0 -3px #ffc761;
+}
+.session-day-head.is-today b::before { content:"◆"; color:#ffdf76; font:12px system-ui; padding-right:5px; }
+.session-day-head.is-marked { box-shadow:inset 0 0 0 3px var(--red); }
+.session-day-body {
+  --column:#111c32; border-color:#415576;
+  background:linear-gradient(#495d7a91 1px,transparent 1px) 0 0 / 100% var(--session-hour),
+    radial-gradient(circle,#7896bf50 .8px,transparent 1px) 0 0 / 8px var(--session-hour),
+    var(--column);
+}
+.session-day-body.is-today { --column:#28263a; box-shadow:inset 2px 0 #d1974355,inset -2px 0 #d1974355; }
+.session-day-body.session-hours { --column:#20314b; color:#c5d7ea; box-shadow:2px 0 #0a1324; }
+.session-hours span { font-weight:650; left:8px; }
+.session-day-body .course-period {
+  container:lesson / size; isolation:isolate; text-shadow:1px 1px #10152da6;
+  text-decoration:none; padding:0; display:flex; align-items:stretch;
+}
+.period-info, .period-info * { pointer-events:none; }
+.period-info { width:100%; padding:8px 8px 6px 10px; display:flex; flex-direction:column; gap:5px; overflow:hidden; }
+.period-top { display:flex; align-items:center; gap:7px; color:#ffefbd; }
+.period-clock { white-space:nowrap; font-size:12px; font-weight:750; }
+.period-top .resident { --icon-size:26px; --slot-edge:#ffffff54; background:#0e193952; box-shadow:0 0 0 1px var(--slot-edge); }
+.period-info b { line-height:1.28; overflow:hidden; }
+.period-caption { color:#f1f5ff; font-size:11px; font-weight:550; }
+.session-cancelled .period-info b { text-decoration:line-through; }
+.session-cancelled .period-caption { color:#ffb6b9; }
+.session-calendar-now { box-shadow:0 0 0 1px #0f182c,0 0 6px #ffdc5266; }
+.session-calendar-now time { right:0; padding:2px 5px; box-shadow:0 0 0 1px #0f182c; }
+.session-calendar-now::before { content:""; background:inherit; position:absolute; width:8px; height:8px; top:-3px; left:1px; transform:rotate(45deg); }
+@container lesson (max-height:108px) or (max-width:125px) {
+  .period-top .resident { display:none; }
+  .period-info { gap:2px; padding:5px 4px 4px 7px; font-size:12px; }
+  .period-clock { font-size:11px; }
+}
+@container lesson (max-height:74px) or (max-width:94px) {
+  .period-caption { display:none; }
+  .period-clock { font-size:10px; }
+}
+@container lesson (max-height:44px) or (max-width:74px) {
+  .period-info { padding:2px 4px 1px 6px; justify-content:center; }
+  .period-top { display:none; }
+  .period-info b { display:block; white-space:nowrap; text-overflow:ellipsis; font-size:11px; }
+}
+.session-day-body .course-period::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1; inset:3px 3px 4px 5px;
+  background:var(--hills) calc(50% + (var(--tile-x) - 2) * 56px) bottom / auto 112px repeat-x;
+  mask-image:linear-gradient(transparent max(52%,100% - 82px),#0009);
+  image-rendering:pixelated;
+}
+.session-day-body .course-period[data-phase=ended]::before { filter:grayscale(1); opacity:.6; }
+.session-day-body .course-period[data-phase=active]::before { filter:hue-rotate(-60deg); }
+.period-info b, .period-caption { text-shadow:1px 1px #111a33,0 0 4px #142445; }
+@media (max-width:640px) {
+  #chart .name strong::before { --icon-size:18px; margin-right:3px; }
+  #session-zoom-controls { gap:3px; }
+  #chart .name-head { font-size:13px; }
+  .overview-head strong { font-size:12px; }
+  .overview-head span { max-width:47%; }
+  .overview-head { gap:4px; }
+}
 </style>
 </head>
 <body data-view="deadlines">
@@ -689,7 +1230,7 @@ input:focus, textarea:focus { border-color:var(--yellow); }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.29.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.31.0</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -721,9 +1262,9 @@ input:focus, textarea:focus { border-color:var(--yellow); }
     <!-- Kenney, Tiny Town 1.1 and Tiny Dungeon 1.0, CC0 1.0. See README for links. -->
     <img hidden id="town-tiles" alt="" src="data:image/png;base64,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">
     <img hidden id="town-people" alt="" src="data:image/png;base64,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">
-    <div class="landscape" aria-hidden="true">
+    <div class="landscape">
       <canvas id="town" width="448" height="88" role="img" aria-label="Bản đồ Tiny Town theo tab đang mở"></canvas>
-      <svg viewBox="0 0 448 88" preserveAspectRatio="none" shape-rendering="crispEdges">
+      <svg aria-hidden="true" viewBox="0 0 448 88" preserveAspectRatio="none" shape-rendering="crispEdges">
         <g class="ripple" fill="#b5f7ff">
           <path d="M269 1h6v1h-6zM260 12h3v1h-3zM265 13h6v1h-6zM275 27h4v1h-4zM257 33h5v1h-5z"/>
           <path d="M258 70h4v1h-4zM251 74h6v1h-6zM261 77h3v1h-3z"/>
@@ -743,6 +1284,21 @@ input:focus, textarea:focus { border-color:var(--yellow); }
         <span id="quest-count"></span>
       </div>
     </div>
+    <button type="button" id="journal-open" hidden aria-haspopup="dialog" aria-controls="journal">
+      <svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Sổ tay
+    </button>
+    <button type="button" id="guide" hidden>
+      <span class="guide-portrait" aria-hidden="true">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAABGdBTUEAALGPC/xhBQAAAB5QTFRFAAAAqrfMvWxKJitEi5u00XbQ98KCwMvcm0yjPyYxhW+MwQAAAAF0Uk5TAEDm2GYAAABoSURBVAjXTc2xCYBADAXQa28ewREOF7CwViKWVjkX0KQTQcnf1gQbUz1+Qn5KGThTDPApQwQImH3KcKgvs/U+6rgVsCGSQjRFgtKMbdzgmXlB/NsLdZ6AhLkSfpCLeZOAHas6vJSrV7xSOjc2m/JhPQAAAABJRU5ErkJggg==" width="40" height="40" alt="">
+        <span id="guide-badge">!</span>
+      </span>
+      <span class="guide-info">
+        <span class="guide-heading"><b id="guide-status"></b><span id="guide-timer"></span></span>
+        <strong id="guide-name"></strong>
+        <span id="guide-when"></span>
+      </span>
+      <span class="guide-arrow" aria-hidden="true"></span>
+    </button>
     <button id="sky-switch" type="button" aria-label="Cảnh đêm trong làng" aria-pressed="false">
       <svg class="pixel" aria-hidden="true"><use href="#sun"/></svg><svg class="pixel" aria-hidden="true"><use href="#moon"/></svg><span id="clock">--:--</span>
     </button>
@@ -935,11 +1491,51 @@ input:focus, textarea:focus { border-color:var(--yellow); }
         <p id="course-empty-message">Chưa có học phần. Dán JSON để tạo lịch học.</p>
         <div id="course-demo-action" class="actions"><button id="course-demo" type="button">Xem thời khóa biểu mẫu</button></div>
       </div>
-      <div class="panel-foot"><span>Kéo, vuốt ngang hoặc Shift + lăn chuột để lướt · Bấm dải học để xem vừa khung</span></div>
+      <div class="panel-foot">
+        <span id="course-hint">Kéo, vuốt ngang hoặc Shift + lăn chuột để lướt · Bấm dải học để xem vừa khung</span>
+        <span id="calendar-hint" hidden>Chọn một buổi để xem các nút điều hướng · Bấm lần nữa để ghi chú · Nhấn = để xem vừa lịch</span>
+      </div>
     </section>
   </div>
   <footer>Tiny Town <span aria-hidden="true">◆</span> Đồ họa CC0 của Kenney</footer>
 </main>
+
+<button type="button" id="return-town" hidden><span aria-hidden="true">↑</span> Về làng</button>
+<dialog id="journal" aria-labelledby="journal-title">
+  <div class="journal-heading">
+    <svg class="pixel" aria-hidden="true"><use href="#book"/></svg>
+    <div>
+      <h2 id="journal-title">Sổ tay</h2>
+      <p id="journal-context"></p>
+    </div>
+    <button id="journal-close" type="button" aria-label="Đóng sổ tay">×</button>
+  </div>
+  <div class="journal-tools">
+    <input type="search" id="journal-search" autocomplete="off" placeholder="Tìm trong sổ tay" aria-label="Tìm trong sổ tay">
+    <div role="group" aria-label="Lọc theo trạng thái" id="journal-filters">
+      <button type="button" data-group="pending"></button>
+      <button type="button" data-group="past"></button>
+      <button type="button" data-group="cancelled" hidden></button>
+    </div>
+  </div>
+  <div id="journal-list"></div>
+  <div class="journal-foot">
+    <span id="journal-count" role="status"></span>
+    <span>Chọn một mục để xem trên lịch</span>
+  </div>
+</dialog>
+<template id="journal-row">
+  <button type="button" class="journal-entry">
+    <span class="journal-date"><b></b><span></span></span>
+    <span class="entry-info">
+      <span class="entry-meta"></span>
+      <strong></strong>
+      <span class="entry-detail"></span>
+      <span class="entry-note"></span>
+    </span>
+    <span class="guide-arrow" aria-hidden="true"></span>
+  </button>
+</template>
 
 <dialog id="session-edit-dialog" aria-labelledby="session-edit-title">
   <form id="session-edit-form">
@@ -1075,6 +1671,27 @@ input:focus, textarea:focus { border-color:var(--yellow); }
   </div>
 </dialog>
 
+<template id="week-slot">
+  <li>
+    <button type="button" class="lesson-tile">
+      <span class="tile-heading">
+        <span class="resident" aria-hidden="true"></span>
+        <span class="lesson-title"><b></b><span class="lesson-meta"></span></span>
+      </span>
+      <span class="lesson-date"></span>
+      <span class="lesson-time"></span>
+      <span class="lesson-status"></span>
+    </button>
+  </li>
+</template>
+<template id="calendar-slot">
+  <span class="period-info">
+    <span class="period-top"><span class="resident" aria-hidden="true"></span><span class="period-clock"></span></span>
+    <b></b>
+    <span class="period-caption"></span>
+  </span>
+</template>
+
 <template id="row-template">
   <article class="chart-row">
     <div class="cell name">
@@ -1201,7 +1818,6 @@ function persist(items = records) {
 }
 
 function loadDemo() {
-  if (records.length) return;
   const now = Date.now();
   const samples = [
     ['Nộp bản nháp báo cáo', 3.5], ['Hoàn thiện slide thuyết trình', 25],
@@ -1235,12 +1851,13 @@ function state(item, now) {
   return left <= 3 * day ? 'soon' : 'steady';
 }
 
-function remainingLabel(remaining) {
-  if (remaining < minute) return '<1m left';
-  const mins = Math.floor(remaining / minute);
-  const hours = Math.floor(mins / 60);
-  if (hours >= 24) return `${Math.floor(hours / 24)}d ${hours % 24}h left`;
-  return hours ? `${hours}h ${mins % 60}m left` : `${mins}m left`;
+function remainingLabel(remaining, compact = false) {
+  if (remaining < minute) return Math.ceil(Math.max(0, remaining) / 1000) + ' giây';
+  if (!compact) return formatCourseTimeLeft(remaining);
+  const minutes = Math.floor(remaining / minute);
+  const hours = Math.floor(minutes / 60);
+  if (hours >= 24) return Math.floor(hours / 24) + 'd ' + hours % 24 + 'h';
+  return (hours ? hours + 'h ' : '') + minutes % 60 + 'm';
 }
 
 function windowAt(start, span) {
@@ -1345,8 +1962,9 @@ function update() {
   });
 
   const counts = { steady: 0, soon: 0, urgent: 0, late: 0, done: 0 };
-  for (const { item, bar, count } of rows) {
+  for (const { item, row, bar, count } of rows) {
     const kind = state(item, now);
+    if (row.dataset.state !== kind) row.dataset.state = kind;
     counts[kind]++;
     const left = clamp(nowPart, 0, 1);
     const due = fraction(item.due, frame);
@@ -1360,7 +1978,7 @@ function update() {
     bar.style.setProperty('--start', percent(left));
     bar.style.setProperty('--width', percent(width));
     count.style.setProperty('--caption', `calc(${percent(width > 0 ? left : 0)} + 8px)`);
-    const label = active ? remainingLabel(item.due - now) : texts[kind];
+    const label = active ? 'Còn ' + remainingLabel(item.due - now) : texts[kind];
     put(count, `${due < 0 ? '← ' : ''}${label}${due > 1 ? ' →' : ''}`);
   }
   put($('total-count'), rows.length);
@@ -1369,6 +1987,7 @@ function update() {
   put($('late-count'), counts.late);
   put($('done-count'), counts.done);
   paintProgress('deadlines', counts.done, rows.length);
+  townGuide.refresh();
   paintOverview(now, frame);
   if (activeTooltip) {
     activeTooltip.paint(now);
@@ -1398,8 +2017,8 @@ function hideDeadlineTooltip() {
 function refreshDeadlineTooltip(item, now) {
   const kind = state(item, now);
   const remaining = item.due - now;
-  const countdown = remaining < minute ? `${Math.ceil(Math.max(0, remaining) / 1000)} giây` : remainingLabel(remaining);
-  put($('tip-countdown'), kind === 'done' || kind === 'late' ? texts[kind] : `Còn lại: ${countdown.replace(' left', '')}`);
+  const countdown = remainingLabel(remaining, true);
+  put($('tip-countdown'), kind === 'done' || kind === 'late' ? texts[kind] : `Còn lại: ${countdown}`);
   const status = $('tip-status');
   status.hidden = kind === 'done' || kind === 'late';
   status.dataset.state = kind;
@@ -1435,6 +2054,7 @@ function positionDeadlineTooltip() {
 }
 
 function showDeadlineTooltip(track, item, source, event) {
+  delete deadlineTooltip.dataset.resident;
   showTimelineTooltip(track, source, event, now => {
     put($('tip-name'), item.name);
     put($('tip-date-label'), 'Hạn chót');
@@ -1610,7 +2230,14 @@ function render() {
   $('marks').replaceChildren(...rows.map(entry => entry.mark));
   $('empty').hidden = rows.length > 0;
   $('demo-banner').hidden = !demo;
-  $('reset-all').disabled = records.length === 0;
+  $('reset-all').disabled = Boolean(demo) || records.length === 0;
+  townGuide.set('deadlines', rows.map(({item,row}) => ({
+    name:item.name, row, start:item.due, done:item.done,
+    locate() {
+      showCenter(item.due);
+      return row.querySelector('.focus');
+    }
+  })), Boolean(demo));
   update();
 }
 
@@ -2094,6 +2721,246 @@ $('export').addEventListener('click', () => {
   put($('message'), `Đã xuất ${records.length} deadline.${demo ? ' Dữ liệu mẫu không có trong file.' : ''}`);
 });
 
+function formatCourseTimeLeft(milliseconds) {
+  const minutes = Math.floor(Math.max(0, milliseconds) / minute);
+  const days = Math.floor(minutes / 1440);
+  const hours = Math.floor(minutes / 60) % 24;
+  const mins = minutes % 60;
+  return days ? `${days} ngày ${hours} giờ`
+    : hours ? `${hours} giờ ${mins} phút`
+    : minutes ? `${minutes} phút` : 'dưới 1 phút';
+}
+
+// The guide is a read-only index of the three existing timelines. Each destination
+// retains its original row, so repeated names and simultaneous lessons stay distinct.
+function createTownGuide() {
+  const guide = $('guide');
+  const journal = $('journal');
+  const search = $('journal-search');
+  const list = $('journal-list');
+  const filters = [...$('journal-filters').children];
+  const index = new Map();
+  const viewNames = { deadlines: 'deadline', courses: 'học phần', sessions: 'buổi học' };
+  let selectedGroup, entries = [], current, view;
+  let boundary = 0;
+  const shortDate = new Intl.DateTimeFormat('vi-VN', { day:'2-digit', month:'2-digit', year:'numeric' });
+  const fold = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
+
+  function describe(item, now) {
+    let at = item.start, group = 'pending', status, mood = 'gold', dateOnly = item.startByDay;
+    if (view === 'deadlines') {
+      status = 'Hạn gần nhất';
+      if (item.done) {
+        group = 'past';
+        status = 'Đã hoàn thành';
+        mood = 'green';
+      } else if (at <= now) {
+        status = 'Quá hạn';
+        mood = 'red';
+      }
+    } else if (view === 'sessions') {
+      if (item.cancelled) {
+        group = 'cancelled';
+        status = 'Nghỉ buổi này';
+        mood = 'gray';
+      } else if (item.end <= now) {
+        group = 'past';
+        status = 'Đã kết thúc';
+        mood = 'gray';
+      } else if (item.start <= now) {
+        status = 'Đang học';
+        mood = 'green';
+        at = item.end;
+      } else {
+        status = item.makeup ? 'Học bù' : 'Buổi kế tiếp';
+        mood = 'purple';
+      }
+    } else if (item.start > now) {
+      status = 'Sắp bắt đầu';
+    } else {
+      at = item.end;
+      dateOnly = item.endByDay;
+      const finished = at <= now;
+      group = finished ? 'past' : 'pending';
+      status = finished ? 'Đã kết thúc' : 'Sắp kết thúc';
+      mood = finished ? 'gray' : 'blue';
+    }
+    // Date-only courses end at the *exclusive* midnight after the displayed final day.
+    const date = dateOnly && at === item.end ? at - 1 : at;
+    let when = shortDate.format(date);
+    if (view === 'sessions') {
+      when += ' · ' + labels.time.format(item.start) + '–' + labels.time.format(item.end);
+      if (item.room) when += ' · ' + item.room;
+    } else if (!dateOnly) {
+      when += ' · ' + labels.time.format(date);
+    }
+    const detail = [when, item.extra].filter(Boolean).join(' · ');
+    return { item, at, date, group, status, mood, when, detail,
+      query:fold([item.name, detail, item.note, item.code].join(' ')) };
+  }
+
+  function rebuild(now) {
+    view = document.body.dataset.view;
+    const data = index.get(view);
+    boundary = Infinity;
+    entries = [];
+    for (const item of data?.items ?? []) {
+      if (item.row.hidden) continue;
+      if (item.start > now) boundary = Math.min(boundary, item.start);
+      if (item.end > now) boundary = Math.min(boundary, item.end);
+      entries.push(describe(item, now));
+    }
+    // In-progress classes come first. Then show the nearest future target,
+    // keeping missed deadlines accessible even after the last deadline passes.
+    const rank = e => e.group !== 'pending' ? 3
+      : view === 'sessions' && e.item.start <= now ? 0 : e.at > now ? 1 : 2;
+    entries.sort((a,b) => rank(a) - rank(b) || (rank(a) < 2 ? a.at - b.at : b.at - a.at));
+    current = entries.find(e => e.group !== 'cancelled') ?? entries[0];
+    const welcome = !current && view === 'deadlines' && !data?.demo;
+    guide.hidden = !current && !welcome;
+    $('journal-open').hidden = !entries.length;
+    if (current && view !== 'deadlines') showResident(guide, current.item);
+    else delete guide.dataset.resident;
+    if (welcome) {
+      guide.dataset.mood = 'gold';
+      put($('guide-status'), 'Chào mừng đến Tiny Town');
+      put($('guide-name'), 'Khám phá lịch mẫu');
+      put($('guide-when'), 'Thử cả ba tab với dữ liệu mẫu');
+      put($('guide-timer'), '');
+      put($('guide-badge'), '!');
+      guide.title = 'Xem toàn bộ dữ liệu mẫu';
+      guide.setAttribute('aria-label', guide.title);
+    }
+    if (current) {
+      const {item, status, mood, when, group} = current;
+      guide.dataset.mood = mood;
+      put($('guide-name'), item.name);
+      put($('guide-status'), status);
+      put($('guide-when'), when);
+      put($('guide-badge'), group === 'pending' ? '!' : group === 'past' ? '✓' : '–');
+      guide.title = 'Xem trên timeline · ' + item.name + ' · ' + when;
+      guide.setAttribute('aria-label', ['Xem trên timeline',item.name,status,when].join(', '));
+    }
+    if (journal.open) {
+      if (!entries.length) journal.close();
+      else paintJournal();
+    }
+  }
+
+  function refresh(force = false) {
+    const now = Date.now();
+    if (force || view !== document.body.dataset.view || now >= boundary) rebuild(now);
+    if (!current) return;
+    const distance = Math.abs(current.at - now);
+    const clock = remainingLabel(distance);
+    put($('guide-timer'), current.group !== 'pending' ? '' : (current.at <= now ? 'Trễ ' : 'Còn ') + clock);
+  }
+
+  function paintJournal() {
+    const input = fold(search.value);
+    const data = index.get(view);
+    const context = [data.demo && 'Dữ liệu mẫu', entries.length < data.items.length && 'Đang lọc yêu thích'];
+    put($('journal-title'), 'Sổ tay ' + viewNames[view]);
+    put($('journal-context'), context.filter(Boolean).join(' · ') || 'Tiny Town');
+    const counts = {pending:0, past:0, cancelled:0};
+    const matches = entries.filter(entry => entry.query.includes(input));
+    for (const entry of matches) counts[entry.group]++;
+    const names = view === 'deadlines'
+      ? { pending:'Cần làm', past:'Đã xong' }
+      : { pending:'Còn lại', past:'Đã qua', cancelled:'Nghỉ' };
+    for (const filter of filters) {
+      const group = filter.dataset.group;
+      filter.hidden = group === 'cancelled' && view !== 'sessions';
+      if (filter.hidden) continue;
+      filter.setAttribute('aria-pressed', String(group === selectedGroup));
+      put(filter, names[group] + ' · ' + counts[group]);
+    }
+    const results = matches.filter(entry => entry.group === selectedGroup);
+    const fragment = document.createDocumentFragment();
+    for (const entry of results) {
+      const { item, date, mood, status, detail } = entry;
+      const row = $('journal-row').content.firstElementChild.cloneNode(true);
+      if (view !== 'deadlines') showResident(row, item);
+      const d = new Date(date);
+      row.dataset.mood = mood;
+      put(row.querySelector('.journal-date b'), String(d.getDate()).padStart(2,'0'));
+      put(row.querySelector('.journal-date span'), 'Th ' + (d.getMonth()+1));
+      const state = status === 'Hạn gần nhất' ? 'Đến hạn' : status === 'Buổi kế tiếp' ? 'Sắp học' : status;
+      put(row.querySelector('.entry-meta'), state);
+      put(row.querySelector('strong'), item.name);
+      put(row.querySelector('.entry-detail'), detail);
+      put(row.querySelector('.entry-note'), item.note || '');
+      row.addEventListener('click', () => goTo(entry));
+      fragment.append(row);
+    }
+    if (!results.length) {
+      const empty = document.createElement('p');
+      put(empty, input ? 'Không tìm thấy trong nhóm này.' : 'Chưa có mục nào trong nhóm này.');
+      fragment.append(empty);
+    }
+    const focused = list.contains(document.activeElement);
+    const offset = list.scrollTop;
+    list.replaceChildren(fragment);
+    list.scrollTop = offset;
+    put($('journal-count'), results.length + ' mục');
+    if (focused) filters.find(button => button.dataset.group === selectedGroup).focus();
+  }
+
+  function goTo(entry) {
+    if (!entry) return;
+    if (journal.open) journal.close();
+    hideDeadlineTooltip();
+    const target = entry.item.locate();
+    if (!target?.isConnected) return;
+    target.focus({ preventScroll:true });
+    target.scrollIntoView({ block:'center', inline:'center' });
+    const highlight = target.closest('.chart-row') || target;
+    highlight.classList.add('town-target');
+    setTimeout(() => highlight.classList.remove('town-target'), 2400);
+  }
+
+  guide.addEventListener('click', () => {
+    if (current) goTo(current);
+    else $('demo-all').click();
+  });
+  $('journal-open').addEventListener('click', () => {
+    refresh(true);
+    if (!current) return;
+    hideDeadlineTooltip();
+    selectedGroup = current.group;
+    search.value = '';
+    search.placeholder = view === 'sessions' ? 'Tìm môn, phòng, ghi chú…' : 'Tìm ' + viewNames[view] + '…';
+    paintJournal();
+    journal.showModal();
+    list.scrollTop = 0;
+  });
+  for (const button of filters) button.addEventListener('click', () => {
+    selectedGroup = button.dataset.group;
+    paintJournal();
+    list.scrollTop = 0;
+  });
+  search.addEventListener('input', () => { paintJournal(); list.scrollTop = 0; });
+  $('journal-close').addEventListener('click', () => journal.close());
+  const back = $('return-town');
+  back.addEventListener('click', () => {
+    window.scrollTo({top:0});
+    (guide.hidden ? $('view-' + view) : guide).focus({preventScroll:true});
+  });
+  new IntersectionObserver(([entry]) => {
+    back.hidden = entry.boundingClientRect.bottom > 0;
+  }).observe(document.querySelector('.topbar'));
+
+  return {
+    refresh,
+    set(tab, items, demo) {
+      // Course rows are regenerated when switching calendar layouts.
+      if (tab !== 'deadlines') index.delete(tab === 'sessions' ? 'courses' : 'sessions');
+      index.set(tab, {items,demo});
+      if (document.body.dataset.view === tab) refresh(true);
+    }
+  };
+}
+
 function initCourseTimeline(initialParams) {
   const courseKey = 'deadline-tracker-courses-v1';
   const favoritesKey = 'deadline-tracker-course-favorites-v1';
@@ -2366,20 +3233,14 @@ function initCourseTimeline(initialParams) {
     return local.getTime();
   }
 
-  function formatCourseTimeLeft(milliseconds) {
-    const minutes = Math.floor(Math.max(0, milliseconds) / minute);
-    const days = Math.floor(minutes / 1440);
-    const hours = Math.floor(minutes / 60) % 24;
-    const mins = minutes % 60;
-    return days ? `${days} ngày ${hours} giờ`
-      : hours ? `${hours} giờ ${mins} phút`
-      : minutes ? `${minutes} phút` : 'dưới 1 phút';
-  }
-
   function courseCountdown(bounds, kind, now) {
     if (kind === 'ended') return '';
     const starting = kind === 'upcoming';
     const left = localCourseTimestamp(bounds[starting ? 'start' : 'end']) - now;
+    if (sessionMode) {
+      const action = starting ? 'đến khi bắt đầu' : 'đến khi kết thúc';
+      return 'Còn ' + formatCourseTimeLeft(left) + ' ' + action + ' buổi học';
+    }
     const end = bounds.exact ? (starting ? 'buổi đầu' : 'hết buổi cuối')
       : (starting ? 'ngày bắt đầu' : 'hết ngày cuối');
     return `Còn ${formatCourseTimeLeft(left)} đến ${end}`;
@@ -2566,6 +3427,7 @@ function initCourseTimeline(initialParams) {
     }
     $('course-empty').hidden = visibleCount > 0;
     $('course-demo-action').hidden = onlyFavorites;
+    indexStudyGuide();
     put($('course-empty-message'), onlyFavorites ? 'Chưa có học phần yêu thích.' : 'Chưa có học phần. Dán JSON để tạo lịch học.');
   }
 
@@ -2728,6 +3590,7 @@ function initCourseTimeline(initialParams) {
       if (!hover && source === 'hover') return;
       showTimelineTooltip(track, source, event, () => {
         const time = courseTimeAt(track, paintedCourseFrame(track), activeTooltip.anchorX);
+        delete deadlineTooltip.dataset.resident;
         put($('tip-name'), 'Mốc thời gian');
         put($('tip-countdown'), momentLabel(time));
         $('tip-countdown').removeAttribute('data-state');
@@ -2897,16 +3760,21 @@ function initCourseTimeline(initialParams) {
   }
 
   const previewSlots = [];
+  function weekdayLabel(position) {
+    const weekday = new Date(Math.floor(position) * day).getUTCDay();
+    return weekday ? 'Thứ ' + (weekday + 1) : 'Chủ nhật';
+  }
+
   function makeSessionPreview() {
-    const slot = document.createElement('li');
-    const button = document.createElement('button');
-    button.type = 'button';
-    const fields = ['b', 'span', 'span', 'span', 'span'].map(tag => document.createElement(tag));
-    button.append(...fields);
-    slot.append(button);
+    const slot = $('week-slot').content.firstElementChild.cloneNode(true);
+    const button = slot.firstElementChild;
+    const title = button.querySelector('b');
     $('session-preview-list').append(slot);
-    const preview = { slot, button, fields, match: null };
-    const title = fields[0];
+    const preview = {
+      slot, button, title, match:null,
+      date:button.querySelector('.lesson-date'), time:button.querySelector('.lesson-time'),
+      meta:button.querySelector('.lesson-meta'), status:button.querySelector('.lesson-status')
+    };
     bindTimelineTooltip(title, (source, event) => {
       const match = preview.match;
       if (match) showCourseTooltip(title, match.item, match.entry, source, event);
@@ -2937,23 +3805,36 @@ function initCourseTimeline(initialParams) {
     $('session-preview').hidden = !page.length;
     while (previewSlots.length < page.length) previewSlots.push(makeSessionPreview());
     previewSlots.forEach((preview, index) => {
-      const { slot, fields, button } = preview;
+      const { slot, title, button } = preview;
       const match = page[index];
-      if (preview.match !== match && (activeTooltip?.track === button || activeTooltip?.track === fields[0])) hideDeadlineTooltip();
-      preview.match = match;
+      if (preview.match !== match && (activeTooltip?.track === button || activeTooltip?.track === title)) hideDeadlineTooltip();
       slot.hidden = !match;
-      if (!match) return;
-      const { item, entry: { bounds, number, count, state } } = match;
+      if (!match) {
+        preview.match = null;
+        button.removeAttribute('aria-pressed');
+        return;
+      }
+      const { item, entry: { bounds, details, period, number, count, state, note } } = match;
+      if (preview.match !== match) {
+        preview.match = match;
+        showResident(button, item);
+        put(title, item.name);
+        const week = courseWeekStart(bounds.start);
+        const ordinal = 1 + (week - sessionFirstWeek.get(item)) / 7;
+        put(preview.meta, `Buổi ${number} / ${count} · Tuần ${ordinal}`);
+        put(preview.date, weekdayLabel(bounds.start) + ' · ' + preciseDates.format(Math.floor(bounds.start) * day));
+        put(preview.time, details.start + '–' + details.end + (period.room ? ' · ' + period.room : ''));
+        button.dataset.state = state;
+        button.classList.toggle('has-note', Boolean(note));
+      }
       const ended = bounds.end <= now;
-      button.classList.toggle('is-past', ended || state === 'cancelled');
-      button.setAttribute('aria-pressed', String(match === selected));
       const untilStart = localCourseTimestamp(bounds.start) - timestamp;
-      put(fields[0], item.name);
-      put(fields[1], `${bounds.startLabel} – ${bounds.endLabel}`);
-      put(fields[2], `Buổi ${number} / ${count}`);
-      put(fields[3], state === 'cancelled' ? 'Nghỉ buổi này' : ended ? 'Đã kết thúc'
-        : untilStart > 0 ? `Bắt đầu sau ${formatCourseTimeLeft(untilStart)}` : 'Đang diễn ra');
-      put(fields[4], courseWeekLabel(item, courseWeekStart(bounds.start)));
+      button.classList.toggle('is-past', ended || state === 'cancelled');
+      button.classList.toggle('is-live', state !== 'cancelled' && !ended && untilStart <= 0);
+      button.setAttribute('aria-pressed', String(match === selected));
+      put(preview.status, state === 'cancelled' ? 'Nghỉ buổi này' : ended ? 'Đã kết thúc'
+        : untilStart > 0 ? (state === 'makeup' ? 'Học bù sau ' : 'Còn ') + formatCourseTimeLeft(untilStart)
+        : 'Đang diễn ra');
     });
   }
 
@@ -2977,6 +3858,7 @@ function initCourseTimeline(initialParams) {
     if (selected) {
       const label = scoped ? `Tuần môn học 1–${1 + (lastWeek - firstWeek) / 7}` : courseWeekLabel(selected.item, weekStart);
       const { item, entry: { number, count } } = selected;
+      showResident(card, item);
       put(courseWeek, `${label} · ${item.name} · Buổi ${number} / ${count}`);
     }
     $('session-current-week').hidden = scoped;
@@ -3216,10 +4098,16 @@ function initCourseTimeline(initialParams) {
       const heading = document.createElement('div');
       heading.className = 'session-day-head';
       heading.classList.toggle('is-marked', markedDay === date);
-      put(heading, formatCourseDate(date));
+      heading.classList.toggle('is-today', date === today);
+      const weekday = document.createElement('b');
+      const calendarDate = document.createElement('span');
+      put(weekday, weekdayLabel(date));
+      put(calendarDate, formatCourseDate(date));
+      heading.append(weekday, calendarDate);
       const column = document.createElement('div');
       column.className = 'session-day-body';
       const lanes = [];
+      column.classList.toggle('is-today', date === today);
       const placements = matches.map(({ item, entry }) => {
         const { bounds, button } = entry;
         let lane = lanes.findIndex(until => until <= bounds.start);
@@ -3237,7 +4125,17 @@ function initCourseTimeline(initialParams) {
         }
         button.style.setProperty('--session-top', sessionPixels(startOffset));
         button.style.setProperty('--session-height', `max(18px, ${sessionPixels(endOffset - startOffset)})`);
-        put(button, `${item.name} · ${entry.details.start}–${entry.details.end}${entry.state === 'cancelled' ? ' · Nghỉ' : ''}`);
+        // Keep the text nodes intact while panning and zooming, including on touch.
+        if (!button.firstElementChild) {
+          const info = $('calendar-slot').content.firstElementChild.cloneNode(true);
+          put(info.querySelector('.period-clock'), entry.details.start + '–' + entry.details.end);
+          const prefix = entry.state === 'cancelled' ? 'Nghỉ · ' : entry.state === 'makeup' ? 'Học bù · ' : '';
+          put(info.querySelector('b'), prefix + item.name);
+          const badge = 'Buổi ' + entry.number;
+          put(info.querySelector('.period-caption'), [badge, entry.period.room].filter(Boolean).join(' · '));
+          button.classList.toggle('has-note', Boolean(entry.note));
+          button.replaceChildren(info);
+        }
         return { button, lane };
       });
       for (const { button, lane } of placements) {
@@ -3259,10 +4157,15 @@ function initCourseTimeline(initialParams) {
     const top = sessionCalendar.scrollTop;
     grid.append(...headings, ...columns);
     sessionCalendar.append(grid);
-    const focusTime = observation?.entry.bounds.start ?? sessions[0]?.entry.bounds.start;
+    const live = !observation && sessionCalendarClock && sessions.find(({entry}) =>
+      entry.state !== 'cancelled' && entry.bounds.start <= now && now < entry.bounds.end);
+    // Leave the top of the lesson visible unless the current time would be below the fold.
+    const visibleHours = (sessionCalendar.clientHeight - corner.offsetHeight) / sessionHourHeight;
+    const focusTime = live ? Math.max(live.entry.bounds.start, now - Math.max(0, visibleHours - 2) / 24)
+      : observation?.entry.bounds.start ?? sessions[0]?.entry.bounds.start;
     sessionCalendar.scrollTop = focusTime === undefined ? top
       : Math.max(0, ((focusTime - Math.floor(focusTime)) * 24 - startHour - 1) * sessionHourHeight);
-    sessionCalendar.scrollLeft = 0;
+    sessionCalendar.scrollLeft = live ? sessionCalendarClock.heading.offsetLeft - corner.offsetWidth : 0;
   }
 
   function paintCourseTimeline() {
@@ -3322,6 +4225,7 @@ function initCourseTimeline(initialParams) {
   }
 
   function showCourseTooltip(anchor, item, entry, source, event) {
+    showResident(deadlineTooltip, item);
     const { period, details, bounds, number, count, total, extra, button } = entry;
     showTimelineTooltip(anchor, source, event, now => {
       const kind = phase(bounds, courseMoment(now));
@@ -3357,6 +4261,7 @@ function initCourseTimeline(initialParams) {
   function makeCourseRow(item) {
     const row = document.createElement('article');
     row.className = 'chart-row course-row';
+    showResident(row, item);
     const nameCell = document.createElement('div');
     nameCell.className = 'name cell course-name-cell';
     const star = document.createElement('button');
@@ -3421,6 +4326,7 @@ function initCourseTimeline(initialParams) {
       laneEnds[lane] = bounds.end;
       const button = document.createElement('button');
       button.className = 'course-period';
+      showResident(button, item);
       button.classList.toggle('session-cancelled', state === 'cancelled');
       button.type = 'button';
       const room = period.room ? `Phòng ${period.room}` : '';
@@ -3459,6 +4365,48 @@ function initCourseTimeline(initialParams) {
     });
     row.style.setProperty('--course-height', `${Math.max(80, lanes.length * 27 + 16)}px`);
     return { row, name, star, item, periods, lanes, study };
+  }
+
+  // Use the same split, cancellation and make-up data as the vertical calendar.
+  // On the course tab one journal entry represents the entire subject, even if
+  // it has several weekly meeting times.
+  function indexStudyGuide() {
+    if (sessionMode) {
+      townGuide.set('sessions', sessionOrder.map(({ item, row, entry }) => ({
+        name:item.name, code:item.code, row,
+        start:localCourseTimestamp(entry.bounds.start), end:localCourseTimestamp(entry.bounds.end),
+        cancelled:entry.state === 'cancelled', makeup:entry.state === 'makeup',
+        room:entry.period.room, note:entry.note,
+        extra:'Buổi ' + entry.number + '/' + entry.count + (entry.state === 'makeup' ? ' · Học bù' : ''),
+        locate() {
+          if (sessionCourseScope && sessionCourseScope !== item) chooseSessionCourse(null);
+          sessionWeek = courseWeekStart(entry.bounds.start);
+          observeCourse(item, entry);
+          requestAnimationFrame(positionObservedSessionActions);
+          return entry.button;
+        }
+      })), sample);
+      return;
+    }
+    const items = [];
+    for (const {row, item, periods} of rendered) {
+      if (!periods.length) continue;
+      const first = periods[0];
+      const last = periods.reduce((a,b) => a.bounds.end > b.bounds.end ? a : b);
+      const start = localCourseTimestamp(first.bounds.start);
+      const end = localCourseTimestamp(last.bounds.end);
+      items.push({
+        name:item.name, code:item.code, row, start, end,
+        startByDay:!first.bounds.exact, endByDay:!last.bounds.exact,
+        extra:courseDescription(item),
+        locate() {
+          const entry = Date.now() < start ? first : last;
+          observeCourse(item, entry);
+          return entry.button;
+        }
+      });
+    }
+    townGuide.set('courses', items, sample);
   }
 
   function renderCourses() {
@@ -3530,6 +4478,8 @@ function initCourseTimeline(initialParams) {
       controlsHost.append(calendarControls);
       if (sessionMode) calendarTools.append($('session-zoom-controls'));
       calendarTools.hidden = !sessionMode;
+      $('course-hint').hidden = sessionMode;
+      $('calendar-hint').hidden = !sessionMode;
       sessionCalendar.hidden = !sessionMode;
       courseChart.hidden = sessionMode;
       for (const id of ['session-card-header', 'session-name-trigger', 'session-observer-number']) {
@@ -3558,6 +4508,7 @@ function initCourseTimeline(initialParams) {
       renderCourses();
       return;
     }
+    townGuide.refresh(true);
     paintCourseTimeline();
   }
 
@@ -3574,11 +4525,13 @@ function initCourseTimeline(initialParams) {
     onlyFavorites = false;
     renderCourses();
   });
-  window.addEventListener('deadline-tracker-demo-all', () => {
+  function previewAll() {
+    if (!demo) loadDemo();
     sample = true;
     onlyFavorites = false;
     renderCourses();
-  });
+  }
+  $('demo-all').addEventListener('click', previewAll);
   $('course-close-demo').addEventListener('click', () => {
     sample = false;
     onlyFavorites = false;
@@ -3645,6 +4598,7 @@ function initCourseTimeline(initialParams) {
     }
   }
   function observeCourse(item, entry) {
+    showResident($('course-observer'), item);
     hideDeadlineTooltip();
     if (sessionMode) {
       sessionSelection = entry;
@@ -3701,7 +4655,7 @@ function initCourseTimeline(initialParams) {
       rect.right <= Math.max(0, calendar.left) || rect.left >= Math.min(width, calendar.right);
     if (actions.hidden) return;
     const gap = 5;
-    const toolbarWidth = Math.min(width - 2 * gap, Math.max(260, rect.width));
+    const toolbarWidth = Math.min(width - 2 * gap, Math.max(340, rect.width));
     const left = clamp(rect.left + (rect.width - toolbarWidth) / 2, gap, width - toolbarWidth - gap);
     actions.style.setProperty('--actions-width', `${toolbarWidth}px`);
     actions.style.setProperty('--actions-left', `${left}px`);
@@ -3844,6 +4798,7 @@ function initCourseTimeline(initialParams) {
     $('session-edit-start').value = entry.details.start;
     $('session-edit-end').value = entry.details.end;
     sessionEditState.dispatchEvent(new Event('change'));
+    showResident(editSessionDialog, item);
     editSessionDialog.showModal();
     $('session-edit-note').focus();
   }
@@ -3936,6 +4891,7 @@ function initCourseTimeline(initialParams) {
     if (!observation) return;
     const { item, entry: { period, bounds, details, extra, total } } = observation;
     hideDeadlineTooltip();
+    showResident($('course-detail-dialog'), item);
     put($('course-detail-name'), item.name);
     put($('course-detail-hours'), details.title);
     put($('course-detail-study'), total);
@@ -4143,8 +5099,12 @@ Chỉ trả về một mảng JSON hợp lệ, không Markdown hay giải thích
 
   const initialView = initialParams.get('view');
   const startsOnCourses = ['courses', 'sessions'].includes(initialView);
-  sample = startsOnCourses && initialParams.has('demo') && !courses.length;
-  renderCourses();
+  if (initialParams.get('demo') === 'all') {
+    previewAll();
+  } else {
+    sample = startsOnCourses && initialParams.has('demo') && !courses.length;
+    renderCourses();
+  }
   chooseView(startsOnCourses ? initialView : 'deadlines');
   setInterval(paintCourseTimeline, 60_000);
   setInterval(paintCourseNow, 1_000);
@@ -4155,6 +5115,135 @@ Chỉ trả về một mảng JSON hợp lệ, không Markdown hay giải thích
 
 $('load-demo').addEventListener('click', loadDemo);
 $('close-demo').addEventListener('click', exitDemo);
+// A shared, low-resolution panorama for the week, the minimap and the page.
+// Draw each palette only once. The timeline itself stays in CSS pixel coordinates.
+function prepareTownScenery() {
+  const root = document.documentElement.style;
+  root.setProperty('--people', 'url("' + $('town-people').src + '")');
+  root.setProperty('--buildings', 'url("' + $('town-tiles').src + '")');
+  const canvas = document.createElement('canvas');
+  canvas.width = 576;
+  canvas.height = 112;
+  const g = canvas.getContext('2d');
+  if (!g) return;
+  function landscape(palette) {
+    const [sky, horizon, far, near, rock, front, wall, shade, roof, glint, moon] = palette;
+    let seed = 76;
+    const rand = n => (seed = seed * 16807 % 2147483647) % n;
+    const box = (x,y,w,h,color) => { g.fillStyle = color; g.fillRect(x,y,w,h); };
+    const gradient = g.createLinearGradient(0,0,0,90);
+    gradient.addColorStop(0,sky);
+    gradient.addColorStop(1,horizon);
+    box(0,0,576,112,gradient);
+    for (let i=0;i<178;i++) {
+      const x=rand(576), y=rand(68);
+      box(x,y,1,1,moon + (i%3 ? 'b0' : '60'));
+      if (i%14===0) {
+        box(x-1,y,3,1,moon);
+        box(x,y-1,1,3,moon);
+      }
+    }
+    const glow=g.createRadialGradient(244,40,9,244,40,45);
+    glow.addColorStop(0,moon+'56');
+    glow.addColorStop(1,moon+'00');
+    box(198,0,92,96,glow);
+    for (let i=-13;i<=13;i++) {
+      const half=Math.round(Math.sqrt(183-i*i));
+      box(244-half,40+i,2*half+1,1,moon);
+    }
+    for (let i=0;i<28;i++) {
+      const x=rand(560), y=16+rand(45);
+      box(x,y,13+rand(38),2,far+'95');
+      box(x+6,y-2,6+rand(19),2,far+'80');
+      box(x+rand(24),y+3,9,1,moon+'66');
+    }
+    // Two staggered ridgelines with a few lit facets.
+    for (const [base,depth,color] of [[64,28,far],[79,23,near]]) {
+      for (let x=-18;x<602;x+=24+rand(37)) {
+        const top=base-rand(depth), rise=base-top+6;
+        for (let i=0;i<=rise;i++) {
+          const edge=Math.round(i*1.2)+rand(3);
+          box(x-edge,top+i,edge*2+2,112-top-i,color);
+          if (i<9) box(x-edge,top+i,2+rand(5),1,moon+'43');
+        }
+      }
+    }
+    function spire(x,y,w,h) {
+      box(x-1,y,w+2,h,rock);
+      box(x,y,w,h,wall);
+      box(x+Math.floor(w*.55),y,Math.ceil(w*.45),h,shade);
+      box(x-2,y,w+4,2,rock);
+      const mid=x+Math.floor(w/2);
+      const r=Math.floor(w*.8);
+      for (let i=0;i<r;i++) {
+        const half=Math.round(i*.8);
+        box(mid-half,y-r+i,2*half+1,1,roof);
+        box(mid-half,y-r+i,2,1,glint);
+      }
+      box(mid,y-r-7,1,8,rock);
+      box(mid+1,y-r-7,6,3,'#fa8a64');
+      box(mid+4,y-r-6,5,3,'#c45064');
+      for(let k=5;k<h-4;k+=8) {
+        box(x+2,y+k,2,4,'#ffca71');
+        box(x+w-4,y+k,2,4,rock);
+      }
+    }
+    for(const [x,y] of [[28,79],[298,70],[522,83]]) {
+      box(x-30,y,62,46,rock);
+      for(let i=0;i<14;i++) box(x-30+i*5,y-2,3,4,shade);
+      spire(x-9,y-21,16,33);
+      spire(x-26,y-9,11,23);
+      spire(x+14,y-13,12,27);
+      box(x-13,y+2,27,14,shade);
+      for(let i=-11;i<=10;i+=5) box(x+i,y+4,2,3,'#ffd47d');
+    }
+    function pine(x,y,h,color) {
+      for(let i=0;i<h;i++) {
+        const half=Math.floor(i*.26 + i%6*.44);
+        box(x-half,y+i,half*2+1,1,color);
+      }
+    }
+    for(let i=0;i<115;i++) {
+      const x=rand(576), y=80+rand(12);
+      pine(x,y-rand(23),32,rock);
+    }
+    for(let i=0;i<34;i++) {
+      const x=rand(560), y=82+rand(16);
+      box(x,y,12,14,shade);
+      for(let j=0;j<6;j++) box(x+4-j,y-6+j,6+2*j,1,roof);
+      box(x+2,y+2,2,3,'#ffcc84');
+      box(x+7,y+2,2,3,'#ffeb9f');
+    }
+    for(let x=0;x<576;x+=4) {
+      const y=Math.round(100+5*Math.sin(x/35));
+      box(x,y,4,20,front);
+      if(!rand(3)) {
+        const height=10+rand(20);
+        pine(x,y-height+3,height,front);
+      }
+    }
+    return 'url("' + canvas.toDataURL() + '")';
+  }
+  root.setProperty('--valley',landscape(['#172e59','#77b5c9','#46639b','#344979','#1d3053','#0c192f','#8091af','#526088','#4d426c','#f09772','#fff4ca']));
+  root.setProperty('--twilight',landscape(['#271953','#d688c7','#825dae','#594187','#302657','#181735','#a092d7','#5c538e','#402d71','#d8a5f6','#fff4cc']));
+  root.setProperty('--moonlight',landscape(['#0e1534','#5477b2','#324679','#273866','#152647','#0a142b','#617ab2','#364e7c','#1e2b55','#929edb','#a9eafa']));
+}
+
+// Reuse the same Kenney character for a subject wherever it is displayed.
+const townResidents = [84,97,88,99,112,100,86,85,109,98,87,96,111];
+function residentIndex(item) {
+  let id = 0;
+  for (const ch of (item.code || item.name)) id = (id*101 + ch.codePointAt(0)) >>> 0;
+  return townResidents[id % townResidents.length];
+}
+function showResident(node, item) {
+  const tile = residentIndex(item);
+  if (node.dataset.resident === String(tile)) return;
+  node.dataset.resident = String(tile);
+  node.style.setProperty('--tile-x', tile % 12);
+  node.style.setProperty('--tile-y', Math.floor(tile / 12));
+}
+
 // Tiny Town + Tiny Dungeon tiles by Kenney, CC0. Each tile is 16 x 16.
 // Draw once at native resolution. CSS scales the scene, including on high-DPI phones.
 function setupTown() {
@@ -4165,6 +5254,8 @@ function setupTown() {
     if (!sheet.naturalWidth || !people.naturalWidth) return;
     const view = document.body.dataset.view;
     const college = view === 'courses', autumn = view === 'sessions';
+    const title = college ? 'Cổng thành học phần' : autumn ? 'Rừng thu buổi học' : 'Làng deadline bên sông';
+    map.setAttribute('aria-label', title + (map.classList.contains('night') ? ' về đêm' : ' ban ngày'));
     let seed = 17;
     const rand = n => ((seed = (seed * 48271) % 2147483647) % n);
     const rect = (x,y,w,h,color) => { ctx.fillStyle = color; ctx.fillRect(x,y,w,h); };
@@ -4273,6 +5364,7 @@ function setupTown() {
   }
   const switcher = $('sky-switch');
   function setNight(night) {
+    document.body.classList.toggle('night',night);
     map.classList.toggle('night',night);
     switcher.setAttribute('aria-pressed',String(night));
     switcher.title = night ? 'Chuyển sang ban ngày' : 'Chuyển sang ban đêm';
@@ -4321,7 +5413,7 @@ function setupDataMenu() {
   function setOpen(open) {
     trigger.setAttribute('aria-expanded', String(open));
     panel.hidden = !open;
-  if (open) panel.querySelector('[role="menuitem"]:not(:disabled)')?.focus();
+    if (open) panel.querySelector('[role="menuitem"]:not(:disabled)')?.focus();
   }
   trigger.addEventListener('click', () => setOpen(panel.hidden));
   document.addEventListener('click', event => {
@@ -4353,12 +5445,9 @@ function setupDataMenu() {
       items[(index + direction + items.length) % items.length]?.focus();
     }
   });
-  $('demo-all').addEventListener('click', () => {
-    setOpen(false);
-    if (!records.length) loadDemo();
-    window.dispatchEvent(new CustomEvent('deadline-tracker-demo-all'));
-  });
 }
+prepareTownScenery();
+const townGuide = createTownGuide();
 const drawTown = setupTown();
 setupDataMenu();
 
@@ -4368,11 +5457,7 @@ $('show-summary').addEventListener('click', () => {
   $('show-summary').setAttribute('aria-expanded',String(!summary.hidden));
 });
 const initialParams = new URLSearchParams(location.search);
-const demoAll = initialParams.get('demo') === 'all';
-if (!records.length && (initialParams.has('demo') || demoAll)) {
-  loadDemo();
-  if (demoAll) window.dispatchEvent(new CustomEvent('deadline-tracker-demo-all'));
-}
+if (!records.length && initialParams.has('demo') && initialParams.get('demo') !== 'all') loadDemo();
 else render();
 initCourseTimeline(initialParams);
 setInterval(update, 1000);
