@@ -1229,7 +1229,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.34.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.34.2</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -1397,7 +1397,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
             <select id="course-range" aria-label="Độ rộng khung lịch học">
               <option value="all">Toàn bộ</option><option id="course-fit-option" value="fit" hidden="" disabled="">Vừa thanh</option><option value="0.25">6 giờ</option><option id="course-day-option" value="1">24 giờ</option><option value="3">3 ngày</option><option value="7">7 ngày</option><option value="week">Tuần lịch</option><option value="14">14 ngày</option><option value="30">30 ngày</option><option value="60">60 ngày</option>
             </select>
-            <button id="session-lock" type="button" aria-pressed="false" hidden>Khóa cuộn</button>
+            <button id="session-lock" type="button" aria-pressed="true" hidden>Khóa cuộn</button>
           </div>
         </div>
       </div>
@@ -1469,7 +1469,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
           <button id="session-zoom-in" type="button" aria-label="Phóng to trục giờ">+</button>
         </div>
       </div>
-      <div id="session-calendar" aria-label="Lịch buổi học theo trục giờ dọc" tabindex="0" hidden></div>
+      <div id="session-calendar" class="scroll-locked" aria-label="Lịch buổi học theo trục giờ dọc" tabindex="0" hidden></div>
       <div id="course-chart" class="chart course-chart">
         <div class="name cell name-head">
           <span>Học phần</span>
