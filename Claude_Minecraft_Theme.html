@@ -1134,7 +1134,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 .period-top { display:flex; align-items:center; gap:7px; color:#ffefbd; }
 .period-clock { white-space:nowrap; font-size:12px; font-weight:750; }
 .period-top .resident { --icon-size:26px; --slot-edge:#ffffff54; background:#0e193952; box-shadow:0 0 0 1px var(--slot-edge); }
-.period-info b { line-height:1.28; overflow:hidden; }
+.period-info b { pointer-events:auto; align-self:flex-start; max-width:100%; line-height:1.28; overflow:hidden; }
 .period-caption { color:#f1f5ff; font-size:11px; font-weight:550; }
 .session-cancelled .period-info b { text-decoration:line-through; }
 .session-cancelled .period-caption { color:#ffb6b9; }
@@ -1918,7 +1918,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.39.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.39.2</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -5145,7 +5145,9 @@ function initCourseTimeline(initialParams) {
           const info = $('calendar-slot').content.firstElementChild.cloneNode(true);
           put(info.querySelector('.period-clock'), entry.details.start + '–' + entry.details.end);
           const prefix = entry.state === 'cancelled' ? 'Nghỉ · ' : entry.state === 'makeup' ? 'Học bù · ' : '';
-          put(info.querySelector('b'), prefix + item.name);
+          const title = info.querySelector('b');
+          put(title, prefix + item.name);
+          bindTimelineTooltip(title, (source, event) => showCourseTooltip(title, item, entry, source, event), () => coursePan);
           const badge = 'Buổi ' + entry.number;
           put(info.querySelector('.period-caption'), [badge, entry.period.room].filter(Boolean).join(' · '));
           button.classList.toggle('has-note', Boolean(entry.note));
@@ -5399,7 +5401,9 @@ function initCourseTimeline(initialParams) {
         track.append(target, button);
       }
       const entry = { key, note, state, period, bounds, button, mark, target, details, extra, total, number: index + 1, count: entries.length };
-      bindTimelineTooltip(button, (source, event) => showCourseTooltip(button, item, entry, source, event), () => coursePan);
+      bindTimelineTooltip(button, (source, event) => {
+        if (!sessionMode || source === 'focus') showCourseTooltip(button, item, entry, source, event);
+      }, () => coursePan);
       if (target) lanes[lane].push(entry);
       const selectPeriod = () => {
         if (!editObservedSession(item, entry)) observeCourse(item, entry);

@@ -458,3 +458,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 - Gom thao tác kéo và cuộn ngang theo từng khung hình. Khi kéo chọn một khoảng mới trên tổng quan buổi học, hai mốc ngày giờ thay đổi ngay và lịch chi tiết cập nhật khi thả tay.
 - Giảm việc dựng lại lịch lúc mở trang và chuyển tuần. Đồng hồ, vạch giờ và tiến độ buổi đang học vẫn chạy theo giây. Các bộ đếm theo phút chỉ cập nhật khi sang phút mới hoặc khi bạn thao tác.
 - Giảm hiệu ứng làm mờ khi cuộn và tạm dừng cập nhật khi tab trình duyệt bị ẩn. Lịch đồng bộ lại với giờ hiện tại khi quay về tab.
+
+### v1.39.2 — 14/12/2026 06:31 (UTC+7)
+
+- Trên lịch buổi học, trỏ vào tên môn để xem popup. Bấm ở bất kỳ vị trí nào trong ô để chọn buổi.
