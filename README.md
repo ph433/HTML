@@ -6,6 +6,11 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Nút Hủy xem & tự căn khung khi đổi chế độ · v1.35.1 — 13/12/2026 20:40 (UTC+7)
+
+- Khi chọn chế độ xem trong menu **Chế độ xem buổi** (`#session-view-mode`), tự động focus và căn khung bảng tím vừa màn hình.
+- Đổi nút **Tuần hiện tại** thành **Hủy xem** ở các chế độ không theo tuần (**Toàn bộ buổi**, **Tất cả buổi sắp tới**, **Toàn bộ buổi đã kết thúc**, **Có ghi chú**, **Chỉ môn này**) để quay nhanh về chế độ **Buổi trong tuần** hiện tại.
+
 ## Kéo chọn vùng trên thanh tổng quan & focus · v1.35.0 — 13/12/2026 20:37 (UTC+7)
 
 - Kéo chuột từ điểm A tới điểm B trên thanh thời gian **Tổng quan học kỳ** (`#course-overview`) để quan sát đúng khoảng thời gian vừa chọn.

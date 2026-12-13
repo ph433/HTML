@@ -1229,7 +1229,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.35.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.35.1</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -3902,8 +3902,10 @@ function initCourseTimeline(initialParams) {
       showResident(card, item);
       put(courseWeek, `${label} · ${item.name} · Buổi ${number} / ${count}`);
     }
-    $('session-current-week').hidden = scoped;
-    $('session-current-week').disabled = weekly && weekStart === courseWeekStart(now);
+    const weekResetBtn = $('session-current-week');
+    weekResetBtn.hidden = false;
+    weekResetBtn.disabled = weekly && weekStart === courseWeekStart(now);
+    put(weekResetBtn, weekly ? 'Tuần hiện tại' : 'Hủy xem');
     $('session-prev').hidden = prev === undefined;
     $('session-next').hidden = next === undefined;
     $('session-observer-body').hidden = !showLive;
@@ -4867,12 +4869,20 @@ function initCourseTimeline(initialParams) {
     if (wasFitted) fitSessionCalendar();
     match.entry.button.focus({ preventScroll: true });
   }
+  function focusSessionCard() {
+    const observer = $('course-observer');
+    if (observer.hidden) return;
+    observer.focus({ preventScroll: true });
+    const fits = observer.getBoundingClientRect().height <= window.innerHeight - 16;
+    observer.scrollIntoView({ behavior: 'smooth', block: fits ? 'center' : 'start', inline: 'nearest' });
+  }
   sessionViewMode.addEventListener('change', () => {
     hideDeadlineTooltip();
     if (sessionViewMode.value === 'course') {
       const { selected } = sessionNavigation(courseMoment(Date.now()));
       if (selected) {
         chooseSessionCourse(selected.item, selected.entry);
+        focusSessionCard();
       } else {
         sessionViewMode.value = 'week';
       }
@@ -4883,6 +4893,7 @@ function initCourseTimeline(initialParams) {
     sessionWeek = null;
     sessionSelection = null;
     paintCourseNow();
+    focusSessionCard();
   });
   $('session-current-week').addEventListener('click', () => {
     sessionViewMode.value = 'week';
@@ -4892,13 +4903,11 @@ function initCourseTimeline(initialParams) {
     sessionWeek = null;
     sessionSelection = null;
     paintCourseNow();
+    focusSessionCard();
   });
   $('session-card-header').addEventListener('click', event => {
     if (event.target.closest('button, select, input, a, textarea, label')) return;
-    const observer = $('course-observer');
-    observer.focus({ preventScroll: true });
-    const fits = observer.getBoundingClientRect().height <= window.innerHeight - 16;
-    observer.scrollIntoView({ behavior: 'smooth', block: fits ? 'center' : 'start', inline: 'nearest' });
+    focusSessionCard();
   });
   const sessionEditState = $('session-edit-state');
   const makeupFields = $('session-makeup-fields');
