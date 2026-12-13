@@ -291,3 +291,8 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 - Thêm nhân vật theo học phần, cờ đánh dấu buổi được chọn và biểu tượng ghi chú. Bảng tuần hiển thị thêm phòng học nếu có.
 - Lịch dọc hiển thị thứ, ngày, giờ, số buổi và phòng theo kích thước ô. Khi mở lịch giữa buổi, lịch đưa cột đang học và vạch giờ vào vùng xem.
 - Giữ nhãn nghỉ hoặc học bù khi thu nhỏ, sửa lời đếm ngược của từng buổi và mở rộng bốn nút điều hướng để chữ không chồng nhau.
+
+### v1.32.0 — 13/12/2026 19:53 (UTC+7)
+
+- Thêm bốn chế độ xem bên cạnh nút **Tuần hiện tại**. Bảng mặc định hiển thị tất cả buổi trong tuần. Có thể xem cả lịch, chỉ xem buổi chưa bắt đầu hoặc nhập số buổi sắp tới muốn xem.
+- Tiêu đề hiển thị tuần hoặc khoảng tuần của danh sách. Buổi đã kết thúc vẫn có màu xám.
