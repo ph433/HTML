@@ -1918,7 +1918,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.39.2</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.39.3</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -3633,7 +3633,7 @@ function createTownGuide() {
     const target = entry.item.locate();
     if (!target?.isConnected) return;
     target.focus({ preventScroll:true });
-    if (!target.closest('#session-calendar')) target.scrollIntoView({ block:'center', inline:'center' });
+    if (!target.closest('#session-calendar')) target.scrollIntoView({ behavior: 'instant', block:'center', inline:'center' });
     const highlight = target.closest('.chart-row') || target;
     highlight.classList.add('town-target');
     setTimeout(() => highlight.classList.remove('town-target'), 2400);
@@ -4613,13 +4613,7 @@ function initCourseTimeline(initialParams) {
     button.addEventListener('click', () => {
       const match = preview.match;
       if (!match) return;
-      if (sessionNavigation(courseMoment(Date.now())).selected?.entry === match.entry) {
-        jumpToSession(match, 'fit');
-        return;
-      }
-      hideDeadlineTooltip();
-      sessionSelection = match.entry;
-      paintCourseNow();
+      jumpToSession(match, 'fit');
     });
     return preview;
   }
@@ -5694,7 +5688,7 @@ function initCourseTimeline(initialParams) {
     paintObservation();
     paintCourseTimeline();
     if (sessionMode && !entry.button.hidden) {
-      if (reveal) entry.button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (reveal) entry.button.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'nearest' });
       positionObservedSessionActions();
     }
   }
@@ -5870,7 +5864,7 @@ function initCourseTimeline(initialParams) {
         const overviewEl = courseView.querySelector('.overview');
         if (overviewEl && overviewEl.offsetParent !== null) {
           overviewEl.focus({ preventScroll: true });
-          overviewEl.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+          overviewEl.scrollIntoView({ behavior: 'instant', block: 'start', inline: 'nearest' });
         }
       }
     }
@@ -5880,13 +5874,13 @@ function initCourseTimeline(initialParams) {
   heroBanner.addEventListener('click', event => {
     if (event.target.closest('button, select, input, a, textarea, label')) return;
     heroBanner.focus({ preventScroll: true });
-    heroBanner.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+    heroBanner.scrollIntoView({ behavior: 'instant', block: 'start', inline: 'nearest' });
   });
   function focusSessionCard() {
     const observer = $('course-observer');
     if (observer.hidden) return;
     observer.focus({ preventScroll: true });
-    observer.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+    observer.scrollIntoView({ behavior: 'instant', block: 'start', inline: 'nearest' });
   }
   const sectionRail = $('section-rail');
   let railTargets = [];
@@ -5942,7 +5936,7 @@ function initCourseTimeline(initialParams) {
         dot.setAttribute('aria-label', `Chuyển tới ${label}`);
         dot.addEventListener('click', () => {
           el.focus({ preventScroll: true });
-          el.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+          el.scrollIntoView({ behavior: 'instant', block: 'start', inline: 'nearest' });
         });
         return { label, el, dot };
       });
@@ -6104,7 +6098,7 @@ function initCourseTimeline(initialParams) {
     if (sessionMode) {
       const observer = $('course-observer');
       observer.focus({ preventScroll: true });
-      observer.scrollIntoView({ block: 'start' });
+      observer.scrollIntoView({ behavior: 'instant', block: 'start' });
     } else {
       courseRange.focus();
     }
@@ -6212,7 +6206,7 @@ function initCourseTimeline(initialParams) {
   courseOverviewBox.addEventListener('click', event => {
     if (suppressCourseMapClick || event.target.closest('#course-overview, button, select, input, a, textarea, label')) return;
     courseOverviewBox.focus({ preventScroll: true });
-    courseOverviewBox.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+    courseOverviewBox.scrollIntoView({ behavior: 'instant', block: 'start', inline: 'nearest' });
   });
   courseMap.addEventListener('keydown', event => {
     const direction = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];

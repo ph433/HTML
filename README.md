@@ -462,3 +462,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.39.2 — 14/12/2026 06:31 (UTC+7)
 
 - Trên lịch buổi học, trỏ vào tên môn để xem popup. Bấm ở bất kỳ vị trí nào trong ô để chọn buổi.
+
+### v1.39.3 — 14/12/2026 06:33 (UTC+7)
+
+- Bấm một lần vào thẻ buổi học trên trang tím để nhảy thẳng tới ô lịch. Các nút điều hướng cũng chuyển ngay tới vị trí đã chọn.
