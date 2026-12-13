@@ -1093,7 +1093,8 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 #session-zoom-controls { gap:4px; }
 #session-zoom-controls button { font:17px/1 var(--pixel); min-width:36px; padding-inline:7px; color:#ffde98; }
 #session-zoom-fit:enabled { background-color:#503f79; border-color:#9381cb; }
-#session-calendar.scroll-locked { overflow:hidden; touch-action:none; }
+#session-calendar.scroll-locked { overflow-x:auto; overflow-y:hidden; touch-action:pan-x; }
+#session-calendar.dragging, #session-calendar.dragging * { cursor:grabbing; user-select:none; }
 .course-range-controls { display:inline-flex; align-items:center; gap:5px; max-width:100%; }
 #session-lock[aria-pressed=true] { color:#ffdf91; border-color:#c99c53; background-color:#594126; }
 #session-calendar { scrollbar-gutter:stable; scroll-padding:56px 0 0 56px; border-top:2px solid #4c6481; background:#101b30; }
@@ -1229,7 +1230,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.35.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.35.2</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4083,7 +4084,11 @@ function initCourseTimeline(initialParams) {
 
   sessionCalendar.addEventListener('wheel', event => {
     if (sessionCalendar.classList.contains('scroll-locked')) {
-      event.preventDefault();
+      if (event.shiftKey && event.deltaY && !event.deltaX && event.cancelable) {
+        event.preventDefault();
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? sessionCalendar.clientHeight : 1;
+        sessionCalendar.scrollLeft += event.deltaY * unit;
+      }
       return;
     }
     if (!event.ctrlKey || !event.deltaY || !event.cancelable) return;
@@ -4094,6 +4099,54 @@ function initCourseTimeline(initialParams) {
     hideDeadlineTooltip();
     zoomSessionCalendar(sessionHourHeight * Math.exp(-event.deltaY * unit * .002), hour, offset);
   }, { passive: false });
+
+  let sessionCalendarPan = null;
+  let suppressSessionCalendarClick = false;
+  sessionCalendar.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || event.pointerType === 'touch') return;
+    suppressSessionCalendarClick = false;
+    sessionCalendarPan = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      scrollLeft: sessionCalendar.scrollLeft,
+      scrollTop: sessionCalendar.scrollTop,
+      dragging: false
+    };
+  });
+  window.addEventListener('pointermove', event => {
+    if (sessionCalendarPan?.id !== event.pointerId || (event.pointerType === 'mouse' && !(event.buttons & 1))) return;
+    const dx = event.clientX - sessionCalendarPan.x;
+    const dy = event.clientY - sessionCalendarPan.y;
+    const locked = sessionCalendar.classList.contains('scroll-locked');
+    if (!sessionCalendarPan.dragging) {
+      const moved = locked ? Math.abs(dx) >= 5 : Math.hypot(dx, dy) >= 5;
+      if (!moved) return;
+      sessionCalendarPan.dragging = true;
+      suppressSessionCalendarClick = true;
+      sessionCalendar.setPointerCapture(event.pointerId);
+      sessionCalendar.classList.add('dragging');
+      hideDeadlineTooltip();
+    }
+    sessionCalendar.scrollLeft = sessionCalendarPan.scrollLeft - dx;
+    if (!locked) sessionCalendar.scrollTop = sessionCalendarPan.scrollTop - dy;
+  });
+  function stopSessionCalendarPan(event) {
+    if (sessionCalendarPan?.id !== event.pointerId) return;
+    const wasDragging = sessionCalendarPan.dragging;
+    sessionCalendarPan = null;
+    sessionCalendar.classList.remove('dragging');
+    if (wasDragging) setTimeout(() => { suppressSessionCalendarClick = false; }, 0);
+  }
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    sessionCalendar.addEventListener(type, stopSessionCalendarPan);
+  }
+  sessionCalendar.addEventListener('click', event => {
+    if (!suppressSessionCalendarClick) return;
+    suppressSessionCalendarClick = false;
+    event.stopPropagation();
+    event.preventDefault();
+  }, true);
 
   function sessionPinchMetrics(touches) {
     const [a, b] = touches;

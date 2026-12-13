@@ -6,6 +6,11 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Khóa cuộn chỉ khóa dọc · v1.35.2 — 13/12/2026 20:41 (UTC+7)
+
+- Chế độ **Khóa cuộn** trên lịch dọc (`#session-calendar`) nay chỉ khóa cuộn và zoom theo chiều dọc, vẫn cho phép cuộn ngang (`overflow-x: auto`, `touch-action: pan-x`, `Shift + cuộn`).
+- Hỗ trợ giữ chuột trái và kéo để cuộn ngang trên lịch dọc (và kéo cả hai chiều khi mở khóa cuộn).
+
 ## Nút Hủy xem & tự căn khung khi đổi chế độ · v1.35.1 — 13/12/2026 20:40 (UTC+7)
 
 - Khi chọn chế độ xem trong menu **Chế độ xem buổi** (`#session-view-mode`), tự động focus và căn khung bảng tím vừa màn hình.
