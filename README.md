@@ -451,3 +451,10 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 - Thêm hàng bảy ngày vào bảng tuần. Bấm lặp trên một ngày để chọn lần lượt các buổi, kể cả khi một môn có nhiều buổi trong ngày.
 - Dùng màu theo môn, tách giờ học và phòng trên thẻ, thêm dải biểu thị số thứ tự buổi. Điện thoại hẹp hiển thị mỗi thẻ một hàng.
 - Căn lịch dọc lần đầu theo giờ có tiết và đưa cột hôm nay vào tầm nhìn trong tuần hiện tại. Giữ định dạng JSON và các khóa lưu dữ liệu cũ.
+
+### v1.39.1 — 14/12/2026 06:25 (UTC+7)
+
+- Zoom lịch dọc bằng nút hoặc hai ngón tay nhẹ hơn, nhất là khi xem cả học kỳ. Vị trí buổi học và vạch giờ hiện tại được tính theo cùng một trục giờ.
+- Gom thao tác kéo và cuộn ngang theo từng khung hình. Khi kéo chọn một khoảng mới trên tổng quan buổi học, hai mốc ngày giờ thay đổi ngay và lịch chi tiết cập nhật khi thả tay.
+- Giảm việc dựng lại lịch lúc mở trang và chuyển tuần. Đồng hồ, vạch giờ và tiến độ buổi đang học vẫn chạy theo giây. Các bộ đếm theo phút chỉ cập nhật khi sang phút mới hoặc khi bạn thao tác.
+- Giảm hiệu ứng làm mờ khi cuộn và tạm dừng cập nhật khi tab trình duyệt bị ẩn. Lịch đồng bộ lại với giờ hiện tại khi quay về tab.

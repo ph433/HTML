@@ -234,11 +234,17 @@ h2 { font:22px/1.5 var(--pixel); color:#fff0c4; text-shadow:2px 2px #0b1324; }
 }
 #session-calendar-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; padding: 6px; }
 #session-calendar-tools .course-mark-controls { width: min(180px, 100%); }
-#session-calendar { --session-hour: 54px; touch-action: pan-x pan-y; overflow: auto; height: min(70vh, 680px); background: var(--well); }
-.session-calendar-grid { display: grid; grid-template-columns: 54px repeat(var(--days), minmax(134px, 1fr)); width: 100%; }
+@property --session-hour { syntax: "<length>"; inherits: false; initial-value: 54px; }
+#session-calendar { --session-hour: 54px; contain: layout paint; touch-action: pan-x pan-y; overflow: auto; height: min(70vh, 680px); background: var(--well); }
+/* The calendar owns the zoom level. Only this row depends on it. */
+.session-calendar-grid {
+  display:grid; position:relative; width:100%; --session-hour:inherit;
+  grid-template-columns:54px repeat(var(--days), minmax(134px, 1fr));
+  grid-template-rows:auto calc(var(--session-hours) * var(--session-hour));
+}
 .session-day-head { position: sticky; top: 0; z-index: 4; min-height: 34px; padding: 6px; text-align: center; background: #25252c; color: white; border: 1px solid #ffffff30; }
 .session-day-head.is-marked { border-color: var(--red); }
-.session-day-body { position: relative; height: var(--hours-height); border-right: 1px solid #ffffff38; background: repeating-linear-gradient(to bottom, #ffffff38 0 1px, transparent 1px var(--session-hour)); }
+.session-day-body { position:relative; min-height:0; border-right:1px solid #ffffff38; }
 .session-hours { position: sticky; left: 0; z-index: 5; background-color: #24242a; color: #fff; }
 .session-hours span { position: absolute; left: 4px; font-size: 11px; }
 .session-day-body .course-period {
@@ -1098,7 +1104,6 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 .course-range-controls { display:inline-flex; align-items:center; gap:5px; max-width:100%; }
 #session-lock[aria-pressed=true] { color:#ffdf91; border-color:#c99c53; background-color:#594126; }
 #session-calendar { scrollbar-gutter:stable; scroll-padding:56px 0 0 56px; border-top:2px solid #4c6481; background:#101b30; }
-.session-calendar-grid { position:relative; }
 .session-day-head {
   display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:54px;
   gap:1px; padding:5px; border:0; border-right:1px solid #4c6481; border-bottom:1px solid #495d80;
@@ -1113,8 +1118,8 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 .session-day-head.is-marked { box-shadow:inset 0 0 0 3px var(--red); }
 .session-day-body {
   --column:#111c32; border-color:#415576;
-  background:linear-gradient(#495d7a91 1px,transparent 1px) 0 0 / 100% var(--session-hour),
-    radial-gradient(circle,#7896bf50 .8px,transparent 1px) 0 0 / 8px var(--session-hour),
+  background:linear-gradient(#495d7a91 1px,transparent 1px) 0 0 / 100% var(--hour-step),
+    radial-gradient(circle,#7896bf50 .8px,transparent 1px) 0 0 / 8px var(--hour-step),
     var(--column);
 }
 .session-day-body.is-today { --column:#28263a; box-shadow:inset 2px 0 #d1974355,inset -2px 0 #d1974355; }
@@ -1176,21 +1181,20 @@ body { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
 
 @media (prefers-reduced-motion:no-preference) {
   button, select, .stat, .lesson-tile, .journal-entry, #guide, .course-period, .bar, .section-dot::before, .section-dot::after {
-    transition:background-color .16s ease, border-color .16s ease, color .16s ease, transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s ease, filter .16s ease, opacity .16s ease, height .18s cubic-bezier(.22,1,.36,1);
+    transition:background-color .16s ease, border-color .16s ease, color .16s ease, transform .18s cubic-bezier(.22,1,.36,1), opacity .16s ease, height .18s cubic-bezier(.22,1,.36,1);
   }
   @keyframes menu-pop { from { opacity:0; transform:translateY(-4px) scale(.98); } to { opacity:1; transform:none; } }
   @keyframes dialog-pop { from { opacity:0; transform:translateY(8px) scale(.975); } to { opacity:1; transform:none; } }
-  @keyframes live-beacon { 0%,100% { box-shadow:0 0 0 0 #65df9a66; } 60% { box-shadow:0 0 0 6px #65df9a00; } }
+  @keyframes live-beacon { 0%,100% { opacity:1; } 60% { opacity:.55; } }
   #data-actions:not([hidden]) { animation:menu-pop .16s cubic-bezier(.22,1,.36,1); }
   dialog[open] { animation:dialog-pop .18s cubic-bezier(.22,1,.36,1); }
 }
 
-/* Sticky frosted topbar & anchor clearance */
+/* Sticky topbar & anchor clearance */
 @media (min-width:801px) {
   .topbar {
     position:sticky; top:0; z-index:30;
-    background:linear-gradient(180deg,#182844ef,#0e182be8);
-    backdrop-filter:blur(12px) saturate(135%);
+    background:linear-gradient(180deg,#182844fa,#0e182bfa);
     border-bottom:1px solid #6e88ae4d;
     box-shadow:inset 0 -1px #ffffff0e,0 8px 24px #050a148c;
   }
@@ -1221,7 +1225,7 @@ body { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
 .primary:hover:not(:disabled) { transform:translateY(-1px); box-shadow:inset 0 -3px #df8e38,inset 0 2px #fff2ba,0 5px 14px #ffb84d33; }
 button:enabled:active:not(.app-nav button,.mark,.lesson-tile,.course-period,.course-name,.course-star,#session-name-trigger) { transform:translateY(1px); }
 #data-actions {
-  background:linear-gradient(180deg,#182843f7,#101c31fa); backdrop-filter:blur(10px);
+  background:linear-gradient(180deg,#182843f7,#101c31fa);
   border-color:#5b779e; box-shadow:0 14px 32px #040914cc,inset 0 1px #ffffff1c; padding:6px; gap:2px;
 }
 #data-actions button { border-radius:4px; padding:7px 11px; min-height:36px; font-size:13px; }
@@ -1235,13 +1239,13 @@ button:enabled:active:not(.app-nav button,.mark,.lesson-tile,.course-period,.cou
 }
 #town-hud.is-complete #quest-progress { border-color:#ffd778; box-shadow:0 0 12px #ffd77844,inset 0 2px #050c18; }
 #journal-open, #sky-switch {
-  backdrop-filter:blur(8px); box-shadow:0 4px 12px #050c1a88,inset 0 1px #ffffff24;
+  box-shadow:0 4px 12px #050c1a88,inset 0 1px #ffffff24;
 }
 #journal-open:hover, #sky-switch:hover { transform:translateY(-1px); }
 body.night #sky-switch { border-color:#8cb8ff99; color:#dcebff; background:#0d1a33ee; }
 #guide {
   background:linear-gradient(130deg,#1c2f4ff0,#0f1b31f5);
-  backdrop-filter:blur(10px); border-radius:4px;
+  border-radius:4px;
   box-shadow:0 8px 22px #050b18b8,0 0 0 1px #0c1528,inset 0 1px #ffffff22;
 }
 #guide:hover {
@@ -1319,7 +1323,6 @@ body.night #sky-switch { border-color:#8cb8ff99; color:#dcebff; background:#0d1a
   position:fixed; left:max(6px,calc(50% - 674px)); top:50%; transform:translateY(-50%); z-index:25;
   display:flex; flex-direction:column; align-items:center; gap:7px; padding:8px 5px; border-radius:999px;
   background:#0d1629cc; border:1px solid #4c668d99; box-shadow:0 8px 22px #050b1699,inset 0 1px #ffffff1c;
-  backdrop-filter:blur(8px);
 }
 .section-rail[hidden] { display:none; }
 .section-dot {
@@ -1347,7 +1350,7 @@ body.night #sky-switch { border-color:#8cb8ff99; color:#dcebff; background:#0d1a
 @media (max-width:1240px) { .section-rail { display:none; } }
 
 #return-town {
-  background:#14233de8; backdrop-filter:blur(8px); border-color:#d8b76e; border-radius:4px;
+  background:#14233de8; border-color:#d8b76e; border-radius:4px;
   box-shadow:0 6px 18px #050a14a6,inset 0 1px #ffffff20;
 }
 #return-town:hover { transform:translateY(-2px); border-color:#ffe7a6; background:#1c3054f2; }
@@ -1915,7 +1918,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.39.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.39.1</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -2470,6 +2473,10 @@ const fraction = (at, frame) => (at - frame.start) / frame.span;
 const percent = n => `${n * 100}%`;
 const newId = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`;
 
+function setHidden(el, hidden) {
+  if (el.hidden !== hidden) el.hidden = hidden;
+}
+
 function put(el, text) {
   const value = String(text);
   if (el.textContent !== value) el.textContent = value;
@@ -2593,10 +2600,12 @@ function mapAt(now, frame) {
   return { start, span: Math.min(dateLimit, last + pad) - start };
 }
 
-function showCenter(timestamp) {
+let pendingDeadlinePan = null;
+function showCenter(timestamp, dragging = false) {
   if (range.value === 'all') range.value = '24';
   center = timestamp;
-  update();
+  if (dragging) pendingDeadlinePan ??= requestAnimationFrame(update);
+  else update();
 }
 
 function move(direction) {
@@ -2617,7 +2626,7 @@ range.addEventListener('change', () => {
   update();
 });
 
-function paintOverview(now, frame) {
+function paintOverview(now, frame, overviewWidth) {
   mapView = mapDrag?.frame ?? mapAt(now, frame);
   const fit = at => clamp(fraction(at, mapView), 0, 1);
   const left = fit(frame.start);
@@ -2632,7 +2641,7 @@ function paintOverview(now, frame) {
   put($('overview-end'), labels.short.format(mapView.start + mapView.span));
 
   const laneEnds = [-1, -1, -1];
-  const gap = 16 / Math.max(1, overview.clientWidth);
+  const gap = 16 / overviewWidth;
   for (const { item, mark } of rows) {
     const position = fit(item.due);
     let lane = laneEnds.findIndex(end => position - end >= gap);
@@ -2646,16 +2655,28 @@ function paintOverview(now, frame) {
 }
 
 function update() {
+  if (pendingDeadlinePan !== null) {
+    cancelAnimationFrame(pendingDeadlinePan);
+    pendingDeadlinePan = null;
+  }
+  if (document.hidden) return;
   const now = Date.now();
+  put($('today'), labels.date.format(now));
+  put($('clock'), labels.time.format(now));
+  townGuide.refresh();
+  if (activeTooltip) {
+    activeTooltip.paint(now);
+    positionDeadlineTooltip();
+  }
+  if ($('deadline-view').hidden) return;
+  const overviewWidth = Math.max(1, overview.clientWidth);
   const frame = frameAt(now);
   const end = frame.start + frame.span;
   const nowPart = fraction(now, frame);
   const line = $('now-line');
-  line.hidden = nowPart < 0 || nowPart > 1;
+  setHidden(line, nowPart < 0 || nowPart > 1);
   line.style.left = `clamp(0px, ${percent(nowPart)}, calc(100% - 2px))`;
   line.classList.toggle('flip', nowPart > .73);
-  put($('today'), labels.date.format(now));
-  put($('clock'), labels.time.format(now));
   put($('window-label'), `${labels.full.format(frame.start)} → ${labels.full.format(end)}`);
 
   ticks.forEach(({ date, clock }, index) => {
@@ -2674,10 +2695,11 @@ function update() {
     const right = clamp(due, 0, 1);
     const active = kind !== 'done' && kind !== 'late';
     const width = active ? Math.max(0, right - left) : 0;
-    bar.className = `bar ${kind}${due >= 0 && due <= 1 ? ' end' : ''}`;
-    bar.hidden = width === 0;
+    const barClass = `bar ${kind}${due >= 0 && due <= 1 ? ' end' : ''}`;
+    if (bar.className !== barClass) bar.className = barClass;
+    setHidden(bar, width === 0);
     count.classList.toggle('over-bar', width > 0);
-    count.tabIndex = width === 0 ? 0 : -1;
+    if (count.tabIndex !== (width === 0 ? 0 : -1)) count.tabIndex = width === 0 ? 0 : -1;
     bar.style.setProperty('--start', percent(left));
     bar.style.setProperty('--width', percent(width));
     count.style.setProperty('--caption', `calc(${percent(width > 0 ? left : 0)} + 8px)`);
@@ -2690,12 +2712,7 @@ function update() {
   put($('late-count'), counts.late);
   put($('done-count'), counts.done);
   paintProgress('deadlines', counts.done, rows.length);
-  townGuide.refresh();
-  paintOverview(now, frame);
-  if (activeTooltip) {
-    activeTooltip.paint(now);
-    positionDeadlineTooltip();
-  }
+  paintOverview(now, frame, overviewWidth);
 }
 
 function openEditor(item = null) {
@@ -2968,7 +2985,7 @@ chart.addEventListener('pointermove', event => {
     chart.classList.add('dragging');
   }
   const start = pan.frame.start - delta / Math.max(1, pan.width) * pan.span;
-  showCenter(windowAt(start, pan.span).start + pan.span / 2);
+  showCenter(windowAt(start, pan.span).start + pan.span / 2, true);
 });
 
 function stopPan(event) {
@@ -2983,13 +3000,13 @@ function stopPan(event) {
 }
 for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) chart.addEventListener(type, stopPan);
 
-function selectMapTime(timestamp, frame) {
+function selectMapTime(timestamp, frame, dragging = false) {
   if (range.value === 'all') range.value = '24';
   const half = Number(range.value) * hour / 2;
   const middle = frame.span < 2 * half
     ? frame.start + frame.span / 2
     : clamp(timestamp, frame.start + half, frame.start + frame.span - half);
-  showCenter(middle);
+  showCenter(middle, dragging);
 }
 
 overview.addEventListener('pointerdown', event => {
@@ -3015,7 +3032,7 @@ overview.addEventListener('pointermove', event => {
   mapDrag.working = true;
   overview.classList.add('dragging');
   const at = frame.start + clamp((event.clientX - rect.left) / rect.width, 0, 1) * frame.span;
-  selectMapTime(at - offset, frame);
+  selectMapTime(at - offset, frame, true);
 });
 function stopMapDrag(event) {
   if (mapDrag?.id !== event.pointerId) return;
@@ -3681,7 +3698,8 @@ function initCourseTimeline(initialParams) {
   let sessionFitHours = null;
   let initialWeek = true;
   const minSessionHour = 12;
-  const sessionPixels = hours => `calc(${hours} * var(--session-hour))`;
+  let sessionCalendarHours = 24;
+  const sessionOffset = hours => percent(hours / sessionCalendarHours);
   let sessionCalendarStartHour = 0;
   const courseMap = $('course-overview');
   const courseNowLine = $('course-now-line');
@@ -4257,6 +4275,13 @@ function initCourseTimeline(initialParams) {
     courseMapCallout.style.setProperty('--tail-left', `${clamp(center - left, 4, Math.max(4, width - 4))}px`);
   }
 
+  function paintMapWindow(frame, map) {
+    courseMapWindow.style.left = percent(fraction(frame.start + frame.span / 2, map));
+    courseMapWindow.style.width = percent(frame.span / map.span);
+    courseMap.setAttribute('aria-valuenow', String(Math.round(fraction(frame.start + frame.span / 2, map) * 100)));
+    paintCourseMapTimes(frame.start, frame.start + frame.span);
+  }
+
   function paintCourseMapTimes(start, end) {
     const from = $('course-map-from');
     const to = $('course-map-to');
@@ -4265,7 +4290,6 @@ function initCourseTimeline(initialParams) {
       field.dateTime = new Date(Math.round(value * day / minute) * minute).toISOString().slice(0, 16);
     }
     courseMap.setAttribute('aria-valuetext', `${from.textContent} đến ${to.textContent}`);
-    alignCourseMapCallout();
   }
 
   function courseTimeAt(track, frame, x) {
@@ -4483,7 +4507,7 @@ function initCourseTimeline(initialParams) {
     put($('session-stat-today'), `${todayLeft} buổi`);
     put($('session-stat-week'), `${weekLeft} buổi`);
     const live = $('session-stat-live');
-    live.hidden = !current;
+    setHidden(live, !current);
     if (current) {
       const untilEnd = localCourseTimestamp(current.entry.bounds.end) - timestamp;
       put(live, `Đang có tiết · ${current.item.name} · Còn ${formatCourseTimeLeft(untilEnd)}`);
@@ -4493,7 +4517,7 @@ function initCourseTimeline(initialParams) {
     put($('session-stat-ended'), ended);
     put($('session-stat-left'), total - ended);
     put($('session-stat-percent'), total ? `${Math.floor(progress)}%` : '—');
-    $('session-stat-progress').value = progress;
+    if ($('session-stat-progress').value !== progress) $('session-stat-progress').value = progress;
     paintProgress('sessions', ended, total);
   }
 
@@ -4530,7 +4554,7 @@ function initCourseTimeline(initialParams) {
   });
 
   function paintWeekStrip({ page, weekStart, selected }, now, weekly) {
-    weekStrip.hidden = !weekly;
+    setHidden(weekStrip, !weekly);
     if (!weekly) return;
     weekDays.forEach(({button, date, dots}, i) => {
       const stamp = weekStart + i;
@@ -4601,13 +4625,14 @@ function initCourseTimeline(initialParams) {
   }
 
   function paintSessionPreviews({ page, selected }, now, timestamp) {
-    $('session-preview').hidden = !page.length;
+    setHidden($('session-preview'), !page.length);
     while (previewSlots.length < page.length) previewSlots.push(makeSessionPreview());
     previewSlots.forEach((preview, index) => {
       const { slot, title, button } = preview;
       const match = page[index];
       if (preview.match !== match && (activeTooltip?.track === button || activeTooltip?.track === title)) hideDeadlineTooltip();
-      slot.hidden = !match;
+      if (!match && !preview.match) return;
+      setHidden(slot, !match);
       if (!match) {
         preview.match = null;
         button.removeAttribute('aria-pressed');
@@ -4633,7 +4658,8 @@ function initCourseTimeline(initialParams) {
       const untilStart = localCourseTimestamp(bounds.start) - timestamp;
       button.classList.toggle('is-past', ended || state === 'cancelled');
       button.classList.toggle('is-live', state !== 'cancelled' && !ended && untilStart <= 0);
-      button.setAttribute('aria-pressed', String(match === selected));
+      const pressed = String(match === selected);
+      if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed);
       put(preview.status, state === 'cancelled' ? 'Nghỉ buổi này' : ended ? 'Đã kết thúc'
         : untilStart > 0 ? (state === 'makeup' ? 'Học bù sau ' : 'Còn ') + formatCourseTimeLeft(untilStart)
         : 'Đang diễn ra');
@@ -4643,7 +4669,7 @@ function initCourseTimeline(initialParams) {
   function paintSessionCard(navigation, now, timestamp) {
     const { selected, current, prev, next, page, weekStart } = navigation;
     const card = $('course-observer');
-    card.hidden = false;
+    setHidden(card, false);
     if (paintedSession !== selected?.entry && activeTooltip?.track === $('session-name-trigger')) {
       hideDeadlineTooltip();
     }
@@ -4657,29 +4683,31 @@ function initCourseTimeline(initialParams) {
     put($('session-week-label'), !weekly && !page.length ? 'Không có buổi phù hợp' : firstWeek === lastWeek ? calendarWeekLabel(firstWeek)
       : `${calendarWeekLabel(firstWeek)} – ${calendarWeekLabel(lastWeek)}`);
     const courseWeek = $('session-course-week-label');
-    courseWeek.hidden = !selected;
+    setHidden(courseWeek, !selected);
     if (selected) {
       const label = scoped ? `Tuần môn học 1–${1 + (lastWeek - firstWeek) / 7}` : courseWeekLabel(selected.item, courseWeekStart(selected.entry.bounds.start));
       const { item, entry: { number, count } } = selected;
-      showResident(card, item);
+      showResident($('session-observer-body'), item);
+      courseWeek.style.setProperty('--subject', subjectColor(item));
       const time = selected.entry.details;
       put(courseWeek, `${label} · ${item.name} · Buổi ${number} / ${count} · ${time.start}–${time.end}`);
     }
-    $('session-current-week').hidden = !weekly;
+    setHidden($('session-current-week'), !weekly);
     $('session-current-week').disabled = weekStart === courseWeekStart(now);
-    $('session-view-reset').hidden = weekly;
+    setHidden($('session-view-reset'), weekly);
     const activeDashView = scoped ? '' : (weekly && weekStart !== courseWeekStart(now) ? '' : sessionViewMode.value);
     for (const button of $('session-dashboard').querySelectorAll('button.stat[data-session-view]')) {
-      button.setAttribute('aria-pressed', String(button.dataset.sessionView === activeDashView));
+      const pressed = String(button.dataset.sessionView === activeDashView);
+      if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed);
     }
-    $('session-prev').hidden = prev === undefined;
-    $('session-next').hidden = next === undefined;
-    $('session-observer-body').hidden = !showLive;
-    $('session-week-empty').hidden = Boolean(selected);
+    setHidden($('session-prev'), prev === undefined);
+    setHidden($('session-next'), next === undefined);
+    setHidden($('session-observer-body'), !showLive);
+    setHidden($('session-week-empty'), Boolean(selected));
     put($('session-week-empty'), !scoped && sessionViewMode.value === 'noted'
       ? 'Chưa có buổi học nào có ghi chú.'
       : 'Không còn buổi học trong lịch đang xem.');
-    $('session-edit').hidden = !selected;
+    setHidden($('session-edit'), !selected);
     paintWeekStrip(navigation, now, weekly);
     paintSessionPreviews(navigation, now, timestamp);
     if (!selected) return;
@@ -4691,18 +4719,15 @@ function initCourseTimeline(initialParams) {
     title.classList.toggle('in-lesson', active);
     put($('course-observer-anchor'), `${bounds.startLabel} – ${bounds.endLabel}`);
     const note = $('session-card-note');
-    note.hidden = !entry.note;
+    setHidden(note, !entry.note);
     put(note, entry.note);
     put($('session-observer-number'), `Buổi ${number} / ${count} · ${courseWeekLabel(item, weekStart)}`);
-    $('session-live').hidden = !active;
+    setHidden($('session-live'), !active);
     const countdown = $('session-next-countdown');
     const ended = phase(bounds, now) === 'ended';
-    countdown.hidden = entry.state !== 'cancelled' && (active || ended);
+    setHidden(countdown, entry.state !== 'cancelled' && (active || ended));
     if (active) {
-      const elapsed = (now - bounds.start) / (bounds.end - bounds.start) * 100;
-      const left = localCourseTimestamp(bounds.end) - timestamp;
-      put($('session-live-label'), `Còn ${Math.max(1, Math.ceil(left / minute))} phút · Đã trôi qua ${Math.floor(elapsed)}%`);
-      $('session-progress').value = elapsed;
+      paintLiveProgress(bounds, now, timestamp);
     } else if (entry.state === 'cancelled') {
       put(countdown, 'Nghỉ buổi này');
     } else if (!ended) {
@@ -4710,11 +4735,41 @@ function initCourseTimeline(initialParams) {
     }
   }
 
+  let lastBoardMinute = -1;
+  let currentSession = null;
+  function tickCourseClock() {
+    if (document.hidden || courseView.hidden) return;
+    const timestamp = Date.now();
+    const now = courseMoment(timestamp);
+    if (Math.floor(timestamp / minute) !== lastBoardMinute) {
+      paintCourseTimeline();
+      return;
+    }
+    paintCourseFinish(timestamp);
+    if (sessionMode && paintedSession && !$('session-live').hidden) {
+      paintLiveProgress(paintedSession.bounds, now, timestamp);
+    }
+    paintTimeMarkers(timestamp, now);
+  }
+
+  function paintLiveProgress(bounds, now, timestamp) {
+    const elapsed = (now - bounds.start) / (bounds.end - bounds.start) * 100;
+    const left = localCourseTimestamp(bounds.end) - timestamp;
+    put($('session-live-label'), `Còn ${Math.max(1, Math.ceil(left / minute))} phút · Đã trôi qua ${Math.floor(elapsed)}%`);
+    $('session-progress').value = elapsed;
+  }
+
   function paintCourseNow(timestamp = Date.now(), now = courseMoment(timestamp)) {
     if (courseView.hidden) return;
+    paintCourseBoard(timestamp, now);
+    paintTimeMarkers(timestamp, now);
+  }
+
+  function paintCourseBoard(timestamp, now) {
     paintCourseFinish(timestamp);
-    const frame = paintedCourseFrame(courseAxis);
+    lastBoardMinute = Math.floor(timestamp / minute);
     const navigation = sessionMode ? sessionNavigation(now) : null;
+    currentSession = navigation?.current;
     if (navigation) {
       if (observation) {
         $('course-observe-current').disabled = !currentWeekDestination(now);
@@ -4722,22 +4777,33 @@ function initCourseTimeline(initialParams) {
       paintSessionDashboard(now, navigation.current, timestamp);
       paintSessionCard(navigation, now, timestamp);
     }
-    const inLesson = Boolean(navigation?.current);
+  }
+
+  function paintTimeMarkers(timestamp, now) {
+    const frame = paintedCourseFrame(courseAxis);
+    const inLesson = Boolean(currentSession);
     if (sessionCalendarClock) {
       const localHour = (now - Math.floor(now)) * 24;
-      sessionCalendarClock.line.hidden = Math.floor(now) !== sessionCalendarClock.date ||
+      const hideLine = Math.floor(now) !== sessionCalendarClock.date ||
         localHour < sessionCalendarStartHour || localHour >= sessionCalendarClock.endHour;
-      sessionCalendarClock.line.style.top = sessionPixels(localHour - sessionCalendarStartHour);
+      setHidden(sessionCalendarClock.line, hideLine);
+      sessionCalendarClock.line.style.top = sessionOffset(localHour - sessionCalendarStartHour);
       put(sessionCalendarClock.label, tickHours.format(Math.round(now * day)));
       sessionCalendarClock.line.classList.toggle('in-lesson', inLesson);
     }
     courseNowLine.classList.toggle('in-lesson', inLesson);
     courseMapNow.classList.toggle('in-lesson', inLesson);
     const nowPart = fraction(now, frame);
-    courseNowLine.hidden = nowPart < 0 || nowPart >= 1;
-    $('course-now').disabled = sessionMode && !courseNowLine.hidden;
-    courseNowLine.style.left = percent(nowPart);
+    const outside = nowPart < 0 || nowPart >= 1;
+    setHidden(courseNowLine, outside);
+    const todayButton = $('course-now');
+    if (todayButton.disabled !== (sessionMode && !outside)) todayButton.disabled = sessionMode && !outside;
+    if (!sessionMode) courseNowLine.style.left = percent(nowPart);
 
+    const mapPart = fraction(now, paintedCourseFrame(courseMap));
+    setHidden(courseMapNow, mapPart < 0 || mapPart >= 1);
+    courseMapNow.style.left = percent(mapPart);
+    if (sessionMode) return;
     const width = courseAxis.clientWidth;
     if (!courseNowLine.hidden) {
       put(courseNowClock, `${inLesson ? "Đang có tiết" : "Bây giờ"} · ${liveClock.format(timestamp)}`);
@@ -4747,9 +4813,6 @@ function initCourseTimeline(initialParams) {
       courseNowClock.style.left = `${clamp(preferred, 0, Math.max(0, width - labelWidth)) - x}px`;
     }
 
-    const mapPart = fraction(now, paintedCourseFrame(courseMap));
-    courseMapNow.hidden = mapPart < 0 || mapPart >= 1;
-    courseMapNow.style.left = percent(mapPart);
     const sameLine = markedDay !== null && Math.abs(now - markedDay) / frame.span * width <= 2;
     dateLine.classList.toggle('on-today', sameLine);
   }
@@ -4883,7 +4946,7 @@ function initCourseTimeline(initialParams) {
   sessionLock.addEventListener('click', () => {
     const locked = sessionCalendar.classList.toggle('scroll-locked');
     sessionLock.setAttribute('aria-pressed', String(locked));
-    sessionPinch = null;
+    endSessionPinch();
   });
 
   sessionCalendar.addEventListener('wheel', event => {
@@ -4959,23 +5022,39 @@ function initCourseTimeline(initialParams) {
   }
 
   sessionCalendar.addEventListener('touchstart', event => {
+    if (sessionPinch) endSessionPinch();
     if (sessionCalendar.classList.contains('scroll-locked') || event.touches.length !== 2) return;
     const { distance, offset } = sessionPinchMetrics(event.touches);
     sessionPinch = { distance: Math.max(distance, 1), height: sessionHourHeight,
       hour: (sessionCalendar.scrollTop + offset) / sessionHourHeight };
+    sessionCalendar.addEventListener('touchmove', moveSessionPinch, { passive: false });
     hideDeadlineTooltip();
   }, { passive: true });
-  sessionCalendar.addEventListener('touchmove', event => {
+  function moveSessionPinch(event) {
     if (!sessionPinch || event.touches.length !== 2 || !event.cancelable) return;
     event.preventDefault();
-    const { distance, offset } = sessionPinchMetrics(event.touches);
-    zoomSessionCalendar(sessionPinch.height * distance / sessionPinch.distance, sessionPinch.hour, offset);
-  }, { passive: false });
+    sessionPinch.next = sessionPinchMetrics(event.touches);
+    sessionPinch.frame ??= requestAnimationFrame(applySessionPinch);
+  }
+  function applySessionPinch() {
+    const { height, hour, distance, next } = sessionPinch;
+    sessionPinch.frame = null;
+    zoomSessionCalendar(height * next.distance / distance, hour, next.offset);
+  }
+  function endSessionPinch() {
+    if (!sessionPinch) return;
+    if (sessionPinch.frame != null) {
+      cancelAnimationFrame(sessionPinch.frame);
+      applySessionPinch();
+    }
+    sessionCalendar.removeEventListener('touchmove', moveSessionPinch);
+    sessionPinch = null;
+  }
   for (const type of ['touchend', 'touchcancel']) {
-    sessionCalendar.addEventListener(type, () => { sessionPinch = null; });
+    sessionCalendar.addEventListener(type, endSessionPinch, { passive: true });
   }
 
-  function paintVerticalSessions(frame, now) {
+  function paintVerticalSessions(frame, now, top) {
     const end = frame.start + frame.span;
     const sessions = sessionOrder.filter(({ row, entry }) =>
       !row.hidden && entry.bounds.start < end && entry.bounds.end > frame.start);
@@ -5002,10 +5081,11 @@ function initCourseTimeline(initialParams) {
     scrollLeftBeforeClockFocus = null;
     sessionCalendarClock = null;
     sessionCalendarStartHour = startHour;
+    sessionCalendarHours = endHour - startHour;
     sessionFitHours = null;
     $('session-zoom-fit').disabled = !sessions.length;
-    sessionCalendar.replaceChildren();
     if (!dates.size) {
+      sessionCalendar.replaceChildren();
       const empty = document.createElement('p');
       put(empty, 'Không có buổi học trong khoảng đang xem.');
       sessionCalendar.append(empty);
@@ -5014,7 +5094,8 @@ function initCourseTimeline(initialParams) {
     const grid = document.createElement('div');
     grid.className = 'session-calendar-grid';
     grid.style.setProperty('--days', dates.size);
-    grid.style.setProperty('--hours-height', sessionPixels(endHour - startHour));
+    grid.style.setProperty('--session-hours', sessionCalendarHours);
+    grid.style.setProperty('--hour-step', sessionOffset(1));
     const corner = document.createElement('div');
     corner.className = 'session-day-head session-hours';
     put(corner, 'Giờ');
@@ -5023,7 +5104,7 @@ function initCourseTimeline(initialParams) {
     for (let hour = startHour; hour < endHour; hour++) {
       const tick = document.createElement('span');
       put(tick, `${String(hour).padStart(2, '0')}:00`);
-      tick.style.top = `calc(${hour - startHour} * var(--session-hour) + 2px)`;
+      tick.style.top = `calc(${sessionOffset(hour - startHour)} + 2px)`;
       hours.append(tick);
     }
     const headings = [corner];
@@ -5057,8 +5138,8 @@ function initCourseTimeline(initialParams) {
         } else {
           sessionFitHours = { start: startOffset, end: endOffset };
         }
-        button.style.setProperty('--session-top', sessionPixels(startOffset));
-        button.style.setProperty('--session-height', `max(18px, ${sessionPixels(endOffset - startOffset)})`);
+        button.style.setProperty('--session-top', sessionOffset(startOffset));
+        button.style.setProperty('--session-height', `max(18px, ${sessionOffset(endOffset - startOffset)})`);
         // Keep the text nodes intact while panning and zooming, including on touch.
         if (!button.firstElementChild) {
           const info = $('calendar-slot').content.firstElementChild.cloneNode(true);
@@ -5088,9 +5169,8 @@ function initCourseTimeline(initialParams) {
       headings.push(heading);
       columns.push(column);
     }
-    const top = sessionCalendar.scrollTop;
     grid.append(...headings, ...columns);
-    sessionCalendar.append(grid);
+    sessionCalendar.replaceChildren(grid);
     const live = !observation && sessionCalendarClock && sessions.find(({entry}) =>
       entry.state !== 'cancelled' && entry.bounds.start <= now && now < entry.bounds.end);
     // Leave the top of the lesson visible unless the current time would be below the fold.
@@ -5109,8 +5189,24 @@ function initCourseTimeline(initialParams) {
     }
   }
 
-  function paintCourseTimeline() {
+  // Pointer and wheel events can arrive faster than the display refreshes.
+  let pendingPan = null;
+  function panCourseTo(center, continuous = true, span) {
+    setCourseCenter(center, continuous, span);
+    pendingPan ??= requestAnimationFrame(() => {
+      pendingPan = null;
+      paintCourseTimeline(true);
+    });
+  }
+
+  function paintCourseTimeline(panning = false) {
+    if (pendingPan !== null) {
+      cancelAnimationFrame(pendingPan);
+      pendingPan = null;
+    }
     if (courseView.hidden) return;
+    const selecting = panning && sessionMode && courseMapDrag?.dragging && courseMapDrag.mode === 'select';
+    const previousTop = sessionMode && !selecting ? sessionCalendar.scrollTop : 0;
     const timestamp = Date.now();
     const now = courseMoment(timestamp);
     paintDetailCountdown(timestamp);
@@ -5129,43 +5225,60 @@ function initCourseTimeline(initialParams) {
     const showExactFrame = frame.span < 1 || (!Number.isInteger(frame.start) && (courseViewport?.continuous || Boolean(observation)));
     const dateWindow = singleDay ? formatCourseDate(frame.start) : `${formatCourseDate(frame.start)} – ${formatCourseDate(Math.ceil(end) - 1)}`;
     put($('course-window'), showExactFrame ? `${momentLabel(frame.start)} – ${momentLabel(end)}` : dateWindow);
+    if (selecting) {
+      paintMapWindow(frame, map);
+      alignCourseMapCallout();
+      return;
+    }
+    const mapChanged = Number(courseMap.dataset.start) !== map.start || Number(courseMap.dataset.span) !== map.span;
     const tickFormat = frame.span <= 1 ? tickHours : tickDates;
     courseTicks.forEach((tick, i) => put(tick, tickFormat.format(Math.round((frame.start + i * frame.span / 4) * day))));
     const markPart = markedDay === null ? -1 : fraction(markedDay, frame);
-    dateMarker.hidden = markPart < 0 || markPart >= 1;
+    setHidden(dateMarker, markPart < 0 || markPart >= 1);
     dateLine.style.left = percent(markPart);
 
     for (const entry of rendered) {
-      if (entry.row.hidden) continue;
-      entry.name.setAttribute('aria-pressed', String(observation?.item === entry.item));
-      for (const { bounds, button, mark, target, state } of entry.periods) {
-        const start = Math.max(frame.start, bounds.start);
-        const visibleEnd = Math.min(end, bounds.end);
-        target.hidden = button.hidden = visibleEnd <= start;
-        button.style.setProperty('--start', percent(fraction(start, frame)));
-        button.style.setProperty('--width', percent((visibleEnd - start) / frame.span));
-        button.dataset.phase = state === 'cancelled' ? 'cancelled' : phase(bounds, now);
-        button.setAttribute('aria-pressed', String(observation?.entry.button === button));
-        mark.style.left = percent(fraction(bounds.start, map));
-        mark.style.width = percent((bounds.end - bounds.start) / map.span);
+      if (entry.row.hidden && !mapChanged) continue;
+      if (!sessionMode) {
+        const pressed = String(observation?.item === entry.item);
+        if (entry.name.getAttribute('aria-pressed') !== pressed) entry.name.setAttribute('aria-pressed', pressed);
       }
-      paintCourseLanes(entry.lanes, frame, end);
+      for (const { bounds, button, mark, target, state } of entry.periods) {
+        const hidden = bounds.end <= frame.start || bounds.start >= end;
+        setHidden(button, hidden);
+        if (target) {
+          setHidden(target, hidden);
+          const start = Math.max(frame.start, bounds.start);
+          button.style.setProperty('--start', percent(fraction(start, frame)));
+          button.style.setProperty('--width', percent((Math.min(end, bounds.end) - start) / frame.span));
+        }
+        if (!hidden || !sessionMode) {
+          const nextPhase = state === 'cancelled' ? 'cancelled' : phase(bounds, now);
+          if (button.dataset.phase !== nextPhase) button.dataset.phase = nextPhase;
+          const pressed = String(observation?.entry.button === button);
+          if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed);
+        }
+        if (mapChanged || !mark.style.left) {
+          mark.style.left = percent(fraction(bounds.start, map));
+          mark.style.width = percent((bounds.end - bounds.start) / map.span);
+        }
+      }
+      if (!sessionMode) paintCourseLanes(entry.lanes, frame, end);
     }
-    if (sessionMode) paintVerticalSessions(frame, now);
-    paintCourseDashboard(now);
+    if (!panning) paintCourseDashboard(now);
     put($('course-first'), formatCourseDate(map.start));
     put($('course-last'), formatCourseDate(Math.ceil(mapEnd) - 1));
-    courseMapWindow.style.left = percent(fraction(frame.start + frame.span / 2, map));
-    courseMapWindow.style.width = percent(frame.span / map.span);
-    courseMap.setAttribute('aria-valuenow', String(Math.round(fraction(frame.start + frame.span / 2, map) * 100)));
-    paintCourseMapTimes(frame.start, end);
+    paintMapWindow(frame, map);
     courseMap.dataset.start = map.start;
     courseMap.dataset.span = map.span;
     const customOption = $('course-custom-option');
     if (customOption) customOption.hidden = customOption.disabled = courseRange.value !== 'custom';
-    paintCourseNow(timestamp, now);
+    if (!panning) paintCourseBoard(timestamp, now);
+    if (sessionMode) paintVerticalSessions(frame, now, previousTop);
+    paintTimeMarkers(timestamp, now);
+    alignCourseMapCallout();
     positionObservedSessionActions();
-    paintSectionRail();
+    if (!panning) paintSectionRail();
   }
 
   function showCourseTooltip(anchor, item, entry, source, event) {
@@ -5279,21 +5392,23 @@ function initCourseTimeline(initialParams) {
       button.setAttribute('aria-label', `${item.name} · ${details.title} · ${periodDates(period)}`);
       const mark = document.createElement('span');
       mark.className = 'course-map-period';
-      const target = document.createElement('div');
-      target.className = 'course-lane-target';
-      target.setAttribute('aria-hidden', 'true');
-      track.append(target, button);
+      const target = sessionMode ? null : document.createElement('div');
+      if (target) {
+        target.className = 'course-lane-target';
+        target.setAttribute('aria-hidden', 'true');
+        track.append(target, button);
+      }
       const entry = { key, note, state, period, bounds, button, mark, target, details, extra, total, number: index + 1, count: entries.length };
       bindTimelineTooltip(button, (source, event) => showCourseTooltip(button, item, entry, source, event), () => coursePan);
-      lanes[lane].push(entry);
+      if (target) lanes[lane].push(entry);
       const selectPeriod = () => {
         if (!editObservedSession(item, entry)) observeCourse(item, entry);
       };
       button.addEventListener('click', selectPeriod);
-      target.addEventListener('click', selectPeriod);
+      target?.addEventListener('click', selectPeriod);
       return entry;
     });
-    track.style.setProperty('--lane-size', percent(1 / lanes.length));
+    if (!sessionMode) track.style.setProperty('--lane-size', percent(1 / lanes.length));
     lanes.forEach((entries, lane) => {
       for (const { button, target } of entries) {
         button.style.setProperty('--lane-center', percent((lane + .5) / lanes.length));
@@ -5485,7 +5600,7 @@ function initCourseTimeline(initialParams) {
     renderCourses();
   });
 
-  function showCourseDate(newCenter, continuous = false, customSpan = courseRange.value === 'custom' ? courseViewport?.span : undefined) {
+  function setCourseCenter(newCenter, continuous, customSpan = courseRange.value === 'custom' ? courseViewport?.span : undefined) {
     if (activeTooltip && courseChart.contains(activeTooltip.track)) hideDeadlineTooltip();
     if (customSpan > 0) {
       const customOption = $('course-custom-option');
@@ -5496,6 +5611,9 @@ function initCourseTimeline(initialParams) {
       if (courseRange.value === 'all') courseRange.value = '30';
       courseViewport = { center: newCenter, continuous };
     }
+  }
+  function showCourseDate(center, continuous = false) {
+    setCourseCenter(center, continuous);
     paintCourseTimeline();
   }
   function setCourseMark() {
@@ -5552,7 +5670,7 @@ function initCourseTimeline(initialParams) {
     }
   }
   function observeCourse(item, entry, reveal = true) {
-    showResident($('course-observer'), item);
+    showResident($('session-observer-body'), item);
     hideDeadlineTooltip();
     if (sessionMode) {
       sessionSelection = entry;
@@ -5604,10 +5722,11 @@ function initCourseTimeline(initialParams) {
     const width = document.documentElement.clientWidth;
     const height = document.documentElement.clientHeight;
     const calendar = sessionCalendar.getBoundingClientRect();
-    actions.hidden = bar.hidden || !rect.width ||
+    const offscreen = bar.hidden || !rect.width ||
       rect.bottom <= Math.max(0, calendar.top) || rect.top >= Math.min(height, calendar.bottom) ||
       rect.right <= Math.max(0, calendar.left) || rect.left >= Math.min(width, calendar.right);
-    if (actions.hidden) return;
+    setHidden(actions, offscreen);
+    if (offscreen) return;
     const gap = 5;
     const toolbarWidth = Math.min(width - 2 * gap, Math.max(340, rect.width));
     const left = clamp(rect.left + (rect.width - toolbarWidth) / 2, gap, width - toolbarWidth - gap);
@@ -5787,15 +5906,17 @@ function initCourseTimeline(initialParams) {
     return items;
   }
   function updateActiveSectionDot() {
-    if (!railTargets.length) return;
+    if (!railTargets.length || window.innerWidth <= 1240) return;
     const threshold = window.innerHeight * 0.35;
     let activeIndex = 0;
     for (let i = 0; i < railTargets.length; i++) {
       if (railTargets[i].el.getBoundingClientRect().top <= threshold) activeIndex = i;
     }
     for (let i = 0; i < railTargets.length; i++) {
-      if (i === activeIndex) railTargets[i].dot.setAttribute('aria-current', 'location');
-      else railTargets[i].dot.removeAttribute('aria-current');
+      const { dot } = railTargets[i];
+      if (dot.hasAttribute('aria-current') === (i === activeIndex)) continue;
+      if (i === activeIndex) dot.setAttribute('aria-current', 'location');
+      else dot.removeAttribute('aria-current');
     }
   }
   function paintSectionRail() {
@@ -5805,7 +5926,7 @@ function initCourseTimeline(initialParams) {
       railTargets = [];
       return;
     }
-    sectionRail.hidden = false;
+    setHidden(sectionRail, false);
     const same = items.length === railTargets.length &&
       items.every((item, i) => item.label === railTargets[i].label && item.el === railTargets[i].el);
     if (!same) {
@@ -6012,12 +6133,12 @@ function initCourseTimeline(initialParams) {
     event.preventDefault();
     hideDeadlineTooltip();
     hideCourseCursor();
-    const frame = paintedCourseFrame(courseAxis);
-    const width = Math.max(1, courseAxis.clientWidth);
+    const frame = courseFrame(todayDay());
+    const width = Math.max(1, sessionMode ? courseMap.clientWidth : courseAxis.clientWidth);
     const span = courseRange.value === 'all' ? 30 : frame.span;
     const units = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
       : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? width : 1;
-    showCourseDate(frame.start + frame.span / 2 + horizontal * units / width * span, true);
+    panCourseTo(frame.start + frame.span / 2 + horizontal * units / width * span);
   }
   courseChart.addEventListener('wheel', scrollCourseTimeline, { passive: false });
   courseMap.addEventListener('wheel', scrollCourseTimeline, { passive: false });
@@ -6054,13 +6175,13 @@ function initCourseTimeline(initialParams) {
     }
     const endTime = courseTimeAt(courseMap, courseMapDrag.mapFrame, event.clientX);
     if (courseMapDrag.mode === 'move') {
-      showCourseDate(endTime - courseMapDrag.offset, courseRange.value !== 'week');
+      panCourseTo(endTime - courseMapDrag.offset, courseRange.value !== 'week');
       return;
     }
     const a = Math.min(courseMapDrag.startTime, endTime);
     const b = Math.max(courseMapDrag.startTime, endTime);
     const span = Math.max(b - a, 1 / 24);
-    showCourseDate((a + b) / 2, true, span);
+    panCourseTo((a + b) / 2, true, span);
   });
   function stopCourseMapDrag(event) {
     if (courseMapDrag?.id !== event.pointerId) return;
@@ -6068,6 +6189,7 @@ function initCourseTimeline(initialParams) {
     courseMapDrag = null;
     courseMap.classList.remove('dragging');
     if (wasDragging) {
+      if (sessionMode || pendingPan !== null) paintCourseTimeline(true);
       if (sessionMode) fitSessionCalendar();
       setTimeout(() => { suppressCourseMapClick = false; }, 0);
     }
@@ -6128,7 +6250,7 @@ function initCourseTimeline(initialParams) {
       courseChart.classList.add('dragging');
       if (courseRange.value === 'all') coursePan.span = 30;
     }
-    showCourseDate(coursePan.center - dx / coursePan.width * coursePan.span, true);
+    panCourseTo(coursePan.center - dx / coursePan.width * coursePan.span);
   });
   courseChart.addEventListener('pointerleave', hideCourseCursor);
   window.addEventListener('blur', hideCourseCursor);
@@ -6260,18 +6382,14 @@ Chỉ trả về một mảng JSON hợp lệ, không Markdown hay giải thích
     }
   });
 
-  const initialView = initialParams.get('view');
-  const startsOnCourses = ['courses', 'sessions'].includes(initialView);
-  if (initialParams.get('demo') === 'all') {
-    previewAll();
-  } else {
-    sample = startsOnCourses && initialParams.has('demo') && !courses.length;
-    renderCourses();
-  }
-  chooseView(startsOnCourses ? initialView : 'deadlines');
-  setInterval(paintCourseTimeline, 60_000);
-  setInterval(paintCourseNow, 1_000);
-  window.addEventListener('pageshow', paintCourseTimeline);
+  const initialView = document.body.dataset.view;
+  sample = initialParams.get('demo') === 'all' ||
+    (initialView !== 'deadlines' && initialParams.has('demo') && !courses.length);
+  // Switching into session mode builds its own rows.
+  if (initialView !== 'sessions') renderCourses();
+  chooseView(initialView);
+  setInterval(tickCourseClock, 1_000);
+  window.addEventListener('pageshow', event => { if (event.persisted) paintCourseTimeline(); });
   new ResizeObserver(alignCourseMapCallout).observe(courseMap);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) paintCourseTimeline(); });
 }
@@ -6786,6 +6904,12 @@ function setupDataMenu() {
     }
   });
 }
+const initialParams = new URLSearchParams(location.search);
+const startTab = initialParams.get('view');
+if (startTab === 'sessions' || startTab === 'courses') {
+  document.body.dataset.view = startTab;
+  $('deadline-view').hidden = true;
+}
 prepareTownScenery();
 const townGuide = createTownGuide();
 const drawTown = setupTown();
@@ -6806,12 +6930,11 @@ $('show-summary').addEventListener('click', () => {
   summary.hidden = !summary.hidden;
   $('show-summary').setAttribute('aria-expanded',String(!summary.hidden));
 });
-const initialParams = new URLSearchParams(location.search);
-if (!records.length && initialParams.has('demo') && initialParams.get('demo') !== 'all') loadDemo();
+if (initialParams.get('demo') === 'all' || (!records.length && initialParams.has('demo'))) loadDemo();
 else render();
 initCourseTimeline(initialParams);
 setInterval(update, 1000);
-window.addEventListener('pageshow', update);
+window.addEventListener('pageshow', event => { if (event.persisted) update(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) update(); });
 </script>
 <!--
