@@ -248,3 +248,7 @@ Bỏ bóng chữ thừa và thêm viền đen cho nhãn số buổi trên trang 
 ### v1.28.1 — 13/12/2026 13:59 (UTC+7)
 
 Hoàn thiện khả năng truy cập cho toàn bộ giao diện Tiny Town: bản đồ được gắn nhãn cho trình đọc màn hình, tiến độ rương thông báo thay đổi trực tiếp và menu **Dữ liệu** sử dụng cấu trúc điều hướng bàn phím chuẩn.
+
+### v1.29.0 — 13/12/2026 14:22 (UTC+7)
+
+Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để tải deadline, học phần và buổi học cùng lúc. Menu mẫu hỗ trợ mở bằng bàn phím, điều hướng bằng mũi tên và đóng bằng Escape. Liên kết `?demo=all` hoặc `?demo=all&view=sessions` tự mở dữ liệu mẫu tương ứng.

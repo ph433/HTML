@@ -689,7 +689,7 @@ input:focus, textarea:focus { border-color:var(--yellow); }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.28.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.29.0</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -701,6 +701,7 @@ input:focus, textarea:focus { border-color:var(--yellow); }
         <div id="data-actions" role="menu" aria-label="Thao tác dữ liệu" hidden>
           <button id="paste-open" type="button" role="menuitem">Dán JSON</button>
           <button id="copy-prompt" type="button" role="menuitem">Copy prompt</button>
+          <button id="demo-all" type="button" role="menuitem">Xem toàn bộ dữ liệu mẫu</button>
           <button id="import" type="button" role="menuitem">Nhập file</button>
           <input id="file" type="file" accept=".json,application/json" hidden>
           <button id="export" type="button" role="menuitem">Xuất JSON</button>
@@ -3573,6 +3574,11 @@ function initCourseTimeline(initialParams) {
     onlyFavorites = false;
     renderCourses();
   });
+  window.addEventListener('deadline-tracker-demo-all', () => {
+    sample = true;
+    onlyFavorites = false;
+    renderCourses();
+  });
   $('course-close-demo').addEventListener('click', () => {
     sample = false;
     onlyFavorites = false;
@@ -4315,6 +4321,7 @@ function setupDataMenu() {
   function setOpen(open) {
     trigger.setAttribute('aria-expanded', String(open));
     panel.hidden = !open;
+  if (open) panel.querySelector('[role="menuitem"]:not(:disabled)')?.focus();
   }
   trigger.addEventListener('click', () => setOpen(panel.hidden));
   document.addEventListener('click', event => {
@@ -4331,6 +4338,26 @@ function setupDataMenu() {
       trigger.focus();
     }
   });
+  trigger.addEventListener('keydown', event => {
+    if (['ArrowDown', 'Enter', ' '].includes(event.key)) {
+      event.preventDefault();
+      setOpen(true);
+    }
+  });
+  panel.addEventListener('keydown', event => {
+    const items = [...panel.querySelectorAll('[role="menuitem"]:not(:disabled)')];
+    const index = items.indexOf(document.activeElement);
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+      items[(index + direction + items.length) % items.length]?.focus();
+    }
+  });
+  $('demo-all').addEventListener('click', () => {
+    setOpen(false);
+    if (!records.length) loadDemo();
+    window.dispatchEvent(new CustomEvent('deadline-tracker-demo-all'));
+  });
 }
 const drawTown = setupTown();
 setupDataMenu();
@@ -4341,7 +4368,11 @@ $('show-summary').addEventListener('click', () => {
   $('show-summary').setAttribute('aria-expanded',String(!summary.hidden));
 });
 const initialParams = new URLSearchParams(location.search);
-if (!records.length && initialParams.has('demo') && !['courses', 'sessions'].includes(initialParams.get('view'))) loadDemo();
+const demoAll = initialParams.get('demo') === 'all';
+if (!records.length && (initialParams.has('demo') || demoAll)) {
+  loadDemo();
+  if (demoAll) window.dispatchEvent(new CustomEvent('deadline-tracker-demo-all'));
+}
 else render();
 initCourseTimeline(initialParams);
 setInterval(update, 1000);
