@@ -324,3 +324,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.33.0 — 13/12/2026 20:12 (UTC+7)
 
 - Thêm bộ lọc **Có ghi chú** và số buổi tương ứng trong menu chế độ xem của bảng tím.
+
+### v1.33.1 — 13/12/2026 20:15 (UTC+7)
+
+- Đặt ba nút chuyển tuần trên tiêu đề tuần và giữ vị trí từng nút khi tuần thay đổi.
