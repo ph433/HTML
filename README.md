@@ -6,6 +6,11 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Căn header lịch khi nhảy buổi & focus thanh đầu trang · v1.36.5 — 13/12/2026 21:11 (UTC+7)
+
+- Khi nhảy tới lịch từ thẻ trong khung tím hoặc thẻ **Buổi kế tiếp** (`! Buổi kế tiếp`), ngoài việc căn vừa khung giờ lịch dọc còn tự động cuộn trang tới đầu phần **Tổng quan học kỳ** để hiển thị trọn vẹn phần lịch.
+- Bấm vào vùng trống trên thanh banner đầu trang (`.hero`) để focus và cuộn mượt lên đầu màn hình.
+
 ## Căn vừa toàn bộ lịch khi nhảy từ thẻ khung tím · v1.36.4 — 13/12/2026 21:05 (UTC+7)
 
 - Khi bấm vào một thẻ buổi học trong khung tím để nhảy tới ô trên lịch dọc, tự động căn lịch ở chế độ xem vừa toàn bộ (`fitSessionCalendar`) và đưa ô buổi học vào vùng nhìn thấy.
