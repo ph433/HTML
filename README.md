@@ -6,6 +6,10 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Sửa khoảng cách cuộn dưới thanh trên cùng · v1.38.1 — 13/12/2026 22:09 (UTC+7)
+
+- Tự động tính `scroll-margin-top` theo chiều cao thực tế của thanh `.topbar` (`--topbar-clear`) để khi nhảy tới 3 khu vực (**Dashboard**, **Khung tím**, **Lịch**) không bị cắt mép trên ở mọi độ rộng màn hình.
+
 ## Nâng cấp toàn diện giao diện Tiny Town · v1.38.0 — 13/12/2026 21:47 (UTC+7)
 
 - **Thanh điều hướng dính & hiệu ứng kính mờ:** Thanh trên cùng cố định trên màn hình desktop với nền kính mờ, vạch sáng tab đang mở và `scroll-margin-top` đồng bộ để khi nhảy mục không bị che phần đầu.
