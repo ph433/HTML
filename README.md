@@ -6,6 +6,10 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Gộp Chỉ môn này vào menu chế độ xem · v1.34.4 — 13/12/2026 20:34 (UTC+7)
+
+- Chuyển tùy chọn **Chỉ môn này** vào menu xổ xuống chế độ xem buổi học (`#session-view-mode`), bỏ nút riêng bên cạnh.
+
 ## Focus bảng tím khi bấm vùng trống · v1.34.3 — 13/12/2026 20:30 (UTC+7)
 
 - Bấm vào vùng trống trên phần đầu nền lâu đài tím của bảng tuần (**Buổi học**) để focus và căn khung bảng tím vừa màn hình.

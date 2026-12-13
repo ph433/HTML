@@ -1229,7 +1229,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.34.3</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.34.4</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -1419,9 +1419,9 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
               <option value="upcoming">Tất cả buổi sắp tới</option>
               <option value="ended">Toàn bộ buổi đã kết thúc</option>
               <option value="noted">Có ghi chú</option>
+              <option value="course">Chỉ môn này</option>
             </select>
           </div>
-          <button id="session-course-only" type="button" aria-pressed="false">Chỉ môn này</button>
           <button id="session-edit" type="button">Sửa buổi học</button>
         </div>
         <div id="session-observer-body"><strong id="course-observer-name"></strong>
@@ -3724,31 +3724,40 @@ function initCourseTimeline(initialParams) {
       ended: sessionOrder.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end <= now),
       noted: sessionOrder.filter(({ entry }) => Boolean(entry.note))
     };
-    for (const { option, label } of sessionViewOptions) {
-      put(option, label + ' (' + lists[option.value].length + ')');
-    }
+    let result;
     if (sessionCourseScope) {
       const page = sessionOrder.filter(({ item }) => item === sessionCourseScope);
       const selected = page.find(({ entry }) => entry === sessionSelection)
         ?? page.find(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now) ?? page.at(-1);
-      return { weekStart, current, page, selected };
-    }
-    if (sessionViewMode.value !== 'week') {
+      result = { weekStart, current, page, selected };
+    } else if (sessionViewMode.value !== 'week' && lists[sessionViewMode.value]) {
       const page = lists[sessionViewMode.value];
       const selected = page.find(({ entry }) => entry === sessionSelection)
         ?? (page.includes(current) ? current : page.find(({ entry }) => entry.state !== 'cancelled' && entry.bounds.start > now) ?? page.at(-1));
-      return { weekStart: currentWeek, current, selected, page };
+      result = { weekStart: currentWeek, current, selected, page };
+    } else {
+      const weekly = lists.week;
+      const upcoming = weekly.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now);
+      const showCurrent = current && weekStart === currentWeek;
+      result = {
+        weekStart, current,
+        selected: weekly.find(({ entry }) => entry === sessionSelection) ?? (showCurrent ? current : upcoming[0] ?? weekly[0]),
+        page: weekly,
+        prev: weeks.findLast(week => week < weekStart),
+        next: weeks.find(week => week > weekStart)
+      };
     }
-    const weekly = lists.week;
-    const upcoming = weekly.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now);
-    const showCurrent = current && weekStart === currentWeek;
-    return {
-      weekStart, current,
-      selected: weekly.find(({ entry }) => entry === sessionSelection) ?? (showCurrent ? current : upcoming[0] ?? weekly[0]),
-      page: weekly,
-      prev: weeks.findLast(week => week < weekStart),
-      next: weeks.find(week => week > weekStart)
-    };
+    const courseTarget = sessionCourseScope ?? result.selected?.item ?? null;
+    for (const { option, label } of sessionViewOptions) {
+      if (option.value === 'course') {
+        option.disabled = !courseTarget;
+        const count = courseTarget ? sessionOrder.filter(({ item }) => item === courseTarget).length : 0;
+        put(option, courseTarget ? `${label} (${count})` : label);
+      } else {
+        put(option, label + ' (' + lists[option.value].length + ')');
+      }
+    }
+    return result;
   }
 
   function paintSessionDashboard(now, current, timestamp) {
@@ -3892,7 +3901,6 @@ function initCourseTimeline(initialParams) {
     }
     $('session-current-week').hidden = scoped;
     $('session-current-week').disabled = weekly && weekStart === courseWeekStart(now);
-    sessionViewMode.disabled = scoped;
     $('session-prev').hidden = prev === undefined;
     $('session-next').hidden = next === undefined;
     $('session-observer-body').hidden = !showLive;
@@ -3901,9 +3909,6 @@ function initCourseTimeline(initialParams) {
       ? 'Chưa có buổi học nào có ghi chú.'
       : 'Không còn buổi học trong lịch đang xem.');
     $('session-edit').hidden = !selected;
-    $('session-course-only').disabled = !selected && !sessionCourseScope;
-    $('session-course-only').setAttribute('aria-pressed', String(scoped));
-    put($('session-course-only'), scoped ? 'Hủy chọn' : 'Chỉ môn này');
     paintSessionPreviews(navigation, now, timestamp);
     if (!selected) return;
     const { item, entry } = selected;
@@ -4501,6 +4506,7 @@ function initCourseTimeline(initialParams) {
     sessionSelection = sessionOrder.find(({ entry }) => entry.key === selectedKey)?.entry ?? null;
     selectionBeforeCourse = sessionOrder.find(({ entry }) => entry.key === previousKey)?.entry ?? null;
     sessionCourseScope = sessionOrder.find(({ item }) => scopeKey && courseId(item) === scopeKey)?.item ?? null;
+    if (!sessionCourseScope && sessionViewMode.value === 'course') sessionViewMode.value = 'week';
     sessionFirstWeek = new Map();
     for (const { item, entry } of sessionOrder) {
       if (!sessionFirstWeek.has(item)) sessionFirstWeek.set(item, courseWeekStart(entry.bounds.start));
@@ -4818,19 +4824,16 @@ function initCourseTimeline(initialParams) {
     if (item) {
       if (!sessionCourseScope) selectionBeforeCourse = sessionSelection;
       sessionSelection = entry ?? null;
+      sessionViewMode.value = 'course';
     } else {
       sessionSelection = selectionBeforeCourse;
       selectionBeforeCourse = null;
+      if (sessionViewMode.value === 'course') sessionViewMode.value = 'week';
     }
     sessionCourseScope = item;
     paintCourseNow();
   }
 
-  $('session-course-only').addEventListener('click', () => {
-    const { selected } = sessionNavigation(courseMoment(Date.now()));
-    if (sessionCourseScope) chooseSessionCourse(null);
-    else if (selected) chooseSessionCourse(selected.item, selected.entry);
-  });
   function editObservedSession(item, entry) {
     if (!sessionMode || observation?.entry !== entry) return false;
     openSessionEditor({ item, entry });
@@ -4851,12 +4854,25 @@ function initCourseTimeline(initialParams) {
   }
   sessionViewMode.addEventListener('change', () => {
     hideDeadlineTooltip();
+    if (sessionViewMode.value === 'course') {
+      const { selected } = sessionNavigation(courseMoment(Date.now()));
+      if (selected) {
+        chooseSessionCourse(selected.item, selected.entry);
+      } else {
+        sessionViewMode.value = 'week';
+      }
+      return;
+    }
+    sessionCourseScope = null;
+    selectionBeforeCourse = null;
     sessionWeek = null;
     sessionSelection = null;
     paintCourseNow();
   });
   $('session-current-week').addEventListener('click', () => {
     sessionViewMode.value = 'week';
+    sessionCourseScope = null;
+    selectionBeforeCourse = null;
     hideDeadlineTooltip();
     sessionWeek = null;
     sessionSelection = null;
