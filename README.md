@@ -6,6 +6,10 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Căn vừa toàn bộ lịch khi nhảy từ thẻ khung tím · v1.36.4 — 13/12/2026 21:05 (UTC+7)
+
+- Khi bấm vào một thẻ buổi học trong khung tím để nhảy tới ô trên lịch dọc, tự động căn lịch ở chế độ xem vừa toàn bộ (`fitSessionCalendar`) và đưa ô buổi học vào vùng nhìn thấy.
+
 ## Kéo khung vàng di chuyển vùng xem · v1.36.3 — 13/12/2026 21:04 (UTC+7)
 
 - Khi bấm và kéo bên trong khung vàng (`#course-map-window`) trên thanh **Tổng quan học kỳ**, di chuyển cả khung sang trái/phải giữ nguyên độ rộng thay vì đặt lại vùng A–B; kéo ở ngoài khung vàng vẫn chọn vùng mới từ A tới B.

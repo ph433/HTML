@@ -1256,7 +1256,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.36.3</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.36.4</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -3860,7 +3860,7 @@ function initCourseTimeline(initialParams) {
       const match = preview.match;
       if (!match) return;
       if (sessionNavigation(courseMoment(Date.now())).selected?.entry === match.entry) {
-        jumpToSession(match);
+        jumpToSession(match, 'fit');
         return;
       }
       hideDeadlineTooltip();
@@ -4983,10 +4983,16 @@ function initCourseTimeline(initialParams) {
       onlyFavorites = false;
       paintFavorites();
     }
-    const fittedHeight = preserveFit ? fittedSessionHourHeight() : null;
+    const fittedHeight = preserveFit === true ? fittedSessionHourHeight() : null;
     const wasFitted = fittedHeight !== null && Math.abs(fittedHeight - sessionHourHeight) < 0.01;
     observeCourse(match.item, match.entry);
-    if (wasFitted) fitSessionCalendar();
+    if (preserveFit === 'fit' || wasFitted) {
+      fitSessionCalendar();
+      if (sessionMode && !match.entry.button.hidden) {
+        match.entry.button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        positionObservedSessionActions();
+      }
+    }
     match.entry.button.focus({ preventScroll: true });
   }
   function focusSessionCard() {
