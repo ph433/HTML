@@ -6,6 +6,26 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Hiện đủ các thứ khi xem dài ngày · v1.38.3 — 13/12/2026 22:25 (UTC+7)
+
+- Khi xem lịch dọc ở khung dài ngày (**14 ngày**, **30 ngày**, **60 ngày**, **Toàn bộ** hoặc **Theo vùng**), hiển thị đầy đủ các cột ngày liên tiếp kể cả ngày trống thay vì ẩn mất các thứ không có tiết.
+
+## Giữ đúng tuần lịch khi kéo khung vàng · v1.38.2 — 13/12/2026 22:17 (UTC+7)
+
+- Khi đang ở chế độ **Tuần lịch**, kéo khung vàng trên thanh **Tổng quan học kỳ** sẽ tự động bắt theo từng tuần lịch chuẩn (Thứ 2 00:00 → Thứ 2 tuần kế 00:00) thay vì trượt lệch giờ giữa tuần.
+
+## Sửa khoảng cách cuộn dưới thanh trên cùng · v1.38.1 — 13/12/2026 22:09 (UTC+7)
+
+- Tự động tính `scroll-margin-top` theo chiều cao thực tế của thanh `.topbar` (`--topbar-clear`) để khi nhảy tới 3 khu vực (**Dashboard**, **Khung tím**, **Lịch**) không bị cắt mép trên ở mọi độ rộng màn hình.
+
+## Nâng cấp toàn diện giao diện Tiny Town · v1.38.0 — 13/12/2026 21:47 (UTC+7)
+
+- **Thanh điều hướng dính & hiệu ứng kính mờ:** Thanh trên cùng cố định trên màn hình desktop với nền kính mờ, vạch sáng tab đang mở và `scroll-margin-top` đồng bộ để khi nhảy mục không bị che phần đầu.
+- **Hero & thẻ dẫn đường:** Tăng độ tương phản khung chữ trên nền làng, làm sắc nét thanh tiến độ rương XP, nâng cấp thẻ dẫn đường (`#guide`) với badge trạng thái và hiệu ứng chuyển động mượt.
+- **Dashboard tương tác rõ ràng:** Thẻ KPI có chiều sâu lớp và hốc biểu tượng phát sáng dịu; thẻ đang lọc trên dashboard buổi học sáng viền đồng bộ (`aria-pressed="true"`) với chế độ xem trong khung tím, kèm chấm nhịp xanh khi đang có tiết.
+- **Khung tím, timeline & lịch dọc:** Căn khít mép dải trạng thái dưới chân mỗi thẻ buổi học, tách riêng viền trong cho thẻ đang chọn, tạo màu riêng nổi bật cho nút **Hủy xem**, và sửa vạch **Bây giờ** không còn cắt ngang chữ mốc giờ hay nhãn trên thanh thời gian.
+- **Thanh chấm chuyển nhanh & hộp thoại:** Chấm đang xem kéo dài thành viên thuốc vàng phát sáng (tự ẩn dưới `1240px` để tránh đè khung), hộp thoại có hiệu ứng xuất hiện mượt cùng nền làm mờ.
+
 ## Bấm thẻ dashboard chuyển nhanh chế độ xem buổi · v1.37.0 — 13/12/2026 21:18 (UTC+7)
 
 - Thêm tùy chọn **Buổi hôm nay** (`today`) vào menu chế độ xem buổi học ở khung tím (`#session-view-mode`).
