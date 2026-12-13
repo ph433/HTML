@@ -320,3 +320,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.32.6 — 13/12/2026 20:11 (UTC+7)
 
 - Nút **=** chuyển qua lại giữa căn vừa lịch buổi học và cuộn đến vạch giờ hiện tại. Khi quay lại chế độ căn vừa, lịch khôi phục vị trí cuộn ngang trước đó.
+
+### v1.33.0 — 13/12/2026 20:12 (UTC+7)
+
+- Thêm bộ lọc **Có ghi chú** và số buổi tương ứng trong menu chế độ xem của bảng tím.
