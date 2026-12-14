@@ -244,3 +244,8 @@ Bỏ bóng chữ thừa và thêm viền đen cho nhãn số buổi trên trang 
 - Thêm giao diện Tiny Town cho cả ba tab, hai cảnh ngày và đêm, thanh tiến độ và rương mở khi hoàn tất. Giao diện tự căn cảnh làng theo chiều rộng màn hình.
 - Đưa thao tác dán JSON, sao chép prompt, nhập file, xuất JSON và reset deadline vào menu **Dữ liệu**. Tab Buổi học có nút mở rộng **Thống kê học phần**.
 - Ghi nguồn hai bộ hình CC0 của Kenney. Giữ nguyên định dạng JSON và các khóa lưu deadline, học phần, ghi chú.
+
+### v1.29.0 — 14/12/2026 12:26 (UTC+7)
+
+- Áp dụng toàn bộ giao diện **Tiny Town** (ngày nắng ấm giấy da – gỗ sồi và đêm sao – đèn lồng) đồng bộ theo công tắc `#sky-switch` trên toàn bộ trang: thanh điều hướng, thẻ thống kê, minimap tổng quan, timeline deadline/học phần, lịch buổi học dọc, tooltip, toàn bộ 9 hộp thoại, trạng thái rỗng và dải đồng cỏ CC0 ở chân trang.
+- Trên vạch thời điểm hiện tại của lịch **Buổi học** dọc, thêm nhãn **tím** đếm ngược số phút tới buổi sắp bắt đầu; khi vạch vàng chạm vào buổi đang học, hiển thị nhãn **xanh** (số phút đã trôi qua) trước nhãn **cam** (số phút còn lại).
