@@ -6,6 +6,10 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Nhãn giờ hiện tại & đếm ngược buổi tới gọn trên vạch giờ · v1.40.1 — 14/12/2026 07:56 (UTC+7)
+
+- Trên vạch giờ hiện tại của lịch dọc (`.session-calendar-now`), hiển thị gọn giờ hiện tại màu vàng kèm ô đếm ngược tới buổi học kế tiếp (giờ + phút, vd `4g49p`) màu tím ngay bên cạnh.
+
 ## Tiny Town trên đảo nổi · v1.39.0 — 13/12/2026 23:13 (UTC+7)
 
 Ba tab mở ra ba cảnh pixel trên mây. **Deadline** có tháp đồng hồ, **Học phần** có học viện và các viên pha lê, **Buổi học** có vườn anh đào. Bấm đồng hồ ở góc phải để chuyển giữa ngày và đêm. Khinh khí cầu và ánh sao đứng yên nếu thiết bị bật chế độ giảm chuyển động.

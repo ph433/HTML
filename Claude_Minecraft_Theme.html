@@ -1137,7 +1137,20 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 .session-cancelled .period-info b { text-decoration:line-through; }
 .session-cancelled .period-caption { color:#ffb6b9; }
 .session-calendar-now { box-shadow:0 0 0 1px #0f182c,0 0 6px #ffdc5266; }
-.session-calendar-now time { right:0; padding:2px 5px; box-shadow:0 0 0 1px #0f182c; }
+.session-now-badges {
+  position:absolute; right:0; top:0; transform:translateY(-50%);
+  display:inline-flex; align-items:stretch;
+  box-shadow:0 0 0 1px #0f182c,0 2px 6px #070d1c88;
+}
+.session-calendar-now time {
+  position:static; transform:none; right:auto; padding:2px 5px;
+  box-shadow:inset 0 2px #fff3,inset 0 -2px #793c162b; line-height:1.25;
+}
+.session-now-next {
+  padding:2px 5px; font-size:11px; line-height:1.25; font-weight:750;
+  color:#f6ecff; background:#5d3d94; border-left:1px solid #0f182c;
+  box-shadow:inset 0 2px #ffffff26,inset 0 -2px #1a0f3344; white-space:nowrap;
+}
 .session-calendar-now::before { content:""; background:inherit; position:absolute; width:8px; height:8px; top:-3px; left:1px; transform:rotate(45deg); }
 @container lesson (max-height:108px) or (max-width:125px) {
   .period-top .resident { display:none; }
@@ -1920,7 +1933,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.40.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.40.1</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4789,6 +4802,16 @@ function initCourseTimeline(initialParams) {
       setHidden(sessionCalendarClock.line, hideLine);
       sessionCalendarClock.line.style.top = sessionOffset(localHour - sessionCalendarStartHour);
       put(sessionCalendarClock.label, tickHours.format(Math.round(now * day)));
+      const nextSession = !inLesson
+        ? sessionOrder.find(({ row, entry }) => !row.hidden && entry.state !== 'cancelled' && entry.bounds.start > now)
+        : null;
+      setHidden(sessionCalendarClock.nextBadge, !nextSession);
+      if (nextSession) {
+        const diffMins = Math.max(1, Math.ceil((localCourseTimestamp(nextSession.entry.bounds.start) - timestamp) / minute));
+        const hrs = Math.floor(diffMins / 60);
+        const mins = diffMins % 60;
+        put(sessionCalendarClock.nextBadge, hrs ? `${hrs}g${String(mins).padStart(2, '0')}p` : `${mins}p`);
+      }
       sessionCalendarClock.line.classList.toggle('in-lesson', inLesson);
     }
     courseNowLine.classList.toggle('in-lesson', inLesson);
@@ -5163,10 +5186,16 @@ function initCourseTimeline(initialParams) {
       if (date === Math.floor(now)) {
         const line = document.createElement('span');
         line.className = 'session-calendar-now';
+        const badges = document.createElement('span');
+        badges.className = 'session-now-badges';
         const label = document.createElement('time');
-        line.append(label);
+        const nextBadge = document.createElement('span');
+        nextBadge.className = 'session-now-next';
+        nextBadge.hidden = true;
+        badges.append(label, nextBadge);
+        line.append(badges);
         column.append(line);
-        sessionCalendarClock = { line, label, heading, date, endHour };
+        sessionCalendarClock = { line, label, nextBadge, heading, date, endHour };
       }
       headings.push(heading);
       columns.push(column);
