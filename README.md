@@ -514,3 +514,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.42.5 — 14/12/2026 13:32 (UTC+7)
 
 - Trong giờ học, mốc xanh thu gọn ở mép cột và đồng hồ hiện dưới ngày hôm nay để tên môn, phòng và giờ học dễ đọc.
+
+### v1.42.6 — 14/12/2026 13:35 (UTC+7)
+
+- Thẻ đang học dùng nền ngọc trầm, viền bạc hà và nhãn trạng thái phía trên. Thẻ cao tách thông tin phòng xuống chân thẻ, thẻ nhỏ ưu tiên tên môn.
