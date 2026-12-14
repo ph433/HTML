@@ -494,3 +494,43 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.42.0 — 14/12/2026 12:38 (UTC+7)
 
 - Trước buổi học, ô tím đếm tới giờ bắt đầu. Trong buổi học, ô cam đếm tới giờ kết thúc và ô xanh lá hiển thị số phút đã học.
+
+### v1.42.1 — 14/12/2026 12:41 (UTC+7)
+
+- Khi đang học, vạch giờ chỉ hiện ô hồng ghi số phút đã học bên cạnh đồng hồ. Trước buổi học, ô tím đếm tới giờ bắt đầu.
+
+### v1.42.2 — 14/12/2026 12:44 (UTC+7)
+
+- Ô buổi đang học trên lịch dọc có viền xanh sáng và nhãn Đang học khi đủ chỗ. Viền tự tắt khi buổi kết thúc.
+
+### v1.42.3 — 14/12/2026 12:47 (UTC+7)
+
+- Bấm thẻ trên trang tím đưa khung lịch đã căn vừa vào giữa màn hình, kể cả khi chọn lại cùng buổi.
+
+### v1.42.4 — 14/12/2026 13:28 (UTC+7)
+
+- Bỏ ô hồng trên vạch giờ. Toàn bộ thẻ đang học có nền chuyển sắc xanh ngọc và dải sáng bên trái.
+
+### v1.42.5 — 14/12/2026 13:32 (UTC+7)
+
+- Trong giờ học, mốc xanh thu gọn ở mép cột và đồng hồ hiện dưới ngày hôm nay để tên môn, phòng và giờ học dễ đọc.
+
+### v1.42.6 — 14/12/2026 13:35 (UTC+7)
+
+- Thẻ đang học dùng nền ngọc trầm, viền bạc hà và nhãn trạng thái phía trên. Thẻ cao tách thông tin phòng xuống chân thẻ, thẻ nhỏ ưu tiên tên môn.
+
+### v1.42.7 — 14/12/2026 13:44 (UTC+7)
+
+- Thẻ Đang học dùng nền kính xanh ngọc tối, viền gradient 1 px, tên môn phía trên giờ và phòng, cùng chấm trạng thái chuyển động nhẹ. Mở `the-dang-hoc.html` để xem mẫu độc lập.
+
+### v1.42.8 — 14/12/2026 13:48 (UTC+7)
+
+- Sửa lỗi tên môn dài bị cắt giữa dòng trên thẻ đang học khi xem lịch tuần trên điện thoại.
+
+### v1.42.9 — 14/12/2026 13:57 (UTC+7)
+
+- Thẻ đang học dùng lại nền xanh dương, nhân vật và phong cảnh pixel như thẻ Kiến trúc. Dấu Đang học chuyển sang xanh lá sáng.
+
+### v1.42.10 — 14/12/2026 14:04 (UTC+7)
+
+- Thẻ đang học có viền cyan lấp lánh, ánh vàng ở avatar và quầng xanh lá quanh nhãn trạng thái. Chế độ giảm chuyển động dùng ánh sáng tĩnh.

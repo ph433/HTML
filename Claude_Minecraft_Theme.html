@@ -251,7 +251,11 @@ h2 { font:22px/1.5 var(--pixel); color:#fff0c4; text-shadow:2px 2px #0b1324; }
   min-height: 0; padding: 3px 5px 3px 7px; text-indent: 0; line-height: 1.25; white-space: normal; overflow-wrap: anywhere;
 }
 .session-calendar-now { position: absolute; z-index: 3; inset-inline: 0; height: 2px; background: var(--yellow); pointer-events: none; }
-.session-calendar-now.in-lesson { background: #8dff8d; }
+.session-calendar-now.in-lesson {
+  width:4px; background:#8dff8d;
+}
+.session-calendar-now.in-lesson::before { width:5px; height:5px; top:-1.5px; left:0; }
+.session-day-head .live-clock { font:700 11px/1.2 system-ui; color:#9effcc; }
 .session-calendar-now time { position: absolute; right: 2px; top: 0; transform: translateY(-50%); padding: 0 3px; color: #181818; background: var(--yellow); font-size: 11px; }
 .session-calendar-now.in-lesson time { background: #8dff8d; }
 .course-period:hover:not(:disabled) { filter: brightness(1.25); color: #fff; background: var(--period-fill); }
@@ -1173,7 +1177,7 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
   image-rendering:pixelated;
 }
 .session-day-body .course-period[data-phase=ended]::before { filter:grayscale(1); opacity:.6; }
-.session-day-body .course-period[data-phase=active]::before { filter:hue-rotate(-60deg); }
+
 .period-info b, .period-caption { text-shadow:1px 1px #111a33,0 0 4px #142445; }
 @media (max-width:640px) {
   #chart .name strong::before { --icon-size:18px; margin-right:3px; }
@@ -1716,8 +1720,30 @@ button:disabled,select:disabled { background-color:#1a1b32; color:#a3a6be; borde
 .session-day-body .course-period[data-phase=ended]:not(.session-cancelled) {
   --period-fill:#353c57; --period-edge:#8899bf;
 }
-.session-day-body .course-period[data-phase=active]:not(.session-cancelled) {
-  --period-fill:#146253; --period-edge:#82ffd0;
+
+.session-day-body .course-period[data-phase=active] {
+  --period-edge:#85c7ff;
+  --period-fill:color-mix(in srgb,#7fbbff 33%,#17153e);
+}
+.meta-icon, .live-status { display:none; }
+[data-phase=active] .period-info .live-status {
+  display:inline-flex; order:1; align-self:flex-start; align-items:center; gap:5px;
+  color:#b7ffbf; background:#123421; border:1px solid #61d986;
+  border-radius:4px; padding:0 5px; font:700 10px/14px system-ui;
+}
+.live-status::before {
+  content:""; width:5px; height:5px; border-radius:50%; background:#73ff92;
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-phase=active] .live-status::before { animation:lesson-live 2.2s ease-in-out infinite; }
+  @keyframes lesson-live { 50% { opacity:.5; } }
+}
+@container lesson (max-height:145px) {
+  [data-phase=active] .period-info { gap:2px; padding:4px 6px 4px 9px; }
+  [data-phase=active] .period-info b { flex:none; font-size:13px; line-height:15px; }
+}
+@container lesson (max-height:104px) {
+  [data-phase=active] .period-info .live-status { position:absolute; top:3px; right:3px; font-size:0; padding:2px; line-height:0; gap:0; }
 }
 .session-day-body .course-period.session-cancelled { --period-fill:#563146; --period-edge:#ff8396; }
 .session-day-body .course-period::before {
@@ -1727,8 +1753,6 @@ button:disabled,select:disabled { background-color:#1a1b32; color:#a3a6be; borde
 .period-top .resident { background:#0a103168; box-shadow:0 0 0 1px var(--period-edge); }
 .period-clock { color:#fff4cb; }
 .period-caption { color:#eeefff; font-size:12px; }
-.session-calendar-now.in-lesson .session-now-next { background:#ffb35c; color:#341900; }
-.session-now-elapsed { padding:2px 4px; background:#176544; color:white; font:700 11px/1.25 system-ui; white-space:nowrap; }
 .session-calendar-now time { white-space:nowrap; font-weight:800; border-radius:2px; }
 #session-calendar-tools {
   align-items:end; padding:12px 16px; gap:12px;
@@ -1872,6 +1896,36 @@ dialog p { overflow-wrap:anywhere; }
     transform:translateY(-2px);
   }
 }
+
+/* Keep the glints on the perimeter, clear of the course title. */
+#session-calendar .course-period[data-phase=active] {
+  border-color:#6edaff;
+  box-shadow:inset 2px 0 #8de6ff,inset 0 0 8px #65d9ff44,0 0 3px #8deaff,0 0 9px #39caff70;
+}
+#session-calendar .course-period[data-phase=active]::after {
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:radial-gradient(ellipse 24px 2px at 78% 1px,#eaffff,transparent),
+    radial-gradient(ellipse 20px 2px at 60% 99%,#97ffff,transparent),
+    radial-gradient(circle at 96% 14%,#80f6ff 1px,transparent 1.6px),
+    radial-gradient(circle at 3% 74%,#afffff .8px,transparent 1.5px),
+    radial-gradient(circle at 90% 97%,#b9ffff .8px,transparent 1.5px);
+}
+[data-phase=active] .period-top .resident {
+  position:relative; border-color:#ffda80;
+  box-shadow:0 0 2px #fff1ae,0 0 7px #ffcf6180;
+}
+[data-phase=active] .period-top .resident::after {
+  content:""; position:absolute; width:8px; height:8px; right:-4px; top:-3px;
+  background:#fff1a8; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+}
+[data-phase=active] .period-info .live-status {
+  border-color:#81ff94; box-shadow:inset 0 0 4px #68fc7433,0 0 6px #50ff7077;
+}
+@media (prefers-reduced-motion:no-preference) {
+  #session-calendar .course-period[data-phase=active]::after,
+  [data-phase=active] .period-top .resident::after { animation:lesson-glint 3s ease-in-out infinite alternate; }
+  @keyframes lesson-glint { from { opacity:.4; } to { opacity:1; } }
+}
 </style>
 </head>
 <body data-view="deadlines">
@@ -1935,7 +1989,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.10</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -2411,9 +2465,10 @@ dialog p { overflow-wrap:anywhere; }
 </template>
 <template id="calendar-slot">
   <span class="period-info">
-    <span class="period-top"><span class="resident" aria-hidden="true"></span><span class="period-clock"></span></span>
+    <span class="live-status">Đang học</span>
+    <span class="period-top"><span class="resident" aria-hidden="true"></span><span class="period-clock"><svg class="meta-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span class="clock-value"></span></span></span>
     <b></b>
-    <span class="period-caption"></span>
+    <span class="period-caption"><svg class="meta-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg><span class="caption-value"></span></span>
   </span>
 </template>
 
@@ -4809,14 +4864,12 @@ function initCourseTimeline(initialParams) {
       sessionCalendarClock.line.style.top = sessionOffset(localHour - sessionCalendarStartHour);
       const clock = tickHours.format(Math.round(now * day));
       put(sessionCalendarClock.label, clock);
-      const target = inLesson ? localCourseTimestamp(currentSession.entry.bounds.end) : nextSessionStart;
+      setHidden(sessionCalendarClock.badges, inLesson);
+      setHidden(sessionCalendarClock.liveClock, !inLesson || hideLine);
+      if (inLesson) put(sessionCalendarClock.liveClock, clock);
+      const target = inLesson ? null : nextSessionStart;
       const minutesLeft = Math.max(0, Math.ceil((target - timestamp) / minute));
       setHidden(sessionCalendarClock.nextBadge, target === null);
-      setHidden(sessionCalendarClock.elapsed, !inLesson);
-      if (inLesson) {
-        const passed = Math.floor((timestamp - localCourseTimestamp(currentSession.entry.bounds.start)) / minute);
-        put(sessionCalendarClock.elapsed, '+' + passed + 'm');
-      }
       put(sessionCalendarClock.nextBadge, target === null ? '' :
         Math.floor(minutesLeft / 60) + 'h ' + String(minutesLeft % 60).padStart(2, '0') + 'm');
       sessionCalendarClock.line.classList.toggle('in-lesson', inLesson);
@@ -4953,7 +5006,7 @@ function initCourseTimeline(initialParams) {
         scrollLeftBeforeClockFocus = sessionCalendar.scrollLeft;
         const calendar = sessionCalendar.getBoundingClientRect();
         const headerHeight = sessionCalendar.querySelector('.session-day-head').offsetHeight;
-        const clock = sessionCalendarClock.label.getBoundingClientRect();
+        const clock = sessionCalendarClock.line.getBoundingClientRect();
         const gutterWidth = sessionCalendar.querySelector('.session-hours').offsetWidth;
         sessionCalendar.scrollBy({
           left: clock.left + clock.width / 2 - calendar.left - (sessionCalendar.clientWidth + gutterWidth) / 2,
@@ -5173,13 +5226,13 @@ function initCourseTimeline(initialParams) {
         // Keep the text nodes intact while panning and zooming, including on touch.
         if (!button.firstElementChild) {
           const info = $('calendar-slot').content.firstElementChild.cloneNode(true);
-          put(info.querySelector('.period-clock'), entry.details.start + '–' + entry.details.end);
+          put(info.querySelector('.clock-value'), entry.details.start + '–' + entry.details.end);
           const prefix = entry.state === 'cancelled' ? 'Nghỉ · ' : entry.state === 'makeup' ? 'Học bù · ' : '';
           const title = info.querySelector('b');
           put(title, prefix + item.name);
           bindTimelineTooltip(title, (source, event) => showCourseTooltip(title, item, entry, source, event), () => coursePan);
           const badge = 'Buổi ' + entry.number;
-          put(info.querySelector('.period-caption'), [badge, entry.period.room].filter(Boolean).join(' · '));
+          put(info.querySelector('.caption-value'), [badge, entry.period.room].filter(Boolean).join(' · '));
           button.classList.toggle('has-note', Boolean(entry.note));
           button.replaceChildren(info);
         }
@@ -5199,13 +5252,14 @@ function initCourseTimeline(initialParams) {
         const nextBadge = document.createElement('span');
         nextBadge.className = 'session-now-next';
         nextBadge.hidden = true;
-        const elapsed = document.createElement('span');
-        elapsed.className = 'session-now-elapsed';
-        elapsed.title = 'Số phút đã học';
-        badges.append(label, nextBadge, elapsed);
+        badges.append(label, nextBadge);
         line.append(badges);
         column.append(line);
-        sessionCalendarClock = { line, label, nextBadge, elapsed, heading, date, endHour };
+        const liveClock = document.createElement('time');
+        liveClock.className = 'live-clock';
+        liveClock.hidden = true;
+        heading.append(liveClock);
+        sessionCalendarClock = { line, badges, label, liveClock, nextBadge, heading, date, endHour };
       }
       headings.push(heading);
       columns.push(column);
@@ -5883,7 +5937,7 @@ function initCourseTimeline(initialParams) {
   }
 
   function jumpToSession(match, preserveFit = false) {
-    if (!match || editObservedSession(match.item, match.entry)) return;
+    if (!match || (preserveFit !== 'fit' && editObservedSession(match.item, match.entry))) return;
     if (match.row.hidden) {
       onlyFavorites = false;
       paintFavorites();
@@ -5903,11 +5957,8 @@ function initCourseTimeline(initialParams) {
         positionObservedSessionActions();
       }
       if (preserveFit === 'fit') {
-        const overviewEl = courseView.querySelector('.overview');
-        if (overviewEl && overviewEl.offsetParent !== null) {
-          overviewEl.focus({ preventScroll: true });
-          overviewEl.scrollIntoView({ behavior: 'instant', block: 'start', inline: 'nearest' });
-        }
+        sessionCalendar.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'nearest' });
+        positionObservedSessionActions();
       }
     }
     match.entry.button.focus({ preventScroll: true });
