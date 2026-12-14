@@ -478,3 +478,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.40.0 — 14/12/2026 06:44 (UTC+7)
 
 - Trang tím có hai bộ lọc Buổi đầu mỗi môn và Buổi cuối mỗi môn, kèm số buổi khớp. Học phần chỉ có một buổi xuất hiện ở cả hai bộ lọc.
+
+### v1.41.0 — 14/12/2026 07:34 (UTC+7)
+
+- Vạch giờ trên lịch buổi học đếm ngược đến buổi kế tiếp, bỏ qua buổi nghỉ và dùng giờ đã cập nhật của buổi học bù. Khi hết lịch, nhãn chỉ hiển thị giờ hiện tại.

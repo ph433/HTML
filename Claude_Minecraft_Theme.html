@@ -1920,7 +1920,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.40.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.41.0</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4737,6 +4737,7 @@ function initCourseTimeline(initialParams) {
 
   let lastBoardMinute = -1;
   let currentSession = null;
+  let nextSessionStart = null;
   function tickCourseClock() {
     if (document.hidden || courseView.hidden) return;
     const timestamp = Date.now();
@@ -4770,6 +4771,9 @@ function initCourseTimeline(initialParams) {
     lastBoardMinute = Math.floor(timestamp / minute);
     const navigation = sessionMode ? sessionNavigation(now) : null;
     currentSession = navigation?.current;
+    const next = sessionMode && sessionOrder.find(({ entry }) =>
+      entry.state !== 'cancelled' && entry.bounds.start > now);
+    nextSessionStart = next ? localCourseTimestamp(next.entry.bounds.start) : null;
     if (navigation) {
       if (observation) {
         $('course-observe-current').disabled = !currentWeekDestination(now);
@@ -4788,7 +4792,9 @@ function initCourseTimeline(initialParams) {
         localHour < sessionCalendarStartHour || localHour >= sessionCalendarClock.endHour;
       setHidden(sessionCalendarClock.line, hideLine);
       sessionCalendarClock.line.style.top = sessionOffset(localHour - sessionCalendarStartHour);
-      put(sessionCalendarClock.label, tickHours.format(Math.round(now * day)));
+      const clock = tickHours.format(Math.round(now * day));
+      const countdown = nextSessionStart === null ? '' : ' · Buổi tới ' + remainingLabel(nextSessionStart - timestamp, true);
+      put(sessionCalendarClock.label, clock + countdown);
       sessionCalendarClock.line.classList.toggle('in-lesson', inLesson);
     }
     courseNowLine.classList.toggle('in-lesson', inLesson);
