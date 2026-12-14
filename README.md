@@ -502,3 +502,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.42.2 — 14/12/2026 12:44 (UTC+7)
 
 - Ô buổi đang học trên lịch dọc có viền xanh sáng và nhãn Đang học khi đủ chỗ. Viền tự tắt khi buổi kết thúc.
+
+### v1.42.3 — 14/12/2026 12:47 (UTC+7)
+
+- Bấm thẻ trên trang tím đưa khung lịch đã căn vừa vào giữa màn hình, kể cả khi chọn lại cùng buổi.

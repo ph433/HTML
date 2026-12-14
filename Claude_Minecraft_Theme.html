@@ -1941,7 +1941,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.2</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.3</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -5889,7 +5889,7 @@ function initCourseTimeline(initialParams) {
   }
 
   function jumpToSession(match, preserveFit = false) {
-    if (!match || editObservedSession(match.item, match.entry)) return;
+    if (!match || (preserveFit !== 'fit' && editObservedSession(match.item, match.entry))) return;
     if (match.row.hidden) {
       onlyFavorites = false;
       paintFavorites();
@@ -5909,11 +5909,8 @@ function initCourseTimeline(initialParams) {
         positionObservedSessionActions();
       }
       if (preserveFit === 'fit') {
-        const overviewEl = courseView.querySelector('.overview');
-        if (overviewEl && overviewEl.offsetParent !== null) {
-          overviewEl.focus({ preventScroll: true });
-          overviewEl.scrollIntoView({ behavior: 'instant', block: 'start', inline: 'nearest' });
-        }
+        sessionCalendar.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'nearest' });
+        positionObservedSessionActions();
       }
     }
     match.entry.button.focus({ preventScroll: true });
