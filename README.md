@@ -510,3 +510,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.42.4 — 14/12/2026 13:28 (UTC+7)
 
 - Bỏ ô hồng trên vạch giờ. Toàn bộ thẻ đang học có nền chuyển sắc xanh ngọc và dải sáng bên trái.
+
+### v1.42.5 — 14/12/2026 13:32 (UTC+7)
+
+- Trong giờ học, mốc xanh thu gọn ở mép cột và đồng hồ hiện dưới ngày hôm nay để tên môn, phòng và giờ học dễ đọc.
