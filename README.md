@@ -498,3 +498,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.42.1 — 14/12/2026 12:41 (UTC+7)
 
 - Khi đang học, vạch giờ chỉ hiện ô hồng ghi số phút đã học bên cạnh đồng hồ. Trước buổi học, ô tím đếm tới giờ bắt đầu.
+
+### v1.42.2 — 14/12/2026 12:44 (UTC+7)
+
+- Ô buổi đang học trên lịch dọc có viền xanh sáng và nhãn Đang học khi đủ chỗ. Viền tự tắt khi buổi kết thúc.

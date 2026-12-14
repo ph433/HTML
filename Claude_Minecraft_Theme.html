@@ -1717,7 +1717,14 @@ button:disabled,select:disabled { background-color:#1a1b32; color:#a3a6be; borde
   --period-fill:#353c57; --period-edge:#8899bf;
 }
 .session-day-body .course-period[data-phase=active]:not(.session-cancelled) {
-  --period-fill:#146253; --period-edge:#82ffd0;
+  --period-fill:#135947; --period-edge:#93ffcf;
+  border:2px solid var(--period-edge);
+  box-shadow:inset 4px 0 #5de7ab,0 0 8px #5de7ab66;
+}
+.session-day-body .course-period[data-phase=active] .period-caption::before {
+  content:"● Đang học"; display:block; width:fit-content;
+  padding:1px 5px; margin-bottom:2px; border-radius:3px;
+  background:#aeffcf; color:#123d2a; font-weight:800; text-shadow:none;
 }
 .session-day-body .course-period.session-cancelled { --period-fill:#563146; --period-edge:#ff8396; }
 .session-day-body .course-period::before {
@@ -1934,7 +1941,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.2</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
