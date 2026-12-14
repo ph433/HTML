@@ -506,3 +506,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.42.3 — 14/12/2026 12:47 (UTC+7)
 
 - Bấm thẻ trên trang tím đưa khung lịch đã căn vừa vào giữa màn hình, kể cả khi chọn lại cùng buổi.
+
+### v1.42.4 — 14/12/2026 13:28 (UTC+7)
+
+- Bỏ ô hồng trên vạch giờ. Toàn bộ thẻ đang học có nền chuyển sắc xanh ngọc và dải sáng bên trái.

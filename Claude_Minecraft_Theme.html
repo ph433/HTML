@@ -1717,9 +1717,11 @@ button:disabled,select:disabled { background-color:#1a1b32; color:#a3a6be; borde
   --period-fill:#353c57; --period-edge:#8899bf;
 }
 .session-day-body .course-period[data-phase=active]:not(.session-cancelled) {
-  --period-fill:#135947; --period-edge:#93ffcf;
+  --period-fill:#124e43; --period-edge:#a2ffdc;
+  background:linear-gradient(115deg,#207c66 0%,#125347 55%,#103c3a 100%);
+  color:#fff;
   border:2px solid var(--period-edge);
-  box-shadow:inset 4px 0 #5de7ab,0 0 8px #5de7ab66;
+  box-shadow:inset 5px 0 #9affd6,inset 0 1px #cbffe4,0 0 10px #52e4ae80;
 }
 .session-day-body .course-period[data-phase=active] .period-caption::before {
   content:"● Đang học"; display:block; width:fit-content;
@@ -1734,7 +1736,6 @@ button:disabled,select:disabled { background-color:#1a1b32; color:#a3a6be; borde
 .period-top .resident { background:#0a103168; box-shadow:0 0 0 1px var(--period-edge); }
 .period-clock { color:#fff4cb; }
 .period-caption { color:#eeefff; font-size:12px; }
-.session-now-elapsed { padding:2px 4px; background:#ffb3d7; color:#45122d; font:700 11px/1.25 system-ui; white-space:nowrap; }
 .session-calendar-now time { white-space:nowrap; font-weight:800; border-radius:2px; }
 #session-calendar-tools {
   align-items:end; padding:12px 16px; gap:12px;
@@ -1941,7 +1942,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.3</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.4</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4818,11 +4819,6 @@ function initCourseTimeline(initialParams) {
       const target = inLesson ? null : nextSessionStart;
       const minutesLeft = Math.max(0, Math.ceil((target - timestamp) / minute));
       setHidden(sessionCalendarClock.nextBadge, target === null);
-      setHidden(sessionCalendarClock.elapsed, !inLesson);
-      if (inLesson) {
-        const passed = Math.floor((timestamp - localCourseTimestamp(currentSession.entry.bounds.start)) / minute);
-        put(sessionCalendarClock.elapsed, '+' + passed + 'm');
-      }
       put(sessionCalendarClock.nextBadge, target === null ? '' :
         Math.floor(minutesLeft / 60) + 'h ' + String(minutesLeft % 60).padStart(2, '0') + 'm');
       sessionCalendarClock.line.classList.toggle('in-lesson', inLesson);
@@ -5205,13 +5201,10 @@ function initCourseTimeline(initialParams) {
         const nextBadge = document.createElement('span');
         nextBadge.className = 'session-now-next';
         nextBadge.hidden = true;
-        const elapsed = document.createElement('span');
-        elapsed.className = 'session-now-elapsed';
-        elapsed.title = 'Số phút đã học';
-        badges.append(label, nextBadge, elapsed);
+        badges.append(label, nextBadge);
         line.append(badges);
         column.append(line);
-        sessionCalendarClock = { line, label, nextBadge, elapsed, heading, date, endHour };
+        sessionCalendarClock = { line, label, nextBadge, heading, date, endHour };
       }
       headings.push(heading);
       columns.push(column);
