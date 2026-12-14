@@ -530,3 +530,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.42.9 — 14/12/2026 13:57 (UTC+7)
 
 - Thẻ đang học dùng lại nền xanh dương, nhân vật và phong cảnh pixel như thẻ Kiến trúc. Dấu Đang học chuyển sang xanh lá sáng.
+
+### v1.42.10 — 14/12/2026 14:04 (UTC+7)
+
+- Thẻ đang học có viền cyan lấp lánh, ánh vàng ở avatar và quầng xanh lá quanh nhãn trạng thái. Chế độ giảm chuyển động dùng ánh sáng tĩnh.

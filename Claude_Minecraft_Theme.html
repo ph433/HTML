@@ -1896,6 +1896,36 @@ dialog p { overflow-wrap:anywhere; }
     transform:translateY(-2px);
   }
 }
+
+/* Keep the glints on the perimeter, clear of the course title. */
+#session-calendar .course-period[data-phase=active] {
+  border-color:#6edaff;
+  box-shadow:inset 2px 0 #8de6ff,inset 0 0 8px #65d9ff44,0 0 3px #8deaff,0 0 9px #39caff70;
+}
+#session-calendar .course-period[data-phase=active]::after {
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:radial-gradient(ellipse 24px 2px at 78% 1px,#eaffff,transparent),
+    radial-gradient(ellipse 20px 2px at 60% 99%,#97ffff,transparent),
+    radial-gradient(circle at 96% 14%,#80f6ff 1px,transparent 1.6px),
+    radial-gradient(circle at 3% 74%,#afffff .8px,transparent 1.5px),
+    radial-gradient(circle at 90% 97%,#b9ffff .8px,transparent 1.5px);
+}
+[data-phase=active] .period-top .resident {
+  position:relative; border-color:#ffda80;
+  box-shadow:0 0 2px #fff1ae,0 0 7px #ffcf6180;
+}
+[data-phase=active] .period-top .resident::after {
+  content:""; position:absolute; width:8px; height:8px; right:-4px; top:-3px;
+  background:#fff1a8; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+}
+[data-phase=active] .period-info .live-status {
+  border-color:#81ff94; box-shadow:inset 0 0 4px #68fc7433,0 0 6px #50ff7077;
+}
+@media (prefers-reduced-motion:no-preference) {
+  #session-calendar .course-period[data-phase=active]::after,
+  [data-phase=active] .period-top .resident::after { animation:lesson-glint 3s ease-in-out infinite alternate; }
+  @keyframes lesson-glint { from { opacity:.4; } to { opacity:1; } }
+}
 </style>
 </head>
 <body data-view="deadlines">
@@ -1959,7 +1989,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.9</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.10</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
