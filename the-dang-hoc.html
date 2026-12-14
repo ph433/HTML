@@ -27,12 +27,18 @@
 [data-phase=active] .period-caption { order:3; }
 .meta-icon { display:none; }
 [data-phase=active] .meta-icon { display:inline-block; width:12px; height:12px; vertical-align:-2px; margin-right:4px; }
+[data-phase=active] .period-info b { flex:none; }
+@container lesson (max-height:145px) {
+  [data-phase=active] .period-info { gap:2px; padding:4px 7px; }
+  [data-phase=active] .period-info b { font-size:13px; line-height:15px; }
+  [data-phase=active] .period-info .live-status { font-size:9px; padding:0 4px; }
+}
 @container lesson (max-height:105px) {
   [data-phase=active] .period-info { gap:2px; padding:4px 7px; }
   [data-phase=active] .period-info b { font-size:12px; }
   [data-phase=active] .period-info .live-status { font-size:9px; padding:0 4px; }
 }
-@container lesson (max-height:65px) {
+@container lesson (max-height:100px) {
   [data-phase=active] .period-info .live-status { display:none; }
 }
 </style><main id="session-calendar"><article class="course-period" data-phase="active"><span class="period-info">

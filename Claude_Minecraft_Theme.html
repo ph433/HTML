@@ -1749,12 +1749,18 @@ button:disabled,select:disabled { background-color:#1a1b32; color:#a3a6be; borde
 [data-phase=active] .period-caption { order:3; }
 .meta-icon { display:none; }
 [data-phase=active] .meta-icon { display:inline-block; width:12px; height:12px; vertical-align:-2px; margin-right:4px; }
+[data-phase=active] .period-info b { flex:none; }
+@container lesson (max-height:145px) {
+  [data-phase=active] .period-info { gap:2px; padding:4px 7px; }
+  [data-phase=active] .period-info b { font-size:13px; line-height:15px; }
+  [data-phase=active] .period-info .live-status { font-size:9px; padding:0 4px; }
+}
 @container lesson (max-height:105px) {
   [data-phase=active] .period-info { gap:2px; padding:4px 7px; }
   [data-phase=active] .period-info b { font-size:12px; }
   [data-phase=active] .period-info .live-status { font-size:9px; padding:0 4px; }
 }
-@container lesson (max-height:65px) {
+@container lesson (max-height:100px) {
   [data-phase=active] .period-info .live-status { display:none; }
 }
 .session-day-body .course-period.session-cancelled { --period-fill:#563146; --period-edge:#ff8396; }
@@ -1971,7 +1977,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.7</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.8</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>

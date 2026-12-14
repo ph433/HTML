@@ -522,3 +522,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.42.7 — 14/12/2026 13:44 (UTC+7)
 
 - Thẻ Đang học dùng nền kính xanh ngọc tối, viền gradient 1 px, tên môn phía trên giờ và phòng, cùng chấm trạng thái chuyển động nhẹ. Mở `the-dang-hoc.html` để xem mẫu độc lập.
+
+### v1.42.8 — 14/12/2026 13:48 (UTC+7)
+
+- Sửa lỗi tên môn dài bị cắt giữa dòng trên thẻ đang học khi xem lịch tuần trên điện thoại.
