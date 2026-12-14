@@ -482,3 +482,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.41.0 — 14/12/2026 07:34 (UTC+7)
 
 - Vạch giờ trên lịch buổi học đếm ngược đến buổi kế tiếp, bỏ qua buổi nghỉ và dùng giờ đã cập nhật của buổi học bù. Khi hết lịch, nhãn chỉ hiển thị giờ hiện tại.
+
+### v1.41.1 — 14/12/2026 07:39 (UTC+7)
+
+- Đếm ngược tới buổi học dùng nhãn tím cạnh giờ hiện tại, chỉ hiển thị tổng số giờ và phút, làm tròn lên phút.

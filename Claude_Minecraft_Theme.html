@@ -1714,7 +1714,10 @@ button:disabled,select:disabled { background-color:#1a1b32; color:#a3a6be; borde
 .period-top .resident { background:#0a103168; box-shadow:0 0 0 1px var(--period-edge); }
 .period-clock { color:#fff4cb; }
 .period-caption { color:#eeefff; font-size:12px; }
-.session-calendar-now time { font-weight:800; border-radius:2px; }
+.session-calendar-now .next-countdown:not(:empty) {
+  margin-left:4px; padding:1px 4px; border-radius:2px; background:#58337f; color:#f7eaff;
+}
+.session-calendar-now time { white-space:nowrap; font-weight:800; border-radius:2px; }
 #session-calendar-tools {
   align-items:end; padding:12px 16px; gap:12px;
   background:linear-gradient(100deg,#1c1d3a,#252548); border-color:#3b4261;
@@ -1920,7 +1923,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.41.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.41.1</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4793,8 +4796,10 @@ function initCourseTimeline(initialParams) {
       setHidden(sessionCalendarClock.line, hideLine);
       sessionCalendarClock.line.style.top = sessionOffset(localHour - sessionCalendarStartHour);
       const clock = tickHours.format(Math.round(now * day));
-      const countdown = nextSessionStart === null ? '' : ' · Buổi tới ' + remainingLabel(nextSessionStart - timestamp, true);
-      put(sessionCalendarClock.label, clock + countdown);
+      put(sessionCalendarClock.clockText, clock);
+      const minutesLeft = Math.max(0, Math.ceil((nextSessionStart - timestamp) / minute));
+      put(sessionCalendarClock.countdown, nextSessionStart === null ? '' :
+        Math.floor(minutesLeft / 60) + 'h ' + String(minutesLeft % 60).padStart(2, '0') + 'm');
       sessionCalendarClock.line.classList.toggle('in-lesson', inLesson);
     }
     courseNowLine.classList.toggle('in-lesson', inLesson);
@@ -5170,9 +5175,14 @@ function initCourseTimeline(initialParams) {
         const line = document.createElement('span');
         line.className = 'session-calendar-now';
         const label = document.createElement('time');
+        const clockText = document.createElement('span');
+        const countdown = document.createElement('span');
+        countdown.className = 'next-countdown';
+        countdown.title = 'Thời gian đến buổi tiếp theo';
+        label.append(clockText, countdown);
         line.append(label);
         column.append(line);
-        sessionCalendarClock = { line, label, heading, date, endHour };
+        sessionCalendarClock = { line, label, clockText, countdown, heading, date, endHour };
       }
       headings.push(heading);
       columns.push(column);
