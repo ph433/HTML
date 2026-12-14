@@ -6,6 +6,10 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
 
+## Nhãn giờ hiện tại & đếm ngược buổi tới gọn trên vạch giờ · v1.40.1 — 14/12/2026 07:56 (UTC+7)
+
+- Trên vạch giờ hiện tại của lịch dọc (`.session-calendar-now`), hiển thị gọn giờ hiện tại màu vàng kèm ô đếm ngược tới buổi học kế tiếp (giờ + phút, vd `4g49p`) màu tím ngay bên cạnh.
+
 ## Tiny Town trên đảo nổi · v1.39.0 — 13/12/2026 23:13 (UTC+7)
 
 Ba tab mở ra ba cảnh pixel trên mây. **Deadline** có tháp đồng hồ, **Học phần** có học viện và các viên pha lê, **Buổi học** có vườn anh đào. Bấm đồng hồ ở góc phải để chuyển giữa ngày và đêm. Khinh khí cầu và ánh sao đứng yên nếu thiết bị bật chế độ giảm chuyển động.
@@ -478,3 +482,15 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.40.0 — 14/12/2026 06:44 (UTC+7)
 
 - Trang tím có hai bộ lọc Buổi đầu mỗi môn và Buổi cuối mỗi môn, kèm số buổi khớp. Học phần chỉ có một buổi xuất hiện ở cả hai bộ lọc.
+
+### v1.41.0 — 14/12/2026 07:34 (UTC+7)
+
+- Vạch giờ trên lịch buổi học đếm ngược đến buổi kế tiếp, bỏ qua buổi nghỉ và dùng giờ đã cập nhật của buổi học bù. Khi hết lịch, nhãn chỉ hiển thị giờ hiện tại.
+
+### v1.41.1 — 14/12/2026 07:39 (UTC+7)
+
+- Đếm ngược tới buổi học dùng nhãn tím cạnh giờ hiện tại, chỉ hiển thị tổng số giờ và phút, làm tròn lên phút.
+
+### v1.42.0 — 14/12/2026 12:38 (UTC+7)
+
+- Trước buổi học, ô tím đếm tới giờ bắt đầu. Trong buổi học, ô cam đếm tới giờ kết thúc và ô xanh lá hiển thị số phút đã học.
