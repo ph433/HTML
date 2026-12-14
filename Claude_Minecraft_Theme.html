@@ -2054,7 +2054,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.43.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.44.0</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -2239,7 +2239,8 @@ dialog p { overflow-wrap:anywhere; }
           <div id="week-strip" role="group" aria-label="Chọn buổi theo ngày trong tuần" hidden></div>
           <div id="session-view-controls">
             <select id="session-view-mode" aria-label="Chế độ xem buổi">
-              <option value="week">Buổi trong tuần</option>
+              <option value="week">Các buổi còn lại trong tuần</option>
+              <option value="week-all">Tất cả buổi trong tuần</option>
               <option value="today">Buổi hôm nay</option>
               <option value="all">Toàn bộ buổi</option>
               <option value="first">Buổi đầu mỗi môn</option>
@@ -4578,8 +4579,10 @@ function initCourseTimeline(initialParams) {
     const weeks = [...scheduledWeeks];
     const weekStart = requestedWeek;
     const dayStart = Math.floor(now);
+    const weeklyAll = sessionOrder.filter(({ entry }) => entry.bounds.start >= weekStart && entry.bounds.start < weekStart + 7);
     const lists = {
-      week: sessionOrder.filter(({ entry }) => entry.bounds.start >= weekStart && entry.bounds.start < weekStart + 7),
+      week: weeklyAll.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now),
+      'week-all': weeklyAll,
       today: sessionOrder.filter(({ entry }) => entry.bounds.start < dayStart + 1 && entry.bounds.end > dayStart),
       all: sessionOrder,
       first: sessionOrder.filter(({ entry }) => entry.number === 1),
@@ -4594,13 +4597,13 @@ function initCourseTimeline(initialParams) {
       const selected = page.find(({ entry }) => entry === sessionSelection)
         ?? page.find(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now) ?? page.at(-1);
       result = { weekStart, current, page, selected };
-    } else if (sessionViewMode.value !== 'week' && lists[sessionViewMode.value]) {
+    } else if (sessionViewMode.value !== 'week' && sessionViewMode.value !== 'week-all' && lists[sessionViewMode.value]) {
       const page = lists[sessionViewMode.value];
       const selected = page.find(({ entry }) => entry === sessionSelection)
         ?? (page.includes(current) ? current : page.find(({ entry }) => entry.state !== 'cancelled' && entry.bounds.start > now) ?? page.at(-1));
       result = { weekStart: currentWeek, current, selected, page };
     } else {
-      const weekly = lists.week;
+      const weekly = sessionViewMode.value === 'week' ? lists.week : lists['week-all'];
       const upcoming = weekly.filter(({ entry }) => entry.state !== 'cancelled' && entry.bounds.end > now);
       const showCurrent = current && weekStart === currentWeek;
       result = {
@@ -4810,7 +4813,7 @@ function initCourseTimeline(initialParams) {
     }
     paintedSession = selected?.entry;
     const scoped = Boolean(sessionCourseScope);
-    const weekly = !scoped && sessionViewMode.value === 'week';
+    const weekly = !scoped && (sessionViewMode.value === 'week' || sessionViewMode.value === 'week-all');
     const showLive = weekly && Boolean(current) && selected === current;
     card.classList.toggle('upcoming', !showLive);
     const firstWeek = !weekly && page.length ? courseWeekStart(page[0].entry.bounds.start) : weekStart;
@@ -4829,8 +4832,8 @@ function initCourseTimeline(initialParams) {
     }
     setHidden($('session-current-week'), !weekly);
     $('session-current-week').disabled = weekStart === courseWeekStart(now);
-    setHidden($('session-view-reset'), weekly);
-    const activeDashView = scoped ? '' : (weekly && weekStart !== courseWeekStart(now) ? '' : sessionViewMode.value);
+    setHidden($('session-view-reset'), !scoped && sessionViewMode.value === 'week');
+    const activeDashView = scoped ? '' : (sessionViewMode.value === 'week' && weekStart !== courseWeekStart(now) ? '' : sessionViewMode.value);
     for (const button of $('session-dashboard').querySelectorAll('button.stat[data-session-view]')) {
       const pressed = String(button.dataset.sessionView === activeDashView);
       if (button.getAttribute('aria-pressed') !== pressed) button.setAttribute('aria-pressed', pressed);
