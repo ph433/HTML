@@ -1137,7 +1137,20 @@ dialog:not([data-resident]) h2::before { --tile-x:6; --tile-y:7; }
 .session-cancelled .period-info b { text-decoration:line-through; }
 .session-cancelled .period-caption { color:#ffb6b9; }
 .session-calendar-now { box-shadow:0 0 0 1px #0f182c,0 0 6px #ffdc5266; }
-.session-calendar-now time { right:0; padding:2px 5px; box-shadow:0 0 0 1px #0f182c; }
+.session-now-badges {
+  position:absolute; right:0; top:0; transform:translateY(-50%);
+  display:inline-flex; align-items:stretch;
+  box-shadow:0 0 0 1px #0f182c,0 2px 6px #070d1c88;
+}
+.session-calendar-now time {
+  position:static; transform:none; right:auto; padding:2px 5px;
+  box-shadow:inset 0 2px #fff3,inset 0 -2px #793c162b; line-height:1.25;
+}
+.session-now-next {
+  padding:2px 5px; font-size:11px; line-height:1.25; font-weight:750;
+  color:#f6ecff; background:#5d3d94; border-left:1px solid #0f182c;
+  box-shadow:inset 0 2px #ffffff26,inset 0 -2px #1a0f3344; white-space:nowrap;
+}
 .session-calendar-now::before { content:""; background:inherit; position:absolute; width:8px; height:8px; top:-3px; left:1px; transform:rotate(45deg); }
 @container lesson (max-height:108px) or (max-width:125px) {
   .period-top .resident { display:none; }
@@ -1714,9 +1727,8 @@ button:disabled,select:disabled { background-color:#1a1b32; color:#a3a6be; borde
 .period-top .resident { background:#0a103168; box-shadow:0 0 0 1px var(--period-edge); }
 .period-clock { color:#fff4cb; }
 .period-caption { color:#eeefff; font-size:12px; }
-.session-calendar-now .next-countdown:not(:empty) {
-  margin-left:4px; padding:1px 4px; border-radius:2px; background:#58337f; color:#f7eaff;
-}
+.session-calendar-now.in-lesson .session-now-next { background:#ffb35c; color:#341900; }
+.session-now-elapsed { padding:2px 4px; background:#176544; color:white; font:700 11px/1.25 system-ui; white-space:nowrap; }
 .session-calendar-now time { white-space:nowrap; font-weight:800; border-radius:2px; }
 #session-calendar-tools {
   align-items:end; padding:12px 16px; gap:12px;
@@ -1923,7 +1935,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.41.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.0</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4796,9 +4808,16 @@ function initCourseTimeline(initialParams) {
       setHidden(sessionCalendarClock.line, hideLine);
       sessionCalendarClock.line.style.top = sessionOffset(localHour - sessionCalendarStartHour);
       const clock = tickHours.format(Math.round(now * day));
-      put(sessionCalendarClock.clockText, clock);
-      const minutesLeft = Math.max(0, Math.ceil((nextSessionStart - timestamp) / minute));
-      put(sessionCalendarClock.countdown, nextSessionStart === null ? '' :
+      put(sessionCalendarClock.label, clock);
+      const target = inLesson ? localCourseTimestamp(currentSession.entry.bounds.end) : nextSessionStart;
+      const minutesLeft = Math.max(0, Math.ceil((target - timestamp) / minute));
+      setHidden(sessionCalendarClock.nextBadge, target === null);
+      setHidden(sessionCalendarClock.elapsed, !inLesson);
+      if (inLesson) {
+        const passed = Math.floor((timestamp - localCourseTimestamp(currentSession.entry.bounds.start)) / minute);
+        put(sessionCalendarClock.elapsed, '+' + passed + 'm');
+      }
+      put(sessionCalendarClock.nextBadge, target === null ? '' :
         Math.floor(minutesLeft / 60) + 'h ' + String(minutesLeft % 60).padStart(2, '0') + 'm');
       sessionCalendarClock.line.classList.toggle('in-lesson', inLesson);
     }
@@ -5174,15 +5193,19 @@ function initCourseTimeline(initialParams) {
       if (date === Math.floor(now)) {
         const line = document.createElement('span');
         line.className = 'session-calendar-now';
+        const badges = document.createElement('span');
+        badges.className = 'session-now-badges';
         const label = document.createElement('time');
-        const clockText = document.createElement('span');
-        const countdown = document.createElement('span');
-        countdown.className = 'next-countdown';
-        countdown.title = 'Thời gian đến buổi tiếp theo';
-        label.append(clockText, countdown);
-        line.append(label);
+        const nextBadge = document.createElement('span');
+        nextBadge.className = 'session-now-next';
+        nextBadge.hidden = true;
+        const elapsed = document.createElement('span');
+        elapsed.className = 'session-now-elapsed';
+        elapsed.title = 'Số phút đã học';
+        badges.append(label, nextBadge, elapsed);
+        line.append(badges);
         column.append(line);
-        sessionCalendarClock = { line, label, clockText, countdown, heading, date, endHour };
+        sessionCalendarClock = { line, label, nextBadge, elapsed, heading, date, endHour };
       }
       headings.push(heading);
       columns.push(column);
