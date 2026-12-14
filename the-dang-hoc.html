@@ -1,0 +1,44 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thẻ đang học</title><style>body{margin:0;min-height:100svh;display:grid;place-items:center;background:#101617}article{width:min(260px,80vw);container:lesson / inline-size}.period-info{display:flex;flex-direction:column}.period-info b{margin:4px 0}.period-top{display:flex}
+#session-calendar .course-period[data-phase=active] {
+  border:1px solid transparent; border-radius:10px;
+  background:linear-gradient(145deg,rgba(21,55,49,.96),rgba(12,31,31,.96)) padding-box,
+    linear-gradient(135deg,#63857a,#334e47 48%,#436359) border-box;
+  backdrop-filter:blur(6px);
+  box-shadow:0 4px 12px #020b0c55,inset 0 1px #e6fff509;
+  font-family:Inter,system-ui,sans-serif; color:#edf8f3; text-shadow:none;
+}
+#session-calendar .course-period[data-phase=active]::before { content:none; }
+.live-status { display:none; }
+[data-phase=active] .period-info .live-status {
+  display:inline-flex; align-self:flex-start; align-items:center; gap:6px;
+  border:1px solid #69bd9538; border-radius:20px; padding:2px 7px;
+  color:#abe4c9; background:#377d572e; font:600 10px/1.3 system-ui;
+}
+.live-status::before { content:""; width:5px; height:5px; border-radius:50%; background:#75e9ab; }
+@media (prefers-reduced-motion:no-preference) {
+  [data-phase=active] .live-status::before { animation:lesson-live 2.4s ease-in-out infinite; }
+  @keyframes lesson-live { 50% { opacity:.5; transform:scale(.85); } }
+}
+[data-phase=active] .period-info { padding:9px; gap:5px; text-shadow:none; }
+[data-phase=active] .period-info b { order:1; font:650 15px/1.24 system-ui; letter-spacing:-.025em; color:#f1faf6; text-shadow:none; }
+[data-phase=active] .period-top { order:2; }
+[data-phase=active] .period-top .resident { display:none; }
+[data-phase=active] .period-info :is(.period-clock,.period-caption) { font:500 11px/1.35 system-ui; color:#bbd0c8; text-shadow:none; }
+[data-phase=active] .period-caption { order:3; }
+.meta-icon { display:none; }
+[data-phase=active] .meta-icon { display:inline-block; width:12px; height:12px; vertical-align:-2px; margin-right:4px; }
+@container lesson (max-height:105px) {
+  [data-phase=active] .period-info { gap:2px; padding:4px 7px; }
+  [data-phase=active] .period-info b { font-size:12px; }
+  [data-phase=active] .period-info .live-status { font-size:9px; padding:0 4px; }
+}
+@container lesson (max-height:65px) {
+  [data-phase=active] .period-info .live-status { display:none; }
+}
+</style><main id="session-calendar"><article class="course-period" data-phase="active"><span class="period-info">
+    <span class="live-status">Đang học</span>
+    <span class="period-top"><span class="resident" aria-hidden="true"></span><span class="period-clock"><svg class="meta-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span class="clock-value">12:30–16:40</span></span></span>
+    <b>Giải tích</b>
+    <span class="period-caption"><svg class="meta-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg><span class="caption-value">Buổi 4 · B-07.02</span></span>
+  </span>
+</article></main></html>

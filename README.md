@@ -518,3 +518,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.42.6 — 14/12/2026 13:35 (UTC+7)
 
 - Thẻ đang học dùng nền ngọc trầm, viền bạc hà và nhãn trạng thái phía trên. Thẻ cao tách thông tin phòng xuống chân thẻ, thẻ nhỏ ưu tiên tên môn.
+
+### v1.42.7 — 14/12/2026 13:44 (UTC+7)
+
+- Thẻ Đang học dùng nền kính xanh ngọc tối, viền gradient 1 px, tên môn phía trên giờ và phòng, cùng chấm trạng thái chuyển động nhẹ. Mở `the-dang-hoc.html` để xem mẫu độc lập.
