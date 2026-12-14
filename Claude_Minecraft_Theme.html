@@ -1727,8 +1727,7 @@ button:disabled,select:disabled { background-color:#1a1b32; color:#a3a6be; borde
 .period-top .resident { background:#0a103168; box-shadow:0 0 0 1px var(--period-edge); }
 .period-clock { color:#fff4cb; }
 .period-caption { color:#eeefff; font-size:12px; }
-.session-calendar-now.in-lesson .session-now-next { background:#ffb35c; color:#341900; }
-.session-now-elapsed { padding:2px 4px; background:#176544; color:white; font:700 11px/1.25 system-ui; white-space:nowrap; }
+.session-now-elapsed { padding:2px 4px; background:#ffb3d7; color:#45122d; font:700 11px/1.25 system-ui; white-space:nowrap; }
 .session-calendar-now time { white-space:nowrap; font-weight:800; border-radius:2px; }
 #session-calendar-tools {
   align-items:end; padding:12px 16px; gap:12px;
@@ -1935,7 +1934,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.42.1</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4809,7 +4808,7 @@ function initCourseTimeline(initialParams) {
       sessionCalendarClock.line.style.top = sessionOffset(localHour - sessionCalendarStartHour);
       const clock = tickHours.format(Math.round(now * day));
       put(sessionCalendarClock.label, clock);
-      const target = inLesson ? localCourseTimestamp(currentSession.entry.bounds.end) : nextSessionStart;
+      const target = inLesson ? null : nextSessionStart;
       const minutesLeft = Math.max(0, Math.ceil((target - timestamp) / minute));
       setHidden(sessionCalendarClock.nextBadge, target === null);
       setHidden(sessionCalendarClock.elapsed, !inLesson);

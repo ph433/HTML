@@ -494,3 +494,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.42.0 — 14/12/2026 12:38 (UTC+7)
 
 - Trước buổi học, ô tím đếm tới giờ bắt đầu. Trong buổi học, ô cam đếm tới giờ kết thúc và ô xanh lá hiển thị số phút đã học.
+
+### v1.42.1 — 14/12/2026 12:41 (UTC+7)
+
+- Khi đang học, vạch giờ chỉ hiện ô hồng ghi số phút đã học bên cạnh đồng hồ. Trước buổi học, ô tím đếm tới giờ bắt đầu.
