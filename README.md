@@ -534,3 +534,11 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.42.10 — 14/12/2026 14:04 (UTC+7)
 
 - Thẻ đang học có viền cyan lấp lánh, ánh vàng ở avatar và quầng xanh lá quanh nhãn trạng thái. Chế độ giảm chuyển động dùng ánh sáng tĩnh.
+
+### v1.43.0 — 14/12/2026 18:20 (UTC+7)
+
+- Thêm hiệu ứng cho thẻ buổi học tới (`data-next="true"`) trên lịch buổi học dọc: viền chuyển sắc hồng neon sang cyan, nền cực quang, sao băng và ánh sao lấp lánh, khung nhân vật phát sáng cùng giờ học vàng và phụ đề cyan. Tôn trọng tùy chọn giảm chuyển động.
+
+### v1.44.0 — 14/12/2026 18:32 (UTC+7)
+
+- Trang tím trong tab **Buổi học**: đổi chế độ mặc định **Buổi trong tuần** thành **Các buổi còn lại trong tuần** (chỉ hiện các buổi chưa kết thúc và không nghỉ trong tuần) và thêm mục **Tất cả buổi trong tuần** để xem toàn bộ lịch tuần.
