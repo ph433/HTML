@@ -567,3 +567,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 
 - Avatar `.resident` trên thẻ buổi đang diễn ra dùng hiệu ứng **vỡ hạt pixel chuyển động** (`@keyframes pixel-shatter`, các hạt vuông 3×3px bắn tỏa ra quanh khung ảnh theo từng bước pixel).
 - Căn chỉnh **Progress bar** vừa khít chiều rộng và mép phải bằng nút trạng thái ngay bên dưới, bỏ chữ `Còn Xp · Y%` để chỉ hiển thị thanh, thêm hiệu ứng sọc năng lượng chạy ngang cùng đầu sáng phát quang.
+
+### v1.50.0 — 16/12/2026 17:03 (UTC+7)
+
+- Biến thanh **Progress bar** trên thẻ buổi đang diễn ra thành hiệu ứng sao băng **Genshin Impact**: dải tiến độ là đuôi sao chổi chuyển sắc xanh dương → tím → hồng → vàng → trắng kèm bụi sao chuyển động, và đầu tiến độ hiện tại là **ngôi sao 4 cánh** tỏa sáng xoay nhẹ chạy tới.
