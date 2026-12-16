@@ -1897,98 +1897,59 @@ dialog p { overflow-wrap:anywhere; }
   }
 }
 
-/* Keep the glints on the perimeter, clear of the course title. */
+/* Keep the glints on the perimeter, clear of the course title, with rich live aura on the active lesson card. */
 #session-calendar .course-period[data-phase=active] {
-  border-color:#6edaff;
-  box-shadow:inset 2px 0 #8de6ff,inset 0 0 8px #65d9ff44,0 0 3px #8deaff,0 0 9px #39caff70;
+  border-color:#7cebff;
+  background:
+    radial-gradient(ellipse 75% 45% at 75% 78%, #38ffd13d, transparent 72%),
+    radial-gradient(ellipse 65% 40% at 22% 18%, #54d8ff36, transparent 70%),
+    linear-gradient(150deg, #1b325c 0%, #16264f 52%, #133952 100%);
+  box-shadow:
+    inset 3px 0 #94f2ff,
+    inset 0 0 16px #58e4ff47,
+    0 0 6px #78ecffaa,
+    0 0 18px #2ec8ff75;
+}
+#session-calendar .course-period[data-phase=active]::before {
+  opacity:.92;
+  filter:drop-shadow(0 -2px 5px #52ebff99) saturate(1.25);
+  mask-image:linear-gradient(transparent 34%, #000e 76%);
 }
 #session-calendar .course-period[data-phase=active]::after {
   content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
-  background:radial-gradient(ellipse 24px 2px at 78% 1px,#eaffff,transparent),
-    radial-gradient(ellipse 20px 2px at 60% 99%,#97ffff,transparent),
-    radial-gradient(circle at 96% 14%,#80f6ff 1px,transparent 1.6px),
-    radial-gradient(circle at 3% 74%,#afffff .8px,transparent 1.5px),
-    radial-gradient(circle at 90% 97%,#b9ffff .8px,transparent 1.5px);
+  background:
+    linear-gradient(142deg, transparent 46%, #bdfaffcc 50%, transparent 54%) 82% 28% / 34px 20px no-repeat,
+    radial-gradient(ellipse 30px 2px at 76% 1px, #eaffff, transparent),
+    radial-gradient(ellipse 26px 2px at 56% 99%, #8cfaff, transparent),
+    radial-gradient(ellipse 22px 2px at 18% 1px, #9ef7ffaa, transparent),
+    radial-gradient(circle at 95% 15%, #80f6ff 1.2px, transparent 2px),
+    radial-gradient(circle at 86% 44%, #ffe58f 1.2px, transparent 2px),
+    radial-gradient(circle at 4% 72%, #afffff 1px, transparent 1.8px),
+    radial-gradient(circle at 90% 96%, #b9ffff 1px, transparent 1.8px),
+    radial-gradient(circle at 68% 22%, #ffffff 1px, transparent 1.8px);
 }
 [data-phase=active] .period-top .resident {
-  position:relative; border-color:#ffda80;
-  box-shadow:0 0 2px #fff1ae,0 0 7px #ffcf6180;
+  position:relative; border-color:#ffe184;
+  background:radial-gradient(circle at 35% 30%, #2a4778, #121c3b);
+  box-shadow:0 0 0 1px #7ef4ff99, 0 0 4px #fff1ae, 0 0 11px #ffcf6199;
 }
 [data-phase=active] .period-top .resident::after {
-  content:""; position:absolute; width:8px; height:8px; right:-4px; top:-3px;
-  background:#fff1a8; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  content:""; position:absolute; width:10px; height:10px; right:-5px; top:-4px;
+  background:#fff4b8; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
 }
+[data-phase=active] .period-clock { color:#fff2ad; text-shadow:0 0 8px #ffd15c66; }
+[data-phase=active] .period-caption { color:#baf6ff; text-shadow:0 0 6px #4ee6ff44; }
 [data-phase=active] .period-info .live-status {
-  border-color:#81ff94; box-shadow:inset 0 0 4px #68fc7433,0 0 6px #50ff7077;
+  border-color:#8cff9c; box-shadow:inset 0 0 6px #68fc7444, 0 0 10px #4cff7088;
 }
 @media (prefers-reduced-motion:no-preference) {
+  #session-calendar .course-period[data-phase=active] { animation:active-aura 2.8s ease-in-out infinite alternate; }
   #session-calendar .course-period[data-phase=active]::after,
-  [data-phase=active] .period-top .resident::after { animation:lesson-glint 3s ease-in-out infinite alternate; }
-  @keyframes lesson-glint { from { opacity:.4; } to { opacity:1; } }
-}
-
-/* Next upcoming lesson card: neon pink-to-cyan aurora frame and cosmic starlight */
-#session-calendar .course-period[data-next=true] {
-  border:2px solid transparent;
-  background:
-    radial-gradient(ellipse 68% 42% at 76% 68%, #2df7c84d, transparent 70%),
-    radial-gradient(ellipse 56% 36% at 62% 58%, #ff47b844, transparent 72%),
-    radial-gradient(ellipse 60% 45% at 14% 16%, #ff3ca633, transparent 70%),
-    linear-gradient(155deg, #1b133d 0%, #10173b 52%, #0c2344 100%) padding-box,
-    linear-gradient(135deg, #ff44b4 0%, #a564ff 48%, #2ef2ff 100%) border-box;
-  box-shadow:
-    inset 0 0 12px #ff47b833,
-    inset 0 0 16px #2eeeff29,
-    -2px -1px 10px #ff3ea566,
-    2px 1px 10px #2ef2ff66;
-}
-#session-calendar .course-period[data-next=true]::before {
-  opacity:.9;
-  filter:drop-shadow(0 -2px 5px #2ef2ff88) saturate(1.25);
-  mask-image:linear-gradient(transparent 34%, #000d 72%);
-}
-#session-calendar .course-period[data-next=true]::after {
-  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
-  background:
-    linear-gradient(148deg, transparent 48%, #9cf9ffdd 50%, transparent 52%) 78% 36% / 36px 22px no-repeat,
-    linear-gradient(148deg, transparent 48%, #ffc6f3aa 50%, transparent 52%) 48% 34% / 20px 12px no-repeat,
-    radial-gradient(ellipse 28px 2px at 84% 14%, #52f7ffaa, transparent),
-    radial-gradient(ellipse 24px 2px at 14% 78%, #ff54b8aa, transparent),
-    radial-gradient(circle at 84% 26%, #ffffff 1.2px, transparent 2px),
-    radial-gradient(circle at 72% 16%, #94f7ff 1px, transparent 1.8px),
-    radial-gradient(circle at 89% 46%, #ff82d4 1.2px, transparent 2px),
-    radial-gradient(circle at 22% 58%, #aef9ff 1px, transparent 1.8px),
-    radial-gradient(circle at 60% 24%, #ffffff .9px, transparent 1.6px);
-}
-#session-calendar .course-period[data-next=true] .period-top .resident {
-  border-color:#d896ff;
-  background:linear-gradient(135deg, #2b1852, #182952);
-  box-shadow:0 0 0 1px #ff4db8aa, 0 0 8px #3eeeff88;
-}
-#session-calendar .course-period[data-next=true] .period-clock {
-  color:#ffd65c;
-  text-shadow:0 0 8px #ffb73355;
-}
-#session-calendar .course-period[data-next=true] b {
-  color:#ffffff;
-  text-shadow:0 1px 4px #08041c;
-}
-#session-calendar .course-period[data-next=true] .period-caption {
-  color:#7ef4ff;
-  text-shadow:0 0 6px #28d7ff55;
-}
-#session-calendar .course-period[data-next=true][aria-pressed=true] {
-  box-shadow:
-    inset 0 0 0 2px #ffe073,
-    inset 0 0 12px #ff47b844,
-    -2px -1px 12px #ff3ea588,
-    2px 1px 12px #2ef2ff88;
-}
-@media (prefers-reduced-motion:no-preference) {
-  #session-calendar .course-period[data-next=true]::after { animation:next-aurora 3.2s ease-in-out infinite alternate; }
-  @keyframes next-aurora {
-    0% { opacity:.68; transform:translateY(0); }
-    100% { opacity:1; transform:translateY(-1px); }
+  [data-phase=active] .period-top .resident::after { animation:lesson-glint 2.4s ease-in-out infinite alternate; }
+  @keyframes lesson-glint { from { opacity:.45; transform:scale(.95); } to { opacity:1; transform:scale(1.06); } }
+  @keyframes active-aura {
+    from { box-shadow:inset 3px 0 #94f2ff, inset 0 0 14px #58e4ff38, 0 0 5px #78ecff88, 0 0 14px #2ec8ff55; }
+    to { box-shadow:inset 3px 0 #b8f8ff, inset 0 0 20px #58e4ff5c, 0 0 8px #8cf2ffcc, 0 0 22px #2ec8ff99; }
   }
 }
 </style>
@@ -2054,7 +2015,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.44.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.45.0</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4876,7 +4837,6 @@ function initCourseTimeline(initialParams) {
   let lastBoardMinute = -1;
   let currentSession = null;
   let nextSessionStart = null;
-  let nextSessionBtn = null;
   function tickCourseClock() {
     if (document.hidden || courseView.hidden) return;
     const timestamp = Date.now();
@@ -4913,12 +4873,6 @@ function initCourseTimeline(initialParams) {
     const next = sessionMode && sessionOrder.find(({ entry }) =>
       entry.state !== 'cancelled' && entry.bounds.start > now);
     nextSessionStart = next ? localCourseTimestamp(next.entry.bounds.start) : null;
-    const nextBtn = next ? next.entry.button : null;
-    if (nextSessionBtn !== nextBtn) {
-      if (nextSessionBtn) delete nextSessionBtn.dataset.next;
-      if (nextBtn) nextBtn.dataset.next = 'true';
-      nextSessionBtn = nextBtn;
-    }
     if (navigation) {
       if (observation) {
         $('course-observe-current').disabled = !currentWeekDestination(now);
