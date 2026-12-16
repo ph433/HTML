@@ -562,3 +562,8 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 - Bỏ khối thông tin lặp `#session-observer-body` trong **Trang tím** khi có buổi đang diễn ra.
 - Thêm thanh **Progress bar** (kèm số phút còn lại và phần trăm đã trôi qua, đổi màu xanh/vàng/đỏ theo giai đoạn) ngay phía trên nút trạng thái trong thẻ buổi đang diễn ra trên Trang tím.
 - Tăng hiệu ứng cho ảnh nhân vật `.resident` trên thẻ đang diễn ra: quầng sáng vàng–cyan nhịp thở và ngôi sao 4 cánh lấp lánh ở góc.
+
+### v1.49.0 — 16/12/2026 15:56 (UTC+7)
+
+- Avatar `.resident` trên thẻ buổi đang diễn ra dùng hiệu ứng **vỡ hạt pixel chuyển động** (`@keyframes pixel-shatter`, các hạt vuông 3×3px bắn tỏa ra quanh khung ảnh theo từng bước pixel).
+- Căn chỉnh **Progress bar** vừa khít chiều rộng và mép phải bằng nút trạng thái ngay bên dưới, bỏ chữ `Còn Xp · Y%` để chỉ hiển thị thanh, thêm hiệu ứng sọc năng lượng chạy ngang cùng đầu sáng phát quang.
