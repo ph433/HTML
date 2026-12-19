@@ -546,3 +546,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.45.0 — 19/12/2026 14:31 (UTC+7)
 
 - Thêm [Đồng hồ Minecraft](countdown.html) với thanh XP. Chọn giờ đích rồi nhấn Enter hoặc Bắt đầu. Nếu giờ đã qua, đồng hồ sẽ đếm tới ngày mai.
+
+### v1.45.1 — 19/12/2026 14:32 (UTC+7)
+
+- Thêm đường dẫn `/countdown.html` và `/countdown` cho Cloudflare Workers. Trang chủ vẫn mở Deadline Tracker.
