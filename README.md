@@ -542,3 +542,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.44.0 — 14/12/2026 18:32 (UTC+7)
 
 - Trang tím trong tab **Buổi học**: đổi chế độ mặc định **Buổi trong tuần** thành **Các buổi còn lại trong tuần** (chỉ hiện các buổi chưa kết thúc và không nghỉ trong tuần) và thêm mục **Tất cả buổi trong tuần** để xem toàn bộ lịch tuần.
+
+### v1.45.0 — 19/12/2026 14:31 (UTC+7)
+
+- Thêm [Đồng hồ Minecraft](countdown.html) với thanh XP. Chọn giờ đích rồi nhấn Enter hoặc Bắt đầu. Nếu giờ đã qua, đồng hồ sẽ đếm tới ngày mai.
