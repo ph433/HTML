@@ -599,3 +599,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.52.2 — 20/12/2026 14:58 (UTC+7)
 
 - Thẻ đang học dùng khung vàng, nền ô pixel, huy hiệu ba giai đoạn và thanh XP toàn chiều ngang. Thay viền xoay và ánh sáng quét bằng sao pixel và hiệu ứng XP theo nhịp, hỗ trợ giảm chuyển động.
+
+### v1.52.3 — 20/12/2026 15:02 (UTC+7)
+
+- Đồng bộ ô đang học trên lịch và thanh Đang có tiết với giao diện pixel, khung vàng và thanh XP. Thu gọn huy hiệu và ẩn XP khi ô lịch quá thấp.
