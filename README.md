@@ -559,3 +559,8 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 
 - Trên lịch **Buổi học** dọc: đưa thẻ buổi học tiếp theo về giao diện chuẩn đồng bộ với các thẻ khác (bỏ hiệu ứng neon `data-next`).
 - Tăng cường hiệu ứng cho thẻ buổi **Đang học** (`data-phase="active"`): nền cực quang cyan–ngọc lục bảo, quầng sáng viền nhịp thở, sao băng nhỏ, ánh sao lấp lánh, hào quang nhân vật và giờ học vàng – phụ đề cyan nổi bật. Tôn trọng tùy chọn giảm chuyển động.
+
+### v1.46.0 — 16/12/2026 13:30 (UTC+7)
+
+- Thẻ **Đang học** trên lịch dọc có viền sáng chạy xoay liên tục quanh 4 cạnh thẻ (`@property --active-angle`) cùng vệt sáng lướt qua nền.
+- Thêm cụm 3 nút trạng thái **Xanh / Vàng / Đỏ** đổi màu và nhãn tự động theo tiến độ buổi học: **Bắt đầu** (xanh, `< 50%`), **Một nửa** (vàng, `50%–85%`) và **Sắp kết thúc** (đỏ, `>= 85%`), đồng bộ màu tia sáng trên viền xoay.
