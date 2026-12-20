@@ -603,3 +603,9 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.52.3 — 20/12/2026 15:02 (UTC+7)
 
 - Đồng bộ ô đang học trên lịch và thanh Đang có tiết với giao diện pixel, khung vàng và thanh XP. Thu gọn huy hiệu và ẩn XP khi ô lịch quá thấp.
+
+### v1.53.0 — 20/12/2026 15:47 (UTC+7)
+
+- Đồng bộ giao diện pixel cho Deadline, Học phần, Buổi học, thanh chọn ngày T2–CN, Sổ tay, biểu mẫu và hộp thoại. Các thẻ dùng chung khung vuông, nền ô, nút nổi và hiệu ứng theo từng bước.
+- Thanh Đang có tiết, thẻ buổi học và ô lịch tính XP từ cùng một mốc thời gian. Huy hiệu chuyển màu ở 50% và 85%. Khi thu nhỏ lịch, ô ưu tiên thông tin buổi học.
+- Đồng bộ [mẫu thẻ đang học](the-dang-hoc.html) và [đồng hồ đếm ngược](countdown.html). Giữ các đường dẫn Cloudflare của main.
