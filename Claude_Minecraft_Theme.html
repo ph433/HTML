@@ -2016,29 +2016,49 @@ dialog p { overflow-wrap:anywhere; }
 #session-preview-list .lesson-tile.is-live .lesson-date,
 #session-preview-list .lesson-tile.is-live .lesson-status { grid-row:4; }
 .lesson-live-bar {
-  grid-column:1/-1; grid-row:3; display:flex; align-items:center; justify-content:flex-end;
-  gap:8px; margin-top:2px; padding-bottom:2px;
+  grid-column:2; grid-row:3; width:100%; justify-self:end;
+  display:flex; align-items:center; margin-top:2px; padding-bottom:1px;
 }
-.lesson-live-text { font-size:11px; font-weight:700; color:#b8ffd0; text-shadow:0 1px 2px #071224; white-space:nowrap; }
 .lesson-live-track {
-  position:relative; width:min(44%, 138px); height:7px; border-radius:4px; overflow:hidden;
-  background:#0a1329cc; border:1px solid #4fa88f88; box-shadow:inset 0 1px 2px #0009;
+  position:relative; width:100%; height:8px; border-radius:3px; overflow:hidden;
+  background:#0a1329e0; border:1px solid #5ee88baa;
+  box-shadow:inset 0 1px 2px #000a, 0 0 8px #4eff7a44;
 }
 .lesson-live-fill {
-  display:block; height:100%; width:var(--live-pct, 0%); border-radius:3px;
-  background:linear-gradient(90deg, #32d96c, #8cffaa);
-  box-shadow:0 0 8px #58ff8a99;
+  position:relative; display:block; height:100%; width:var(--live-pct, 0%); min-width:5px; border-radius:2px;
+  color:#8cffaa;
+  background:
+    repeating-linear-gradient(-45deg, #ffffff38 0 4px, transparent 4px 8px),
+    linear-gradient(90deg, #22b858, #7dff9e);
+  background-size:16px 100%, 100% 100%;
+  box-shadow:0 0 8px #58ff8aaa;
   transition:width .4s ease;
 }
-#session-preview-list .lesson-tile.is-live[data-stage=half] .lesson-live-text { color:#ffe999; }
-#session-preview-list .lesson-tile.is-live[data-stage=half] .lesson-live-track { border-color:#d4a73888; }
-#session-preview-list .lesson-tile.is-live[data-stage=half] .lesson-live-fill {
-  background:linear-gradient(90deg, #e89c17, #ffe36e); box-shadow:0 0 8px #ffd84d99;
+.lesson-live-fill::after {
+  content:""; position:absolute; right:0; top:-1px; bottom:-1px; width:3px;
+  background:#ffffff; box-shadow:0 0 5px #fff, 0 0 9px currentColor;
 }
-#session-preview-list .lesson-tile.is-live[data-stage=ending] .lesson-live-text { color:#ffb8c0; }
-#session-preview-list .lesson-tile.is-live[data-stage=ending] .lesson-live-track { border-color:#d9556588; }
+#session-preview-list .lesson-tile.is-live[data-stage=half] .lesson-live-track {
+  border-color:#ffd24daa; box-shadow:inset 0 1px 2px #000a, 0 0 8px #ffd24d44;
+}
+#session-preview-list .lesson-tile.is-live[data-stage=half] .lesson-live-fill {
+  color:#ffe36e;
+  background:
+    repeating-linear-gradient(-45deg, #ffffff38 0 4px, transparent 4px 8px),
+    linear-gradient(90deg, #e09210, #ffe36e);
+  background-size:16px 100%, 100% 100%;
+  box-shadow:0 0 8px #ffd84daa;
+}
+#session-preview-list .lesson-tile.is-live[data-stage=ending] .lesson-live-track {
+  border-color:#ff6675aa; box-shadow:inset 0 1px 2px #000a, 0 0 8px #ff5e6c55;
+}
 #session-preview-list .lesson-tile.is-live[data-stage=ending] .lesson-live-fill {
-  background:linear-gradient(90deg, #e0364a, #ff8591); box-shadow:0 0 8px #ff5e6c99;
+  color:#ff8591;
+  background:
+    repeating-linear-gradient(-45deg, #ffffff38 0 4px, transparent 4px 8px),
+    linear-gradient(90deg, #d92b40, #ff8591);
+  background-size:16px 100%, 100% 100%;
+  box-shadow:0 0 8px #ff5e6caa;
 }
 #session-preview-list .lesson-tile.is-live::before {
   content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit; z-index:0;
@@ -2050,13 +2070,16 @@ dialog p { overflow-wrap:anywhere; }
     radial-gradient(circle at 68% 24%, #ffffff 1px, transparent 1.8px);
 }
 #session-preview-list .lesson-tile.is-live .resident {
-  position:relative; border:2px solid #ffe48f;
+  position:relative; overflow:visible; border:2px solid #ffe48f;
   background:radial-gradient(circle at 35% 30%, #2f5288, #121c3b);
-  box-shadow:0 0 0 1px #7ef4ffcc, 0 0 8px #ffe184bb, 0 0 16px #3eeeff88;
+  box-shadow:0 0 0 1px #7ef4ffcc, 0 0 10px #3eeeff88;
 }
 #session-preview-list .lesson-tile.is-live .resident::after {
-  content:""; position:absolute; width:11px; height:11px; right:-5px; top:-5px;
-  background:#fff4b8; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  content:""; position:absolute; left:50%; top:50%; width:3px; height:3px; margin:-1.5px 0 0 -1.5px;
+  background:transparent; pointer-events:none;
+  box-shadow:
+    -23px -18px 0 #7ef4ff, 22px -19px 0 #ffe184, -24px 16px 0 #7dff96, 23px 17px 0 #7ef4ff,
+    -8px -24px 0 #ffffff, 12px -23px 0 #ff7ad4, 25px -3px 0 #7ef4ff, -25px 2px 0 #ffe184;
 }
 #session-preview-list .lesson-tile.is-live .lesson-status {
   display:inline-flex; align-items:center; justify-self:end; gap:6px;
@@ -2080,15 +2103,35 @@ dialog p { overflow-wrap:anywhere; }
 @media (prefers-reduced-motion:no-preference) {
   #session-preview-list .lesson-tile.is-live { animation:active-spin 3.2s linear infinite; }
   #session-preview-list .lesson-tile.is-live::before { animation:tile-glide 3.6s linear infinite; }
-  #session-preview-list .lesson-tile.is-live .resident { animation:resident-pulse 2s ease-in-out infinite alternate; }
-  #session-preview-list .lesson-tile.is-live .resident::after { animation:lesson-glint 1.8s ease-in-out infinite alternate; }
+  #session-preview-list .lesson-tile.is-live .resident::after { animation:pixel-shatter 1.35s steps(6) infinite; }
+  .lesson-live-fill { animation:bar-stripes .8s linear infinite; }
   #session-preview-list .lesson-tile.is-live[data-stage=start] .dot-start,
   #session-preview-list .lesson-tile.is-live:not([data-stage]) .dot-start,
   #session-preview-list .lesson-tile.is-live[data-stage=half] .dot-half,
   #session-preview-list .lesson-tile.is-live[data-stage=ending] .dot-end { animation:lesson-live 1.4s ease-in-out infinite; }
-  @keyframes resident-pulse {
-    from { box-shadow:0 0 0 1px #7ef4ffaa, 0 0 6px #ffe18499, 0 0 12px #3eeeff66; }
-    to { box-shadow:0 0 0 2px #a4f8ff, 0 0 11px #fff0a8ee, 0 0 20px #3eeeffbb; }
+  @keyframes bar-stripes {
+    from { background-position:0 0, 0 0; }
+    to { background-position:16px 0, 0 0; }
+  }
+  @keyframes pixel-shatter {
+    0% {
+      opacity:1;
+      box-shadow:
+        -19px -15px 0 #7ef4ff, 18px -16px 0 #ffe184, -20px 13px 0 #7dff96, 19px 14px 0 #7ef4ff,
+        -6px -20px 0 #ffffff, 10px -19px 0 #ff7ad4, 21px -2px 0 #7ef4ff, -21px 2px 0 #ffe184;
+    }
+    55% {
+      opacity:.85;
+      box-shadow:
+        -25px -21px 0 #7ef4ff, 24px -22px 0 #ffe184, -26px 19px 0 #7dff96, 25px 20px 0 #7ef4ff,
+        -10px -27px 0 #ffffff, 14px -26px 0 #ff7ad4, 28px -5px 0 #7ef4ff, -28px 4px 0 #ffe184;
+    }
+    100% {
+      opacity:.1;
+      box-shadow:
+        -30px -26px 0 #7ef4ff, 29px -27px 0 #ffe184, -31px 24px 0 #7dff96, 30px 25px 0 #7ef4ff,
+        -13px -32px 0 #ffffff, 18px -31px 0 #ff7ad4, 33px -7px 0 #7ef4ff, -33px 6px 0 #ffe184;
+    }
   }
   @keyframes tile-glide {
     0% { background-position:-120% 0, 84% 26%, 0 0, 0 0, 0 0; }
@@ -2158,7 +2201,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.48.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.49.0</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -2629,7 +2672,7 @@ dialog p { overflow-wrap:anywhere; }
         <svg class="pixel" aria-hidden="true"><use href="#clock-icon"/></svg>
         <span class="lesson-clock"></span><span class="lesson-room"></span>
       </span>
-      <span class="lesson-live-bar" hidden><span class="lesson-live-text"></span><span class="lesson-live-track" aria-hidden="true"><span class="lesson-live-fill"></span></span></span>
+      <span class="lesson-live-bar" hidden><span class="lesson-live-track" aria-hidden="true"><span class="lesson-live-fill"></span></span></span>
       <span class="lesson-status"><span class="live-dots" aria-hidden="true"><i class="dot-start"></i><i class="dot-half"></i><i class="dot-end"></i></span><span class="lesson-status-text"></span></span>
     </button>
   </li>
@@ -4846,7 +4889,7 @@ function initCourseTimeline(initialParams) {
       slot, button, title, match:null,
       date:button.querySelector('.lesson-date'), time:button.querySelector('.lesson-clock'), room:button.querySelector('.lesson-room'),
       meta:button.querySelector('.lesson-meta'), status:button.querySelector('.lesson-status-text'),
-      liveBar:button.querySelector('.lesson-live-bar'), liveText:button.querySelector('.lesson-live-text'), liveFill:button.querySelector('.lesson-live-fill')
+      liveBar:button.querySelector('.lesson-live-bar'), liveFill:button.querySelector('.lesson-live-fill')
     };
     bindTimelineTooltip(title, (source, event) => {
       const match = preview.match;
@@ -4908,12 +4951,10 @@ function initCourseTimeline(initialParams) {
       if (isLive) {
         const ratio = clamp((now - bounds.start) / Math.max(1e-9, bounds.end - bounds.start), 0, 1);
         const pct = Math.floor(ratio * 100);
-        const leftMin = Math.max(1, Math.ceil((localCourseTimestamp(bounds.end) - timestamp) / minute));
         const stage = ratio >= 0.85 ? 'ending' : ratio >= 0.5 ? 'half' : 'start';
         if (button.dataset.stage !== stage) button.dataset.stage = stage;
         liveLabel = { start: 'Bắt đầu', half: 'Một nửa', ending: 'Sắp kết thúc' }[stage];
         setHidden(preview.liveBar, false);
-        put(preview.liveText, `Còn ${leftMin}p · ${pct}%`);
         preview.liveFill.style.setProperty('--live-pct', `${pct}%`);
       } else {
         delete button.dataset.stage;
