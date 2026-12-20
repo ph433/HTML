@@ -543,6 +543,8 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 
 - Trang tím trong tab **Buổi học**: đổi chế độ mặc định **Buổi trong tuần** thành **Các buổi còn lại trong tuần** (chỉ hiện các buổi chưa kết thúc và không nghỉ trong tuần) và thêm mục **Tất cả buổi trong tuần** để xem toàn bộ lịch tuần.
 
+## Cập nhật trên main · Đồng hồ đếm ngược
+
 ### v1.45.0 — 19/12/2026 14:31 (UTC+7)
 
 - Thêm [Đồng hồ Minecraft](countdown.html) với thanh XP. Chọn giờ đích rồi nhấn Enter hoặc Bắt đầu. Nếu giờ đã qua, đồng hồ sẽ đếm tới ngày mai.
@@ -550,3 +552,10 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.45.1 — 19/12/2026 14:32 (UTC+7)
 
 - Thêm đường dẫn `/countdown.html` và `/countdown` cho Cloudflare Workers. Trang chủ vẫn mở Deadline Tracker.
+
+## Cập nhật trên preview · Deadline Tracker
+
+### v1.45.0 — 16/12/2026 13:14 (UTC+7)
+
+- Trên lịch **Buổi học** dọc: đưa thẻ buổi học tiếp theo về giao diện chuẩn đồng bộ với các thẻ khác (bỏ hiệu ứng neon `data-next`).
+- Tăng cường hiệu ứng cho thẻ buổi **Đang học** (`data-phase="active"`): nền cực quang cyan–ngọc lục bảo, quầng sáng viền nhịp thở, sao băng nhỏ, ánh sao lấp lánh, hào quang nhân vật và giờ học vàng – phụ đề cyan nổi bật. Tôn trọng tùy chọn giảm chuyển động.
