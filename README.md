@@ -1,12 +1,17 @@
 # Deadline Tracker
 
-> **Preview Minecraft v1.23.2** · Đã khôi phục [bản gốc 9f8aec5](https://github.com/ph433/HTML/tree/9f8aec51cc120a30b157afbc01de03426291d8c3). Xem [hướng dẫn đúng phiên bản](https://github.com/ph433/HTML/blob/9f8aec51cc120a30b157afbc01de03426291d8c3/README.md). Các phần về Tiny Town bên dưới thuộc lịch sử phiên bản sau.
+> **Minecraft v1.54.0** · Giao diện [v1.23.2](https://github.com/ph433/HTML/tree/9f8aec51cc120a30b157afbc01de03426291d8c3) kết hợp với các tính năng của [v1.53.0](https://github.com/ph433/HTML/tree/f6ef6d5ecef8f5d8175d5cce66837915d8d44fef).
 
 Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
 ## Chạy ứng dụng
 
-Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Bạn có thể chọn **Xem dữ liệu mẫu** hoặc **Xem thời khóa biểu mẫu** để thử từng timeline.
+Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Mở ứng dụng trong cùng trình duyệt và cùng địa chỉ đã dùng trước đây để tiếp tục với dữ liệu đã lưu.
+
+- Trên màn hình rộng, các nút nhập, xuất và quản lý deadline nằm ngay trên thanh đá. Trên màn hình hẹp, mở **Dữ liệu** để tìm các nút này.
+- Chọn **Dữ liệu mẫu** để thử cả ba tab. Để mở thẳng một tiết đang học, dùng [lịch mẫu](Claude_Minecraft_Theme.html?demo=all&live=1&view=sessions). Chọn **Thoát bản mẫu** để trở về dữ liệu riêng.
+- Dưới biển tên nền đất, bấm thẻ nhân vật để tới mốc gần nhất. **Sổ tay** hỗ trợ tìm kiếm và lọc theo trạng thái. **Làng** mở cảnh Tiny Town của tab hiện tại, đồng hồ và nút chuyển ngày đêm.
+- Ở **Buổi học**, chọn một ngày trên hàng T2–CN để duyệt các buổi trong ngày. Dải **Đang có tiết**, thẻ buổi và ô trên lịch dùng chung mức XP. Hai mốc 50% và 85% lần lượt chuyển nhãn sang **Một nửa** và **Sắp kết thúc**.
 
 ## Nhãn giờ hiện tại & đếm ngược buổi tới gọn trên vạch giờ · v1.40.1 — 14/12/2026 07:56 (UTC+7)
 
@@ -14,12 +19,12 @@ Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình du
 
 ## Tiny Town trên đảo nổi · v1.39.0 — 13/12/2026 23:13 (UTC+7)
 
-Ba tab mở ra ba cảnh pixel trên mây. **Deadline** có tháp đồng hồ, **Học phần** có học viện và các viên pha lê, **Buổi học** có vườn anh đào. Bấm đồng hồ ở góc phải để chuyển giữa ngày và đêm. Khinh khí cầu và ánh sao đứng yên nếu thiết bị bật chế độ giảm chuyển động.
+Ba tab mở ra ba cảnh pixel trên mây. **Deadline** có tháp đồng hồ, **Học phần** có học viện và các viên pha lê, **Buổi học** có vườn anh đào. Mở **Làng** rồi bấm **Ban đêm** hoặc **Ban ngày** để đổi cảnh. Khinh khí cầu và ánh sao đứng yên nếu thiết bị bật chế độ giảm chuyển động.
 
 ### Chọn buổi từ hàng bảy ngày
 
-1. Vào **Buổi học** và chọn **Buổi trong tuần**. Dưới mỗi ngày, từng dấu màu đại diện cho một buổi. Ngày trống được làm mờ.
-2. Bấm một ngày để chọn buổi đầu tiên. Nếu ngày đó đã được chọn, bấm tiếp để lần lượt xem các buổi cùng ngày. Khung tím cập nhật môn, số buổi và khung giờ. Lịch dọc bên dưới giữ nguyên vị trí và mức zoom.
+1. Vào **Buổi học** và chọn **Tất cả buổi trong tuần**. Dưới mỗi ngày, từng dấu màu đại diện cho một buổi. Ngày trống được làm mờ.
+2. Bấm một ngày để chọn buổi đầu tiên. Nếu ngày đó đã được chọn, bấm tiếp để lần lượt xem các buổi cùng ngày. Bảng buổi học cập nhật môn, số buổi và khung giờ. Lịch dọc bên dưới giữ nguyên vị trí và mức zoom.
 3. Bấm thẻ đã chọn để tới lịch. Nếu đang quan sát đúng buổi đó trên lịch, bấm lại để sửa ghi chú, đánh dấu nghỉ hoặc đặt lịch học bù.
 
 Màu trên dấu ngày và thẻ giúp nhận ra từng môn sắp học. Buổi đã qua chuyển xám, buổi đang học chuyển xanh lá và buổi nghỉ có dấu đỏ. Dải nhỏ dưới tên môn cho biết vị trí của buổi trong chuỗi buổi của môn. **Tiến độ** trên dashboard vẫn tính theo số buổi đã kết thúc.
@@ -110,7 +115,7 @@ Khi mở lịch buổi học lần đầu, ứng dụng căn theo khung giờ c�
 
 ## Tiny Town trên cả ba timeline · v1.31.0 — 13/12/2026 19:16 (UTC+7)
 
-Mở `?demo=all&view=sessions` để thử với thời khóa biểu mẫu. Bấm đồng hồ cạnh **Sổ tay** để đổi cảnh ngày và đêm cho làng, nền trang và bản đồ tổng quan.
+Mở `?demo=all&view=sessions` để thử với thời khóa biểu mẫu. Mở **Làng** cạnh **Sổ tay** để đổi cảnh ngày và đêm cho làng, nền trang và bản đồ tổng quan.
 
 - **Buổi học** dùng bảng tuần có nền lâu đài tím. Mỗi thẻ ghi tên môn, số buổi, tuần của môn, ngày giờ, phòng nếu có và thời gian còn lại. Buổi đã qua chuyển xám. Buổi đang chọn có viền tím và cờ vàng. Khi đang học, khung vàng hiển thị tiến độ của buổi đó.
 - **Trên bảng tuần**, rê chuột lên tên môn để xem chi tiết. Bấm thẻ để chọn, bấm lại thẻ đang chọn để tới ô lịch. Trong lịch, bấm lại ô đang chọn để ghi chú, đánh dấu nghỉ hoặc nhập lịch học bù.
@@ -120,7 +125,7 @@ Mở `?demo=all&view=sessions` để thử với thời khóa biểu mẫu. Bấ
 
 ## Sổ tay Tiny Town · v1.30.0 — 13/12/2026 17:36 (UTC+7)
 
-Bấm **thẻ nhân vật** trong làng để đi thẳng tới ô trên timeline. Ô vừa mở sáng viền vàng trong giây lát. Khi cuộn xuống, bấm **Về làng** để quay lại đầu trang.
+Bấm **thẻ nhân vật** cạnh rương để đi thẳng tới ô trên timeline. Ô vừa mở sáng viền vàng trong giây lát. Khi cuộn xuống, bấm **Lên đầu trang** để quay lại đầu trang.
 
 | Tab | Mốc trên thẻ | Nội dung Sổ tay |
 | --- | --- | --- |
@@ -128,9 +133,9 @@ Bấm **thẻ nhân vật** trong làng để đi thẳng tới ô trên timelin
 | Học phần | Lần bắt đầu hoặc kết thúc gần nhất của các môn đang xem. Lịch thiếu giờ chỉ hiện ngày. | Mỗi học phần hiện một lần, có mã môn và nhóm nếu đã nhập. |
 | Buổi học | Buổi đang học kèm thời gian còn lại, sau đó đến buổi kế tiếp. Lịch học bù dùng giờ mới. | Xem các buổi còn lại, đã qua và nghỉ riêng. Tìm theo tên, phòng hoặc ghi chú. |
 
-Bấm **Sổ tay** cạnh đồng hồ khi có dữ liệu. Có thể tìm không dấu, ví dụ gõ `giai tich` để tìm “Giải tích”. Khi bật lọc yêu thích, Sổ tay học phần và buổi học cũng thu gọn theo bộ lọc. Chọn một kết quả để mở đúng mốc, kể cả khi tên bị trùng.
+Bấm **Sổ tay** cạnh nút **Làng** khi có dữ liệu. Có thể tìm không dấu, ví dụ gõ `giai tich` để tìm “Giải tích”. Khi bật lọc yêu thích, Sổ tay học phần và buổi học cũng thu gọn theo bộ lọc. Chọn một kết quả để mở đúng mốc, kể cả khi tên bị trùng.
 
-Để thử cả ba tab, chọn **Khám phá lịch mẫu** trên trang trống hoặc **Dữ liệu → Xem toàn bộ dữ liệu mẫu**. Liên kết `?demo=all` cũng mở đủ ba tab. Nút **Thoát bản mẫu** ở Deadline trả lại danh sách riêng. Hai tab lịch học dùng chung nút thoát. Khi đang xem deadline mẫu, nút reset danh sách thật được khóa.
+Để thử cả ba tab, chọn **Khám phá lịch mẫu** trên trang trống hoặc **Dữ liệu mẫu**. Liên kết `?demo=all` cũng mở đủ ba tab. Nút **Thoát bản mẫu** ở Deadline trả lại danh sách riêng. Hai tab lịch học dùng chung nút thoát. Khi đang xem deadline mẫu, nút reset danh sách thật được khóa.
 
 ## Tiny Town · v1.28.0 — 13/12/2026 12:40 (UTC+7)
 
@@ -184,12 +189,12 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 
 ## Timeline buổi học
 
-Mở tab **Buổi học** để xem từng buổi theo cột ngày và trục giờ dọc. Tab mặc định mở **Tuần lịch**. Cụm **‹ Hôm nay ›**, ô chế độ xem và **Ngày đánh dấu** nằm dưới **Tổng quan học kỳ**. **Hôm nay** giữ chế độ xem đang chọn và tự khóa nếu khoảng đang xem đã chứa thời điểm hiện tại. Đổi khoảng hoặc chế độ xem giữ cụm nút ở cùng vị trí trên màn hình. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
+Mở tab **Buổi học** để xem từng buổi theo cột ngày và trục giờ dọc. Tab mặc định mở **Tuần lịch**. Cụm **‹ Hôm nay ›**, ô chế độ xem, **Khóa cuộn** và các nút thu phóng nằm dưới **Tổng quan học kỳ**. Ô **Ngày đánh dấu** nằm trong tab **Học phần**. **Hôm nay** giữ chế độ xem đang chọn và tự khóa nếu khoảng đang xem đã chứa thời điểm hiện tại. Đổi khoảng hoặc chế độ xem giữ cụm nút ở cùng vị trí trên màn hình. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
 - **Khung buổi học.** Khi có tiết, viền vàng báo đang có lớp và buổi đang diễn ra hiển thị số phút còn lại, phần trăm đã trôi qua và thanh tiến độ. Khi không có tiết, viền tím hiển thị buổi sắp tới và đếm ngược đến giờ bắt đầu.
-- **Duyệt lịch theo tuần.** Trang tím hiện một mảnh cho mỗi buổi trong tuần đang xem, kể cả các buổi cùng môn. Buổi đã qua có màu xám. Dùng mũi tên để lật qua các tuần có lịch hoặc bấm **Tuần hiện tại** để quay về tuần này. Tiêu đề hiện tuần trong năm, tuần của môn và số thứ tự của buổi đang chọn.
-- **Xem riêng một môn.** Bấm mảnh để chuyển viền tím sang môn đó, rồi bấm **Chỉ môn này** để xem toàn bộ các buổi của môn, kể cả buổi đã kết thúc. Bấm **Hủy chọn** để quay về tuần và mảnh trước đó.
-- **Quan sát trên timeline.** Bấm mảnh đang có viền tím để mở thanh của buổi và giữ khung lịch đang chọn. Dùng **Buổi trước** hoặc **Buổi sau** để chuyển buổi cùng môn, **Hiện tại** để nhảy về buổi trong tuần này, và **Trang tím** để quay lại khung buổi học.
+- **Duyệt lịch theo tuần.** Bảng buổi học mặc định hiển thị các buổi còn lại trong tuần. Chọn **Tất cả buổi trong tuần** để xem cả các buổi đã qua. Buổi đã qua có màu xám. Dùng mũi tên để lật qua các tuần có lịch hoặc bấm **Tuần hiện tại** để quay về tuần này. Tiêu đề hiện tuần trong năm, tuần của môn và số thứ tự của buổi đang chọn.
+- **Xem riêng một môn.** Bấm thẻ buổi học rồi chọn **Chỉ môn này** để xem toàn bộ các buổi của môn, kể cả buổi đã kết thúc. Bấm **Hủy xem** để quay về chế độ mặc định.
+- **Quan sát trên timeline.** Bấm thẻ đang chọn để mở ô của buổi trên lịch. Dùng **Buổi trước** hoặc **Buổi sau** để chuyển buổi cùng môn, **Hiện tại** để nhảy về buổi trong tuần này, và **Bảng buổi** để quay lại bảng buổi học.
 - **Ghi chú, nghỉ và học bù.** Bấm **Sửa buổi học** hoặc bấm lại đúng thanh đang xem. Popup mở khi rê đúng tên môn hoặc thanh timeline, hiển thị tuần trong năm và ghi chú màu đỏ. Buổi nghỉ vẫn hiện mờ trên timeline và được bỏ qua khi đếm ngược. Lịch học bù thay ngày giờ của buổi đó. Các chỉnh sửa được lưu trên trình duyệt.
 - **Dashboard.** Xem tổng số buổi, số đã kết thúc, số còn lại, tiến độ hoàn thành, số còn hôm nay và số còn trong tuần từ thứ Hai đến Chủ nhật. Buổi đang diễn ra được tính là còn lại cho đến lúc kết thúc. Khi có tiết, dashboard hiện dải xanh với tên môn và thời gian còn lại, đồng thời vạch **Bây giờ** trên timeline chuyển xanh.
 
@@ -615,3 +620,10 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### Khôi phục Minecraft v1.23.2 — 20/12/2026 15:52 (UTC+7)
 
 - Khôi phục nguyên tệp Deadline Tracker từ 9f8aec5. Giữ đồng hồ đếm ngược và các tuyến Cloudflare.
+
+### v1.54.0 — 20/12/2026 16:14 (UTC+7)
+
+- Giữ phông MC Viet, nền đất, khối cỏ, thanh đá và ô vật phẩm của v1.23.2. Dùng lại chức năng của ba tab Deadline, Học phần và Buổi học từ v1.53.0.
+- Thêm rương tiến độ, thẻ nhắc việc và Sổ tay dưới biển tên. Nút Làng mở ba cảnh Tiny Town theo tab và cho phép đổi ngày đêm.
+- Đưa hàng ngày T2–CN, bộ lọc, lịch dọc có thu phóng và khóa cuộn, ghi chú, nghỉ và học bù vào giao diện Minecraft. Đồng bộ XP giữa dải đang học, thẻ buổi, ô lịch và [thẻ xem trước](the-dang-hoc.html).
+- Giữ các khóa lưu trữ của hai bản và tách chỉnh sửa mẫu khỏi dữ liệu riêng. Điều chỉnh thanh công cụ, Sổ tay và biểu mẫu cho màn hình nhỏ.
