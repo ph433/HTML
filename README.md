@@ -1,5 +1,7 @@
 # Deadline Tracker
 
+> **Preview Minecraft v1.23.2** · Đã khôi phục [bản gốc 9f8aec5](https://github.com/ph433/HTML/tree/9f8aec51cc120a30b157afbc01de03426291d8c3). Xem [hướng dẫn đúng phiên bản](https://github.com/ph433/HTML/blob/9f8aec51cc120a30b157afbc01de03426291d8c3/README.md). Các phần về Tiny Town bên dưới thuộc lịch sử phiên bản sau.
+
 Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
 ## Chạy ứng dụng
@@ -609,3 +611,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 - Đồng bộ giao diện pixel cho Deadline, Học phần, Buổi học, thanh chọn ngày T2–CN, Sổ tay, biểu mẫu và hộp thoại. Các thẻ dùng chung khung vuông, nền ô, nút nổi và hiệu ứng theo từng bước.
 - Thanh Đang có tiết, thẻ buổi học và ô lịch tính XP từ cùng một mốc thời gian. Huy hiệu chuyển màu ở 50% và 85%. Khi thu nhỏ lịch, ô ưu tiên thông tin buổi học.
 - Đồng bộ [mẫu thẻ đang học](the-dang-hoc.html) và [đồng hồ đếm ngược](countdown.html). Giữ các đường dẫn Cloudflare của main.
+
+### Khôi phục Minecraft v1.23.2 — 20/12/2026 15:52 (UTC+7)
+
+- Khôi phục nguyên tệp Deadline Tracker từ 9f8aec5. Giữ đồng hồ đếm ngược và các tuyến Cloudflare.
