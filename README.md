@@ -583,3 +583,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.50.0 — 16/12/2026 17:03 (UTC+7)
 
 - Biến thanh **Progress bar** trên thẻ buổi đang diễn ra thành hiệu ứng sao băng **Genshin Impact**: dải tiến độ là đuôi sao chổi chuyển sắc xanh dương → tím → hồng → vàng → trắng kèm bụi sao chuyển động, và đầu tiến độ hiện tại là **ngôi sao 4 cánh** tỏa sáng xoay nhẹ chạy tới.
+
+### v1.51.0 — 16/12/2026 17:10 (UTC+7)
+
+- Tinh chỉnh lại thanh **Progress bar** sao băng **Genshin Impact** cho giống ảnh Cầu Nguyện hơn: lõi tia sáng trắng sắc nét chạy trên nền đuôi xanh lam → tím → hồng magenta kèm các tia lửa vàng cam bay phía sau, và đầu tiến độ `.lesson-wish-head` có vòng sáng xanh–trắng, tia lóe ngang dài và ngôi sao 4 cánh mảnh nghiêng góc xoay lấp lánh.
