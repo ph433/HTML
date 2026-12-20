@@ -587,3 +587,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.51.0 — 16/12/2026 17:10 (UTC+7)
 
 - Tinh chỉnh lại thanh **Progress bar** sao băng **Genshin Impact** cho giống ảnh Cầu Nguyện hơn: lõi tia sáng trắng sắc nét chạy trên nền đuôi xanh lam → tím → hồng magenta kèm các tia lửa vàng cam bay phía sau, và đầu tiến độ `.lesson-wish-head` có vòng sáng xanh–trắng, tia lóe ngang dài và ngôi sao 4 cánh mảnh nghiêng góc xoay lấp lánh.
+
+### v1.52.0 — 16/12/2026 20:06 (UTC+7)
+
+- Thêm chế độ **Giả lập đang học** (`#course-live-demo` trên banner dữ liệu mẫu và tham số URL `?live=1`), cố định đồng hồ lịch học mẫu vào giữa buổi đang học (`14:05` ngày `16/12/2026`, `63%` tiến độ) để có thể xem trước ngay thẻ đang học và thanh tiến độ sao băng Genshin Impact bất kỳ lúc nào trong ngày.
