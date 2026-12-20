@@ -1987,47 +1987,67 @@ dialog p { overflow-wrap:anywhere; }
   @keyframes lesson-glint { from { opacity:.45; } to { opacity:1; } }
 }
 
-/* Trang tím: live lesson tile matches calendar active card with rotating border & 3-stage status */
+/* Thẻ buổi học đang diễn ra */
 #session-preview-list .lesson-tile .live-dots { display:none; }
 #session-preview-list .lesson-tile.is-live {
-  --stage-accent:#63ff94;
+  --stage:#93f597; --tint:#99f6ce; --slot-tone:#c0d4ec;
   grid-template-rows:1fr auto auto auto;
-  border:2px solid transparent;
-  background:
-    linear-gradient(0deg, #0e1736eb 0 36px, transparent 36px),
-    radial-gradient(ellipse 75% 45% at 75% 75%, #38ffd138, transparent 72%),
-    radial-gradient(ellipse 65% 40% at 22% 18%, #54d8ff33, transparent 70%),
-    linear-gradient(150deg, #1b325c 0%, #16264f 52%, #133952 100%) padding-box,
-    conic-gradient(from var(--active-angle),
-      #1a4d78 0deg 55deg,
-      #5cf2ff 105deg,
-      #ffffff 132deg,
-      #5cf2ff 160deg,
-      #1a4d78 205deg 235deg,
-      var(--stage-accent) 285deg,
-      #ffffff 312deg,
-      var(--stage-accent) 338deg,
-      #1a4d78 360deg) border-box;
-  box-shadow:inset 0 0 14px #58e4ff36, 0 0 12px #2ec8ff55;
+  border:2px solid #100e22; border-radius:0;
+  background:linear-gradient(to top,#15172e 37px,#495377 37px 39px,transparent 39px),
+    conic-gradient(#ffffff04 25%,transparent 0 50%,#ffffff04 0 75%,transparent 0) 0 0/16px 16px,#242e50;
+  box-shadow:inset 0 0 0 2px #ffd476,inset 0 0 0 4px #95502e,0 3px #100e22;
+  transition:none;
 }
-#session-preview-list .lesson-tile.is-live[data-stage=half] { --stage-accent:#ffd84d; }
-#session-preview-list .lesson-tile.is-live[data-stage=ending] { --stage-accent:#ff5e6c; }
-#session-preview-list .lesson-tile.is-live > * { position:relative; z-index:1; }
-#session-preview-list .lesson-tile.is-live .lesson-date,
-#session-preview-list .lesson-tile.is-live .lesson-status { grid-row:4; }
+#session-preview-list .lesson-tile.is-live:hover { background-color:#323e62; }
+#session-preview-list .lesson-tile.is-live:active { transform:translateY(2px); }
+#session-preview-list .lesson-tile.is-live[data-stage=half] { --stage:#ffda73; }
+#session-preview-list .lesson-tile.is-live[data-stage=ending] { --stage:#ff9083; }
+#session-preview-list .lesson-tile.is-live::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(#fff1ae,#fff1ae) left top/6px 6px no-repeat,
+    linear-gradient(#fff1ae,#fff1ae) right top/6px 6px no-repeat,
+    linear-gradient(#fff1ae,#fff1ae) left bottom/6px 6px no-repeat,
+    linear-gradient(#fff1ae,#fff1ae) right bottom/6px 6px no-repeat;
+}
+#session-preview-list .is-live .resident {
+  position:relative; border-radius:0; background:#12162d;
+  box-shadow:0 0 0 2px #91b2dd,0 0 0 4px #101126,inset 0 -8px #384263;
+}
+#session-preview-list .is-live .resident::after {
+  content:""; position:absolute; top:4px; right:0; width:3px; height:3px;
+  background:white; box-shadow:0 -3px #ffd263,0 3px #ffd263,3px 0 #ffd263,-3px 0 #ffd263;
+}
+#session-preview-list .is-live .lesson-room {
+  background:#161831; border-radius:0; box-shadow:0 0 0 1px #657299;
+}
+#session-preview-list .is-live .lesson-date,
+#session-preview-list .is-live .lesson-status { grid-row:4; margin-top:5px; }
+#session-preview-list .is-live .lesson-status {
+  font-size:11px; color:#15162c; text-shadow:none; font-weight:800;
+  background:var(--stage); box-shadow:inset 0 2px #ffffff70,inset 0 -2px #0003,0 0 0 2px #090b1a;
+  padding:3px 6px; gap:5px;
+}
+#session-preview-list .is-live .lesson-status::before { content:none; }
+#session-preview-list .lesson-tile.is-live .live-dots { display:flex; gap:2px; }
+#session-preview-list .is-live .live-dots i {
+  width:5px; height:8px; border-radius:0; background:currentColor; opacity:.25;
+  clip-path:polygon(0 0,60% 0,60% 25%,100% 25%,100% 75%,60% 75%,60% 100%,0 100%);
+}
+#session-preview-list .is-live .live-dots .dot-start,
+#session-preview-list .is-live:not([data-stage=start]) .dot-half,
+#session-preview-list .is-live[data-stage=ending] .dot-end { opacity:1; }
 .lesson-live-bar {
-  grid-column:2; grid-row:3; width:100%; min-width:0;
-  display:flex; align-items:center; gap:6px; margin:3px 0;
-  font:bold 11px/14px monospace; color:#fff2ad; text-shadow:1px 1px #110c28;
+  grid-column:1/-1; grid-row:3; display:flex; align-items:center; gap:8px;
+  font:bold 12px/16px monospace; color:#fff2ad;
 }
 .lesson-live-bar::before { content:"XP"; color:#baff88; }
 .lesson-live-track {
-  position:relative; flex:1; height:12px; background:#242341;
-  border:2px solid #100f25; box-shadow:0 0 0 1px #827ca7,inset 0 2px #15142f;
+  position:relative; flex:1; height:14px; background:#12152b;
+  border:2px solid #0b0e20; box-shadow:0 0 0 1px #7886ab,inset 0 3px #080b1e;
 }
 .lesson-live-track::after {
   content:""; position:absolute; inset:0;
-  background:linear-gradient(to left,#100f25 1px,transparent 1px) 0 0 / 10% 100%;
+  background:linear-gradient(to left,#101327 2px,transparent 2px) 0 0 / 10% 100%;
 }
 .lesson-live-fill {
   display:block; height:100%; width:var(--live-pct,0%);
@@ -2038,80 +2058,14 @@ dialog p { overflow-wrap:anywhere; }
   background:linear-gradient(#fffbc2 25%,#ffce48 25% 72%,#df7728 72%);
 }
 @media (prefers-reduced-motion:no-preference) {
-  .lesson-live-fill { transition:width .35s ease; }
-}
-#session-preview-list .lesson-tile.is-live::before {
-  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit; z-index:0;
-  background:
-    linear-gradient(115deg, transparent 30%, #ffffff18 48%, #7af6ff26 52%, transparent 70%) 0 0 / 220% 100% no-repeat,
-    linear-gradient(142deg, transparent 46%, #bdfaffcc 50%, transparent 54%) 84% 26% / 30px 18px no-repeat,
-    radial-gradient(circle at 92% 18%, #80f6ff 1.2px, transparent 2px),
-    radial-gradient(circle at 82% 48%, #ffe58f 1.2px, transparent 2px),
-    radial-gradient(circle at 68% 24%, #ffffff 1px, transparent 1.8px);
-}
-#session-preview-list .lesson-tile.is-live .resident {
-  position:relative; overflow:visible; border:2px solid #ffe48f;
-  background:radial-gradient(circle at 35% 30%, #2f5288, #121c3b);
-  box-shadow:0 0 0 1px #7ef4ffcc, 0 0 10px #3eeeff88;
-}
-#session-preview-list .lesson-tile.is-live .resident::after {
-  content:""; position:absolute; left:50%; top:50%; width:3px; height:3px; margin:-1.5px 0 0 -1.5px;
-  background:transparent; pointer-events:none;
-  box-shadow:
-    -23px -18px 0 #7ef4ff, 22px -19px 0 #ffe184, -24px 16px 0 #7dff96, 23px 17px 0 #7ef4ff,
-    -8px -24px 0 #ffffff, 12px -23px 0 #ff7ad4, 25px -3px 0 #7ef4ff, -25px 2px 0 #ffe184;
-}
-#session-preview-list .lesson-tile.is-live .lesson-status {
-  display:inline-flex; align-items:center; justify-self:end; gap:6px;
-  padding:2px 7px; border-radius:4px; font-weight:700; font-size:11px; line-height:1.3;
-  color:#c8ffd0; background:#102b1dcc; border:1px solid #7dff96;
-  box-shadow:inset 0 0 6px #68fc7444, 0 0 10px #4cff7088;
-}
-#session-preview-list .lesson-tile.is-live .live-dots { display:inline-flex; }
-#session-preview-list .lesson-tile.is-live[data-stage=start] .dot-start,
-#session-preview-list .lesson-tile.is-live:not([data-stage]) .dot-start { opacity:1; box-shadow:0 0 6px #4eff7a; }
-#session-preview-list .lesson-tile.is-live[data-stage=half] .dot-half { opacity:1; box-shadow:0 0 6px #ffd84d; }
-#session-preview-list .lesson-tile.is-live[data-stage=ending] .dot-end { opacity:1; box-shadow:0 0 6px #ff5e6c; }
-#session-preview-list .lesson-tile.is-live[data-stage=half] .lesson-status {
-  color:#ffebb3; background:#36290ecc; border-color:#ffd24d;
-  box-shadow:inset 0 0 6px #ffd24d33, 0 0 10px #ffcf4077;
-}
-#session-preview-list .lesson-tile.is-live[data-stage=ending] .lesson-status {
-  color:#ffd0d5; background:#3a131acc; border-color:#ff6675;
-  box-shadow:inset 0 0 6px #ff5e6c33, 0 0 10px #ff5e6c88;
-}
-@media (prefers-reduced-motion:no-preference) {
-  #session-preview-list .lesson-tile.is-live { animation:active-spin 3.2s linear infinite; }
-  #session-preview-list .lesson-tile.is-live::before { animation:tile-glide 3.6s linear infinite; }
-  #session-preview-list .lesson-tile.is-live .resident::after { animation:pixel-shatter 1.35s steps(6) infinite; }
-  #session-preview-list .lesson-tile.is-live[data-stage=start] .dot-start,
-  #session-preview-list .lesson-tile.is-live:not([data-stage]) .dot-start,
-  #session-preview-list .lesson-tile.is-live[data-stage=half] .dot-half,
-  #session-preview-list .lesson-tile.is-live[data-stage=ending] .dot-end { animation:lesson-live 1.4s ease-in-out infinite; }
-  @keyframes pixel-shatter {
-    0% {
-      opacity:1;
-      box-shadow:
-        -19px -15px 0 #7ef4ff, 18px -16px 0 #ffe184, -20px 13px 0 #7dff96, 19px 14px 0 #7ef4ff,
-        -6px -20px 0 #ffffff, 10px -19px 0 #ff7ad4, 21px -2px 0 #7ef4ff, -21px 2px 0 #ffe184;
-    }
-    55% {
-      opacity:.85;
-      box-shadow:
-        -25px -21px 0 #7ef4ff, 24px -22px 0 #ffe184, -26px 19px 0 #7dff96, 25px 20px 0 #7ef4ff,
-        -10px -27px 0 #ffffff, 14px -26px 0 #ff7ad4, 28px -5px 0 #7ef4ff, -28px 4px 0 #ffe184;
-    }
-    100% {
-      opacity:.1;
-      box-shadow:
-        -30px -26px 0 #7ef4ff, 29px -27px 0 #ffe184, -31px 24px 0 #7dff96, 30px 25px 0 #7ef4ff,
-        -13px -32px 0 #ffffff, 18px -31px 0 #ff7ad4, 33px -7px 0 #7ef4ff, -33px 6px 0 #ffe184;
-    }
+  #session-preview-list .is-live .resident::after { animation:loot-spark 2s steps(1) infinite; }
+  .lesson-live-fill { transition:width .3s steps(4); animation:xp-flash 3s steps(1) infinite; }
+  @keyframes loot-spark {
+    25% { transform:translateY(-3px); }
+    50% { opacity:0; }
+    75% { transform:translate(-42px,26px); }
   }
-  @keyframes tile-glide {
-    0% { background-position:-120% 0, 84% 26%, 0 0, 0 0, 0 0; }
-    100% { background-position:220% 0, 84% 26%, 0 0, 0 0, 0 0; }
-  }
+  @keyframes xp-flash { 90% { filter:brightness(1.2); } }
 }
 </style>
 </head>
@@ -2176,7 +2130,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.52.1</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.52.2</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
