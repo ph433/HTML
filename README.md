@@ -579,3 +579,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.52.0 — 16/12/2026 20:06 (UTC+7)
 
 - Thêm chế độ **Giả lập đang học** (`#course-live-demo` trên banner dữ liệu mẫu và tham số URL `?live=1`), cố định đồng hồ lịch học mẫu vào giữa buổi đang học (`14:05` ngày `16/12/2026`, `63%` tiến độ) để có thể xem trước ngay thẻ đang học và thanh tiến độ sao băng Genshin Impact bất kỳ lúc nào trong ngày.
+
+### v1.52.1 — 20/12/2026 14:53 (UTC+7)
+
+- Đổi thanh tiến độ trên thẻ đang học thành thanh XP 10 ô kèm phần trăm, chuyển từ xanh sang vàng khi đã qua 85% buổi học.
