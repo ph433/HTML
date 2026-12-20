@@ -568,3 +568,9 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.47.0 — 16/12/2026 14:53 (UTC+7)
 
 - Đồng bộ hiệu ứng cho thẻ buổi **đang diễn ra** (`.lesson-tile.is-live`) trong **Trang tím**: viền sáng xoay liên tục quanh 4 cạnh thẻ, dải sáng lướt nền, sao băng, hào quang nhân vật và cụm 3 nút trạng thái **Xanh (Bắt đầu) / Vàng (Một nửa) / Đỏ (Sắp kết thúc)** theo tiến độ buổi học.
+
+### v1.48.0 — 16/12/2026 15:45 (UTC+7)
+
+- Bỏ khối thông tin lặp `#session-observer-body` trong **Trang tím** khi có buổi đang diễn ra.
+- Thêm thanh **Progress bar** (kèm số phút còn lại và phần trăm đã trôi qua, đổi màu xanh/vàng/đỏ theo giai đoạn) ngay phía trên nút trạng thái trong thẻ buổi đang diễn ra trên Trang tím.
+- Tăng hiệu ứng cho ảnh nhân vật `.resident` trên thẻ đang diễn ra: quầng sáng vàng–cyan nhịp thở và ngôi sao 4 cánh lấp lánh ở góc.
