@@ -2016,55 +2016,29 @@ dialog p { overflow-wrap:anywhere; }
 #session-preview-list .lesson-tile.is-live .lesson-date,
 #session-preview-list .lesson-tile.is-live .lesson-status { grid-row:4; }
 .lesson-live-bar {
-  grid-column:2; grid-row:3; width:100%; justify-self:end;
-  display:flex; align-items:center; margin-top:4px; padding-bottom:4px;
+  grid-column:2; grid-row:3; width:100%; min-width:0;
+  display:flex; align-items:center; gap:6px; margin:3px 0;
+  font:bold 11px/14px monospace; color:#fff2ad; text-shadow:1px 1px #110c28;
 }
+.lesson-live-bar::before { content:"XP"; color:#baff88; }
 .lesson-live-track {
-  position:relative; width:100%; height:5px; border-radius:99px; overflow:visible;
-  background:linear-gradient(90deg, #040924ee, #091544ee);
-  border:1px solid #3558cc66;
-  box-shadow:inset 0 1px 2px #000d, 0 0 8px #1e4dff33;
+  position:relative; flex:1; height:12px; background:#242341;
+  border:2px solid #100f25; box-shadow:0 0 0 1px #827ca7,inset 0 2px #15142f;
+}
+.lesson-live-track::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(to left,#100f25 1px,transparent 1px) 0 0 / 10% 100%;
 }
 .lesson-live-fill {
-  position:relative; display:block; height:100%; width:var(--live-pct, 0%); min-width:8px; border-radius:99px;
-  background:
-    linear-gradient(180deg, transparent 15%, #ffffffd8 48%, #ffffffd8 52%, transparent 85%),
-    linear-gradient(90deg, #0b2da8 0%, #245bff 26%, #8844ff 56%, #f059c8 82%, #ffd9f4 95%, #ffffff 100%);
-  box-shadow:0 0 6px #4a7cffaa, 0 0 12px #b655ff88, 0 0 18px #ff66c455;
-  transition:width .4s ease;
+  display:block; height:100%; width:var(--live-pct,0%);
+  background:linear-gradient(#eeffac 25%,#99ee53 25% 72%,#399a4c 72%);
+  box-shadow:inset -2px 0 #edffbf;
 }
-.lesson-live-fill::before {
-  content:""; position:absolute; right:4px; top:50%; width:2px; height:2px;
-  margin-top:-1px; border-radius:50%; pointer-events:none; background:transparent;
-  box-shadow:
-    -6px -6px 0 #ffd266, -12px 5px 0 #ff9429, -18px -4px 0 #ffe694, -26px 6px 0 #ffb338,
-    -34px -7px 0 #ff7e1f, -44px 4px 0 #ffd875, -54px -5px 0 #9cd6ff, -4px 7px 0 #ffb833,
-    4px -7px 0 #ff9922, 6px 6px 0 #ffe38a;
+[data-stage="ending"] .lesson-live-fill {
+  background:linear-gradient(#fffbc2 25%,#ffce48 25% 72%,#df7728 72%);
 }
-.lesson-live-fill::after {
-  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-  background:linear-gradient(90deg, transparent 0%, #74aaff99 42%, #ffffff 62%, #ff8fe899 78%, transparent 100%) -60px 0 / 56px 100% no-repeat;
-}
-.lesson-wish-head {
-  position:absolute; right:-7px; top:50%; width:14px; height:14px;
-  transform:translateY(-50%); border-radius:50%; pointer-events:none; z-index:3;
-  background:radial-gradient(circle, #ffffff 0%, #ffffff 36%, #ffd8fb 60%, #8cb8ff88 80%, transparent 100%);
-  border:1.5px solid #d6ecffcc;
-  box-shadow:0 0 6px #ffffff, 0 0 12px #d8b4ff, 0 0 22px #4a8cff;
-}
-.lesson-wish-head::before {
-  content:""; position:absolute; left:50%; top:50%; width:54px; height:22px;
-  transform:translate(-50%, -50%); pointer-events:none;
-  background:
-    linear-gradient(90deg, transparent 0%, #64a8ff88 20%, #ffffff 50%, #64a8ff88 80%, transparent 100%) center / 100% 2px no-repeat,
-    radial-gradient(ellipse 6px 11px at 50% 50%, #ffffff 0%, #ffd4f8aa 42%, transparent 75%);
-}
-.lesson-wish-head::after {
-  content:""; position:absolute; left:50%; top:50%; width:28px; height:28px;
-  transform:translate(-50%, -50%) rotate(22deg); pointer-events:none;
-  background:linear-gradient(135deg, #a8dcff 0%, #ffffff 45%, #ffffff 55%, #ffb8f0 100%);
-  clip-path:polygon(50% 0%, 54% 46%, 100% 50%, 54% 54%, 50% 100%, 46% 54%, 0% 50%, 46% 46%);
-  filter:drop-shadow(0 0 3px #ffffff) drop-shadow(0 0 7px #7ec4ff);
+@media (prefers-reduced-motion:no-preference) {
+  .lesson-live-fill { transition:width .35s ease; }
 }
 #session-preview-list .lesson-tile.is-live::before {
   content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit; z-index:0;
@@ -2110,30 +2084,10 @@ dialog p { overflow-wrap:anywhere; }
   #session-preview-list .lesson-tile.is-live { animation:active-spin 3.2s linear infinite; }
   #session-preview-list .lesson-tile.is-live::before { animation:tile-glide 3.6s linear infinite; }
   #session-preview-list .lesson-tile.is-live .resident::after { animation:pixel-shatter 1.35s steps(6) infinite; }
-  .lesson-live-fill::before { animation:wish-embers 1.2s ease-in-out infinite alternate; }
-  .lesson-live-fill::after { animation:wish-surge 1.15s linear infinite; }
-  .lesson-wish-head { animation:wish-star-pulse 1.3s ease-in-out infinite alternate; }
-  .lesson-wish-head::after { animation:wish-rays-spin 1.8s ease-in-out infinite alternate; }
   #session-preview-list .lesson-tile.is-live[data-stage=start] .dot-start,
   #session-preview-list .lesson-tile.is-live:not([data-stage]) .dot-start,
   #session-preview-list .lesson-tile.is-live[data-stage=half] .dot-half,
   #session-preview-list .lesson-tile.is-live[data-stage=ending] .dot-end { animation:lesson-live 1.4s ease-in-out infinite; }
-  @keyframes wish-surge {
-    from { background-position:-60px 0; }
-    to { background-position:calc(100% + 60px) 0; }
-  }
-  @keyframes wish-embers {
-    0% { transform:translateX(0) scale(.9); opacity:.65; }
-    100% { transform:translateX(-6px) scale(1.1); opacity:1; }
-  }
-  @keyframes wish-star-pulse {
-    from { transform:translateY(-50%) scale(.9); }
-    to { transform:translateY(-50%) scale(1.12); }
-  }
-  @keyframes wish-rays-spin {
-    from { transform:translate(-50%, -50%) rotate(16deg) scale(.92); }
-    to { transform:translate(-50%, -50%) rotate(28deg) scale(1.16); }
-  }
   @keyframes pixel-shatter {
     0% {
       opacity:1;
@@ -2222,7 +2176,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.52.0</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.52.1</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -2693,7 +2647,7 @@ dialog p { overflow-wrap:anywhere; }
         <svg class="pixel" aria-hidden="true"><use href="#clock-icon"/></svg>
         <span class="lesson-clock"></span><span class="lesson-room"></span>
       </span>
-      <span class="lesson-live-bar" hidden><span class="lesson-live-track" aria-hidden="true"><span class="lesson-live-fill"><span class="lesson-wish-head"></span></span></span></span>
+      <span class="lesson-live-bar" hidden><span class="lesson-live-track" aria-hidden="true"><span class="lesson-live-fill"></span></span><span class="lesson-live-percent"></span></span>
       <span class="lesson-status"><span class="live-dots" aria-hidden="true"><i class="dot-start"></i><i class="dot-half"></i><i class="dot-end"></i></span><span class="lesson-status-text"></span></span>
     </button>
   </li>
@@ -4912,7 +4866,7 @@ function initCourseTimeline(initialParams) {
       slot, button, title, match:null,
       date:button.querySelector('.lesson-date'), time:button.querySelector('.lesson-clock'), room:button.querySelector('.lesson-room'),
       meta:button.querySelector('.lesson-meta'), status:button.querySelector('.lesson-status-text'),
-      liveBar:button.querySelector('.lesson-live-bar'), liveFill:button.querySelector('.lesson-live-fill')
+      liveBar:button.querySelector('.lesson-live-bar'), livePercent:button.querySelector(".lesson-live-percent"), liveFill:button.querySelector('.lesson-live-fill')
     };
     bindTimelineTooltip(title, (source, event) => {
       const match = preview.match;
@@ -4978,6 +4932,7 @@ function initCourseTimeline(initialParams) {
         if (button.dataset.stage !== stage) button.dataset.stage = stage;
         liveLabel = { start: 'Bắt đầu', half: 'Một nửa', ending: 'Sắp kết thúc' }[stage];
         setHidden(preview.liveBar, false);
+        put(preview.livePercent, `${pct}%`);
         preview.liveFill.style.setProperty('--live-pct', `${pct}%`);
       } else {
         delete button.dataset.stage;
