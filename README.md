@@ -564,3 +564,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 
 - Thẻ **Đang học** trên lịch dọc có viền sáng chạy xoay liên tục quanh 4 cạnh thẻ (`@property --active-angle`) cùng vệt sáng lướt qua nền.
 - Thêm cụm 3 nút trạng thái **Xanh / Vàng / Đỏ** đổi màu và nhãn tự động theo tiến độ buổi học: **Bắt đầu** (xanh, `< 50%`), **Một nửa** (vàng, `50%–85%`) và **Sắp kết thúc** (đỏ, `>= 85%`), đồng bộ màu tia sáng trên viền xoay.
+
+### v1.47.0 — 16/12/2026 14:53 (UTC+7)
+
+- Đồng bộ hiệu ứng cho thẻ buổi **đang diễn ra** (`.lesson-tile.is-live`) trong **Trang tím**: viền sáng xoay liên tục quanh 4 cạnh thẻ, dải sáng lướt nền, sao băng, hào quang nhân vật và cụm 3 nút trạng thái **Xanh (Bắt đầu) / Vàng (Một nửa) / Đỏ (Sắp kết thúc)** theo tiến độ buổi học.
