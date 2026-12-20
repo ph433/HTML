@@ -595,3 +595,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.52.1 — 20/12/2026 14:53 (UTC+7)
 
 - Đổi thanh tiến độ trên thẻ đang học thành thanh XP 10 ô kèm phần trăm, chuyển từ xanh sang vàng khi đã qua 85% buổi học.
+
+### v1.52.2 — 20/12/2026 14:58 (UTC+7)
+
+- Thẻ đang học dùng khung vàng, nền ô pixel, huy hiệu ba giai đoạn và thanh XP toàn chiều ngang. Thay viền xoay và ánh sáng quét bằng sao pixel và hiệu ứng XP theo nhịp, hỗ trợ giảm chuyển động.
