@@ -201,7 +201,7 @@ h2 { font:22px/1.5 var(--pixel); color:#fff0c4; text-shadow:2px 2px #0b1324; }
 .count.over-bar { pointer-events: none; }
 
 /* ----- Học phần ----- */
-#session-stat-live { grid-column: 1 / -1; padding: 8px 10px; border: 2px solid #65df9a; background: #142d20; color: #b6ef9c; box-shadow: 0 0 0 2px #000; overflow-wrap: anywhere; }
+
 .session-dashboard progress { display: block; width: 100%; margin-top: 4px; accent-color: #3c8527; }
 .course-finish-stat strong { overflow: hidden; }
 .course-finish-meta { display: grid; color: var(--ink-soft); font-size: 12px; }
@@ -1200,7 +1200,7 @@ body { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
   }
   @keyframes menu-pop { from { opacity:0; transform:translateY(-4px) scale(.98); } to { opacity:1; transform:none; } }
   @keyframes dialog-pop { from { opacity:0; transform:translateY(8px) scale(.975); } to { opacity:1; transform:none; } }
-  @keyframes live-beacon { 0%,100% { opacity:1; } 60% { opacity:.55; } }
+
   #data-actions:not([hidden]) { animation:menu-pop .16s cubic-bezier(.22,1,.36,1); }
   dialog[open] { animation:dialog-pop .18s cubic-bezier(.22,1,.36,1); }
 }
@@ -1280,15 +1280,8 @@ body.night #sky-switch { border-color:#8cb8ff99; color:#dcebff; background:#0d1a
   position:relative; cursor:pointer;
 }
 
-#session-stat-live {
-  display:flex; align-items:center; gap:9px; border-radius:4px; font-weight:650;
-  border:1px solid #59d696; background:linear-gradient(90deg,#143a2a,#102822);
-  box-shadow:inset 0 1px #9effcb24,0 4px 12px #07120e88;
-}
-#session-stat-live::before {
-  content:""; width:8px; height:8px; border-radius:50%; flex:none; background:#74ffb2;
-  animation:live-beacon 1.8s ease-out infinite;
-}
+
+
 
 
 #session-view-reset:enabled {
@@ -1525,7 +1518,7 @@ body.night::before { background-color:#070917; background-blend-mode:normal,lumi
   width:6px; height:6px; box-shadow:0 0 0 2px #17152e,0 0 0 3px var(--tone);
 }
 #session-stat-progress { height:7px; margin-top:6px; }
-#session-stat-live { background:linear-gradient(110deg,#14453a,#14293d); }
+
 #session-note { line-height:30px; }
 #show-summary { margin-bottom:8px; }
 .demo,.status { border-color:#83694e; border-radius:5px; background:linear-gradient(110deg,#3a2b36,#231f38); }
@@ -1732,34 +1725,11 @@ button:disabled,select:disabled { background-color:#1a1b32; color:#a3a6be; borde
   border-radius:4px; padding:1px 6px; font:700 10px/14px system-ui;
 }
 .live-dots { display:inline-flex; align-items:center; gap:3px; }
-.live-dots i { width:6px; height:6px; border-radius:50%; opacity:.28; transition:opacity .2s, box-shadow .2s; }
-.live-dots .dot-start { background:#4eff7a; }
-.live-dots .dot-half { background:#ffd84d; }
-.live-dots .dot-end { background:#ff5e6c; }
-[data-phase=active][data-stage=start] .dot-start,
-[data-phase=active]:not([data-stage]) .dot-start { opacity:1; box-shadow:0 0 6px #4eff7a; }
-[data-phase=active][data-stage=half] .dot-half { opacity:1; box-shadow:0 0 6px #ffd84d; }
-[data-phase=active][data-stage=ending] .dot-end { opacity:1; box-shadow:0 0 6px #ff5e6c; }
-[data-phase=active][data-stage=half] .period-info .live-status {
-  color:#ffebb3; background:#36290ecc; border-color:#ffd24d;
-  box-shadow:inset 0 0 6px #ffd24d33, 0 0 10px #ffcf4077;
-}
-[data-phase=active][data-stage=ending] .period-info .live-status {
-  color:#ffd0d5; background:#3a131acc; border-color:#ff6675;
-  box-shadow:inset 0 0 6px #ff5e6c33, 0 0 10px #ff5e6c88;
-}
-@media (prefers-reduced-motion:no-preference) {
-  [data-phase=active][data-stage=start] .dot-start,
-  [data-phase=active]:not([data-stage]) .dot-start,
-  [data-phase=active][data-stage=half] .dot-half,
-  [data-phase=active][data-stage=ending] .dot-end { animation:lesson-live 1.4s ease-in-out infinite; }
-  @keyframes lesson-live { 50% { opacity:.5; transform:scale(.85); } }
-}
 @container lesson (max-height:145px) {
   [data-phase=active] .period-info { gap:2px; padding:4px 6px 4px 9px; }
   [data-phase=active] .period-info b { flex:none; font-size:13px; line-height:15px; }
 }
-@container lesson (max-height:104px) {
+@container lesson (max-height:131px) {
   [data-phase=active] .period-info .live-status { position:absolute; top:3px; right:3px; padding:2px 4px; line-height:0; gap:0; }
   [data-phase=active] .period-info .live-label { display:none; }
 }
@@ -1915,76 +1885,58 @@ dialog p { overflow-wrap:anywhere; }
   }
 }
 
-@property --active-angle {
-  syntax:'<angle>';
-  initial-value:0deg;
-  inherits:false;
+/* Buổi đang học trên lịch và thanh thông báo */
+#session-stat-live, #session-calendar .course-period[data-phase=active] {
+  --stage:#93f597;
+  border:2px solid #100e22; border-radius:0;
+  background:conic-gradient(#ffffff04 25%,transparent 0 50%,#ffffff04 0 75%,transparent 0) 0 0/16px 16px,#242e50;
+  box-shadow:inset 0 0 0 2px #ffd476,inset 0 0 0 4px #95502e;
+  color:#fffaf1; text-shadow:1px 1px #11132b;
 }
-/* Rotating perimeter beam around the active lesson card, plus moving aurora shimmer. */
-#session-calendar .course-period[data-phase=active] {
-  --stage-accent:#63ff94;
-  border:2px solid transparent;
-  background:
-    radial-gradient(ellipse 75% 45% at 75% 78%, #38ffd13d, transparent 72%),
-    radial-gradient(ellipse 65% 40% at 22% 18%, #54d8ff36, transparent 70%),
-    linear-gradient(150deg, #1b325c 0%, #16264f 52%, #133952 100%) padding-box,
-    conic-gradient(from var(--active-angle),
-      #1a4d78 0deg 55deg,
-      #5cf2ff 105deg,
-      #ffffff 132deg,
-      #5cf2ff 160deg,
-      #1a4d78 205deg 235deg,
-      var(--stage-accent) 285deg,
-      #ffffff 312deg,
-      var(--stage-accent) 338deg,
-      #1a4d78 360deg) border-box;
-  box-shadow:
-    inset 0 0 14px #58e4ff3d,
-    0 0 12px #2ec8ff66;
+#session-calendar .course-period[data-phase=active]::before { content:none; }
+#session-calendar .course-period[data-phase=active]:hover { background-color:#344267; }
+#session-calendar .course-period[data-phase=active][aria-pressed=true] { border-color:#fff3bf; }
+#session-calendar [data-phase=active][data-stage=half] { --stage:#ffda73; }
+#session-calendar [data-phase=active][data-stage=ending] { --stage:#ff9083; }
+[data-phase=active] .period-clock { color:#ffdf89; }
+[data-phase=active] .period-caption { color:#c0d4ec; }
+[data-phase=active] .period-info .live-status {
+  color:#15162c; background:var(--stage); text-shadow:none; border:0; border-radius:0;
+  box-shadow:inset 0 2px #ffffff70,inset 0 -2px #0003,0 0 0 1px #090b1a;
 }
-#session-calendar .course-period[data-phase=active][data-stage=half] { --stage-accent:#ffd84d; }
-#session-calendar .course-period[data-phase=active][data-stage=ending] { --stage-accent:#ff5e6c; }
-#session-calendar .course-period[data-phase=active]::before {
-  opacity:.92;
-  filter:drop-shadow(0 -2px 5px #52ebff99) saturate(1.25);
-  mask-image:linear-gradient(transparent 34%, #000e 76%);
-}
-#session-calendar .course-period[data-phase=active]::after {
-  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
-  background:
-    linear-gradient(115deg, transparent 30%, #ffffff18 48%, #7af6ff26 52%, transparent 70%) 0 0 / 220% 100% no-repeat,
-    linear-gradient(142deg, transparent 46%, #bdfaffcc 50%, transparent 54%) 82% 28% / 34px 20px no-repeat,
-    radial-gradient(circle at 95% 15%, #80f6ff 1.2px, transparent 2px),
-    radial-gradient(circle at 86% 44%, #ffe58f 1.2px, transparent 2px),
-    radial-gradient(circle at 4% 72%, #afffff 1px, transparent 1.8px),
-    radial-gradient(circle at 90% 96%, #b9ffff 1px, transparent 1.8px),
-    radial-gradient(circle at 68% 22%, #ffffff 1px, transparent 1.8px);
-}
-[data-phase=active] .period-top .resident {
-  position:relative; border-color:#ffe184;
-  background:radial-gradient(circle at 35% 30%, #2a4778, #121c3b);
-  box-shadow:0 0 0 1px #7ef4ff99, 0 0 4px #fff1ae, 0 0 11px #ffcf6199;
-}
-[data-phase=active] .period-top .resident::after {
-  content:""; position:absolute; width:10px; height:10px; right:-5px; top:-4px;
-  background:#fff4b8; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
-}
-[data-phase=active] .period-clock { color:#fff2ad; text-shadow:0 0 8px #ffd15c66; }
-[data-phase=active] .period-caption { color:#baf6ff; text-shadow:0 0 6px #4ee6ff44; }
-[data-phase=active][data-stage=start] .period-info .live-status,
-[data-phase=active]:not([data-stage]) .period-info .live-status {
-  border-color:#7dff96; box-shadow:inset 0 0 6px #68fc7444, 0 0 10px #4cff7088;
-}
-@media (prefers-reduced-motion:no-preference) {
-  #session-calendar .course-period[data-phase=active] { animation:active-spin 3.2s linear infinite; }
-  #session-calendar .course-period[data-phase=active]::after { animation:active-glide 3.6s linear infinite; }
-  [data-phase=active] .period-top .resident::after { animation:lesson-glint 2.2s ease-in-out infinite alternate; }
-  @keyframes active-spin { to { --active-angle:360deg; } }
-  @keyframes active-glide {
-    0% { background-position:-120% 0, 82% 28%, 0 0, 0 0, 0 0, 0 0, 0 0; }
-    100% { background-position:220% 0, 82% 28%, 0 0, 0 0, 0 0, 0 0, 0 0; }
+.period-info .lesson-live-bar { display:none; }
+@container lesson (min-height:95px) and (max-height:131px) {
+  [data-phase=active] .period-info .lesson-live-bar {
+    display:flex; position:absolute; bottom:6px; left:10px; right:10px; font-size:10px; gap:4px; line-height:11px;
   }
-  @keyframes lesson-glint { from { opacity:.45; } to { opacity:1; } }
+  [data-phase=active] .period-top .resident { display:none; }
+  [data-phase=active] .period-info { padding:5px 8px 20px; gap:1px; }
+  [data-phase=active] .period-info b { max-height:42px; line-height:14px; }
+  .period-info .lesson-live-track { height:8px; }
+}
+@container lesson (min-height:132px) {
+  [data-phase=active] .period-info { padding:8px 10px; gap:3px; }
+  [data-phase=active] .period-info b { max-height:calc(100cqh - 102px); line-height:15px; }
+  [data-phase=active] .period-info .lesson-live-bar { display:flex; order:2; gap:5px; font-size:10px; }
+  .period-info .lesson-live-track { height:10px; }
+}
+#session-stat-live {
+  grid-column:1/-1; min-width:0;
+  display:flex; flex-wrap:wrap; align-items:center; gap:7px 12px; padding:12px 15px;
+  font-weight:700; font-size:14px;
+}
+#session-stat-live strong {
+  color:#10162a; background:#96f6a4; padding:3px 8px; text-shadow:none;
+  box-shadow:inset 0 2px #d7ffc4,inset 0 -3px #409563,0 0 0 2px #10162a;
+}
+#session-stat-live strong::before { content:""; display:inline-block; width:8px; height:10px; margin-right:6px; background:currentColor; clip-path:polygon(0 0,50% 0,50% 25%,100% 25%,100% 75%,50% 75%,50% 100%,0 100%); }
+#session-live-name { flex:1 1 230px; overflow-wrap:anywhere; }
+#session-live-left { color:#ffdc85; }
+#session-stat-live .lesson-live-bar { flex:0 1 220px; }
+@media (max-width:600px) {
+  #session-live-name { order:1; flex-basis:100%; }
+  #session-stat-live .lesson-live-bar { order:2; flex-basis:100%; }
+  #session-live-left { margin-left:auto; }
 }
 
 /* Thẻ buổi học đang diễn ra */
@@ -2009,10 +1961,12 @@ dialog p { overflow-wrap:anywhere; }
     linear-gradient(#fff1ae,#fff1ae) left bottom/6px 6px no-repeat,
     linear-gradient(#fff1ae,#fff1ae) right bottom/6px 6px no-repeat;
 }
+#session-calendar [data-phase=active] .resident ,
 #session-preview-list .is-live .resident {
   position:relative; border-radius:0; background:#12162d;
   box-shadow:0 0 0 2px #91b2dd,0 0 0 4px #101126,inset 0 -8px #384263;
 }
+#session-calendar [data-phase=active] .resident::after,
 #session-preview-list .is-live .resident::after {
   content:""; position:absolute; top:4px; right:0; width:3px; height:3px;
   background:white; box-shadow:0 -3px #ffd263,0 3px #ffd263,3px 0 #ffd263,-3px 0 #ffd263;
@@ -2029,12 +1983,16 @@ dialog p { overflow-wrap:anywhere; }
 }
 #session-preview-list .is-live .lesson-status::before { content:none; }
 #session-preview-list .lesson-tile.is-live .live-dots { display:flex; gap:2px; }
+#session-calendar [data-phase=active] .live-dots i ,
 #session-preview-list .is-live .live-dots i {
   width:5px; height:8px; border-radius:0; background:currentColor; opacity:.25;
   clip-path:polygon(0 0,60% 0,60% 25%,100% 25%,100% 75%,60% 75%,60% 100%,0 100%);
 }
+#session-calendar [data-phase=active] .live-dots .dot-start,
 #session-preview-list .is-live .live-dots .dot-start,
+#session-calendar [data-phase=active]:not([data-stage=start]) .dot-half,
 #session-preview-list .is-live:not([data-stage=start]) .dot-half,
+#session-calendar [data-phase=active][data-stage=ending] .dot-end ,
 #session-preview-list .is-live[data-stage=ending] .dot-end { opacity:1; }
 .lesson-live-bar {
   grid-column:1/-1; grid-row:3; display:flex; align-items:center; gap:8px;
@@ -2058,7 +2016,8 @@ dialog p { overflow-wrap:anywhere; }
   background:linear-gradient(#fffbc2 25%,#ffce48 25% 72%,#df7728 72%);
 }
 @media (prefers-reduced-motion:no-preference) {
-  #session-preview-list .is-live .resident::after { animation:loot-spark 2s steps(1) infinite; }
+  #session-calendar [data-phase=active] .resident::after,
+#session-preview-list .is-live .resident::after { animation:loot-spark 2s steps(1) infinite; }
   .lesson-live-fill { transition:width .3s steps(4); animation:xp-flash 3s steps(1) infinite; }
   @keyframes loot-spark {
     25% { transform:translateY(-3px); }
@@ -2130,7 +2089,7 @@ dialog p { overflow-wrap:anywhere; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.52.2</small></div>
+    <div class="brand"><span class="sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.52.3</small></div>
   <nav class="app-nav" aria-label="Chọn timeline">
     <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
     <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -2252,7 +2211,7 @@ dialog p { overflow-wrap:anywhere; }
   </div>
   <div id="course-view" hidden="">
     <div id="session-dashboard" class="stats session-dashboard" aria-label="Tiến độ buổi học" hidden>
-      <p id="session-stat-live" hidden></p>
+      <p id="session-stat-live" hidden><strong>Đang có tiết</strong><span id="session-live-name"></span><span id="session-live-left"></span><span class="lesson-live-bar"><span class="lesson-live-track" aria-hidden="true"><span class="lesson-live-fill"></span></span><span class="lesson-live-percent"></span></span></p>
       <button type="button" class="stat" data-session-view="today"><svg class="pixel" aria-hidden="true"><use href="#sun"/></svg><span>Hôm nay còn</span><strong id="session-stat-today">0 buổi</strong></button>
       <button type="button" class="stat" data-session-view="week"><svg class="pixel" aria-hidden="true"><use href="#calendar"/></svg><span>Tuần này còn</span><strong id="session-stat-week">0 buổi</strong></button>
       <button type="button" class="stat stat-total" data-session-view="all"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg><span>Tổng số buổi</span><strong id="session-stat-total">0</strong></button>
@@ -2608,6 +2567,7 @@ dialog p { overflow-wrap:anywhere; }
 </template>
 <template id="calendar-slot">
   <span class="period-info">
+    <span class="lesson-live-bar"><span class="lesson-live-track" aria-hidden="true"><span class="lesson-live-fill"></span></span><span class="lesson-live-percent"></span></span>
     <span class="live-status"><span class="live-dots" aria-hidden="true"><i class="dot-start"></i><i class="dot-half"></i><i class="dot-end"></i></span><span class="live-label">Bắt đầu</span></span>
     <span class="period-top"><span class="resident" aria-hidden="true"></span><span class="period-clock"><svg class="meta-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span class="clock-value"></span></span></span>
     <b></b>
@@ -4708,6 +4668,13 @@ function initCourseTimeline(initialParams) {
     return result;
   }
 
+  function paintLessonXP(node, ratio) {
+    const pct = Math.floor(clamp(ratio, 0, 1) * 100) + '%';
+    node.style.setProperty('--live-pct', pct);
+    put(node.querySelector('.lesson-live-percent'), pct);
+    if (node.id === 'session-stat-live') node.dataset.stage = ratio >= .85 ? 'ending' : ratio >= .5 ? 'half' : 'start';
+  }
+
   function paintSessionDashboard(now, current, timestamp) {
     let total = 0;
     let ended = 0;
@@ -4733,7 +4700,10 @@ function initCourseTimeline(initialParams) {
     setHidden(live, !current);
     if (current) {
       const untilEnd = localCourseTimestamp(current.entry.bounds.end) - timestamp;
-      put(live, `Đang có tiết · ${current.item.name} · Còn ${formatCourseTimeLeft(untilEnd)}`);
+      put($('session-live-name'), current.item.name);
+      put($('session-live-left'), 'Còn ' + formatCourseTimeLeft(untilEnd));
+      const {start, end} = current.entry.bounds;
+      paintLessonXP(live, (now - start) / Math.max(1e-9, end - start));
     }
     const progress = total ? ended / total * 100 : 0;
     put($('session-stat-total'), total);
@@ -5029,6 +4999,7 @@ function initCourseTimeline(initialParams) {
       const ratio = (now - start) / Math.max(1e-9, end - start);
       const stage = ratio >= 0.85 ? 'ending' : ratio >= 0.5 ? 'half' : 'start';
       if (activeBtn.dataset.stage !== stage) activeBtn.dataset.stage = stage;
+      paintLessonXP(activeBtn, ratio);
       const stageLabel = activeBtn.querySelector('.live-label');
       if (stageLabel) put(stageLabel, { start: 'Bắt đầu', half: 'Một nửa', ending: 'Sắp kết thúc' }[stage]);
     }
