@@ -737,3 +737,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.58.8 — 21/12/2026 11:33 (UTC+7)
 
 - **Sửa vỡ bố cục thẻ buổi học 2.5 giờ:** Bỏ `margin-bottom: -2px` gây cắt chữ dưới của tên môn học và tự xếp giờ + phòng cùng hàng khi chiều cao thẻ `<= 145px`, giúp toàn bộ nội dung vừa khít không đè lên cỏ/hoa bên dưới.
+
+### v1.58.9 — 21/12/2026 11:34 (UTC+7)
+
+- **Bỏ tranh đáy & nâng cấp nền thẻ buổi học:** Xóa lớp tranh biome ở đáy thẻ (`.period-info::before`), thay bằng nền gradient đa lớp có ánh hào quang theo màu môn, vân pixel nổi khối và đường nhấn đáy sắc nét giúp toàn bộ thẻ gọn, sạch và nổi bật hơn.

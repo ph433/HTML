@@ -1532,7 +1532,26 @@ body.night .session-gutter-now.in-lesson {
   .session-gutter-now::after { width: 6px; right: -7px; }
 }
 
-/* Bố cục mới cho thẻ buổi học trên lịch dọc (v1.58.2) */
+/* Bố cục & nền mới cho thẻ buổi học trên lịch dọc (v1.58.9) */
+.period-info::before { display: none !important; }
+#session-calendar .course-period {
+  background:
+    radial-gradient(circle at 18% 12%, color-mix(in srgb, var(--rim) 26%, transparent), transparent 62%),
+    radial-gradient(circle at 88% 92%, color-mix(in srgb, var(--rim) 16%, transparent), transparent 55%),
+    linear-gradient(180deg, var(--sky), var(--base) 85%);
+  box-shadow: 0 0 0 2px #09070c, 0 4px 0 2px #0009;
+}
+#session-calendar .course-period .period-info {
+  padding: 7px 8px; gap: 5px;
+  background: linear-gradient(180deg, #ffffff0a, transparent 40%, #00000038), var(--tile);
+  box-shadow: inset 2px 2px #ffffff38, inset -2px -3px #00000080, inset 0 -3px 0 color-mix(in srgb, var(--rim) 42%, #000);
+}
+#session-calendar .course-period[data-phase="ended"] {
+  background: linear-gradient(180deg, #3c3c44, #1b1b20);
+}
+#session-calendar .course-period.session-cancelled {
+  background: linear-gradient(180deg, #4b2b32, #1f1318);
+}
 .slot-countdown {
   flex: 1; min-width: 0; text-align: center;
   font: 10px/12px var(--pixel); white-space: normal; overflow-wrap: break-word;
@@ -1561,7 +1580,7 @@ body.night .session-gutter-now.in-lesson {
 [data-phase="ended"] .period-info .lesson-step { opacity: .65; }
 .period-bottom {
   display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
-  margin-top: 2px; flex: none; font: 10px/14px var(--pixel); min-width: 0; width: 100%;
+  margin-top: auto; flex: none; font: 10px/14px var(--pixel); min-width: 0; width: 100%;
 }
 [data-phase="active"] .period-bottom { margin-top: 0; }
 .period-bottom .clock-value {
@@ -1582,7 +1601,7 @@ body.night .session-gutter-now.in-lesson {
 @container lesson (max-height: 145px) {
   .period-info { padding: 4px 6px; gap: 3px; }
   .period-info b { -webkit-line-clamp: 2; font-size: 12px; line-height: 14px; }
-  .period-bottom { flex-direction: row; align-items: center; gap: 4px; margin-top: 1px; }
+  .period-bottom { flex-direction: row; align-items: center; gap: 4px; margin-top: auto; }
 }
 @container lesson (max-height: 113px) {
   .period-info { padding: 3px 5px; gap: 2px; }
@@ -1783,7 +1802,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.8</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.9</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
