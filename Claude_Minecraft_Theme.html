@@ -1570,14 +1570,17 @@ body.night .session-gutter-now.in-lesson {
   display: inline-grid; gap: 3px; align-self: flex-start; justify-items: start; max-width: 100%; flex: none;
 }
 .period-caption {
-  align-self: stretch; justify-content: flex-start; padding: 1px 6px 2px; gap: 4px;
+  align-self: stretch; justify-content: flex-start; padding: 1px 5px 2px; gap: 3px;
+  font-size: clamp(8px, 5.8cqi, 10.5px);
   background: #0a0a0fe6; border: 1px solid #ffffff38;
 }
 .caption-value { background: none; padding-inline: 0; }
-.week-value { color: #d8e2ff; font-size: 11px; opacity: .95; }
+.week-value { color: #d8e2ff; font-size: inherit; opacity: .95; }
 .period-info .lesson-step {
-  align-self: stretch; width: 100%; height: 5px; margin-top: 0; flex: none;
-  background: repeating-linear-gradient(90deg, transparent 0 9px, #121216 9px 11px),
+  align-self: stretch; width: 100%; height: 8px; margin-top: 0; flex: none;
+  padding: 1px; border: 1px solid #ffffff45; background-color: #09090ef2;
+  box-shadow: inset 0 0 0 1px #09090ef2;
+  background-image: repeating-linear-gradient(90deg, transparent 0 9px, #09090ef2 9px 11px),
     linear-gradient(to right, var(--rim) var(--position, 0%), #ffffff24 var(--position, 0%));
 }
 [data-phase="ended"] .period-info .lesson-step { opacity: .65; }
@@ -1804,7 +1807,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.15</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.16</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -3706,6 +3709,7 @@ function initCourseTimeline(initialParams) {
   const sessionViewMode = $('session-view-mode');
   const sessionViewOptions = [...sessionViewMode.options].map(option => ({ option, label: option.textContent }));
   let sessionFirstWeek = new Map();
+  let sessionLastWeek = new Map();
   let sessionCourseScope = null;
   let selectionBeforeCourse = null;
   let paintedSession = null;
@@ -5178,10 +5182,11 @@ function initCourseTimeline(initialParams) {
           const title = info.querySelector('b');
           put(title, prefix + item.name);
           bindTimelineTooltip(title, (source, event) => showCourseTooltip(title, item, entry, source, event), () => coursePan);
-          const badge = 'Buổi ' + entry.number;
+          const badge = `Buổi ${entry.number}/${entry.count}`;
           put(info.querySelector('.caption-value'), badge);
-          const wk = courseWeekLabel(item, courseWeekStart(bounds.start)).replace(/^Tuần\s+môn\s+học\s+/i, 'Tuần ');
-          put(info.querySelector('.week-value'), `· ${wk}`);
+          const wkNum = 1 + (courseWeekStart(bounds.start) - sessionFirstWeek.get(item)) / 7;
+          const totalWeeks = 1 + ((sessionLastWeek.get(item) ?? courseWeekStart(bounds.start)) - sessionFirstWeek.get(item)) / 7;
+          put(info.querySelector('.week-value'), `· Tuần ${wkNum}/${totalWeeks}`);
           info.querySelector('.lesson-step').style.setProperty('--position', `${(entry.number / Math.max(1, entry.count) * 100).toFixed(1)}%`);
           put(info.querySelector('.room-value'), entry.period.room || '');
           button.setAttribute('aria-label', [prefix + item.name, badge, entry.details.title, entry.period.room, periodDates(entry.period)].filter(Boolean).join(' · '));
@@ -5585,8 +5590,11 @@ function initCourseTimeline(initialParams) {
     sessionCourseScope = sessionOrder.find(({ item }) => scopeKey && courseId(item) === scopeKey)?.item ?? null;
     if (!sessionCourseScope && sessionViewMode.value === 'course') sessionViewMode.value = 'week';
     sessionFirstWeek = new Map();
+    sessionLastWeek = new Map();
     for (const { item, entry } of sessionOrder) {
-      if (!sessionFirstWeek.has(item)) sessionFirstWeek.set(item, courseWeekStart(entry.bounds.start));
+      const ws = courseWeekStart(entry.bounds.start);
+      if (!sessionFirstWeek.has(item)) sessionFirstWeek.set(item, ws);
+      sessionLastWeek.set(item, ws);
     }
     updateCourseFinishTarget();
     courseChart.append(...rendered.map(({ row }) => row));
