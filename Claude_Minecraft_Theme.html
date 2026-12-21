@@ -1423,7 +1423,7 @@ dialog fieldset label { font-size: 13px; }
 .deadline-tooltip p { margin: 0; font-size: 12px; line-height: 1.45; }
 .tip-head {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
-  padding-bottom: 6px; border-bottom: 2px solid #593787;
+  padding: 5px 7px; background: #130b1e; border: 1px solid #492f6e;
 }
 #tip-name {
   flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 1.35; color: #7af8ff;
@@ -1864,7 +1864,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.22</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.23</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -5520,8 +5520,9 @@ function initCourseTimeline(initialParams) {
       const lastWk = sessionLastWeek.get(item) ?? wkStart;
       const wkNum = 1 + (wkStart - firstWk) / 7;
       const totalWeeks = 1 + (lastWk - firstWk) / 7;
+      const decHours = mins => Number((mins / 60).toFixed(2));
       const hoursLine = entry.totalStudyMinutes > 0
-        ? `Giờ ${formatStudyTime(entry.studyMinutes)} / ${formatStudyTime(entry.totalStudyMinutes)}`
+        ? `Giờ ${decHours(entry.studyMinutes)} / ${decHours(entry.totalStudyMinutes)} giờ`
         : (total ? total.replace(/^Tổng giờ học:\s*/i, 'Giờ ') : '');
       put($('tip-study-total'), [
         `Buổi ${number} / ${count}`,

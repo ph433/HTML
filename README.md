@@ -1,6 +1,6 @@
 # Deadline Tracker
 
-> **Minecraft v1.58.22** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
+> **Minecraft v1.58.23** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
 
 Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
@@ -793,3 +793,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.58.22 — 21/12/2026 12:14 (UTC+7)
 
 - **Sửa lỗi sập lưới khi hover thẻ lịch & sửa co chữ tên học phần:** Chuyển `.session-hover-guides` sang `position: absolute` để không đẩy các cột ngày xuống hàng lưới rỗng khi hover; thêm `flex: none` cho `.period-info b` để tên học phần không bị ép dẹt theo chiều dọc trên các thẻ 2.5 giờ và 4 giờ.
+
+### v1.58.23 — 21/12/2026 12:17 (UTC+7)
+
+- **Đóng khung phần 1 pop-up & đổi giờ học sang số thập phân:** Bỏ thanh tím chia cắt dưới `.tip-head`, thay bằng khung nền tối `#130b1e` viền `#492f6e` đồng bộ với phần 2 và phần 3; chuyển hiển thị giờ học trong pop-up sang số thập phân (ví dụ `Giờ 27.5 / 42.5 giờ`), bỏ phần phút.
