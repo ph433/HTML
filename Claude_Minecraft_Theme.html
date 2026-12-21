@@ -1408,27 +1408,61 @@ body.night dialog > form > .actions:last-child {
   border: 2px solid #b83a3a; text-shadow: none; font-size: 13px;
 }
 
-/* Tooltip vật phẩm Minecraft */
+/* Tooltip vật phẩm Minecraft (1000x gọn đẹp) */
+dialog fieldset label { font-size: 13px; }
 .deadline-tooltip {
-  padding: 9px 12px 10px;
-  background: linear-gradient(180deg, #251738f5, #180e26fa);
-  border: 2px solid #8a5ec2;
-  box-shadow: 0 0 0 2px #100716, inset 0 0 0 2px #3e1952, 5px 5px 0 2px #09040ec2;
+  max-width: min(370px, var(--tip-width, calc(100vw - 16px)));
+  padding: 9px 11px 10px;
+  display: grid; gap: 6px;
+  background: linear-gradient(180deg, #241638f7, #150c22fa);
+  border: 2px solid #9668d4;
+  box-shadow: 0 0 0 2px #0d0513, inset 0 0 0 2px #3b1752, 5px 5px 0 2px #07030ccc;
 }
-.deadline-tooltip p { margin: 2px 0; font-size: 13px; }
+.deadline-tooltip p { margin: 0; font-size: 12px; line-height: 1.45; }
+.tip-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  padding-bottom: 6px; border-bottom: 2px solid #593787;
+}
 #tip-name {
-  padding-bottom: 5px; margin-bottom: 6px;
-  border-bottom: 1px solid #633e8f; font-size: 14px;
-}
-#tip-date-row { display: flex; justify-content: space-between; gap: 12px; color: #dcd0eb; }
-#tip-date-label { color: #a796be; }
-#tip-session-note {
-  margin-top: 5px; padding: 4px 7px;
-  background: #2e111bb8; border-left: 3px solid #ff7777;
+  flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 1.35; color: #7af8ff;
 }
 #tip-status {
-  margin-top: 6px; padding-top: 5px;
-  border-top: 1px dashed #4f3470; font-size: 12px; color: #ffe08c;
+  flex: none; padding: 1px 6px 2px; font-size: 11px; line-height: 1.35;
+  border: 1px solid #8a64be; background: #362254; color: #ffe08c;
+  box-shadow: inset 1px 1px #ffffff26;
+}
+#tip-status[data-state="active"], #tip-status[data-state="steady"] {
+  background: #1a4722; border-color: #6ce87a; color: #b6ff9c;
+}
+#tip-status[data-state="upcoming"], #tip-status[data-state="soon"] {
+  background: #3d2864; border-color: #b78aff; color: #e7d1ff;
+}
+#tip-status[data-state="urgent"], #tip-status[data-state="late"], #tip-status[data-state="cancelled"] {
+  background: #4e1820; border-color: #ff6e78; color: #ffb3b8;
+}
+#tip-status[data-state="ended"], #tip-status[data-state="done"] {
+  background: #2b2b32; border-color: #7c7c88; color: #d0d0da;
+}
+.tip-hero-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+#tip-countdown { color: #ffffff; font-size: 13px; }
+#tip-course-countdown {
+  padding: 1px 6px 2px; background: #2d1c48; border: 1px solid #6c49a3;
+  color: #ffd27a; font-size: 11px;
+}
+#tip-study-total {
+  padding: 4px 7px; background: #130b1e; border: 1px solid #492f6e;
+  color: #f4d68c; font-size: 12px;
+}
+.tip-meta-list { display: grid; gap: 3px; }
+#tip-date-row { display: flex; justify-content: space-between; gap: 12px; color: #e5daf5; }
+#tip-date-label { color: #a592c2; }
+#tip-course-bounds { color: #c7b8e0; }
+#tip-meta { color: #8be8ff; }
+#tip-session-note {
+  padding: 4px 7px;
+  background: #2e111bb8; border-left: 3px solid #ff7777; color: #ffb3b8;
 }
 
 /* 6. Hiệu ứng Pixel (Đom đóm/Sao trời, Pop-in, Nhịp Live & Hạt XP) */
@@ -1556,7 +1590,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.57.0</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.57.1</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -2074,15 +2108,21 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
   </article>
 </template>
 <div id="deadline-tooltip" class="deadline-tooltip" role="tooltip" hidden="">
-  <strong id="tip-name"></strong>
-  <p id="tip-countdown"></p>
-  <p id="tip-course-countdown" hidden=""></p>
+  <div class="tip-head">
+    <strong id="tip-name"></strong>
+    <span id="tip-status"></span>
+  </div>
+  <div class="tip-hero-row">
+    <p id="tip-countdown"></p>
+    <p id="tip-course-countdown" hidden=""></p>
+  </div>
   <p id="tip-study-total" hidden=""></p>
-  <p id="tip-date-row"><span id="tip-date-label">Hạn chót</span> <span id="tip-date"></span></p>
-  <p id="tip-course-bounds" hidden=""></p>
-  <p id="tip-meta" hidden=""></p>
+  <div class="tip-meta-list">
+    <p id="tip-date-row"><span id="tip-date-label">Hạn chót</span> <span id="tip-date"></span></p>
+    <p id="tip-course-bounds" hidden=""></p>
+    <p id="tip-meta" hidden=""></p>
+  </div>
   <p id="tip-session-note" hidden></p>
-  <p id="tip-status"></p>
 </div>
 <script>
 'use strict';
@@ -5068,28 +5108,38 @@ function initCourseTimeline(initialParams) {
       put($('tip-name'), item.name);
       put($('tip-countdown'), details.title);
       $('tip-countdown').removeAttribute('data-state');
-      const remaining = entry.state === 'cancelled' ? '' : courseCountdown(bounds, kind, now);
+      let remaining = '';
+      if (entry.state !== 'cancelled' && kind !== 'ended') {
+        const starting = kind === 'upcoming';
+        const left = localCourseTimestamp(bounds[starting ? 'start' : 'end']) - now;
+        const leftText = formatCourseTimeLeft(left);
+        remaining = sessionMode
+          ? (starting ? `Còn ${leftText} nữa` : `Còn lại ${leftText}`)
+          : courseCountdown(bounds, kind, now);
+      }
       $('tip-course-countdown').hidden = !remaining;
       put($('tip-course-countdown'), remaining);
       $('tip-study-total').hidden = false;
       const progress = sessionMode
-        ? `Buổi ${number} / ${count} · Còn lại sau buổi này: ${count - number} buổi`
+        ? `Buổi ${number}/${count} (còn ${count - number})`
         : '';
-      put($('tip-study-total'), [progress, total].filter(Boolean).join('\n'));
-      put($('tip-date-label'), 'Thời gian học');
+      const compactTotal = total ? total.replace(/^Tổng giờ học:\s*/i, 'Tổng ') : '';
+      put($('tip-study-total'), [progress, compactTotal].filter(Boolean).join(' · '));
+      put($('tip-date-label'), sessionMode ? 'Ngày học' : 'Thời gian');
       const firstWeek = calendarWeekLabel(courseWeekStart(bounds.start));
       const lastWeek = calendarWeekLabel(courseWeekStart(bounds.exact ? bounds.end : period.last));
       const weeks = firstWeek === lastWeek ? firstWeek : `${firstWeek} – ${lastWeek}`;
       put($('tip-date'), `${periodDates(period)} · ${weeks}`);
-      $('tip-course-bounds').hidden = false;
-      put($('tip-course-bounds'), bounds.caption);
+      $('tip-course-bounds').hidden = sessionMode;
+      if (!sessionMode) put($('tip-course-bounds'), bounds.caption);
       $('tip-meta').hidden = !extra;
       put($('tip-meta'), extra);
       $('tip-session-note').hidden = !entry.note;
       put($('tip-session-note'), entry.note ? `Ghi chú: ${entry.note}` : '');
-      $('tip-status').hidden = false;
-      $('tip-status').removeAttribute('data-state');
-      put($('tip-status'), entry.state === 'cancelled' ? 'Nghỉ buổi này' : phaseNames[kind]);
+      const status = $('tip-status');
+      status.hidden = false;
+      status.dataset.state = entry.state === 'cancelled' ? 'cancelled' : kind;
+      put(status, entry.state === 'cancelled' ? 'Nghỉ buổi này' : phaseNames[kind]);
       if (!sessionMode && anchor === button) paintCourseGuides(button, bounds);
     }, () => { guideLayer.hidden = true; });
   }

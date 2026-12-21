@@ -1,6 +1,6 @@
 # Deadline Tracker
 
-> **Minecraft v1.57.0** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
+> **Minecraft v1.57.1** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
 
 Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
@@ -662,3 +662,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 - **Đồng bộ giao diện Minecraft cả 3 tab (`Deadline`, `Học phần`, `Buổi học`):** Áp dụng tiêu đề ván gỗ sồi (`--oak`), chân bảng thảm cỏ (`--turf`), khung thống kê có hốc biểu tượng kho đồ, thanh timeline/khóa học kiểu khối pixel, và nâng cấp khung quan sát (`#course-observer`) cùng thẻ buổi học theo bảng đá đen.
 - **Nâng cấp pop-up và tooltip:** Thêm thanh tiêu đề gỗ cho toàn bộ hộp thoại, tách nút thao tác ở chân hộp thoại, bố trí `#course-detail-dialog` thành lưới thẻ kho đồ 2 cột gọn gàng, làm nổi bật hộp xác nhận xóa/reset và tinh chỉnh tooltip vật phẩm tím với phân cách rõ ràng.
 - **Thêm hiệu ứng pixel:** Đom đóm/ánh sao lơ lửng trên banner đầu trang theo chế độ ngày đêm, hiệu ứng bật mở hộp thoại và tooltip, nhịp sáng cho thanh đang học và thẻ gấp, cùng tia hạt XP khi hoàn thành deadline hoặc đánh dấu sao yêu thích (tự tắt khi bật `prefers-reduced-motion`).
+
+### v1.57.1 — 21/12/2026 10:07 (UTC+7)
+
+- **Làm gọn & nâng cấp pop-up tooltip (`.deadline-tooltip`):** Đưa nhãn trạng thái lên góc phải tiêu đề thành huy hiệu màu theo trạng thái, gom giờ học + đếm ngược vào một hàng, đóng khung tiến độ buổi/tổng giờ, loại bỏ dòng ngày giờ bị lặp trên lịch buổi học và căn gọn nhãn nhập giờ trong hộp thoại thêm deadline.
