@@ -1,6 +1,6 @@
 # Deadline Tracker
 
-> **Minecraft v1.56.1** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
+> **Attack on Titan v1.57.0** · Lịch học, thời hạn và Sổ tay dùng chung giao diện Trinh sát đoàn. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
 
 Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
@@ -8,11 +8,11 @@
 
 Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình duyệt. Ứng dụng chạy trực tiếp từ một tệp HTML, không cần cài thư viện hay build. Mở ứng dụng trong cùng trình duyệt và cùng địa chỉ đã dùng trước đây để tiếp tục với dữ liệu đã lưu.
 
-- Trên thanh đá, chọn tab **Deadline**, **Học phần** hoặc **Buổi học**. Trong tab **Deadline**, mở **Dữ liệu** để nhập, xuất hoặc đặt lại danh sách.
+- Trên thanh điều hướng, chọn tab **Deadline**, **Học phần** hoặc **Buổi học**. Trong tab **Deadline**, mở **Dữ liệu** để nhập, xuất hoặc đặt lại danh sách.
 - Chọn **Dữ liệu → Xem toàn bộ dữ liệu mẫu** để thử cả ba tab. Để mở thẳng một tiết đang học, dùng [lịch mẫu](Claude_Minecraft_Theme.html?demo=all&live=1&view=sessions). Chọn **Thoát bản mẫu** để trở về dữ liệu riêng.
-- Bấm thẻ cạnh rương để tới mốc gần nhất. Khi có dữ liệu, mở **Sổ tay** trên thanh đá để tìm kiếm hoặc lọc theo trạng thái. Trên điện thoại, nút này có hình quyển sách.
-- Bấm mặt trăng hoặc mặt trời ở góc trên bên phải để đổi ngày đêm. Cảnh nền lịch trong tab **Buổi học** và đồng hồ bên trái hàng ngày cũng đổi theo. Trình duyệt nhớ lựa chọn này nếu cho phép lưu cục bộ. Khi mở trang đếm ngược trên cùng tên miền, trang cũng dùng lựa chọn đó.
-- Ở **Buổi học**, chọn một ngày trên hàng T2–CN để duyệt các buổi trong ngày. Dải **Đang có tiết**, thẻ buổi và ô trên lịch dùng chung mức XP. Hai mốc 50% và 85% lần lượt chuyển nhãn sang **Một nửa** và **Sắp kết thúc**.
+- Bấm thẻ cạnh huy hiệu để tới mốc gần nhất. Khi có dữ liệu, mở **Sổ tay** trên thanh điều hướng để tìm kiếm hoặc lọc theo trạng thái. Trên điện thoại, nút này có hình quyển sách.
+- Bấm mặt trăng hoặc mặt trời ở góc trên bên phải để đổi ngày đêm. Cảnh nền lịch trong tab **Buổi học** và biểu tượng bên trái hàng thứ trong tuần cũng đổi theo. Trình duyệt nhớ lựa chọn này nếu cho phép lưu cục bộ. Khi mở trang đếm ngược trên cùng tên miền, trang cũng dùng lựa chọn đó.
+- Ở **Buổi học**, chọn một ngày trên hàng T2–CN để duyệt các buổi trong ngày. Dải **Đang có tiết**, thẻ buổi và ô trên lịch dùng chung mức tiến độ. Hai mốc 50% và 85% lần lượt chuyển nhãn sang **Một nửa** và **Sắp kết thúc**.
 
 ### Chọn buổi từ hàng bảy ngày
 
@@ -26,11 +26,11 @@ Khi mở lịch buổi học lần đầu, ứng dụng căn theo khung giờ c�
 
 ## Nhận diện học phần
 
-Mã môn hoặc tên môn xác định vật phẩm hiển thị trên bảng tuần, lịch, Sổ tay và hộp thoại. Các buổi cùng môn dùng chung một vật phẩm và một màu.
+Mã môn hoặc tên môn xác định huy hiệu hiển thị trên bảng tuần, lịch, Sổ tay và hộp thoại. Các buổi cùng môn dùng chung một huy hiệu và một màu.
 
 ## Sổ tay
 
-Bấm **thẻ nhắc** cạnh rương để đi thẳng tới ô trên timeline. Ô vừa mở sáng viền vàng trong giây lát. Khi cuộn xuống, bấm **Lên đầu trang** để quay lại đầu trang.
+Bấm **thẻ nhắc** cạnh huy hiệu để đi thẳng tới ô trên timeline. Ô vừa mở sáng viền vàng trong giây lát. Khi cuộn xuống, bấm **Lên đầu trang** để quay lại đầu trang.
 
 | Tab | Mốc trên thẻ | Nội dung Sổ tay |
 | --- | --- | --- |
@@ -38,15 +38,15 @@ Bấm **thẻ nhắc** cạnh rương để đi thẳng tới ô trên timeline.
 | Học phần | Lần bắt đầu hoặc kết thúc gần nhất của các môn đang xem. Lịch thiếu giờ chỉ hiện ngày. | Mỗi học phần hiện một lần, có mã môn và nhóm nếu đã nhập. |
 | Buổi học | Buổi đang học kèm thời gian còn lại, sau đó đến buổi kế tiếp. Lịch học bù dùng giờ mới. | Xem các buổi còn lại, đã qua và nghỉ riêng. Tìm theo tên, phòng hoặc ghi chú. |
 
-Bấm **Sổ tay** trên thanh đá khi có dữ liệu. Có thể tìm không dấu, ví dụ gõ `giai tich` để tìm “Giải tích”. Khi bật lọc yêu thích, Sổ tay học phần và buổi học cũng thu gọn theo bộ lọc. Chọn một kết quả để mở đúng mốc, kể cả khi tên bị trùng.
+Bấm **Sổ tay** trên thanh điều hướng khi có dữ liệu. Có thể tìm không dấu, ví dụ gõ `giai tich` để tìm “Giải tích”. Khi bật lọc yêu thích, Sổ tay học phần và buổi học cũng thu gọn theo bộ lọc. Chọn một kết quả để mở đúng mốc, kể cả khi tên bị trùng.
 
 Để thử cả ba tab, chọn **Khám phá lịch mẫu** trên trang trống hoặc **Dữ liệu → Xem toàn bộ dữ liệu mẫu**. Liên kết `?demo=all` cũng mở đủ ba tab. Nút **Thoát bản mẫu** ở Deadline trả lại danh sách riêng. Hai tab lịch học dùng chung nút thoát. Khi đang xem deadline mẫu, nút reset danh sách thật được khóa.
 
-Thanh cạnh rương tính theo tab đang mở. Với deadline, thanh tăng khi bạn bấm **Xong**. Với học phần và buổi học, thanh dùng số mục đã kết thúc trên dashboard. Rương mở khi danh sách có dữ liệu và đạt 100%. Bấm **Thống kê học phần** trong tab **Buổi học** để xem thêm tổng giờ, môn yêu thích và đếm ngược đến cuối kỳ.
+Thanh cạnh huy hiệu tính theo tab đang mở. Với deadline, thanh tăng khi bạn bấm **Xong**. Với học phần và buổi học, thanh dùng số mục đã kết thúc trên dashboard. Huy hiệu đổi thành ngôi sao khi danh sách có dữ liệu và đạt 100%. Bấm **Thống kê học phần** trong tab **Buổi học** để xem thêm tổng giờ, môn yêu thích và đếm ngược đến cuối kỳ.
 
 ### Đồ họa và giấy phép
 
-Các tệp HTML chứa sẵn ảnh nền khối vuông, bộ vật phẩm pixel và các biểu tượng SVG. Không cần tải tài nguyên bên ngoài. Phông MC Viet được chỉnh sửa từ Monocraft của Idrees Hassan theo [SIL OFL 1.1](https://openfontlicense.org/open-font-license-official-text/). Toàn văn giấy phép nằm ở cuối từng tệp HTML.
+Tranh minh họa Shiganshina được tạo bằng AI cho giao diện lấy cảm hứng từ Attack on Titan. Các tệp HTML nhúng sẵn tranh và huy hiệu SVG, dùng phông chữ hệ thống và mở được khi ngoại tuyến.
 
 ## Timeline deadline
 
@@ -85,7 +85,7 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 Mở tab **Buổi học** để xem từng buổi theo cột ngày và trục giờ dọc. Tab mặc định mở **Tuần lịch**. Cụm **‹ Hôm nay ›**, ô chế độ xem, **Khóa cuộn** và các nút thu phóng nằm dưới **Tổng quan học kỳ**. Ô **Ngày đánh dấu** nằm trong tab **Học phần**. **Hôm nay** giữ chế độ xem đang chọn và tự khóa nếu khoảng đang xem đã chứa thời điểm hiện tại. Đổi khoảng hoặc chế độ xem giữ cụm nút ở cùng vị trí trên màn hình. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
 - Thanh lịch hiển thị khoảng ngày và tổng số buổi, trừ buổi nghỉ. Đầu mỗi cột cho biết ngày, thứ và số buổi. Tối đa ba dấu màu gợi ý các môn trong ngày. Cột hôm nay có viền vàng, đồng hồ cát báo thời gian tới buổi tiếp theo.
-- Mỗi môn dùng cùng màu viền, vật phẩm và cảnh pixel cho các buổi sắp học. Buổi đang học chuyển xanh lá và có thanh XP. Khi ô quá nhỏ, lịch ưu tiên tên môn. Bấm **+** để xem thêm chi tiết.
+- Mỗi môn dùng cùng màu viền và huy hiệu cho các buổi sắp học. Buổi đang học chuyển xanh lá và có thanh tiến độ. Khi ô quá nhỏ, lịch ưu tiên tên môn. Bấm **+** để xem thêm chi tiết.
 - Dùng nút **=** hoặc phím **=** để căn vừa khung giờ học. Khi hôm nay đã nằm trong khung và lịch đã vừa, bấm lại để tới giờ hiện tại. Cột giờ luôn ở bên trái khi vuốt ngang.
 - **Khung buổi học.** Khi có tiết, viền vàng báo đang có lớp và buổi đang diễn ra hiển thị số phút còn lại, phần trăm đã trôi qua và thanh tiến độ. Khi không có tiết, viền tím hiển thị buổi sắp tới và đếm ngược đến giờ bắt đầu.
 - **Duyệt lịch theo tuần.** Bảng buổi học mặc định hiển thị các buổi còn lại trong tuần. Chọn **Tất cả buổi trong tuần** để xem cả các buổi đã qua. Buổi đã qua có màu xám. Dùng mũi tên để lật qua các tuần có lịch hoặc bấm **Tuần hiện tại** để quay về tuần này. Tiêu đề hiện tuần trong năm, tuần của môn và số thứ tự của buổi đang chọn.
@@ -656,3 +656,8 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 - Dựng lại nền lịch theo phong cách Minecraft với rừng cây khối vuông, mặt hồ và bến gỗ. Chế độ ban đêm có trăng, sao và ánh đuốc. Đồng hồ viền vàng ở góc lịch đổi theo nút ngày đêm.
 - Đổi thanh điều hướng thành bảng gỗ với nút đá. Làm nổi ngày hiện tại bằng số vàng và nền xanh. Mỗi thẻ có ô vật phẩm và một cụm khối riêng như quặng kim cương, kệ sách hay tường đá.
 - Chỉnh độ tương phản của nhãn phòng và thanh XP, đồng bộ thẻ đang học mẫu và căn lại nội dung khi thu nhỏ. Các hình được nhúng trực tiếp trong tệp HTML.
+
+### v1.57.0 — 21/12/2026 15:32 (UTC+7)
+
+- Đổi sang giao diện Attack on Titan với thành Shiganshina, biểu tượng đôi cánh và chế độ ngày đêm. Mỗi môn có màu và huy hiệu nhất quán trên lịch tuần, thẻ buổi học và Sổ tay.
+- Đồng bộ giao diện đồng hồ đếm ngược và thẻ đang học. Giữ tên tệp, khóa lưu trữ và định dạng nhập xuất của bản trước.
