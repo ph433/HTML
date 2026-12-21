@@ -741,3 +741,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.58.9 — 21/12/2026 11:34 (UTC+7)
 
 - **Bỏ tranh đáy & nâng cấp nền thẻ buổi học:** Xóa lớp tranh biome ở đáy thẻ (`.period-info::before`), thay bằng nền gradient đa lớp có ánh hào quang theo màu môn, vân pixel nổi khối và đường nhấn đáy sắc nét giúp toàn bộ thẻ gọn, sạch và nổi bật hơn.
+
+### v1.58.10 — 21/12/2026 11:38 (UTC+7)
+
+- **Sửa màu thẻ xám nhầm & tối ưu xuống dòng tên học phần:** Đổi bảng màu nhóm vật phẩm `4/6/10` từ xám đá sang xanh coban (`#255094` → `#102145`) để không bị nhầm với thẻ đã kết thúc; bỏ `text-wrap: balance` trên tên môn học để giữ 1 dòng khi đủ chỗ và chỉ xuống dòng khi tên quá dài.

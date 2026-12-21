@@ -1546,6 +1546,9 @@ body.night .session-gutter-now.in-lesson {
   background: linear-gradient(180deg, #ffffff0a, transparent 40%, #00000038), var(--tile);
   box-shadow: inset 2px 2px #ffffff38, inset -2px -3px #00000080, inset 0 -3px 0 color-mix(in srgb, var(--rim) 42%, #000);
 }
+#session-calendar .course-period:is([data-item="4"],[data-item="6"],[data-item="10"]) {
+  --sky: #255094; --base: #102145;
+}
 #session-calendar .course-period[data-phase="ended"] {
   background: linear-gradient(180deg, #3c3c44, #1b1b20);
 }
@@ -1562,7 +1565,7 @@ body.night .session-gutter-now.in-lesson {
 .slot-countdown[data-state="active"] { color: #b6ff9c; border-color: #6ce87ab8; background: #0c2611f2; }
 .slot-countdown[data-state="ended"] { color: #d0d0dc; border-color: #7c7c8888; background: #14141af0; }
 .slot-countdown[data-state="cancelled"] { color: #ffb3b8; border-color: #ff6e78aa; background: #2c0b10f2; }
-.period-info b { align-self: flex-start; text-align: left; padding-bottom: 0; margin-bottom: 0; line-height: 15px; }
+.period-info b { align-self: flex-start; text-align: left; text-wrap: wrap; padding-bottom: 0; margin-bottom: 0; line-height: 15px; }
 .period-meta-stack {
   display: inline-grid; gap: 3px; align-self: flex-start; max-width: 100%; flex: none;
 }
@@ -1802,7 +1805,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.9</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.10</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
