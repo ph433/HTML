@@ -1,6 +1,6 @@
 # Deadline Tracker
 
-> **Minecraft v1.56.0** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
+> **Minecraft v1.56.1** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
 
 Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
@@ -11,7 +11,7 @@ Mở [Claude_Minecraft_Theme.html](Claude_Minecraft_Theme.html) bằng trình du
 - Trên thanh đá, chọn tab **Deadline**, **Học phần** hoặc **Buổi học**. Trong tab **Deadline**, mở **Dữ liệu** để nhập, xuất hoặc đặt lại danh sách.
 - Chọn **Dữ liệu → Xem toàn bộ dữ liệu mẫu** để thử cả ba tab. Để mở thẳng một tiết đang học, dùng [lịch mẫu](Claude_Minecraft_Theme.html?demo=all&live=1&view=sessions). Chọn **Thoát bản mẫu** để trở về dữ liệu riêng.
 - Bấm thẻ cạnh rương để tới mốc gần nhất. Khi có dữ liệu, mở **Sổ tay** trên thanh đá để tìm kiếm hoặc lọc theo trạng thái. Trên điện thoại, nút này có hình quyển sách.
-- Bấm mặt trăng hoặc mặt trời ở góc trên bên phải để đổi ngày đêm. Trình duyệt nhớ lựa chọn này nếu cho phép lưu cục bộ. Khi mở trang đếm ngược trên cùng tên miền, trang cũng dùng lựa chọn đó.
+- Bấm mặt trăng hoặc mặt trời ở góc trên bên phải để đổi ngày đêm. Cảnh nền lịch trong tab **Buổi học** và đồng hồ bên trái hàng ngày cũng đổi theo. Trình duyệt nhớ lựa chọn này nếu cho phép lưu cục bộ. Khi mở trang đếm ngược trên cùng tên miền, trang cũng dùng lựa chọn đó.
 - Ở **Buổi học**, chọn một ngày trên hàng T2–CN để duyệt các buổi trong ngày. Dải **Đang có tiết**, thẻ buổi và ô trên lịch dùng chung mức XP. Hai mốc 50% và 85% lần lượt chuyển nhãn sang **Một nửa** và **Sắp kết thúc**.
 
 ### Chọn buổi từ hàng bảy ngày
@@ -650,3 +650,9 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 - Làm lại lịch dọc trong tab **Buổi học** với nền hồ và núi, thẻ môn theo cảnh pixel, vật phẩm, nhãn phòng và thanh XP cho tiết đang học. Tất cả hình ảnh được nhúng trong HTML.
 - Thêm khoảng ngày, tổng số buổi, số buổi từng ngày và dấu màu theo môn. Làm nổi cột hôm nay và thời gian còn lại tới buổi kế tiếp.
 - Giữ cột giờ khi vuốt ngang, giảm mật độ nhãn giờ khi thu nhỏ và hỗ trợ phím **=**. Đồng bộ thẻ mẫu với lịch mới.
+
+### v1.56.1 — 21/12/2026 09:13 (UTC+7)
+
+- Dựng lại nền lịch theo phong cách Minecraft với rừng cây khối vuông, mặt hồ và bến gỗ. Chế độ ban đêm có trăng, sao và ánh đuốc. Đồng hồ viền vàng ở góc lịch đổi theo nút ngày đêm.
+- Đổi thanh điều hướng thành bảng gỗ với nút đá. Làm nổi ngày hiện tại bằng số vàng và nền xanh. Mỗi thẻ có ô vật phẩm và một cụm khối riêng như quặng kim cương, kệ sách hay tường đá.
+- Chỉnh độ tương phản của nhãn phòng và thanh XP, đồng bộ thẻ đang học mẫu và căn lại nội dung khi thu nhỏ. Các hình được nhúng trực tiếp trong tệp HTML.
