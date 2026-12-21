@@ -1,6 +1,6 @@
 # Deadline Tracker
 
-> **Minecraft v1.58.13** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
+> **Minecraft v1.58.14** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
 
 Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
@@ -757,3 +757,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.58.13 — 21/12/2026 11:44 (UTC+7)
 
 - **Căn giữa các thành phần trên thẻ lịch:** Căn giữa toàn bộ thông tin trên thẻ buổi học (`.period-meta-stack`, `.period-caption`, `.period-bottom`, `.slot-countdown` và nhãn trạng thái đang diễn ra), chỉ giữ nguyên tên học phần (`.period-info b`) căn trái.
+
+### v1.58.14 — 21/12/2026 11:45 (UTC+7)
+
+- **Đưa đếm ngược lên ngay dưới giờ & phòng:** Bỏ `margin-top: auto` trên `.slot-countdown` (và `.live-status`) để không còn phần tử nào bị đẩy xuống đáy thẻ, giữ toàn bộ thông tin gom gọn phía trên.
