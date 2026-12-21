@@ -195,31 +195,6 @@ h2 { font-size: 24px; line-height: 1.4; }
   border: 0; background: var(--grain) 0 0 / 16px 16px, var(--period-fill); font-size: 12px; line-height: 22px; text-align: left;
   box-shadow: inset 4px 0 0 var(--period-edge), inset 0 4px 0 #ffffff30, inset 0 -4px 0 #00000040;
 }
-#session-calendar-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; padding: 6px; }
-#session-calendar { --session-hour: 54px; touch-action: pan-x pan-y; overflow: auto; height: min(70vh, 680px); background: var(--slate); }
-/* The calendar owns the zoom level. Only this row depends on it. */
-.session-calendar-grid {
-  display:grid; position:relative; width:100%; --session-hour:inherit;
-  grid-template-columns:54px repeat(var(--days), minmax(134px, 1fr));
-  grid-template-rows:auto calc(var(--session-hours) * var(--session-hour));
-}
-.session-day-head { position: sticky; top: 0; z-index: 4; min-height: 34px; padding: 6px; text-align: center; background: #25252c; color: white; border: 1px solid #ffffff30; }
-.session-day-head.is-marked { border-color: var(--red); }
-.session-day-body { position:relative; min-height:0; border-right:1px solid #ffffff38; }
-.session-hours { position: sticky; left: 0; z-index: 5; background-color: #24242a; color: #fff; }
-.session-hours span { position: absolute; left: 4px; font-size: 11px; }
-.session-day-body .course-period {
-  top: var(--session-top); left: var(--session-left); width: var(--session-width); height: var(--session-height);
-  min-height: 0; padding: 3px 5px 3px 7px; text-indent: 0; line-height: 1.25; white-space: normal; overflow-wrap: anywhere;
-}
-.session-calendar-now { position: absolute; z-index: 3; inset-inline: 0; height: 2px; background: var(--yellow); pointer-events: none; }
-.session-calendar-now.in-lesson {
-  width:4px; background:#8dff8d;
-}
-.session-calendar-now.in-lesson::before { width:5px; height:5px; top:-1.5px; left:0; }
-.session-day-head .live-clock { font:11px/1.2 var(--pixel); color:#9effcc; }
-.session-calendar-now time { position: absolute; right: 2px; top: 0; transform: translateY(-50%); padding: 0 3px; color: #181818; background: var(--yellow); font-size: 11px; }
-.session-calendar-now.in-lesson time { background: #8dff8d; }
 .course-period:hover:not(:disabled) { filter: brightness(1.25); color: #fff; background: var(--grain) 0 0 / 16px 16px, var(--period-fill); }
 .course-period:active:not(:disabled) { box-shadow: inset 4px 0 0 var(--period-edge), inset 0 4px 0 #00000040; }
 .course-period:focus-visible { outline-offset: -2px; }
@@ -767,118 +742,342 @@ progress::-moz-progress-bar { background:var(--xp); }
   @keyframes xp-flash { 90% { filter:brightness(1.25); } }
 }
 
-/* Lịch dọc: thước giờ đi theo mức thu phóng */
-@property --session-hour { syntax:"<length>"; inherits:false; initial-value:54px; }
-#session-calendar { contain:layout paint; scrollbar-gutter:stable; scroll-padding:58px 0 0 54px; }
-.session-day-body { background-image:linear-gradient(#ffffff38 1px,transparent 1px); background-size:100% var(--hour-step); }
-.session-day-head { display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:12px; min-height:52px; }
-.session-day-head.session-hours { z-index:6; }
-.session-day-head.is-today { color:var(--yellow); box-shadow:inset 0 -3px var(--yellow); }
-.session-day-body.is-today { background-color:#ffff5510; }
-.session-day-head .live-clock { color:var(--green); font:11px/1.2 var(--pixel); }
-.session-day-body .course-period { font-size:12px; }
-#session-zoom-controls { margin-left:auto; gap:3px; }
-#session-zoom-controls button { padding-inline:7px; min-width:34px; }
-#session-calendar-tools { padding-inline:12px; }
 #course-observer-actions.timeline-actions { z-index:35; }
+.course-range-controls { display:inline-flex; align-items:center; gap:5px; max-width:100%; }
+:root {
+  --horizon:url("data:image/png;base64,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");
+}
+/* Lịch buổi học. Bộ điều khiển dùng chung được chuyển về tab Học phần khi đổi tab. */
+#session-calendar-tools {
+  display:flex; align-items:center; flex-wrap:wrap; gap:10px 20px; padding:11px 14px;
+  color:#fff; text-shadow:var(--shadow); border-block:2px solid #090f1b;
+  background:linear-gradient(#344157af,#252e40cb),var(--rock);
+  box-shadow:inset 0 2px #ffffff20,inset 0 -2px #06080e70;
+}
+.session-span { display:flex; gap:10px; align-items:center; margin-right:auto; }
+.session-span .pixel { width:32px; height:32px; filter:drop-shadow(2px 2px #070e1a); }
+#calendar-dates { font-size:16px; color:#fff9da; }
+#calendar-count {
+  color:#b5fba0; font-size:12px; padding:2px 7px 3px; background:#101c23;
+  box-shadow:inset 0 2px #070c14,0 2px #ffffff1f; white-space:nowrap;
+}
+#session-calendar-tools .actions { gap:4px; flex-wrap:nowrap; }
+#session-calendar-tools .course-range-controls { margin-left:10px; gap:6px; }
+#session-calendar-tools :is(button,select) {
+  font-size:14px; padding-block:4px 7px; min-height:38px; background-color:#54627a;
+  border-color:#0a0e19; box-shadow:inset 2px 2px #fff4,inset -2px -4px #0b0e1c66;
+}
+#session-calendar-tools button { display:flex; align-items:center; justify-content:center; gap:8px; }
+#session-calendar-tools .arrow,#session-zoom-controls button { min-width:38px; padding-inline:6px; font-size:17px; line-height:1; }
+#session-calendar-tools #session-lock[aria-pressed=true] { background-color:#367436; color:#e0ff9d; }
+#session-lock::before {
+  content:""; width:14px; height:16px; background:currentColor; filter:drop-shadow(2px 2px #080d18b0);
+  clip-path:polygon(0 38%,14% 38%,14% 12%,28% 12%,28% 0,72% 0,72% 12%,86% 12%,86% 38%,100% 38%,100% 100%,0 100%,0 38%,28% 38%,72% 38%,72% 14%,28% 14%,28% 38%);
+}
+#session-lock[aria-pressed=false]::before { clip-path:polygon(0 38%,14% 38%,14% 12%,28% 12%,28% 0,72% 0,72% 12%,86% 12%,86% 25%,72% 25%,72% 14%,28% 14%,28% 38%,100% 38%,100% 100%,0 100%); }
+#session-calendar-tools :is(button,select):hover:not(:disabled) { background-color:#586fa3; color:#fff9a0; border-color:#fff; }
+#session-calendar-tools button:active:not(:disabled) { box-shadow:inset 2px 4px #0006; }
+#session-calendar-tools button:disabled { color:#aebcd0; background-color:#242e40; box-shadow:inset 2px 2px #0004; }
+#session-zoom-controls { padding-left:18px; border-left:2px solid #101725; }
+#session-zoom-controls button { color:#dff6ff; }
+.panel-foot:has(#calendar-hint:not([hidden])) {
+  color:#c9d6e9; background:#212c40; border-top:2px solid #050916; text-shadow:var(--shadow); box-shadow:inset 0 2px #ffffff14;
+}
+#calendar-hint { display:flex; align-items:center; flex-wrap:wrap; width:100%; gap:6px 20px; }
+#calendar-hint > span { display:flex; align-items:center; gap:7px; }
+#calendar-hint .pixel { width:18px; height:18px; }
+#calendar-hint span:last-child { margin-left:auto; }
+#calendar-hint kbd { font:14px/16px var(--pixel); background:#56617a; color:white; padding:0 5px 3px; border:1px solid #0b101d; box-shadow:inset 1px 1px #fff4,inset -1px -3px #0005; }
+
+/* Trục giờ và các cột ngày */
+@property --session-hour { syntax:"<length>"; inherits:false; initial-value:54px; }
+#session-calendar {
+  --session-hour:54px; --gutter:64px; --day-width:148px; --day-head:60px;
+  touch-action:pan-x pan-y; overflow:auto; height:min(72vh,690px); contain:layout paint;
+  scroll-padding:var(--day-head) 0 0 var(--gutter); scrollbar-gutter:stable; scrollbar-color:#647593 #0b1120;
+  background:var(--horizon) center bottom / max(100%,800px) auto no-repeat,linear-gradient(#101522,#182742);
+  color:#fff; text-shadow:var(--shadow);
+}
 #session-calendar.scroll-locked { overflow-x:auto; overflow-y:hidden; touch-action:pan-x pan-y; }
 #session-calendar.dragging, #session-calendar.dragging * { cursor:grabbing; user-select:none; }
-.course-range-controls { display:inline-flex; align-items:center; gap:5px; max-width:100%; }
-.session-day-body .course-period {
-  container:lesson / size; isolation:isolate; text-shadow:1px 1px #10152da6;
-  text-decoration:none; padding:0; display:flex; align-items:stretch;
+.session-calendar-grid {
+  display:grid; position:relative; width:100%; --session-hour:inherit;
+  min-width:calc(var(--gutter) + var(--days) * var(--day-width));
+  grid-template-columns:var(--gutter) repeat(var(--days),minmax(var(--day-width),1fr));
+  grid-template-rows:var(--day-head) calc(var(--session-hours) * var(--session-hour));
 }
-.period-info, .period-info * { pointer-events:none; }
-.period-info { width:100%; padding:8px 8px 6px 10px; display:flex; flex-direction:column; gap:5px; overflow:hidden; }
-.period-top { display:flex; align-items:center; gap:7px; color:#ffefbd; }
-.period-clock { white-space:nowrap; font-size:12px; font-weight:750; }
-.period-top .course-item { --icon-size:24px; }
-.period-info b { pointer-events:auto; align-self:flex-start; max-width:100%; line-height:1.28; overflow:hidden; }
-.period-caption { color:#f1f5ff; font-size:11px; font-weight:550; }
-.session-cancelled .period-info b { text-decoration:line-through; }
-.session-cancelled .period-caption { color:#ffb6b9; }
+.session-day-head {
+  display:grid; grid-template-columns:auto auto; grid-template-rows:20px 18px; gap:0 9px; align-content:center;
+  justify-content:center; align-items:center; position:sticky; top:0; z-index:4; color:#f1f6ff;
+  background:linear-gradient(#28364d,#202b40); border-right:2px solid #0a101e; border-bottom:2px solid #081020;
+  box-shadow:inset 2px 2px #fff1,inset 0 -2px #ffffff0d;
+}
+.session-day-head b { font:14px/18px var(--pixel); }
+.session-date {
+  grid-row:1/3; display:grid; place-items:center; min-width:40px; height:38px; padding:0 5px 2px;
+  background:#10192a; color:#e5edff; font-size:20px; box-shadow:inset 2px 2px #060c16,2px 2px #ffffff1a;
+}
+.session-date.with-month { font-size:13px; white-space:nowrap; }
+.session-day-count,.session-day-head .live-clock { display:flex; align-items:center; gap:6px; color:#b5c5df; font:11px/15px var(--pixel); }
+.session-day-count i { display:flex; gap:3px; }
+.session-day-count i span { width:6px; height:6px; box-shadow:0 1px #0009,inset 0 1px #fffa; }
+.session-day-head.is-today {
+  background:linear-gradient(#594529,#382e25); color:#ffde69; border-bottom:3px solid #ffda57;
+  box-shadow:inset 2px 2px #ffd97333;
+}
+.is-today .session-date {
+  color:#402408; text-shadow:1px 1px #fff4a3; background:#ffcb48;
+  box-shadow:inset 2px 2px #fff08a,inset -2px -4px #d08928,0 0 0 2px #211306;
+}
+.is-today .session-day-count { color:#ffeabb; }
+.session-day-head .live-clock { color:#afff94; font-size:12px; }
+.live-clock::before { content:""; width:7px; height:7px; background:#87f871; box-shadow:inset 0 2px #d8ffb5; }
+.session-day-head:has(.live-clock:not([hidden])) .session-day-count { display:none; }
+.session-day-head.is-marked { border-bottom:3px solid var(--red); }
+.session-day-body {
+  position:relative; min-height:0; border-right:1px solid #8da5d238;
+  background-image:linear-gradient(#9eb8e338 1px,transparent 1px),radial-gradient(circle at center,#a1bdea33 0.8px,transparent 1px);
+  background-size:100% var(--hour-step),9px var(--hour-step);
+}
+.session-day-body.is-today {
+  background-color:#ffc03210; box-shadow:inset 2px 0 #ffd76342,inset -2px 0 #ffd76342;
+}
+.session-hours { position:sticky; left:0; z-index:5; background-color:#192338; color:#c8d8ee; border-right:2px solid #080f20; }
+.session-day-head.session-hours { z-index:6; display:flex; align-items:center; justify-content:center; }
+.session-day-head.session-hours::after {
+  content:""; position:absolute; inset:auto 0 0; height:1px; box-shadow:0 4px 0 1px #192338,0 5px 2px 2px #192338bb; pointer-events:none;
+}
+.session-day-head .pixel { width:28px; height:28px; filter:drop-shadow(2px 2px #0009); }
+.session-day-body.session-hours { background-image:none; box-shadow:inset -2px 0 #ffffff0b; }
+.session-hours span {
+  position:absolute; inset-inline:0; text-align:center; padding-right:5px; transform:translateY(-50%);
+  font:12px/12px var(--pixel); white-space:nowrap;
+}
+.session-hours span:first-child { transform:none; }
+.compact-hours .session-hours span:nth-child(even) { color:transparent; text-shadow:none; }
+.compact-hours .session-day-body { background-image:linear-gradient(#9eb8e338 1px,transparent 1px); }
+.session-hours span::after { content:""; position:absolute; width:6px; height:2px; right:0; top:50%; background:#7a90b2; }
+.session-calendar-now {
+  position:absolute; z-index:3; inset-inline:0; height:2px; background:#ffe163; pointer-events:none;
+  box-shadow:0 1px #0007,0 0 8px #ffc83645;
+}
+.session-calendar-now::before { content:""; background:inherit; position:absolute; width:8px; height:8px; top:-3px; left:2px; transform:rotate(45deg); }
+.session-calendar-now.in-lesson { width:5px; background:#b2ff72; }
+.session-calendar-now.in-lesson::before { width:6px; height:6px; top:-2px; left:0; }
 .session-now-badges {
-  position:absolute; right:0; top:0; transform:translateY(-50%);
-  display:inline-flex; align-items:stretch;
-  box-shadow:0 0 0 1px #0f182c,0 2px 6px #070d1c88;
+  position:absolute; right:4px; top:0; transform:translateY(-50%); display:flex;
+  box-shadow:0 0 0 2px #0a0f1d,0 4px #070d1c66; white-space:nowrap; font-size:11px; line-height:16px;
 }
-.session-calendar-now time {
-  position:static; transform:none; right:auto; padding:2px 5px;
-  box-shadow:inset 0 2px #fff3,inset 0 -2px #793c162b; line-height:1.25;
+.session-now-badges > * { padding:3px 6px 4px; box-shadow:inset 2px 2px #ffffff42,inset -2px -2px #240d2b55; }
+.session-now-badges time { color:#22190a; background:#ffda54; text-shadow:none; }
+.session-now-next { background:#6341a1; color:#fff; display:flex; align-items:center; gap:4px; }
+.session-now-next .pixel { width:14px; height:14px; }
+
+@media(max-width:1130px) {
+  #session-calendar-tools { column-gap:10px; padding:8px; }
+  #session-calendar-tools .course-range-controls { margin-left:3px; }
+  #session-zoom-controls { padding-left:8px; }
+  #session-calendar-tools :is(select,button) { font-size:13px; }
+  #session-calendar-tools button { padding-inline:7px; }
+  #calendar-dates { font-size:14px; }
 }
-.session-now-next {
-  padding:2px 5px; font-size:11px; line-height:1.25; font-weight:750;
-  color:#f6ecff; background:#5d3d94; border-left:1px solid #0f182c;
-  box-shadow:inset 0 2px #ffffff26,inset 0 -2px #1a0f3344; white-space:nowrap;
+@media(max-width:995px) {
+  #session-calendar-tools { display:grid; grid-template-columns:1fr auto; row-gap:7px; }
+  #session-calendar-tools .controls { grid-column:1/-1; grid-row:2; }
+  #session-calendar-tools .course-range-controls { margin-left:auto; }
+  #session-zoom-controls { padding:0; border:none; }
+  #session-calendar { --gutter:54px; --day-head:54px; --day-width:153px; }
+  .session-hours span { font-size:10px; }
+  .session-hours span::after { width:4px; }
 }
-.session-calendar-now::before { content:""; background:inherit; position:absolute; width:8px; height:8px; top:-3px; left:1px; transform:rotate(45deg); }
-@container lesson (max-height:108px) or (max-width:125px) {
-  .period-top .course-item { display:none; }
-  .period-info { gap:2px; padding:5px 4px 4px 7px; font-size:12px; }
-  .period-clock { font-size:11px; }
+@media(max-width:555px) {
+  #session-calendar-tools { gap:6px; padding:7px; }
+  .session-span { grid-column:1/-1; justify-content:space-between; width:100%; gap:6px; }
+  #calendar-count { margin-left:auto; font-size:11px; padding-inline:5px; }
+  .session-span .pixel { width:23px; height:23px; }
+  #calendar-dates { font-size:13px; }
+  #session-calendar-tools .controls { display:contents; }
+  #session-calendar-tools { grid-template-columns:auto minmax(0,1fr) auto auto; }
+  #session-calendar-tools .course-range-controls { grid-row:3; grid-column:1/-1; margin:0; }
+  #session-calendar-tools :is(button,select) { min-width:0; font-size:12px; padding-block:6px; }
+  #session-calendar-tools #session-lock { padding-inline:10px; }
+  #session-calendar-tools #course-now { white-space:nowrap; padding-inline:3px; }
+  #session-calendar-tools .arrow,#session-zoom-controls button { width:36px; padding-inline:3px; font-size:16px; }
+  #session-calendar-tools #course-range { flex:1; }
+  #session-zoom-controls { grid-row:2; grid-column:4; margin-left:5px; }
+  #calendar-hint { font-size:11px; gap:5px; }
+  #calendar-hint span:last-child { margin-left:0; }
+  #session-calendar { --gutter:48px; --day-width:151px; }
 }
-@container lesson (max-height:74px) or (max-width:94px) {
-  .period-caption { display:none; }
-  .period-clock { font-size:10px; }
-}
-@container lesson (max-height:44px) or (max-width:74px) {
-  .period-info { padding:2px 4px 1px 6px; justify-content:center; }
-  .period-top { display:none; }
-  .period-info b { display:block; white-space:nowrap; text-overflow:ellipsis; font-size:11px; }
-}
-.meta-icon, .live-status { display:none; }
-[data-phase=active] .period-info .live-status {
-  display:inline-flex; order:1; align-self:flex-start; align-items:center; gap:6px;
-  color:#c8ffd0; background:#102b1dcc; border:1px solid #61d986;
-  border-radius:0; padding:1px 6px; font:10px/14px var(--pixel);
-}
-.live-dots { display:inline-flex; align-items:center; gap:3px; }
-@container lesson (max-height:145px) {
-  [data-phase=active] .period-info { gap:2px; padding:4px 6px 4px 9px; }
-  [data-phase=active] .period-info b { flex:none; font-size:13px; line-height:15px; }
-}
-@container lesson (max-height:131px) {
-  [data-phase=active] .period-info .live-status { position:absolute; top:3px; right:3px; padding:2px 4px; line-height:0; gap:0; }
-  [data-phase=active] .period-info .live-label { display:none; }
-}
-.period-info .lesson-live-bar { display:none; }
-@container lesson (min-height:95px) and (max-height:131px) {
-  [data-phase=active] .period-info .lesson-live-bar {
-    display:flex; position:absolute; bottom:6px; left:10px; right:10px; font-size:10px; gap:4px; line-height:11px;
-  }
-  [data-phase=active] .period-top .course-item { display:none; }
-  [data-phase=active] .period-info { padding:5px 8px 20px; gap:1px; }
-  [data-phase=active] .period-info b { max-height:42px; line-height:14px; }
-  .period-info .lesson-live-track { height:8px; }
-}
-@container lesson (min-height:132px) {
-  [data-phase=active] .period-info { padding:8px 10px; gap:3px; }
-  [data-phase=active] .period-info b { max-height:calc(100cqh - 102px); line-height:15px; }
-  [data-phase=active] .period-info .lesson-live-bar { display:flex; order:2; gap:5px; font-size:10px; }
-  .period-info .lesson-live-track { height:10px; }
+@media(max-width:355px) {
+  #session-calendar-tools .arrow,#session-zoom-controls button { width:32px; }
+  #session-calendar-tools { gap:4px; }
+  #calendar-dates { font-size:11px; }
 }
 
-@container lesson (max-width:116px) {
+:root {
+  --frost:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAqCAMAAAB7ha4AAAAAG1BMVEUAAAA5fMH/67wcQHWJ3P8oVJcJGTAQJVAzdbQXOt4dAAAAAXRSTlMAQObYZgAAAf5JREFUSMfNlItyxCAIRaOssP//xQ0gCsZN89hMe2fqxqgcuJguy3GlE3uvKOWzhKf3/wflv07AlG4t38fr7fiKHQAPVzAHfBF6HHBJr9fjgFIuII53/yLgbAVfQczuQFpVRPMzeBs6B1hBhDuEA21IyQNcLAMg3ivBAwpwsNqMRwBrsNZtHtdHIiW4O5DW572meRcgAGCtAB2AHxGxlgXu2C8AXSEiAM4mWUoSjEsolb4F+O0joucgNpAAWElTArQKeFh0jcQiLPW0224A3Wc/6nqxsx5g2crIJ5ZWgJTFbyV5A0C1dQOAlpsBkgI0FhSrwAGgYls+ktD6VzJ4cT/BAQgGYQuoeWC1aI3UAIOyo/LUCLQF+Gyt5kkFXHEq8EmGMkACqwo/ATL7hrGC4gh5CmCGzp1t9SJ1gEHrFXaAkdKC92CFJHhK1IVtXDy0YYPqTRLLZmadArhfDygVMIiiUG+Kiqfy8Y625brhPZP8u+lT2qiep47aAHAPMEgTdUlTe+gA+6wzRh0E1IgR5Z8WP42A4swQc4bw8n2a3zZgpAwAV1moQP2dVFC9CIDmUwPgFYDvazShxdDlhY7IHYiAYLp5xK/pMqBYf+X1r4fEIpuSq5JCtW6tXSDq0H0AoZsOd2ACgOGGRtdDfg2w7fDYOD0kG94bQOgEkTvM4w/hKSymX7HZRAAAAABJRU5ErkJggg==");
+  --grove:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAqCAMAAAB7ha4AAAAAGFBMVEUAAAD/6IM4jXwHHSMILisUS0Uja2Emc2kGRb8oAAAAAXRSTlMAQObYZgAAAgZJREFUSMftlIuOhDAIRSsP/f8/3gotUFqdmY3JZpMhmdhRvIcLraV848nY4h/462pKwWflZkf4WfqnQYT4sIdUP34BDwLgnYc03iYZMr5+/81groqTgQd7RPT/AMOHqQP2/R7AzL80IDMA2FlCeUrg8M3gXwNUkUH1eUeLKhqMCOBtiiZSBOyXgC7NbgMg9nTRd0nU2bK0iJYO5MIGYGMp4NoPO0DUDYDME6D02tkgFVCHdgL25CM60NZ0gOojUhyyO5A8BZyl1J/2dAE43UnmGhCi7VetWPxyDHUwt2kEgK1qPiZAMYDm8AiwpnlXQMP1qRsQAN8AWFJgBRArwA7wNxIAly1Cz3YAMETSxqfsJtPnqB9iGkEA1LcUYPpgB6dZASP3ywyI4ltyQBkAoVt7AFgBtv9rtOk1Pdmm8gGcWsQpNr6IYMABOAH05MUtkYXrMfBhx05NDdLTRQ2hqwY4PRD2h+f/4wzmo0et0dbHppc1IA3ZAOiA09txH4LoZVJ7VeVJlSh+TXPMgFi/hRWEw4oGwHDfSmktSj2B1qc6lQ7oRc+oVwC6iOTAAAHhUIqA9qT5o1vAegMto1w9iChla2HH9Qb6FGDnZYjeHbJN57l+8XVxoXb0KMr28p3Cvf06q3nj43i7WJlBK5cdT9ARARiUKALCQcOsR6N0bpUD8vYfC+rrH6bqI8xR4NQRAAAAAElFTkSuQmCC");
+  --mesa:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAqCAMAAAB7ha4AAAAAG1BMVEUAAADTXVT/3JRHHCuXP0gmDiFlKjr/oWCWOEPYPVAUAAAAAXRSTlMAQObYZgAAAedJREFUSMfdldtywyAMRAHJav//i4skJMTFdtpOk0n3IZkA3oNWmKR0r1zyA6t+o7/2/xtQedauX4p8dS3/puSnHfI3E5jeDND7+a4VJMT6cQAcLPY/fIpE/PUzazIlOkxSgRnuAbKjjT5UOwBS9HcAdT0EKKwtgPaATQU5M2CPmCqwjrKFN0ApXkEJJSjlUYCYmr0DTKkZzqr2rOrPseIFQE2BLgCLeQTQFQB1AwSDJJ4ekSZIQL4HVh4rmBEBwAugsEchb0W2ZvNuU29PBAjEKuiALNdBpoa3Cor32ZsxAlSlrsccKPo8NackwbXg6xbMv5Vc/TBGbQACz5AfwFgG2sujTq0zsoUs42QMBdAWwJMAVjJ6Rs3JGGqaNb4wgW3tBUBSnABkRq0mrNHlYcIBKAAxdDc5Tfy+TQA61QDwD51qsd0A6MJcAZa9W/fTYZFAsIb4opUIkFvj8wF1gPwcAccAWCu4da9L+vvabcNNqgAfMGTTZIconiN59IOdvwN6TQHQ7TT7qjWd6RLyf8sWVwQMghPdAOAcEGuEcy3p+N254DSiM6MhuvCzdWRK307mNwCBsQKIJsCUbvzD2Y7D5rF2CoaIFmdYBlO0XA/Z+mg7qXcA73byLsG8MLL6yFLBptLOAvgCLuMpocrDHsoAAAAASUVORK5CYII=");
+  --geode:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAqCAMAAAB7ha4AAAAAG1BMVEUAAACJVcv/s//lnP8lFEdAJHdYM5saETlSM5URpnqPAAAAAXRSTlMAQObYZgAAAg1JREFUSMftlVtywyAMRQFLKPtfcfVAIDB200n91d6ZOpCYeyQhaEr/+iXlp/3L44TfNiwPB/y3dTzsD08DDngcgM8g/KTsAIion5+Q+awbAi4A/AfwEUEetdYToIi36j3A5aWRc2aTep8BfpLCANS5VUcCawpvXnES4JHU3wB0cLHazuIK8B3XmGq9dS52Kcrio2cgE0rijz18Ivo5QH9t1cUDMmaLUwFAFrX4pQng36LF07QrigCw6NsFpftxAtRGaP6UwFQ9JqvoDiCu/FJhQB0ZRAD1DATACgB080uAr9QMHAADABFgKyUDigAMJdLnBpAd0G0tsw4oe0An5L4YDZJVkTD8zbZktJMsACi6MlkPbQCLGCBJWS+uERigUA4ZFMBewD0g5xmwx0oVmWsApAiQI7HJoAZAKELwz3sAXgKE4fZaOdzZngC5bw/XTTOfADADvIXPJVhYuX9b/IUZgBFQtoAXy55B5v66kgDkOuAXdaSAyj+kWBJ43Wrgu2sU+n2jAHAAD8kVS/R6QwtgDBXAR2IF4HcAuzf6VINSMyLwgYx0ov8+IdEQTP26A8hRDtO2AmCsNJfW8GcAwD1g2o4OCA4avSdU5ZHgpPncDZ0rtebuxWpTSeAnAIjxw7tKtimnWMLeA0TitoHuAa36ltxa1bnAA0ARD6Ms3kNdaay+AXh78McGABGw6gvV1y02XPxR6AAAAABJRU5ErkJggg==");
+  --falls:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAqCAMAAAB7ha4AAAAAG1BMVEUAAAAynJvK/IYRVWoHHDIHM0gWeIGD7OUfiZSNC91cAAAAAXRSTlMAQObYZgAAAghJREFUSMflleu24yAIhYOA0/d/4hG5iOZy0jXJ/Dms1bS1sj/YmHTbjgK27av1bwPKU0pnBb6lf1F4ebaDN8R/Wbx0CH5TuTji/wDoXQAz0cOIGUD0KIAtFsBD06j1VQBAAJJF3GdAx4CW8CWg7jogjX8HAEATDIDFhg7oBFpSWkW3EXcAPHdyB9BdaBdQ/QOAz8DmrZ2ApVSLK32PuQNEA9DoADsKPW8G6IkbDxeTq23fH629XfN4RVQyh0W6RtFsf3MCuhUD0A1pmgIQVQOUBMAEkGwHtM2IxSQywB2HcDwADSHZ3B0PAOp90YUBSC1aQ9Q7oU8Gwz7YAVgANAEwZiCV9/eKpwF5oPYlAJTiEoBF+pTfSlI8g1XqAKI7gChDjwLINJo31V6j+iC05QAwqKxvU6EMwFFBflrlMUtTkADDoi8B06z9pDZhqMl9v5UcwCrrt7CVqg9TnBzs8ZkDPgeRABKydAKgHwGGcU5rSNRabgmA3QOTFNPWr/0A8zVAXZmW1GYFWOmuewQomawNu7RWD6tPurGtl1S6f7SvW+rGft0BwpJ1ElqckEf/+axbB9mctO9zEfHHSHmodslaAuDV/TMAx1HJAB6EIyHeaD8Zvw+WGSeAzjeVz1OZnAG8C+01a4/8IJgcHxJyqXcAn5S+AI4aWf6T83yjyhWZqptO6I/yzH8BuB0maq4z15UAAAAASUVORK5CYII=");
+  --fort:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAqCAMAAAB7ha4AAAAAG1BMVEUAAAAXJ0aXuO7/zWNlf7orO2UPFzA6UIZQYqHQ6l9+AAAAAXRSTlMAQObYZgAAAdVJREFUSMfNlYuSwyAIRaWK5v+/eAVfYDSatuksM81DzT1cMKkxzwS8OB5S/z8Auz14BjyXewz3NODrDgYFfwqA+AsAQPt9GLZPF2N8AnC0QQYO8vn1ygAK77/g4LcAaoMCeP8MAN8ETD4RraMuRqCI6jYB6q415q4bdxPwfr1aRycArtoUEMKqSD1A9UADUFRsCLh0ENUIgB0AE8CXO1Vmzmgf4L1zpEJuVgC+HAHsCGCXgDTt2VzWj37pQD0blW4MKLEHwGuAixs1oNwya4ClcS5OBSDrY8ibATWAZmQPzoDAgDLOq2tfXJJkQsj6mKSTN6e+C3anRJAsqAgNw51J/ipg4UAD3AUAC4Ai+eMz7gDUONRcXamSAMS8nVMJbDkgSF1ctLJ8UHJ02xaEmwAYlWgUtu2Bew7i8qlooJp35dlqcn7FyptWnzwOm881qL9HH5eAOG/khExNipwGlHhWs+1dqAD6MkhusULTxzqsAowcJEC9BrFgCOhL1Pb2BODBC4BaMQXkAsaP4BgAcigeTD6L3FMIXf6jDQPgxIEGwM1YAKAfehewvd6U+gP0jSi1i4N5Elrp7gJ6Zd2P6rwB5GzJoH+Ib017B1YA1XyZlNpEvdAfxzEpRbxC+PoAAAAASUVORK5CYII=");
+  --spring:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAqCAMAAAB7ha4AAAAAGFBMVEUAAABjnzUIIBz//48NNB4cUSw7cy44bTYvfzXsAAAAAXRSTlMAQObYZgAAAdpJREFUSMftlAlywyAMRS0hOfe/cdECCAyJXTftZKaaxLFZ/tOXcLbtdsB9ic+KTzKMfwBIZ/eeKCQRIl6UvZY/VsB74h9wCBoetclG+Il3izkrHgz8oAWiXwXA2wB7jrc4IO0BQAEorxIahplPKo5vvyoaQAJrmJk7AHoBYAeINFv4ToBm+WnxLTMlzAD+w41wDuALDUAWBsAlgLl6yJcCKJChfvbop6cBWAQpNLkD5NEKeQoAkBV5vAeIPmMXW+k1MHADwADYgzMDbApgA7D3gPZRvzoQANDCQStdqlN2Y4n7j1sYAGZBxIIDKDq9fm2Tz7M7CICjA70mI1BvIQvtWod10BC8ACDuc4C18goAF4BQ0APgtYNcTPaNrieDKhoBfADM9ZOQtc26ISkAKOoHgAx26Yz62mb5AEM9PfMC1bfLGFiOMIYt+ft4sF5fx7cB60jZTntyHdeSO0V0wA1b3Rj1wVmPiMq6Up8B50c866YCwCOgZFFvXN+Cn5WrNXSsk+HaMQ2AcrsSjfgFQId6QIgKWKcu46Nkydv3Fxe5RHQxpgdIU44J3gd4YXrXJjz8VdRF3dRhXau2A8ZT36mEiQVg1pbOQlw/4zRA0T4F0ENcStTJTXabwy/NzyHymDCxNAAAAABJRU5ErkJggg==");
+}
+/* Cảnh khối gắn với vật phẩm. Viền dùng cùng màu với dấu buổi trên bảng tuần. */
+#session-calendar .course-period {
+  --rim:var(--subject,#90bbff); --sky:#264d83; --base:#142b4b; --scene:var(--frost);
+  container:lesson / size; isolation:isolate; position:absolute; display:flex; align-items:stretch;
+  top:calc(var(--session-top) + 2px); left:calc(var(--session-left) + 3px);
+  width:calc(var(--session-width) - 6px); height:max(16px,calc(var(--session-height) - 4px));
+  min-height:0; padding:0; white-space:normal; text-indent:0; text-decoration:none; text-align:left;
+  overflow:hidden; overflow-wrap:anywhere; font:13px/16px var(--pixel); text-shadow:1px 1px #070d1c,1px 2px #070d1c66;
+  border:2px solid var(--rim); color:#fff; background:linear-gradient(135deg,var(--sky),var(--base) 95%);
+  box-shadow:0 0 0 1px #040a15,0 2px 0 1px #030814cc,inset 2px 2px #ffffff30;
+}
+#session-calendar .course-period:is([data-item="3"],[data-item="8"]) { --sky:#146050; --base:#0d353b; --scene:var(--grove); }
+#session-calendar .course-period:is([data-item="2"],[data-item="5"],[data-item="7"],[data-item="11"]) {
+  --sky:#813f3e; --base:#3e2133; --scene:var(--mesa);
+}
+#session-calendar .course-period:is([data-item="9"],[data-item="12"]) { --sky:#633d91; --base:#301c59; --scene:var(--geode); }
+#session-calendar .course-period[data-item="1"] { --sky:#155968; --base:#0d3146; --scene:var(--falls); }
+#session-calendar .course-period:is([data-item="4"],[data-item="6"],[data-item="10"]) {
+  --sky:#49568d; --base:#212b54; --scene:var(--fort);
+}
+#session-calendar .course-period[data-phase=ended] { --rim:#8594ac; --sky:#38465c; --base:#202938; color:#d3ddec; }
+#session-calendar .course-period.session-cancelled { --rim:#ab8896; --sky:#473542; --base:#221d31; opacity:.85; }
+#session-calendar .course-period[data-phase=active] {
+  --rim:#acff74; --sky:#326534; --base:#123526; --scene:var(--spring);
+  box-shadow:0 0 0 1px #040a15,0 0 14px #90ff6238,inset 2px 2px #d7ff9838;
+}
+#session-calendar .course-period[aria-pressed=true] {
+  z-index:2; border-color:#fff6a1; outline:2px solid #ffcc49; outline-offset:0;
+}
+#session-calendar .course-period:focus-visible { outline:2px solid white; outline-offset:0; }
+@media(hover:hover) {
+  #session-calendar:not(.dragging) .course-period:hover { filter:brightness(1.15); border-color:white; }
+}
+#session-calendar .course-period:active { filter:brightness(.92); }
+.period-info,.period-info * { pointer-events:none; }
+.period-info {
+  display:flex; flex-direction:column; width:100%; gap:5px; padding:7px 8px; overflow:hidden;
+  box-shadow:inset -2px -3px #060c2166;
+}
+.period-info::before {
+  content:""; position:absolute; inset: auto 0 0; height:min(48%,102px); z-index:-1;
+  background:var(--scene) center bottom / min(100%,300px) 100% repeat-x;
+}
+[data-phase=ended] .period-info::before { filter:grayscale(.85); opacity:.55; }
+.session-cancelled .period-info::before { display:none; }
+.period-top { display:flex; align-items:center; gap:7px; flex:none; }
+.period-top .course-item {
+  --icon-size:22px; padding:2px; border:2px solid; border-color:#070e21a6 #ffffff47 #ffffff47 #070e21a6;
+  background:#050c2099; box-shadow:inset 2px 2px #05091147;
+}
+.period-top .course-item::before { filter:drop-shadow(1px 2px #02061299); }
+.clock-value { white-space:nowrap; font-size:12px; color:color-mix(in srgb,var(--rim) 65%,white); text-shadow:1px 1px #081124; }
+.period-info b {
+  pointer-events:auto; align-self:flex-start; max-width:100%; line-height:16px; padding-bottom:2px; margin-bottom:-2px;
+  font-weight:400; text-wrap:balance; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden;
+}
+.period-caption { display:flex; flex:none; gap:6px; align-items:center; white-space:nowrap; font:11px/16px var(--pixel); }
+.caption-value { color:#f3f6ff; }
+.room-value { min-width:0; overflow:hidden; text-overflow:ellipsis; padding:1px 4px; background:#040a1c9e; color:#ffedbc; }
+.room-value:empty { display:none; }
+.session-cancelled .period-info b { text-decoration:line-through; }
+.session-cancelled .caption-value { color:#ffb2bd; }
+.period-info .lesson-live-bar,.period-info .live-status { display:none; }
+[data-phase=active] .period-info {
+  gap:4px; padding:6px 7px; box-shadow:inset -2px -3px #060c2166;
+}
+[data-phase=active] .period-info .live-status {
+  display:inline-flex; align-items:center; align-self:flex-start; gap:6px; order:1; margin-top:auto;
+  background:#0a2218e8; color:var(--stage); font:10px/14px var(--pixel); padding:1px 5px; border:1px solid;
+}
+[data-phase=active] .period-info .lesson-live-bar {
+  display:flex; order:2; gap:4px; font:11px/14px var(--pixel); flex:none; padding:2px 4px;
+  background:#081d16dc; color:#fff899;
+}
+#session-calendar .course-period:not([data-stage]) :is(.live-status,.lesson-live-bar) { display:none; }
+.period-info .lesson-live-track { height:10px; }
+/* Co giãn nội dung theo mức thu phóng và số buổi trùng giờ. */
+@container lesson (min-width:220px) and (min-height:160px) {
+  .period-info { padding:12px; gap:8px; }
+  .period-info b { font-size:16px; line-height:20px; }
+  .period-caption,.clock-value { font-size:13px; }
+  .period-top .course-item { --icon-size:28px; }
+  .period-info .lesson-live-bar { width:min(100%,300px); }
+  .period-info::before { height:min(54%,240px); background-size:min(100%,600px) 100%; }
+}
+@container lesson (min-width:600px) and (min-height:300px) {
+  .period-info::before { height:70%; background-size:100% 100%; }
+  .period-info b { font-size:20px; line-height:25px; }
+  .period-info { padding:18px; gap:12px; }
+}
+@container lesson (min-height:200px) { .period-info b { -webkit-line-clamp:5; } }
+@container lesson (max-height:120px) or (max-width:148px) {
+  .period-info { padding:6px; gap:4px; }
+  .period-top .course-item { --icon-size:18px; }
+  .clock-value { font-size:11px; }
+  .period-info b { font-size:12px; line-height:15px; }
+  .period-caption { font-size:11px; line-height:14px; gap:4px; }
+  .period-info::before { height:43%; }
+}
+@container lesson (min-height:144px) and (max-width:148px) {
+  .period-info b { -webkit-line-clamp:5; }
+}
+@container lesson (max-height:161px) {
+  [data-phase=active] .period-info { padding:5px 6px; gap:3px; }
+  [data-phase=active] .period-info .live-status { position:absolute; right:6px; top:6px; padding:3px; }
+  [data-phase=active] .live-label,.has-note .period-info .live-status { display:none; }
+  [data-phase=active] .period-top .course-item { --icon-size:16px; }
+  [data-phase=active] .clock-value { font-size:11px; }
+  [data-phase=active] .period-info .lesson-live-bar { margin-top:auto; }
+}
+@container lesson (max-height:126px) {
+  [data-phase=active] .period-info { padding:4px 5px; gap:2px; }
+  [data-phase=active] .period-info b { font-size:12px; line-height:15px; }
+  [data-phase=active] .period-caption { font-size:11px; line-height:14px; }
+  [data-phase=active] .period-info .lesson-live-bar { font-size:10px; line-height:11px; padding:1px 2px; }
+  .period-info .lesson-live-track { height:8px; }
+}
+@container lesson (max-width:153px) or (max-height:113px) {
   [data-phase=active] .period-info .live-status { display:none; }
-  [data-phase=active] .period-info .lesson-live-bar::before { content:none; }
-  [data-phase=active] .period-info .lesson-live-bar { gap:3px; }
 }
-@container lesson (max-width:80px) {
-  [data-phase=active] .period-info .lesson-live-bar { display:none; }
+@container lesson (max-height:113px) or (max-width:120px) {
+  .period-info { padding:4px 5px; gap:2px; }
+  [data-phase=active] .period-info { padding:3px 5px; gap:1px; }
+  .period-top .course-item { display:none; }
+  .period-caption,[data-phase=active] .period-caption { font-size:10px; }
+  .period-info b,[data-phase=active] .period-info b { font-size:12px; line-height:14px; }
+  .period-info::before { height:32%; opacity:.68; }
 }
-.period-info .course-item { border:none; }
-.period-info b { font-size:12px; font-weight:400; }
-.period-top .period-clock { font-size:11px; font-weight:400; }
-.period-info .period-caption { font-weight:400; }
-[data-phase=active] .period-info .live-status { background:#151515; font:11px/14px var(--pixel); color:var(--stage); border-color:currentColor; }
-#session-calendar .course-period[data-phase=active] { --period-fill:#265f2c; }
-@container lesson (max-width:138px) {
-  [data-phase=active] .period-top .course-item { display:none; }
-  [data-phase=active] .period-top .period-clock { font-size:10px; }
+@container lesson (min-width:133px) and (min-height:102px) and (max-height:113px) {
+  .period-top .course-item { display:grid; --icon-size:16px; padding:1px; }
 }
-@container lesson (max-height:131px) and (max-width:140px) {
-  [data-phase=active] .period-info .live-status { display:none; }
+@container lesson (min-height:89px) and (max-height:95px) {
+  [data-phase=active] .period-info b { font-size:11px; line-height:12px; }
 }
+@container lesson (max-height:88px) or (max-width:108px) {
+  .period-info::before { display:none; }
+  .period-info b { -webkit-line-clamp:2; }
+  .period-caption { line-height:12px; }
+  [data-phase=active] .period-caption { display:none; }
+  .period-info .lesson-live-bar::before { display:none; }
+  .clock-value,[data-phase=active] .clock-value { font-size:10px; }
+}
+@container lesson (max-height:68px) or (max-width:105px) {
+  .period-caption,[data-phase=active] .period-info .lesson-live-bar { display:none; }
+}
+@container lesson (max-height:54px) or (max-width:84px) {
+  .period-info,[data-phase=active] .period-info { padding:0 4px; justify-content:center; }
+  .period-top { display:none; }
+  .period-info b,[data-phase=active] .period-info b { font-size:11px; line-height:12px; }
+}
+@container lesson (max-height:25px) {
+  .period-info b { display:block; white-space:nowrap; text-overflow:ellipsis; }
+}
+
 @media(max-width:1100px) {
   .session-dashboard { grid-template-columns:repeat(3,minmax(0,1fr)); }
   #session-preview-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -910,13 +1109,8 @@ progress::-moz-progress-bar { background:var(--xp); }
   #session-live-name { order:2; flex-basis:100%; }
   #session-live-left { margin-left:auto; }
   #session-stat-live { font-size:12px; }
-  #session-calendar-tools { padding:6px 8px; }
   .controls button,.controls select { font-size:13px; }
-  #session-calendar-tools .controls { width:100%; display:grid; grid-template-columns:40px 1fr 40px; gap:4px; }
-  #session-calendar-tools .course-range-controls { grid-column:1/-1; }
   #course-range { min-width:0; flex:1; }
-  #session-lock { padding-inline:6px; }
-  #session-zoom-controls { order:-1; }
   .count { font-size:12px; }
   .name .actions { gap:3px; }
   .name .actions button { padding-inline:4px; }
@@ -1087,7 +1281,7 @@ progress::-moz-progress-bar { background:var(--xp); }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.55.0</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.56.0</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -1320,10 +1514,13 @@ progress::-moz-progress-bar { background:var(--xp); }
         <div class="overview-dates"><span id="course-first"></span><span id="course-last"></span></div>
       </div>
       <div id="session-calendar-tools" hidden>
+        <div class="session-span" aria-live="polite" aria-atomic="true">
+          <svg class="pixel" aria-hidden="true"><use href="#calendar"/></svg><b id="calendar-dates"></b><span id="calendar-count"></span>
+        </div>
         <div id="session-zoom-controls" class="actions" role="group" aria-label="Zoom trục giờ">
-          <button id="session-zoom-out" type="button" aria-label="Thu nhỏ trục giờ">−</button>
-          <button id="session-zoom-fit" type="button" aria-label="Căn vừa lịch hoặc đến giờ hiện tại" disabled>=</button>
-          <button id="session-zoom-in" type="button" aria-label="Phóng to trục giờ">+</button>
+          <button id="session-zoom-out" type="button" title="Thu nhỏ trục giờ" aria-label="Thu nhỏ trục giờ">−</button>
+          <button id="session-zoom-fit" type="button" title="Căn vừa lịch hoặc đến giờ hiện tại (=)" aria-label="Căn vừa lịch hoặc đến giờ hiện tại" disabled>=</button>
+          <button id="session-zoom-in" type="button" title="Phóng to trục giờ" aria-label="Phóng to trục giờ">+</button>
         </div>
       </div>
       <div id="session-calendar" class="scroll-locked" aria-label="Lịch buổi học theo trục giờ dọc" tabindex="0" hidden></div>
@@ -1362,7 +1559,10 @@ progress::-moz-progress-bar { background:var(--xp); }
       </div>
       <div class="panel-foot">
         <span id="course-hint">Kéo, vuốt ngang hoặc Shift + lăn chuột để lướt · Bấm dải học để xem vừa khung</span>
-        <span id="calendar-hint" hidden>Chọn một buổi để xem các nút điều hướng · Bấm lần nữa để ghi chú · Nhấn = để xem vừa lịch</span>
+        <span id="calendar-hint" hidden>
+          <span><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Chọn buổi · Bấm lại để ghi chú</span>
+          <span><kbd>=</kbd> Căn vừa lịch / Tới giờ hiện tại</span>
+        </span>
       </div>
     </section>
   </div>
@@ -1560,9 +1760,9 @@ progress::-moz-progress-bar { background:var(--xp); }
   <span class="period-info">
     <span class="lesson-live-bar"><span class="lesson-live-track" aria-hidden="true"><span class="lesson-live-fill"></span></span><span class="lesson-live-percent"></span></span>
     <span class="live-status"><span class="live-dots" aria-hidden="true"><i class="dot-start"></i><i class="dot-half"></i><i class="dot-end"></i></span><span class="live-label">Bắt đầu</span></span>
-    <span class="period-top"><span class="course-item" aria-hidden="true"></span><span class="period-clock"><svg class="meta-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span class="clock-value"></span></span></span>
+    <span class="period-top"><span class="course-item" aria-hidden="true"></span><span class="clock-value"></span></span>
     <b></b>
-    <span class="period-caption"><svg class="meta-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg><span class="caption-value"></span></span>
+    <span class="period-caption"><span class="caption-value"></span><span class="room-value"></span></span>
   </span>
 </template>
 
@@ -3996,7 +4196,7 @@ function initCourseTimeline(initialParams) {
       const target = inLesson ? null : nextSessionStart;
       const minutesLeft = Math.max(0, Math.ceil((target - timestamp) / minute));
       setHidden(sessionCalendarClock.nextBadge, target === null);
-      put(sessionCalendarClock.nextBadge, target === null ? '' :
+      put(sessionCalendarClock.nextBadge.lastElementChild, target === null ? '' :
         Math.floor(minutesLeft / 60) + 'h ' + String(minutesLeft % 60).padStart(2, '0') + 'm');
       sessionCalendarClock.line.classList.toggle('in-lesson', inLesson);
     }
@@ -4068,6 +4268,7 @@ function initCourseTimeline(initialParams) {
   function zoomSessionCalendar(height, hour, offset) {
     scrollLeftBeforeClockFocus = null;
     sessionHourHeight = clamp(height, minSessionHour, 150);
+    sessionCalendar.classList.toggle('compact-hours', sessionHourHeight < 21);
     sessionCalendar.style.setProperty('--session-hour', `${sessionHourHeight}px`);
     $('session-zoom-out').disabled = sessionHourHeight <= minSessionHour;
     $('session-zoom-in').disabled = sessionHourHeight >= 150;
@@ -4150,6 +4351,14 @@ function initCourseTimeline(initialParams) {
     zoomSessionCalendar(height, sessionFitHours.start, sessionFitPadding);
   }
   $('session-zoom-fit').addEventListener('click', () => fitSessionCalendar(true));
+
+  document.addEventListener('keydown', event => {
+    if (event.key !== '=' || event.repeat || event.isComposing || event.defaultPrevented ||
+        event.ctrlKey || event.metaKey || event.altKey || event.target.isContentEditable ||
+        event.target.closest('input,select,textarea,dialog') || !sessionCalendar.getClientRects().length) return;
+    event.preventDefault();
+    $('session-zoom-fit').click();
+  });
 
   const sessionLock = $('session-lock');
   sessionLock.addEventListener('click', () => {
@@ -4287,6 +4496,15 @@ function initCourseTimeline(initialParams) {
     if (sessionCalendarKey === key) return;
     if (activeTooltip && sessionCalendar.contains(activeTooltip.track)) hideDeadlineTooltip();
     sessionCalendarKey = key;
+    const startDate = new Date(first * day);
+    const endDate = new Date(last * day);
+    const sameMonth = startDate.getUTCFullYear() === endDate.getUTCFullYear() && startDate.getUTCMonth() === endDate.getUTCMonth();
+    const dateLabel = sameMonth
+      ? (oneDay ? '' : startDate.getUTCDate() + ' – ') + endDate.getUTCDate() + ' tháng ' + (endDate.getUTCMonth() + 1) + ', ' + endDate.getUTCFullYear()
+      : preciseDates.format(first * day) + ' – ' + preciseDates.format(last * day);
+    put($('calendar-dates'), dateLabel);
+    const lessonCount = matches => matches.filter(({entry}) => entry.state !== 'cancelled').length;
+    put($('calendar-count'), lessonCount(sessions) + ' buổi');
     scrollLeftBeforeClockFocus = null;
     sessionCalendarClock = null;
     sessionCalendarStartHour = startHour;
@@ -4307,13 +4525,14 @@ function initCourseTimeline(initialParams) {
     grid.style.setProperty('--hour-step', sessionOffset(1));
     const corner = document.createElement('div');
     corner.className = 'session-day-head session-hours';
-    put(corner, 'Giờ');
+    corner.innerHTML = '<svg class="pixel" aria-hidden="true"><use href="#clock-icon"/></svg>';
+    corner.title = 'Giờ';
     const hours = document.createElement('div');
     hours.className = 'session-day-body session-hours';
     for (let hour = startHour; hour < endHour; hour++) {
       const tick = document.createElement('span');
       put(tick, `${String(hour).padStart(2, '0')}:00`);
-      tick.style.top = `calc(${sessionOffset(hour - startHour)} + 2px)`;
+      tick.style.top = sessionOffset(hour - startHour);
       hours.append(tick);
     }
     const headings = [corner];
@@ -4325,9 +4544,29 @@ function initCourseTimeline(initialParams) {
       heading.classList.toggle('is-today', date === today);
       const weekday = document.createElement('b');
       const calendarDate = document.createElement('span');
+      calendarDate.className = 'session-date';
+      const current = new Date(date * day);
+      const dayNumber = String(current.getUTCDate()).padStart(2, '0');
+      calendarDate.classList.toggle('with-month', !sameMonth);
+      put(calendarDate, sameMonth ? dayNumber : dayNumber + '/' + String(current.getUTCMonth() + 1).padStart(2, '0'));
+      const count = document.createElement('span');
+      count.className = 'session-day-count';
+      const total = lessonCount(matches);
+      put(count, total ? total + ' buổi' : matches.length ? 'Nghỉ' : 'Trống');
+      const colors = document.createElement('i');
+      colors.setAttribute('aria-hidden', 'true');
+      for (const {item, entry} of matches) {
+        if (entry.state === 'cancelled') continue;
+        const pip = document.createElement('span');
+        pip.style.backgroundColor = subjectColor(item);
+        colors.append(pip);
+        if (colors.childElementCount === 3) break;
+      }
+      count.append(colors);
       put(weekday, weekdayLabel(date));
-      put(calendarDate, formatCourseDate(date));
-      heading.append(weekday, calendarDate);
+      heading.title = weekdayLabel(date) + ' · ' + preciseDates.format(date * day);
+      if (date === today) heading.setAttribute('aria-current', 'date');
+      heading.append(calendarDate, weekday, count);
       const column = document.createElement('div');
       column.className = 'session-day-body';
       const lanes = [];
@@ -4358,7 +4597,9 @@ function initCourseTimeline(initialParams) {
           put(title, prefix + item.name);
           bindTimelineTooltip(title, (source, event) => showCourseTooltip(title, item, entry, source, event), () => coursePan);
           const badge = 'Buổi ' + entry.number;
-          put(info.querySelector('.caption-value'), [badge, entry.period.room].filter(Boolean).join(' · '));
+          put(info.querySelector('.caption-value'), badge);
+          put(info.querySelector('.room-value'), entry.period.room || '');
+          button.setAttribute('aria-label', [prefix + item.name, badge, entry.details.title, entry.period.room, periodDates(entry.period)].filter(Boolean).join(' · '));
           button.classList.toggle('has-note', Boolean(entry.note));
           button.replaceChildren(info);
         }
@@ -4378,6 +4619,8 @@ function initCourseTimeline(initialParams) {
         const nextBadge = document.createElement('span');
         nextBadge.className = 'session-now-next';
         nextBadge.hidden = true;
+        nextBadge.innerHTML = '<svg class="pixel" aria-hidden="true"><use href="#sand"/></svg><span></span>';
+        nextBadge.title = 'Thời gian tới buổi tiếp theo';
         badges.append(label, nextBadge);
         line.append(badges);
         column.append(line);

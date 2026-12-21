@@ -1,6 +1,6 @@
 # Deadline Tracker
 
-> **Minecraft v1.55.0** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
+> **Minecraft v1.56.0** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
 
 Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
@@ -84,6 +84,9 @@ Dữ liệu được lưu trong bộ nhớ cục bộ của trình duyệt nếu
 
 Mở tab **Buổi học** để xem từng buổi theo cột ngày và trục giờ dọc. Tab mặc định mở **Tuần lịch**. Cụm **‹ Hôm nay ›**, ô chế độ xem, **Khóa cuộn** và các nút thu phóng nằm dưới **Tổng quan học kỳ**. Ô **Ngày đánh dấu** nằm trong tab **Học phần**. **Hôm nay** giữ chế độ xem đang chọn và tự khóa nếu khoảng đang xem đã chứa thời điểm hiện tại. Đổi khoảng hoặc chế độ xem giữ cụm nút ở cùng vị trí trên màn hình. Các buổi được tạo từ lịch hằng tuần đã nhập. Lịch thiếu thứ hoặc giờ vẫn xem được ở tab **Học phần**.
 
+- Thanh lịch hiển thị khoảng ngày và tổng số buổi, trừ buổi nghỉ. Đầu mỗi cột cho biết ngày, thứ và số buổi. Tối đa ba dấu màu gợi ý các môn trong ngày. Cột hôm nay có viền vàng, đồng hồ cát báo thời gian tới buổi tiếp theo.
+- Mỗi môn dùng cùng màu viền, vật phẩm và cảnh pixel cho các buổi sắp học. Buổi đang học chuyển xanh lá và có thanh XP. Khi ô quá nhỏ, lịch ưu tiên tên môn. Bấm **+** để xem thêm chi tiết.
+- Dùng nút **=** hoặc phím **=** để căn vừa khung giờ học. Khi hôm nay đã nằm trong khung và lịch đã vừa, bấm lại để tới giờ hiện tại. Cột giờ luôn ở bên trái khi vuốt ngang.
 - **Khung buổi học.** Khi có tiết, viền vàng báo đang có lớp và buổi đang diễn ra hiển thị số phút còn lại, phần trăm đã trôi qua và thanh tiến độ. Khi không có tiết, viền tím hiển thị buổi sắp tới và đếm ngược đến giờ bắt đầu.
 - **Duyệt lịch theo tuần.** Bảng buổi học mặc định hiển thị các buổi còn lại trong tuần. Chọn **Tất cả buổi trong tuần** để xem cả các buổi đã qua. Buổi đã qua có màu xám. Dùng mũi tên để lật qua các tuần có lịch hoặc bấm **Tuần hiện tại** để quay về tuần này. Tiêu đề hiện tuần trong năm, tuần của môn và số thứ tự của buổi đang chọn.
 - **Xem riêng một môn.** Bấm thẻ buổi học rồi chọn **Chỉ môn này** để xem toàn bộ các buổi của môn, kể cả buổi đã kết thúc. Bấm **Hủy xem** để quay về chế độ mặc định.
@@ -641,3 +644,9 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 - Chuyển điều hướng, Sổ tay và nút đổi ngày đêm lên thanh đá. Gom thao tác dữ liệu deadline vào menu trên cả máy tính và điện thoại.
 - Đồng bộ ô chọn thứ, bảng buổi học, Sổ tay, thẻ đang học và đồng hồ đếm ngược với giao diện Minecraft. Thẻ nhắc và Sổ tay dùng cùng mốc thời gian với lịch khi giả lập đang học.
 - Giữ nguyên dữ liệu học tập và định dạng nhập xuất. Tùy chọn ngày đêm được lưu riêng ở `deadline-tracker-lighting`.
+
+### v1.56.0 — 21/12/2026 08:56 (UTC+7)
+
+- Làm lại lịch dọc trong tab **Buổi học** với nền hồ và núi, thẻ môn theo cảnh pixel, vật phẩm, nhãn phòng và thanh XP cho tiết đang học. Tất cả hình ảnh được nhúng trong HTML.
+- Thêm khoảng ngày, tổng số buổi, số buổi từng ngày và dấu màu theo môn. Làm nổi cột hôm nay và thời gian còn lại tới buổi kế tiếp.
+- Giữ cột giờ khi vuốt ngang, giảm mật độ nhãn giờ khi thu nhỏ và hỗ trợ phím **=**. Đồng bộ thẻ mẫu với lịch mới.

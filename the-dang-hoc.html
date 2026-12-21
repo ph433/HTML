@@ -20,14 +20,6 @@ body {
   background:linear-gradient(#000b,#000b),var(--dirt) 0 0 / 64px 64px;
   font:12px/1.25 var(--pixel); color:white; image-rendering:pixelated;
 }
-.course-period {
-  container:lesson / size; display:flex; position:relative; overflow:hidden;
-  width:min(184px,95vw); height:158px; --item:5; --live-pct:63%;
-  background:var(--grain) 0 0 / 16px 16px,var(--period-fill);
-  box-shadow:inset 4px 0 0 #8dff8d,inset 0 4px 0 #ffffff30,inset 0 -4px 0 #00000040;
-  text-shadow:1px 1px #10152da6;
-}
-
 .course-item { display:grid; place-items:center; padding:2px; flex:none; background:#727272; box-shadow:inset 2px 2px #0004; }
 .course-item::before {
   content:""; width:var(--icon-size); height:var(--icon-size);
@@ -51,87 +43,181 @@ body {
   .lesson-live-fill { transition:width .3s steps(4); animation:xp-flash 3s steps(1) infinite; }
   @keyframes xp-flash { 90% { filter:brightness(1.25); } }
 }
-.period-info { width:100%; padding:8px 8px 6px 10px; display:flex; flex-direction:column; gap:5px; overflow:hidden; }
-.period-top { display:flex; align-items:center; gap:7px; color:#ffefbd; }
-.period-clock { white-space:nowrap; font-size:12px; font-weight:750; }
-.period-top .course-item { --icon-size:24px; }
-.period-info b { pointer-events:auto; align-self:flex-start; max-width:100%; line-height:1.28; overflow:hidden; }
-.period-caption { color:#f1f5ff; font-size:11px; font-weight:550; }
-@container lesson (max-height:108px) or (max-width:125px) {
-  .period-top .course-item { display:none; }
-  .period-info { gap:2px; padding:5px 4px 4px 7px; font-size:12px; }
-  .period-clock { font-size:11px; }
+:root {
+  --frost:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAqCAMAAAB7ha4AAAAAG1BMVEUAAAA5fMH/67wcQHWJ3P8oVJcJGTAQJVAzdbQXOt4dAAAAAXRSTlMAQObYZgAAAf5JREFUSMfNlItyxCAIRaOssP//xQ0gCsZN89hMe2fqxqgcuJguy3GlE3uvKOWzhKf3/wflv07AlG4t38fr7fiKHQAPVzAHfBF6HHBJr9fjgFIuII53/yLgbAVfQczuQFpVRPMzeBs6B1hBhDuEA21IyQNcLAMg3ivBAwpwsNqMRwBrsNZtHtdHIiW4O5DW572meRcgAGCtAB2AHxGxlgXu2C8AXSEiAM4mWUoSjEsolb4F+O0joucgNpAAWElTArQKeFh0jcQiLPW0224A3Wc/6nqxsx5g2crIJ5ZWgJTFbyV5A0C1dQOAlpsBkgI0FhSrwAGgYls+ktD6VzJ4cT/BAQgGYQuoeWC1aI3UAIOyo/LUCLQF+Gyt5kkFXHEq8EmGMkACqwo/ATL7hrGC4gh5CmCGzp1t9SJ1gEHrFXaAkdKC92CFJHhK1IVtXDy0YYPqTRLLZmadArhfDygVMIiiUG+Kiqfy8Y625brhPZP8u+lT2qiep47aAHAPMEgTdUlTe+gA+6wzRh0E1IgR5Z8WP42A4swQc4bw8n2a3zZgpAwAV1moQP2dVFC9CIDmUwPgFYDvazShxdDlhY7IHYiAYLp5xK/pMqBYf+X1r4fEIpuSq5JCtW6tXSDq0H0AoZsOd2ACgOGGRtdDfg2w7fDYOD0kG94bQOgEkTvM4w/hKSymX7HZRAAAAABJRU5ErkJggg==");
+  --grove:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAqCAMAAAB7ha4AAAAAGFBMVEUAAAD/6IM4jXwHHSMILisUS0Uja2Emc2kGRb8oAAAAAXRSTlMAQObYZgAAAgZJREFUSMftlIuOhDAIRSsP/f8/3gotUFqdmY3JZpMhmdhRvIcLraV848nY4h/462pKwWflZkf4WfqnQYT4sIdUP34BDwLgnYc03iYZMr5+/81groqTgQd7RPT/AMOHqQP2/R7AzL80IDMA2FlCeUrg8M3gXwNUkUH1eUeLKhqMCOBtiiZSBOyXgC7NbgMg9nTRd0nU2bK0iJYO5MIGYGMp4NoPO0DUDYDME6D02tkgFVCHdgL25CM60NZ0gOojUhyyO5A8BZyl1J/2dAE43UnmGhCi7VetWPxyDHUwt2kEgK1qPiZAMYDm8AiwpnlXQMP1qRsQAN8AWFJgBRArwA7wNxIAly1Cz3YAMETSxqfsJtPnqB9iGkEA1LcUYPpgB6dZASP3ywyI4ltyQBkAoVt7AFgBtv9rtOk1Pdmm8gGcWsQpNr6IYMABOAH05MUtkYXrMfBhx05NDdLTRQ2hqwY4PRD2h+f/4wzmo0et0dbHppc1IA3ZAOiA09txH4LoZVJ7VeVJlSh+TXPMgFi/hRWEw4oGwHDfSmktSj2B1qc6lQ7oRc+oVwC6iOTAAAHhUIqA9qT5o1vAegMto1w9iChla2HH9Qb6FGDnZYjeHbJN57l+8XVxoXb0KMr28p3Cvf06q3nj43i7WJlBK5cdT9ARARiUKALCQcOsR6N0bpUD8vYfC+rrH6bqI8xR4NQRAAAAAElFTkSuQmCC");
+  --mesa:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAqCAMAAAB7ha4AAAAAG1BMVEUAAADTXVT/3JRHHCuXP0gmDiFlKjr/oWCWOEPYPVAUAAAAAXRSTlMAQObYZgAAAedJREFUSMfdldtywyAMRAHJav//i4skJMTFdtpOk0n3IZkA3oNWmKR0r1zyA6t+o7/2/xtQedauX4p8dS3/puSnHfI3E5jeDND7+a4VJMT6cQAcLPY/fIpE/PUzazIlOkxSgRnuAbKjjT5UOwBS9HcAdT0EKKwtgPaATQU5M2CPmCqwjrKFN0ApXkEJJSjlUYCYmr0DTKkZzqr2rOrPseIFQE2BLgCLeQTQFQB1AwSDJJ4ekSZIQL4HVh4rmBEBwAugsEchb0W2ZvNuU29PBAjEKuiALNdBpoa3Cor32ZsxAlSlrsccKPo8NackwbXg6xbMv5Vc/TBGbQACz5AfwFgG2sujTq0zsoUs42QMBdAWwJMAVjJ6Rs3JGGqaNb4wgW3tBUBSnABkRq0mrNHlYcIBKAAxdDc5Tfy+TQA61QDwD51qsd0A6MJcAZa9W/fTYZFAsIb4opUIkFvj8wF1gPwcAccAWCu4da9L+vvabcNNqgAfMGTTZIconiN59IOdvwN6TQHQ7TT7qjWd6RLyf8sWVwQMghPdAOAcEGuEcy3p+N254DSiM6MhuvCzdWRK307mNwCBsQKIJsCUbvzD2Y7D5rF2CoaIFmdYBlO0XA/Z+mg7qXcA73byLsG8MLL6yFLBptLOAvgCLuMpocrDHsoAAAAASUVORK5CYII=");
+  --geode:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAqCAMAAAB7ha4AAAAAG1BMVEUAAACJVcv/s//lnP8lFEdAJHdYM5saETlSM5URpnqPAAAAAXRSTlMAQObYZgAAAg1JREFUSMftlVtywyAMRQFLKPtfcfVAIDB200n91d6ZOpCYeyQhaEr/+iXlp/3L44TfNiwPB/y3dTzsD08DDngcgM8g/KTsAIion5+Q+awbAi4A/AfwEUEetdYToIi36j3A5aWRc2aTep8BfpLCANS5VUcCawpvXnES4JHU3wB0cLHazuIK8B3XmGq9dS52Kcrio2cgE0rijz18Ivo5QH9t1cUDMmaLUwFAFrX4pQng36LF07QrigCw6NsFpftxAtRGaP6UwFQ9JqvoDiCu/FJhQB0ZRAD1DATACgB080uAr9QMHAADABFgKyUDigAMJdLnBpAd0G0tsw4oe0An5L4YDZJVkTD8zbZktJMsACi6MlkPbQCLGCBJWS+uERigUA4ZFMBewD0g5xmwx0oVmWsApAiQI7HJoAZAKELwz3sAXgKE4fZaOdzZngC5bw/XTTOfADADvIXPJVhYuX9b/IUZgBFQtoAXy55B5v66kgDkOuAXdaSAyj+kWBJ43Wrgu2sU+n2jAHAAD8kVS/R6QwtgDBXAR2IF4HcAuzf6VINSMyLwgYx0ov8+IdEQTP26A8hRDtO2AmCsNJfW8GcAwD1g2o4OCA4avSdU5ZHgpPncDZ0rtebuxWpTSeAnAIjxw7tKtimnWMLeA0TitoHuAa36ltxa1bnAA0ARD6Ms3kNdaay+AXh78McGABGw6gvV1y02XPxR6AAAAABJRU5ErkJggg==");
+  --falls:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAqCAMAAAB7ha4AAAAAG1BMVEUAAAAynJvK/IYRVWoHHDIHM0gWeIGD7OUfiZSNC91cAAAAAXRSTlMAQObYZgAAAghJREFUSMflleu24yAIhYOA0/d/4hG5iOZy0jXJ/Dms1bS1sj/YmHTbjgK27av1bwPKU0pnBb6lf1F4ebaDN8R/Wbx0CH5TuTji/wDoXQAz0cOIGUD0KIAtFsBD06j1VQBAAJJF3GdAx4CW8CWg7jogjX8HAEATDIDFhg7oBFpSWkW3EXcAPHdyB9BdaBdQ/QOAz8DmrZ2ApVSLK32PuQNEA9DoADsKPW8G6IkbDxeTq23fH629XfN4RVQyh0W6RtFsf3MCuhUD0A1pmgIQVQOUBMAEkGwHtM2IxSQywB2HcDwADSHZ3B0PAOp90YUBSC1aQ9Q7oU8Gwz7YAVgANAEwZiCV9/eKpwF5oPYlAJTiEoBF+pTfSlI8g1XqAKI7gChDjwLINJo31V6j+iC05QAwqKxvU6EMwFFBflrlMUtTkADDoi8B06z9pDZhqMl9v5UcwCrrt7CVqg9TnBzs8ZkDPgeRABKydAKgHwGGcU5rSNRabgmA3QOTFNPWr/0A8zVAXZmW1GYFWOmuewQomawNu7RWD6tPurGtl1S6f7SvW+rGft0BwpJ1ElqckEf/+axbB9mctO9zEfHHSHmodslaAuDV/TMAx1HJAB6EIyHeaD8Zvw+WGSeAzjeVz1OZnAG8C+01a4/8IJgcHxJyqXcAn5S+AI4aWf6T83yjyhWZqptO6I/yzH8BuB0maq4z15UAAAAASUVORK5CYII=");
+  --fort:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAqCAMAAAB7ha4AAAAAG1BMVEUAAAAXJ0aXuO7/zWNlf7orO2UPFzA6UIZQYqHQ6l9+AAAAAXRSTlMAQObYZgAAAdVJREFUSMfNlYuSwyAIRaWK5v+/eAVfYDSatuksM81DzT1cMKkxzwS8OB5S/z8Auz14BjyXewz3NODrDgYFfwqA+AsAQPt9GLZPF2N8AnC0QQYO8vn1ygAK77/g4LcAaoMCeP8MAN8ETD4RraMuRqCI6jYB6q415q4bdxPwfr1aRycArtoUEMKqSD1A9UADUFRsCLh0ENUIgB0AE8CXO1Vmzmgf4L1zpEJuVgC+HAHsCGCXgDTt2VzWj37pQD0blW4MKLEHwGuAixs1oNwya4ClcS5OBSDrY8ibATWAZmQPzoDAgDLOq2tfXJJkQsj6mKSTN6e+C3anRJAsqAgNw51J/ipg4UAD3AUAC4Ai+eMz7gDUONRcXamSAMS8nVMJbDkgSF1ctLJ8UHJ02xaEmwAYlWgUtu2Bew7i8qlooJp35dlqcn7FyptWnzwOm881qL9HH5eAOG/khExNipwGlHhWs+1dqAD6MkhusULTxzqsAowcJEC9BrFgCOhL1Pb2BODBC4BaMQXkAsaP4BgAcigeTD6L3FMIXf6jDQPgxIEGwM1YAKAfehewvd6U+gP0jSi1i4N5Elrp7gJ6Zd2P6rwB5GzJoH+Ib017B1YA1XyZlNpEvdAfxzEpRbxC+PoAAAAASUVORK5CYII=");
+  --spring:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAqCAMAAAB7ha4AAAAAGFBMVEUAAABjnzUIIBz//48NNB4cUSw7cy44bTYvfzXsAAAAAXRSTlMAQObYZgAAAdpJREFUSMftlAlywyAMRS0hOfe/cdECCAyJXTftZKaaxLFZ/tOXcLbtdsB9ic+KTzKMfwBIZ/eeKCQRIl6UvZY/VsB74h9wCBoetclG+Il3izkrHgz8oAWiXwXA2wB7jrc4IO0BQAEorxIahplPKo5vvyoaQAJrmJk7AHoBYAeINFv4ToBm+WnxLTMlzAD+w41wDuALDUAWBsAlgLl6yJcCKJChfvbop6cBWAQpNLkD5NEKeQoAkBV5vAeIPmMXW+k1MHADwADYgzMDbApgA7D3gPZRvzoQANDCQStdqlN2Y4n7j1sYAGZBxIIDKDq9fm2Tz7M7CICjA70mI1BvIQvtWod10BC8ACDuc4C18goAF4BQ0APgtYNcTPaNrieDKhoBfADM9ZOQtc26ISkAKOoHgAx26Yz62mb5AEM9PfMC1bfLGFiOMIYt+ft4sF5fx7cB60jZTntyHdeSO0V0wA1b3Rj1wVmPiMq6Up8B50c866YCwCOgZFFvXN+Cn5WrNXSsk+HaMQ2AcrsSjfgFQId6QIgKWKcu46Nkydv3Fxe5RHQxpgdIU44J3gd4YXrXJjz8VdRF3dRhXau2A8ZT36mEiQVg1pbOQlw/4zRA0T4F0ENcStTJTXabwy/NzyHymDCxNAAAAABJRU5ErkJggg==");
 }
-@container lesson (max-height:74px) or (max-width:94px) {
-  .period-caption { display:none; }
-  .period-clock { font-size:10px; }
+/* Cảnh khối gắn với vật phẩm. Viền dùng cùng màu với dấu buổi trên bảng tuần. */
+#session-calendar .course-period {
+  --rim:var(--subject,#90bbff); --sky:#264d83; --base:#142b4b; --scene:var(--frost);
+  container:lesson / size; isolation:isolate; position:absolute; display:flex; align-items:stretch;
+  top:calc(var(--session-top) + 2px); left:calc(var(--session-left) + 3px);
+  width:calc(var(--session-width) - 6px); height:max(16px,calc(var(--session-height) - 4px));
+  min-height:0; padding:0; white-space:normal; text-indent:0; text-decoration:none; text-align:left;
+  overflow:hidden; overflow-wrap:anywhere; font:13px/16px var(--pixel); text-shadow:1px 1px #070d1c,1px 2px #070d1c66;
+  border:2px solid var(--rim); color:#fff; background:linear-gradient(135deg,var(--sky),var(--base) 95%);
+  box-shadow:0 0 0 1px #040a15,0 2px 0 1px #030814cc,inset 2px 2px #ffffff30;
 }
-@container lesson (max-height:44px) or (max-width:74px) {
-  .period-info { padding:2px 4px 1px 6px; justify-content:center; }
-  .period-top { display:none; }
-  .period-info b { display:block; white-space:nowrap; text-overflow:ellipsis; font-size:11px; }
+#session-calendar .course-period:is([data-item="3"],[data-item="8"]) { --sky:#146050; --base:#0d353b; --scene:var(--grove); }
+#session-calendar .course-period:is([data-item="2"],[data-item="5"],[data-item="7"],[data-item="11"]) {
+  --sky:#813f3e; --base:#3e2133; --scene:var(--mesa);
 }
-.meta-icon, .live-status { display:none; }
+#session-calendar .course-period:is([data-item="9"],[data-item="12"]) { --sky:#633d91; --base:#301c59; --scene:var(--geode); }
+#session-calendar .course-period[data-item="1"] { --sky:#155968; --base:#0d3146; --scene:var(--falls); }
+#session-calendar .course-period:is([data-item="4"],[data-item="6"],[data-item="10"]) {
+  --sky:#49568d; --base:#212b54; --scene:var(--fort);
+}
+#session-calendar .course-period[data-phase=ended] { --rim:#8594ac; --sky:#38465c; --base:#202938; color:#d3ddec; }
+#session-calendar .course-period.session-cancelled { --rim:#ab8896; --sky:#473542; --base:#221d31; opacity:.85; }
+#session-calendar .course-period[data-phase=active] {
+  --rim:#acff74; --sky:#326534; --base:#123526; --scene:var(--spring);
+  box-shadow:0 0 0 1px #040a15,0 0 14px #90ff6238,inset 2px 2px #d7ff9838;
+}
+#session-calendar .course-period[aria-pressed=true] {
+  z-index:2; border-color:#fff6a1; outline:2px solid #ffcc49; outline-offset:0;
+}
+#session-calendar .course-period:focus-visible { outline:2px solid white; outline-offset:0; }
+@media(hover:hover) {
+  #session-calendar:not(.dragging) .course-period:hover { filter:brightness(1.15); border-color:white; }
+}
+#session-calendar .course-period:active { filter:brightness(.92); }
+.period-info,.period-info * { pointer-events:none; }
+.period-info {
+  display:flex; flex-direction:column; width:100%; gap:5px; padding:7px 8px; overflow:hidden;
+  box-shadow:inset -2px -3px #060c2166;
+}
+.period-info::before {
+  content:""; position:absolute; inset: auto 0 0; height:min(48%,102px); z-index:-1;
+  background:var(--scene) center bottom / min(100%,300px) 100% repeat-x;
+}
+[data-phase=ended] .period-info::before { filter:grayscale(.85); opacity:.55; }
+.session-cancelled .period-info::before { display:none; }
+.period-top { display:flex; align-items:center; gap:7px; flex:none; }
+.period-top .course-item {
+  --icon-size:22px; padding:2px; border:2px solid; border-color:#070e21a6 #ffffff47 #ffffff47 #070e21a6;
+  background:#050c2099; box-shadow:inset 2px 2px #05091147;
+}
+.period-top .course-item::before { filter:drop-shadow(1px 2px #02061299); }
+.clock-value { white-space:nowrap; font-size:12px; color:color-mix(in srgb,var(--rim) 65%,white); text-shadow:1px 1px #081124; }
+.period-info b {
+  pointer-events:auto; align-self:flex-start; max-width:100%; line-height:16px; padding-bottom:2px; margin-bottom:-2px;
+  font-weight:400; text-wrap:balance; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden;
+}
+.period-caption { display:flex; flex:none; gap:6px; align-items:center; white-space:nowrap; font:11px/16px var(--pixel); }
+.caption-value { color:#f3f6ff; }
+.room-value { min-width:0; overflow:hidden; text-overflow:ellipsis; padding:1px 4px; background:#040a1c9e; color:#ffedbc; }
+.room-value:empty { display:none; }
+.session-cancelled .period-info b { text-decoration:line-through; }
+.session-cancelled .caption-value { color:#ffb2bd; }
+.period-info .lesson-live-bar,.period-info .live-status { display:none; }
+[data-phase=active] .period-info {
+  gap:4px; padding:6px 7px; box-shadow:inset -2px -3px #060c2166;
+}
 [data-phase=active] .period-info .live-status {
-  display:inline-flex; order:1; align-self:flex-start; align-items:center; gap:6px;
-  color:#c8ffd0; background:#102b1dcc; border:1px solid #61d986;
-  border-radius:0; padding:1px 6px; font:700 10px/14px system-ui;
+  display:inline-flex; align-items:center; align-self:flex-start; gap:6px; order:1; margin-top:auto;
+  background:#0a2218e8; color:var(--stage); font:10px/14px var(--pixel); padding:1px 5px; border:1px solid;
 }
-.live-dots { display:inline-flex; align-items:center; gap:3px; }
-@container lesson (max-height:145px) {
-  [data-phase=active] .period-info { gap:2px; padding:4px 6px 4px 9px; }
-  [data-phase=active] .period-info b { flex:none; font-size:13px; line-height:15px; }
+[data-phase=active] .period-info .lesson-live-bar {
+  display:flex; order:2; gap:4px; font:11px/14px var(--pixel); flex:none; padding:2px 4px;
+  background:#081d16dc; color:#fff899;
 }
-@container lesson (max-height:131px) {
-  [data-phase=active] .period-info .live-status { position:absolute; top:3px; right:3px; padding:2px 4px; line-height:0; gap:0; }
-  [data-phase=active] .period-info .live-label { display:none; }
+#session-calendar .course-period:not([data-stage]) :is(.live-status,.lesson-live-bar) { display:none; }
+.period-info .lesson-live-track { height:10px; }
+/* Co giãn nội dung theo mức thu phóng và số buổi trùng giờ. */
+@container lesson (min-width:220px) and (min-height:160px) {
+  .period-info { padding:12px; gap:8px; }
+  .period-info b { font-size:16px; line-height:20px; }
+  .period-caption,.clock-value { font-size:13px; }
+  .period-top .course-item { --icon-size:28px; }
+  .period-info .lesson-live-bar { width:min(100%,300px); }
+  .period-info::before { height:min(54%,240px); background-size:min(100%,600px) 100%; }
 }
-.period-info .lesson-live-bar { display:none; }
-@container lesson (min-height:95px) and (max-height:131px) {
-  [data-phase=active] .period-info .lesson-live-bar {
-    display:flex; position:absolute; bottom:6px; left:10px; right:10px; font-size:10px; gap:4px; line-height:11px;
-  }
-  [data-phase=active] .period-top .course-item { display:none; }
-  [data-phase=active] .period-info { padding:5px 8px 20px; gap:1px; }
-  [data-phase=active] .period-info b { max-height:42px; line-height:14px; }
+@container lesson (min-width:600px) and (min-height:300px) {
+  .period-info::before { height:70%; background-size:100% 100%; }
+  .period-info b { font-size:20px; line-height:25px; }
+  .period-info { padding:18px; gap:12px; }
+}
+@container lesson (min-height:200px) { .period-info b { -webkit-line-clamp:5; } }
+@container lesson (max-height:120px) or (max-width:148px) {
+  .period-info { padding:6px; gap:4px; }
+  .period-top .course-item { --icon-size:18px; }
+  .clock-value { font-size:11px; }
+  .period-info b { font-size:12px; line-height:15px; }
+  .period-caption { font-size:11px; line-height:14px; gap:4px; }
+  .period-info::before { height:43%; }
+}
+@container lesson (min-height:144px) and (max-width:148px) {
+  .period-info b { -webkit-line-clamp:5; }
+}
+@container lesson (max-height:161px) {
+  [data-phase=active] .period-info { padding:5px 6px; gap:3px; }
+  [data-phase=active] .period-info .live-status { position:absolute; right:6px; top:6px; padding:3px; }
+  [data-phase=active] .live-label,.has-note .period-info .live-status { display:none; }
+  [data-phase=active] .period-top .course-item { --icon-size:16px; }
+  [data-phase=active] .clock-value { font-size:11px; }
+  [data-phase=active] .period-info .lesson-live-bar { margin-top:auto; }
+}
+@container lesson (max-height:126px) {
+  [data-phase=active] .period-info { padding:4px 5px; gap:2px; }
+  [data-phase=active] .period-info b { font-size:12px; line-height:15px; }
+  [data-phase=active] .period-caption { font-size:11px; line-height:14px; }
+  [data-phase=active] .period-info .lesson-live-bar { font-size:10px; line-height:11px; padding:1px 2px; }
   .period-info .lesson-live-track { height:8px; }
 }
-@container lesson (min-height:132px) {
-  [data-phase=active] .period-info { padding:8px 10px; gap:3px; }
-  [data-phase=active] .period-info b { max-height:calc(100cqh - 102px); line-height:15px; }
-  [data-phase=active] .period-info .lesson-live-bar { display:flex; order:2; gap:5px; font-size:10px; }
-  .period-info .lesson-live-track { height:10px; }
+@container lesson (max-width:153px) or (max-height:113px) {
+  [data-phase=active] .period-info .live-status { display:none; }
+}
+@container lesson (max-height:113px) or (max-width:120px) {
+  .period-info { padding:4px 5px; gap:2px; }
+  [data-phase=active] .period-info { padding:3px 5px; gap:1px; }
+  .period-top .course-item { display:none; }
+  .period-caption,[data-phase=active] .period-caption { font-size:10px; }
+  .period-info b,[data-phase=active] .period-info b { font-size:12px; line-height:14px; }
+  .period-info::before { height:32%; opacity:.68; }
+}
+@container lesson (min-width:133px) and (min-height:102px) and (max-height:113px) {
+  .period-top .course-item { display:grid; --icon-size:16px; padding:1px; }
+}
+@container lesson (min-height:89px) and (max-height:95px) {
+  [data-phase=active] .period-info b { font-size:11px; line-height:12px; }
+}
+@container lesson (max-height:88px) or (max-width:108px) {
+  .period-info::before { display:none; }
+  .period-info b { -webkit-line-clamp:2; }
+  .period-caption { line-height:12px; }
+  [data-phase=active] .period-caption { display:none; }
+  .period-info .lesson-live-bar::before { display:none; }
+  .clock-value,[data-phase=active] .clock-value { font-size:10px; }
+}
+@container lesson (max-height:68px) or (max-width:105px) {
+  .period-caption,[data-phase=active] .period-info .lesson-live-bar { display:none; }
+}
+@container lesson (max-height:54px) or (max-width:84px) {
+  .period-info,[data-phase=active] .period-info { padding:0 4px; justify-content:center; }
+  .period-top { display:none; }
+  .period-info b,[data-phase=active] .period-info b { font-size:11px; line-height:12px; }
+}
+@container lesson (max-height:25px) {
+  .period-info b { display:block; white-space:nowrap; text-overflow:ellipsis; }
 }
 
-@container lesson (max-width:116px) {
-  [data-phase=active] .period-info .live-status { display:none; }
-  [data-phase=active] .period-info .lesson-live-bar::before { content:none; }
-  [data-phase=active] .period-info .lesson-live-bar { gap:3px; }
-}
-@container lesson (max-width:80px) {
-  [data-phase=active] .period-info .lesson-live-bar { display:none; }
-}
-.period-info b { font-size:12px; font-weight:400; }
-.period-top .period-clock { font-size:11px; font-weight:400; }
-.period-info .period-caption { font-weight:400; }
-[data-phase=active] .period-info .live-status { background:#151515; font:11px/14px var(--pixel); color:var(--stage); border-color:currentColor; }
-#session-calendar .course-period[data-phase=active] { --period-fill:#265f2c; }
-@container lesson (max-width:138px) {
-  [data-phase=active] .period-top .course-item { display:none; }
-  [data-phase=active] .period-top .period-clock { font-size:10px; }
-}
-@container lesson (max-height:131px) and (max-width:140px) {
-  [data-phase=active] .period-info .live-status { display:none; }
+#session-calendar .course-period {
+  position:relative; top:0; left:0; width:min(186px,95vw); height:164px; --item:5; --live-pct:63%;
 }
 </style>
 <main id="session-calendar">
-  <article class="course-period" data-phase="active" data-stage="half" aria-label="Đang học">
+  <article class="course-period" data-item="5" data-phase="active" data-stage="half" aria-label="Đang học">
   <span class="period-info">
     <span class="lesson-live-bar"><span class="lesson-live-track" aria-hidden="true"><span class="lesson-live-fill"></span></span><span class="lesson-live-percent">63%</span></span>
     <span class="live-status"><span class="live-dots" aria-hidden="true"><i class="dot-start"></i><i class="dot-half"></i><i class="dot-end"></i></span><span class="live-label">Một nửa</span></span>
     <span class="period-top"><span class="course-item" aria-hidden="true"></span><span class="period-clock"><span class="clock-value">12:30–15:00</span></span></span>
     <b>Kiến trúc và hệ điều hành máy tính</b>
-    <span class="period-caption"><span class="caption-value">Buổi 10 · B-07.02</span></span>
+    <span class="period-caption"><span class="caption-value">Buổi 10</span><span class="room-value">B-07.02</span></span>
   </span>
   </article>
 </main>
