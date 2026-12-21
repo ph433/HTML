@@ -1530,6 +1530,51 @@ body.night .session-gutter-now.in-lesson {
   .session-gutter-now::after { width: 6px; right: -7px; }
 }
 
+/* Bố cục mới cho thẻ buổi học trên lịch dọc (v1.58.0) */
+.slot-countdown {
+  font: 11px/15px var(--pixel); white-space: nowrap;
+  padding: 1px 6px 2px; border: 1px solid #ffffff30; background: #00000059;
+  color: #e6d6ff;
+}
+.slot-countdown[data-state="upcoming"] { color: #e7d1ff; border-color: #b78aff88; background: #2d1c48cc; }
+.slot-countdown[data-state="active"] { color: #b6ff9c; border-color: #6ce87a99; background: #143619cc; }
+.slot-countdown[data-state="ended"] { color: #c4c4ce; border-color: #7c7c8866; background: #1e1e24b8; }
+.slot-countdown[data-state="cancelled"] { color: #ffb3b8; border-color: #ff6e7888; background: #3e141acc; }
+.week-value { color: #d8e2ff; font-size: 11px; opacity: .92; }
+.period-info .lesson-step {
+  width: min(100%, 140px); height: 5px; margin-top: 1px; flex: none;
+  background: repeating-linear-gradient(90deg, transparent 0 9px, #121216 9px 11px),
+    linear-gradient(to right, var(--rim) var(--position, 0%), #ffffff24 var(--position, 0%));
+}
+[data-phase="ended"] .period-info .lesson-step { opacity: .65; }
+.period-bottom {
+  display: flex; align-items: center; gap: 4px; flex-wrap: nowrap;
+  margin-top: auto; flex: none; font: 10px/14px var(--pixel); min-width: 0;
+}
+[data-phase="active"] .period-bottom { margin-top: 0; }
+.period-bottom .clock-value { flex: none; font-size: 10px; }
+.period-bottom .room-value {
+  margin-left: 0; font-size: 10px; padding: 0 3px;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+@container lesson (min-width: 115px) and (min-height: 82px) {
+  .period-top .course-item { display: grid; --icon-size: 16px; padding: 1px; }
+}
+@container lesson (max-height: 113px) {
+  .period-info { padding: 3px 5px; gap: 1px; }
+  .period-info b { -webkit-line-clamp: 2; font-size: 11px; line-height: 13px; padding-bottom: 0; margin-bottom: 0; }
+  .period-caption { font-size: 10px; line-height: 13px; gap: 4px; }
+  .week-value { font-size: 10px; }
+  .period-info .lesson-step { height: 4px; }
+  .slot-countdown { font-size: 10px; padding: 0 4px 1px; }
+}
+@container lesson (max-height: 82px) or (max-width: 114px) {
+  .period-info .lesson-step, .week-value { display: none; }
+}
+@container lesson (max-height: 68px) or (max-width: 105px) {
+  .period-bottom { display: none; }
+}
+
 /* 6. Hiệu ứng Pixel (Đom đóm/Sao trời, Pop-in, Nhịp Live & Hạt XP) */
 .hero { overflow: hidden; }
 .hero-copy, .hero .actions { position: relative; z-index: 2; }
@@ -1711,7 +1756,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.57.9</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.0</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -2210,9 +2255,11 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
   <span class="period-info">
     <span class="lesson-live-bar"><span class="lesson-live-track" aria-hidden="true"><span class="lesson-live-fill"></span></span><span class="lesson-live-percent"></span></span>
     <span class="live-status"><span class="live-dots" aria-hidden="true"><i class="dot-start"></i><i class="dot-half"></i><i class="dot-end"></i></span><span class="live-label">Bắt đầu</span></span>
-    <span class="period-top"><span class="course-item" aria-hidden="true"></span><span class="clock-value"></span></span>
+    <span class="period-top"><span class="course-item" aria-hidden="true"></span><span class="slot-countdown"></span></span>
     <b></b>
-    <span class="period-caption"><span class="caption-value"></span><span class="room-value"></span></span>
+    <span class="period-caption"><span class="caption-value"></span><span class="week-value"></span></span>
+    <span class="lesson-step" aria-hidden="true"></span>
+    <span class="period-bottom"><span class="clock-value"></span><span class="room-value"></span></span>
   </span>
 </template>
 
@@ -5079,10 +5126,26 @@ function initCourseTimeline(initialParams) {
           bindTimelineTooltip(title, (source, event) => showCourseTooltip(title, item, entry, source, event), () => coursePan);
           const badge = 'Buổi ' + entry.number;
           put(info.querySelector('.caption-value'), badge);
+          const wk = courseWeekLabel(item, courseWeekStart(bounds.start)).replace(/^Tuần\s+môn\s+học\s+/i, 'Tuần ');
+          put(info.querySelector('.week-value'), `(${wk})`);
+          info.querySelector('.lesson-step').style.setProperty('--position', `${(entry.number / Math.max(1, entry.count) * 100).toFixed(1)}%`);
           put(info.querySelector('.room-value'), entry.period.room || '');
           button.setAttribute('aria-label', [prefix + item.name, badge, entry.details.title, entry.period.room, periodDates(entry.period)].filter(Boolean).join(' · '));
           button.classList.toggle('has-note', Boolean(entry.note));
           button.replaceChildren(info);
+        }
+        const slotCd = button.querySelector('.slot-countdown');
+        if (slotCd) {
+          const slotPhase = entry.state === 'cancelled' ? 'cancelled' : phase(bounds, now);
+          slotCd.dataset.state = slotPhase;
+          let cdText = slotPhase === 'cancelled' ? 'Nghỉ' : 'Đã xong';
+          if (slotPhase === 'upcoming' || slotPhase === 'active') {
+            const leftMs = localCourseTimestamp(bounds[slotPhase === 'upcoming' ? 'start' : 'end']) - courseNowMs();
+            const mins = Math.max(0, Math.floor(leftMs / minute));
+            const d = Math.floor(mins / 1440), h = Math.floor(mins / 60) % 24, m = mins % 60;
+            cdText = d ? (h ? `${d}d${h}h` : `${d}d${m}m`) : h ? `${h}h${m}m` : mins ? `${mins}m` : '<1m';
+          }
+          put(slotCd, cdText);
         }
         return { button, lane };
       });
