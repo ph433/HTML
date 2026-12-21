@@ -1524,47 +1524,56 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
   #session-preview-list .lesson-tile::after,
   #session-calendar .course-period::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
-    background: linear-gradient(115deg, transparent 22%, #fff8c455 48%, #ffffff70 52%, transparent 78%);
-    transform: translateX(-120%); opacity: 0;
+    background: linear-gradient(115deg, transparent 20%, #fff8c466 46%, #ffffff8c 50%, #fff8c466 54%, transparent 80%);
+    transform: translateX(-125%); opacity: 0;
   }
   #session-preview-list .lesson-tile:hover::after,
   #session-calendar:not(.dragging) .course-period:hover::after {
-    opacity: 1; transform: translateX(120%); transition: transform .48s ease-out, opacity .15s linear;
+    opacity: 1; transform: translateX(125%); transition: transform .45s ease-out, opacity .12s linear;
   }
   :is(#session-calendar .course-period, #session-preview-list .lesson-tile):is([aria-pressed="true"], .is-live, [data-phase="active"])::after {
-    opacity: .75; animation: mc-enchant-sweep 3.8s ease-in-out infinite;
+    opacity: .9; animation: mc-enchant-sweep 2.8s ease-in-out infinite;
   }
   @keyframes mc-enchant-sweep {
-    0%, 55% { transform: translateX(-120%); }
-    100% { transform: translateX(120%); }
+    0%, 35% { transform: translateX(-125%); }
+    100% { transform: translateX(125%); }
+  }
+  /* Icon vật phẩm lơ lửng nhẹ trên các thẻ chưa qua */
+  #session-calendar .course-period:not([data-phase="ended"]):not(.session-cancelled) .course-item::before,
+  #session-preview-list .lesson-tile:not(.is-past):not([data-state="cancelled"]) .course-item::before {
+    animation: mc-item-float 2.6s ease-in-out infinite;
+  }
+  @keyframes mc-item-float {
+    0%, 100% { transform: translateY(1px); }
+    50% { transform: translateY(-3px); }
   }
   #session-preview-list .lesson-tile:hover {
     transform: translateY(-3px); border-color: #fff;
-    box-shadow: 0 4px 0 #000a, 0 0 12px #ffffff40;
+    box-shadow: 0 5px 0 #000a, 0 0 14px #ffffff55;
   }
   #session-calendar:not(.dragging) .course-period:hover {
     transform: translateY(-2px); filter: brightness(1.18);
-    box-shadow: 0 0 0 2px #fff, 0 4px 0 2px #000a, 0 0 14px #ffffff4d;
+    box-shadow: 0 0 0 2px #fff, 0 4px 0 2px #000a, 0 0 16px #ffffff59;
   }
   :is(#session-calendar .course-period, #session-preview-list .lesson-tile):is(:hover, [aria-pressed="true"]) .course-item::before {
-    animation: mc-item-bob 1.1s steps(2) infinite;
-    filter: drop-shadow(0 0 5px #ffff88aa);
+    animation: mc-item-bob .9s steps(2) infinite;
+    filter: drop-shadow(0 0 6px #ffff88cc);
   }
-  @keyframes mc-item-bob { 50% { transform: translateY(-4px) scale(1.08); } }
+  @keyframes mc-item-bob { 50% { transform: translateY(-4px) scale(1.1); } }
   #session-calendar:not(.dragging) .course-period:hover .period-info::before {
-    filter: brightness(1.14); transition: filter .16s steps(2);
+    filter: brightness(1.14); transform: scale(1.03); transition: filter .16s ease-out, transform .2s ease-out;
   }
   #session-preview-list .lesson-tile[aria-pressed="true"] {
-    animation: mc-tile-select 2s steps(3) infinite;
+    animation: mc-tile-select 2s ease-in-out infinite;
   }
   @keyframes mc-tile-select {
-    50% { border-color: #ffe27a; box-shadow: inset 0 0 0 1px #ffe27a, 0 0 16px #c795ff99; }
+    50% { border-color: #ffe27a; box-shadow: inset 0 0 0 1px #ffe27a, 0 0 18px #c795ffaa; }
   }
   #session-calendar .course-period[aria-pressed="true"]:not([data-phase="active"]) {
-    animation: mc-period-select 2s steps(3) infinite;
+    animation: mc-period-select 2s ease-in-out infinite;
   }
   @keyframes mc-period-select {
-    50% { border-color: #fff8a8; box-shadow: 0 0 0 2px #09070c, 0 0 16px #ffcc49b8; }
+    50% { border-color: #fff8a8; box-shadow: 0 0 0 2px #09070c, 0 0 18px #ffcc49cc; }
   }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -1637,7 +1646,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.57.4</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.57.5</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>

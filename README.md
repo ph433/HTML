@@ -1,6 +1,6 @@
 # Deadline Tracker
 
-> **Minecraft v1.57.4** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
+> **Minecraft v1.57.5** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
 
 Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
@@ -678,3 +678,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.57.4 — 21/12/2026 10:25 (UTC+7)
 
 - **Gọn pop-up & tăng độ rõ hiệu ứng thẻ buổi học:** Bỏ `(còn X)` khỏi dòng tiến độ trong tooltip buổi học; tăng độ sáng vệt lướt enchanted, thêm nhịp lướt tự động cho thẻ đang chọn/đang học, tăng biên độ nhún + phát sáng cho icon vật phẩm và nâng khối rõ khi rê chuột.
+
+### v1.57.5 — 21/12/2026 10:28 (UTC+7)
+
+- **Hiển thị rõ hiệu ứng thẻ buổi học ngay cả khi không rê chuột:** Các thẻ buổi học sắp tới và đang học nay có icon vật phẩm lơ lửng nhẹ liên tục (`mc-item-float`); thẻ đang chọn tăng tần suất và độ sáng vệt lướt enchanted (`mc-enchant-sweep`) cùng nhịp phát sáng viền mượt hơn.
