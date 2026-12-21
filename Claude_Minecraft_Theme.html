@@ -1590,7 +1590,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.57.1</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.57.2</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -5661,7 +5661,13 @@ function initCourseTimeline(initialParams) {
       hideDeadlineTooltip();
       sessionWeek = nextWeek === courseWeekStart(now) ? null : nextWeek;
       sessionSelection = null;
+      if (sessionMode && (courseRange.value === 'fit' || courseRange.value === 'custom')) {
+        courseRange.value = 'week';
+      }
+      setCourseCenter(nextWeek + 3.5, false);
       paintCourseNow();
+      paintCourseTimeline();
+      if (sessionMode) fitSessionCalendar();
     });
   }
   function chooseSessionCourse(item, entry) {
@@ -5815,7 +5821,15 @@ function initCourseTimeline(initialParams) {
     hideDeadlineTooltip();
     sessionWeek = null;
     sessionSelection = null;
+    if (sessionMode) {
+      if (courseRange.value === 'fit' || courseRange.value === 'custom') courseRange.value = 'week';
+      setCourseCenter(courseWeekStart(courseMoment(courseNowMs())) + 3.5, false);
+    }
     paintCourseNow();
+    if (sessionMode) {
+      paintCourseTimeline();
+      fitSessionCalendar();
+    }
     focusSessionCard();
   }
   $('session-current-week').addEventListener('click', resetSessionViewToCurrentWeek);
