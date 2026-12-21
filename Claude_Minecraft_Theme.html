@@ -1329,7 +1329,7 @@ dialog {
   overflow: hidden;
 }
 body.night dialog { border-color: #d6dce8 #464c5c #464c5c #d6dce8; }
-dialog::backdrop { background: #05070ec7; backdrop-filter: blur(2px); }
+dialog::backdrop { background: #05070ed9; }
 .dialog-panel, dialog > form { padding: 0; gap: 0; }
 .dialog-panel > h2, dialog > form > h2 {
   display: flex; align-items: center; gap: 8px;
@@ -1366,9 +1366,11 @@ body.night dialog > form > .actions:last-child {
 .journal-heading p { color: #e8d8be; }
 .journal-tools { padding: 10px 12px; background: var(--gui); border-bottom: 2px solid #8b8b8b; }
 .journal-foot { background: var(--gui); border-top: 2px solid #8b8b8b; }
+#journal-list { contain: layout paint; }
 .journal-entry {
   border: 2px solid #19191c;
   box-shadow: inset 2px 2px #ffffff26, inset -2px -2px #00000059;
+  content-visibility: auto; contain-intrinsic-size: 0 74px;
   transition: transform .1s steps(2), border-color .1s steps(2);
 }
 .journal-entry:hover { transform: translateX(2px); border-color: #fff; background-color: #52525c; }
@@ -1655,7 +1657,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
   #session-calendar .course-period::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
     background: linear-gradient(115deg, transparent 20%, #fff8c466 46%, #ffffff8c 50%, #fff8c466 54%, transparent 80%);
-    transform: translateX(-125%); opacity: 0;
+    transform: translateX(-125%); opacity: 0; will-change: transform;
   }
   #session-preview-list .lesson-tile:hover::after,
   #session-calendar:not(.dragging) .course-period:hover::after {
@@ -1704,6 +1706,9 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
   }
   @keyframes mc-period-select {
     50% { border-color: #fff8a8; box-shadow: 0 0 0 2px #09070c, 0 0 18px #ffcc49cc; }
+  }
+  body:has(dialog[open]) :is(.hero-fx i, .course-period, .course-period::after, .lesson-tile, .lesson-tile::after, .course-item::before, .bar.urgent, .bar.late, #session-stat-live, .live-clock::before) {
+    animation-play-state: paused !important;
   }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -1776,7 +1781,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.6</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.7</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -3572,7 +3577,11 @@ function createGuide() {
     paintJournal();
     list.scrollTop = 0;
   });
-  search.addEventListener('input', () => { paintJournal(); list.scrollTop = 0; });
+  let searchFrame = 0;
+  search.addEventListener('input', () => {
+    cancelAnimationFrame(searchFrame);
+    searchFrame = requestAnimationFrame(() => { paintJournal(); list.scrollTop = 0; });
+  });
   $('journal-close').addEventListener('click', () => journal.close());
   const back = $('back-to-top');
   back.addEventListener('click', () => {
