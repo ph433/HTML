@@ -1,6 +1,6 @@
 # Deadline Tracker
 
-> **Minecraft v1.58.27** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
+> **Cyber Anime v1.59.0** · Lịch học, thời hạn và Sổ tay dùng chung giao diện Cyber / Sci-Fi Anime HUD. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
 
 Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
@@ -813,3 +813,11 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.58.27 — 21/12/2026 12:23 (UTC+7)
 
 - **Đồng nhất bố cục phần 3 pop-up:** Chuẩn hóa cả 4 dòng `Thứ`, `Giờ`, `Tiết`, `Phòng` trong `.tip-meta-list` thành cùng một kiểu hàng nhãn trái (`#a592c2`) – giá trị phải (`#e5daf5`).
+
+### v1.59.0 — 21/12/2026 15:28 (UTC+7)
+
+- **Chuyển toàn bộ giao diện sang chủ đề Cyber / Sci-Fi Anime HUD (nhánh mới `preview/anime-cyber-theme`):**
+  - Thiết kế lại toàn bộ hệ thống màu đêm sâu (`#050912` / `#0a1222`) kết hợp điểm nhấn điện quang Cyan (`#22e5ff`), Hồng san hô (`#ff477e`), Ngọc lục bảo (`#2ef2a4`) và Vàng chiến thuật (`#ffc857`) cho cả 3 tab **Deadline**, **Học phần**, **Buổi học**, Sổ tay và toàn bộ hộp thoại.
+  - Đổi bộ chữ sang `Chakra Petch` + `Be Vietnam Pro` + `JetBrains Mono` hiển thị dấu tiếng Việt sắc nét và số thẳng hàng.
+  - Thay toàn bộ tranh nền Hero, cảnh nền lịch buổi học, đồng hồ cột giờ, 10 icon giao diện và bộ 17 huy hiệu môn học bằng đồ họa vector SVG Neo-Tokyo Cyber Anime (hỗ trợ 2 chế độ **Cyber Hoàng hôn** và **Cyber Nửa đêm**).
+  - Giữ nguyên đầy đủ tính năng bố cục v1.58.27: pop-up 3 khung đồng nhất với giờ thập phân, thanh chiếu ngang cột giờ khi hover giờ bắt đầu/kết thúc, thẻ lịch hiển thị `Buổi x/tổng · Tuần y/tổng`, thanh tiến độ liền mạch và hiệu ứng ánh sáng holographic mượt mà.
