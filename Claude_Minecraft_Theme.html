@@ -1543,7 +1543,7 @@ body.night .session-gutter-now.in-lesson {
 .slot-countdown[data-state="active"] { color: #b6ff9c; border-color: #6ce87ab8; background: #0c2611f2; }
 .slot-countdown[data-state="ended"] { color: #d0d0dc; border-color: #7c7c8888; background: #14141af0; }
 .slot-countdown[data-state="cancelled"] { color: #ffb3b8; border-color: #ff6e78aa; background: #2c0b10f2; }
-.period-info b { align-self: flex-start; text-align: left; }
+.period-info b { align-self: flex-start; text-align: left; padding-bottom: 0; margin-bottom: 0; line-height: 15px; }
 .period-meta-stack {
   display: inline-grid; gap: 3px; align-self: flex-start; max-width: 100%; flex: none;
 }
@@ -1579,16 +1579,18 @@ body.night .session-gutter-now.in-lesson {
 @container lesson (min-width: 115px) and (min-height: 82px) {
   .period-top .course-item { display: grid; --icon-size: 16px; padding: 1px; }
 }
+@container lesson (max-height: 145px) {
+  .period-info { padding: 4px 6px; gap: 3px; }
+  .period-info b { -webkit-line-clamp: 2; font-size: 12px; line-height: 14px; }
+  .period-bottom { flex-direction: row; align-items: center; gap: 4px; margin-top: 1px; }
+}
 @container lesson (max-height: 113px) {
-  .period-info { padding: 3px 5px; gap: 1px; }
-  .period-info b { -webkit-line-clamp: 2; font-size: 11px; line-height: 13px; padding-bottom: 0; margin-bottom: 0; }
+  .period-info { padding: 3px 5px; gap: 2px; }
+  .period-info b { font-size: 11px; line-height: 13px; }
   .period-caption { font-size: 10px; line-height: 13px; gap: 4px; padding: 0 5px 1px; }
   .week-value { font-size: 10px; }
   .period-info .lesson-step { height: 4px; }
   .slot-countdown { font-size: 9px; line-height: 11px; padding: 1px 3px; }
-}
-@container lesson (max-height: 105px) {
-  .period-bottom { flex-direction: row; align-items: center; gap: 4px; }
 }
 @container lesson (max-height: 82px) or (max-width: 114px) {
   .period-info .lesson-step, .week-value { display: none; }
@@ -1781,7 +1783,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.7</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.8</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
