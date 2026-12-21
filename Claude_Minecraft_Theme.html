@@ -1593,7 +1593,7 @@ body.night .session-gutter-now.in-lesson {
   background: linear-gradient(180deg, #4b2b32, #1f1318);
 }
 .slot-start-time, .slot-end-time {
-  align-self: flex-start; flex: none; font: 10px/12px var(--pixel);
+  pointer-events: auto; align-self: flex-start; flex: none; font: 10px/12px var(--pixel);
   padding: 1px 5px 2px; white-space: nowrap;
 }
 .slot-start-time:empty, .slot-end-time:empty { display: none; }
@@ -1867,7 +1867,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.24</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.25</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -5319,10 +5319,12 @@ function initCourseTimeline(initialParams) {
     const clearHoverGuides = () => {
       hoveredCard = null;
       hoverGuides.hidden = true;
+      hoverStartLine.hidden = true;
+      hoverEndLine.hidden = true;
       hoverStartBadge.hidden = true;
       hoverEndBadge.hidden = true;
     };
-    const showHoverGuides = card => {
+    const showHoverGuides = (card, which) => {
       if (!card || coursePan) return clearHoverGuides();
       const sOff = Number(card.dataset.startOffset);
       const eOff = Number(card.dataset.endOffset);
@@ -5344,35 +5346,31 @@ function initCourseTimeline(initialParams) {
       hoverEndLine.style.top = endTop;
       const sText = card.dataset.startTime;
       const eText = card.dataset.endTime;
-      hoverStartBadge.hidden = !sText;
-      hoverEndBadge.hidden = !eText;
-      if (sText) {
+      const showStart = which === 'start' && Boolean(sText);
+      const showEnd = which === 'end' && Boolean(eText);
+      hoverStartLine.hidden = !showStart;
+      hoverEndLine.hidden = !showEnd;
+      hoverStartBadge.hidden = !showStart;
+      hoverEndBadge.hidden = !showEnd;
+      if (showStart) {
         put(hoverStartBadge, sText);
         hoverStartBadge.style.top = startTop;
       }
-      if (eText) {
+      if (showEnd) {
         put(hoverEndBadge, eText);
         hoverEndBadge.style.top = endTop;
       }
     };
     grid.addEventListener('pointerover', e => {
-      const card = e.target.closest('.course-period');
-      if (card && card !== hoveredCard) showHoverGuides(card);
+      const trigger = e.target.closest('.slot-start-time, .slot-end-time');
+      if (!trigger) return;
+      const card = trigger.closest('.course-period');
+      if (card) showHoverGuides(card, trigger.classList.contains('slot-start-time') ? 'start' : 'end');
     });
     grid.addEventListener('pointerout', e => {
       if (!hoveredCard) return;
-      const next = e.relatedTarget?.closest?.('.course-period');
-      if (next !== hoveredCard) {
-        if (next && grid.contains(next)) showHoverGuides(next);
-        else clearHoverGuides();
-      }
-    });
-    grid.addEventListener('focusin', e => {
-      const card = e.target.closest('.course-period');
-      if (card) showHoverGuides(card);
-    });
-    grid.addEventListener('focusout', e => {
-      if (!e.relatedTarget || !grid.contains(e.relatedTarget)) clearHoverGuides();
+      const next = e.relatedTarget?.closest?.('.slot-start-time, .slot-end-time');
+      if (!next) clearHoverGuides();
     });
     grid.append(...headings, ...columns, hoverGuides);
     sessionCalendar.replaceChildren(grid);
