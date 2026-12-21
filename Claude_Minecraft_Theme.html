@@ -1461,7 +1461,12 @@ dialog fieldset label { font-size: 13px; }
 #tip-date-row { display: flex; justify-content: space-between; gap: 12px; color: #e5daf5; }
 #tip-date-label { color: #a592c2; }
 #tip-course-bounds { color: #c7b8e0; }
-#tip-meta { color: #8be8ff; }
+#tip-meta { color: #8be8ff; white-space: pre-line; }
+.deadline-tooltip.is-course-tip .tip-meta-list {
+  padding: 5px 7px; gap: 3px;
+  background: #130b1e; border: 1px solid #492f6e;
+}
+.deadline-tooltip.is-course-tip #tip-course-bounds { color: #e5daf5; }
 #tip-session-note {
   padding: 4px 7px;
   background: #2e111bb8; border-left: 3px solid #ff7777; color: #ffb3b8;
@@ -1807,7 +1812,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.16</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.17</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -2730,6 +2735,8 @@ function showTimelineTooltip(track, source, event, paint, onHide) {
   if (activeTooltip?.track === track && activeTooltip.source === source) return;
   hideDeadlineTooltip();
   activeTooltip = { track, source, paint, onHide, anchorX: event?.clientX ?? null, pointer: event ?? null };
+  deadlineTooltip.classList.remove('is-course-tip');
+  $('tip-countdown').parentElement.hidden = false;
   $('tip-date-row').hidden = false;
   $('tip-course-countdown').hidden = true;
   $('tip-study-total').hidden = $('tip-session-note').hidden = true;
@@ -5369,25 +5376,34 @@ function initCourseTimeline(initialParams) {
     const { period, details, bounds, number, count, total, extra, button } = entry;
     showTimelineTooltip(anchor, source, event, now => {
       const kind = phase(bounds, courseMoment(now));
+      deadlineTooltip.classList.add('is-course-tip');
       put($('tip-name'), item.name);
-      put($('tip-countdown'), details.title);
+      $('tip-countdown').parentElement.hidden = true;
       $('tip-countdown').removeAttribute('data-state');
       $('tip-course-countdown').hidden = true;
       $('tip-study-total').hidden = false;
-      const progress = sessionMode
-        ? `Buổi ${number}/${count}`
-        : '';
-      const compactTotal = total ? total.replace(/^Tổng giờ học:\s*/i, 'Tổng ') : '';
-      put($('tip-study-total'), [progress, compactTotal].filter(Boolean).join(' · '));
-      put($('tip-date-label'), sessionMode ? 'Ngày học' : 'Thời gian');
-      const firstWeek = calendarWeekLabel(courseWeekStart(bounds.start));
-      const lastWeek = calendarWeekLabel(courseWeekStart(bounds.exact ? bounds.end : period.last));
-      const weeks = firstWeek === lastWeek ? firstWeek : `${firstWeek} – ${lastWeek}`;
-      put($('tip-date'), `${periodDates(period)} · ${weeks}`);
-      $('tip-course-bounds').hidden = sessionMode;
-      if (!sessionMode) put($('tip-course-bounds'), bounds.caption);
-      $('tip-meta').hidden = !extra;
-      put($('tip-meta'), extra);
+      const wkStart = courseWeekStart(bounds.start);
+      const firstWk = sessionFirstWeek.get(item) ?? wkStart;
+      const lastWk = sessionLastWeek.get(item) ?? wkStart;
+      const wkNum = 1 + (wkStart - firstWk) / 7;
+      const totalWeeks = 1 + (lastWk - firstWk) / 7;
+      const hoursLine = entry.totalStudyMinutes > 0
+        ? `Giờ ${formatStudyTime(entry.studyMinutes)} / ${formatStudyTime(entry.totalStudyMinutes)}`
+        : (total ? total.replace(/^Tổng giờ học:\s*/i, 'Giờ ') : '');
+      put($('tip-study-total'), [
+        `Buổi ${number} / ${count}`,
+        `Tuần ${wkNum} / ${totalWeeks}`,
+        hoursLine
+      ].filter(Boolean).join('\n'));
+      put($('tip-date-label'), 'Thứ');
+      put($('tip-date'), `${weekdayLabel(bounds.start)} · ${periodDates(period)}`);
+      const timeText = details.hasTime ? `Giờ: ${details.start}–${details.end}` : '';
+      $('tip-course-bounds').hidden = !timeText;
+      put($('tip-course-bounds'), timeText);
+      const room = period.room ? `Phòng ${period.room}` : '';
+      const part3Extra = [details.lessons, room].filter(Boolean).join('\n');
+      $('tip-meta').hidden = !part3Extra;
+      put($('tip-meta'), part3Extra);
       $('tip-session-note').hidden = !entry.note;
       put($('tip-session-note'), entry.note ? `Ghi chú: ${entry.note}` : '');
       const status = $('tip-status');
@@ -5467,7 +5483,11 @@ function initCourseTimeline(initialParams) {
       put(info, [info.textContent, 'Thiếu thứ hoặc giờ học'].filter(Boolean).join(' · '));
       info.hidden = false;
     }
+    let cumMinutes = 0;
     const periods = entries.map(({ period, details, bounds, key, note, state }, index) => {
+      if (sessionMode && state !== 'cancelled' && bounds.exact) {
+        cumMinutes += Math.round((bounds.end - bounds.start) * 1440);
+      }
       let lane = laneEnds.findIndex(end => end <= bounds.start);
       if (lane === -1) {
         lane = lanes.length;
@@ -5491,7 +5511,7 @@ function initCourseTimeline(initialParams) {
         target.setAttribute('aria-hidden', 'true');
         track.append(target, button);
       }
-      const entry = { key, note, state, period, bounds, button, mark, target, details, extra, total, number: index + 1, count: entries.length };
+      const entry = { key, note, state, period, bounds, button, mark, target, details, extra, total, studyMinutes: sessionMode ? cumMinutes : study.minutes, totalStudyMinutes: study.minutes, number: index + 1, count: entries.length };
       bindTimelineTooltip(button, (source, event) => {
         if (!sessionMode || source === 'focus') showCourseTooltip(button, item, entry, source, event);
       }, () => coursePan);
