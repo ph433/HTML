@@ -1,6 +1,6 @@
 # Deadline Tracker
 
-> **Minecraft v1.57.5** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
+> **Minecraft v1.57.7** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
 
 Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
@@ -686,3 +686,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.57.6 — 21/12/2026 10:30 (UTC+7)
 
 - **Gọn vạch giờ hiện tại & nâng cấp khung cột giờ cạnh trái:** Bỏ ô đếm ngược tới tiết trên vạch vàng, chỉ giữ nhãn giờ hiện tại; nâng cấp cột giờ cạnh trái thành trụ đá khắc với từng mốc giờ đóng khung slate/xanh đêm, vạch chia giờ vàng/xanh nổi bật và đồng hồ ngày đêm đặt trong ô khay vật phẩm.
+
+### v1.57.7 — 21/12/2026 10:35 (UTC+7)
+
+- **Đưa nhãn giờ hiện tại sang giữa cột giờ cạnh trái:** Chuyển nhãn giờ hiện tại (`.session-gutter-now`) vào giữa cột giờ bên trái, đè lên thanh biểu thị giờ để không che nội dung buổi học; tự động đổi sang màu xanh lá khi đang có tiết diễn ra.

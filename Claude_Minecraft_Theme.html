@@ -1505,6 +1505,19 @@ body.night .session-day-body.session-hours span::after { background: #7da8ff; }
 @media (max-width: 995px) {
   .session-day-body.session-hours span { inset-inline: 3px 7px; padding: 1px 2px 2px; }
   .session-day-body.session-hours span::after { width: 6px; right: -7px; }
+  .session-gutter-now { font-size: 10px; padding: 1px 4px 2px; }
+}
+.session-gutter-now {
+  position: absolute; left: 50%; z-index: 6; transform: translate(-50%, -50%);
+  padding: 2px 6px 3px; font: 11px/15px var(--pixel); white-space: nowrap;
+  color: #22190a; background: #ffda54; text-shadow: none;
+  border: 2px solid #0a0f1d;
+  box-shadow: inset 2px 2px #ffffff55, inset -2px -2px #b57b1280, 0 2px 0 #0009;
+  pointer-events: none;
+}
+.session-gutter-now.in-lesson {
+  color: #092107; background: #7ef26d; border-color: #091d08;
+  box-shadow: inset 2px 2px #d8ffc888, inset -2px -2px #2b7a1e88, 0 0 8px #7ef26d88, 0 2px 0 #0009;
 }
 
 /* 6. Hiệu ứng Pixel (Đom đóm/Sao trời, Pop-in, Nhịp Live & Hạt XP) */
@@ -1688,7 +1701,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.57.5</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.57.7</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -4639,11 +4652,14 @@ function initCourseTimeline(initialParams) {
       const localHour = (now - Math.floor(now)) * 24;
       const hideLine = Math.floor(now) !== sessionCalendarClock.date ||
         localHour < sessionCalendarStartHour || localHour >= sessionCalendarClock.endHour;
+      const top = sessionOffset(localHour - sessionCalendarStartHour);
       setHidden(sessionCalendarClock.line, hideLine);
-      sessionCalendarClock.line.style.top = sessionOffset(localHour - sessionCalendarStartHour);
+      sessionCalendarClock.line.style.top = top;
       const clock = tickHours.format(Math.round(now * day));
-      put(sessionCalendarClock.label, clock);
-      setHidden(sessionCalendarClock.badges, inLesson);
+      put(sessionCalendarClock.gutterNow, clock);
+      sessionCalendarClock.gutterNow.style.top = top;
+      setHidden(sessionCalendarClock.gutterNow, hideLine);
+      sessionCalendarClock.gutterNow.classList.toggle('in-lesson', inLesson);
       setHidden(sessionCalendarClock.liveClock, !inLesson || hideLine);
       if (inLesson) put(sessionCalendarClock.liveClock, clock);
       sessionCalendarClock.line.classList.toggle('in-lesson', inLesson);
@@ -5061,17 +5077,15 @@ function initCourseTimeline(initialParams) {
       if (date === Math.floor(now)) {
         const line = document.createElement('span');
         line.className = 'session-calendar-now';
-        const badges = document.createElement('span');
-        badges.className = 'session-now-badges';
-        const label = document.createElement('time');
-        badges.append(label);
-        line.append(badges);
         column.append(line);
+        const gutterNow = document.createElement('time');
+        gutterNow.className = 'session-gutter-now';
+        hours.append(gutterNow);
         const liveClock = document.createElement('time');
         liveClock.className = 'live-clock';
         liveClock.hidden = true;
         heading.append(liveClock);
-        sessionCalendarClock = { line, badges, label, liveClock, heading, date, endHour };
+        sessionCalendarClock = { line, gutterNow, liveClock, heading, date, endHour };
       }
       headings.push(heading);
       columns.push(column);
