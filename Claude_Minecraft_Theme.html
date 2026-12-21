@@ -1584,9 +1584,8 @@ body.night .session-gutter-now.in-lesson {
 .period-info .lesson-step {
   align-self: stretch; width: 100%; height: 8px; margin-top: 0; flex: none;
   padding: 1px; border: 1px solid #ffffff45; background-color: #09090ef2;
-  box-shadow: inset 0 0 0 1px #09090ef2;
-  background-image: repeating-linear-gradient(90deg, transparent 0 9px, #09090ef2 9px 11px),
-    linear-gradient(to right, var(--rim) var(--position, 0%), #ffffff24 var(--position, 0%));
+  background-clip: content-box;
+  background-image: linear-gradient(to right, var(--rim) var(--position, 0%), #ffffff24 var(--position, 0%));
 }
 [data-phase="ended"] .period-info .lesson-step { opacity: .65; }
 .period-bottom {
@@ -1812,7 +1811,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.17</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.18</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
