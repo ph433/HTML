@@ -973,11 +973,16 @@ body.night .session-dial { background-image:var(--nightDial); }
   #session-calendar:not(.dragging) .course-period:hover { filter:brightness(1.15); border-color:white; }
 }
 #session-calendar .course-period:active { filter:brightness(.92); }
-.period-info,.period-info * { pointer-events:none; }
+.period-info * { pointer-events:none; }
 .period-info {
-  display:flex; flex-direction:column; width:100%; gap:5px; padding:7px 8px; overflow:hidden;
+  display:flex; flex-direction:column; width:100%; height:100%; min-height:0; gap:5px; padding:7px 8px;
+  overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; pointer-events:auto;
+  scrollbar-width:thin; scrollbar-color:#ffffff44 transparent;
   box-shadow:inset 2px 2px #ffffff38,inset -3px -3px #0006;
 }
+.period-info::-webkit-scrollbar { width:3px; }
+.period-info::-webkit-scrollbar-thumb { background:#ffffff44; border-radius:99px; }
+.period-info > * { flex-shrink:0; }
 .period-info::before {
   content:""; position:absolute; inset:auto 0 0; height:min(52%,46cqw,110px); z-index:-1;
   background:var(--scene) center bottom / min(100%,300px) 100% repeat-x;
@@ -1086,7 +1091,7 @@ body.night .session-dial { background-image:var(--nightDial); }
   .period-caption,[data-phase=active] .period-info .lesson-live-bar { display:none; }
 }
 @container lesson (max-height:54px) or (max-width:84px) {
-  .period-info,[data-phase=active] .period-info { padding:0 4px; justify-content:center; }
+  .period-info,[data-phase=active] .period-info { padding:0 4px; justify-content:safe center; }
   .period-top { display:none; }
   .period-info b,[data-phase=active] .period-info b { font-size:11px; line-height:12px; }
 }
@@ -1297,7 +1302,7 @@ body.night .session-dial { background-image:var(--nightDial); }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.56.1</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.56.2</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>

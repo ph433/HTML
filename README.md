@@ -656,3 +656,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 - Dựng lại nền lịch theo phong cách Minecraft với rừng cây khối vuông, mặt hồ và bến gỗ. Chế độ ban đêm có trăng, sao và ánh đuốc. Đồng hồ viền vàng ở góc lịch đổi theo nút ngày đêm.
 - Đổi thanh điều hướng thành bảng gỗ với nút đá. Làm nổi ngày hiện tại bằng số vàng và nền xanh. Mỗi thẻ có ô vật phẩm và một cụm khối riêng như quặng kim cương, kệ sách hay tường đá.
 - Chỉnh độ tương phản của nhãn phòng và thanh XP, đồng bộ thẻ đang học mẫu và căn lại nội dung khi thu nhỏ. Các hình được nhúng trực tiếp trong tệp HTML.
+
+### v1.56.2 — 21/12/2026 12:47 (UTC+7)
+
+- Cho phép cuộn dọc bên trong thông tin thẻ lịch `.period-info` (`overflow-y: auto`, `overscroll-behavior: contain`, `pointer-events: auto` kèm thanh cuộn mảnh) khi nội dung buổi học dài hơn chiều cao khung giờ trên lịch.
