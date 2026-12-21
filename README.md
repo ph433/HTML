@@ -1,6 +1,6 @@
 # Deadline Tracker
 
-> **Cyber Anime v1.59.0** · Lịch học, thời hạn và Sổ tay dùng chung giao diện Cyber / Sci-Fi Anime HUD. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
+> **Cyberpunk v1.59.1** · Lịch học, thời hạn và Sổ tay dùng chung giao diện Cyberpunk (Edgerunners / Night City HUD). Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
 
 Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
@@ -821,3 +821,11 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
   - Đổi bộ chữ sang `Chakra Petch` + `Be Vietnam Pro` + `JetBrains Mono` hiển thị dấu tiếng Việt sắc nét và số thẳng hàng.
   - Thay toàn bộ tranh nền Hero, cảnh nền lịch buổi học, đồng hồ cột giờ, 10 icon giao diện và bộ 17 huy hiệu môn học bằng đồ họa vector SVG Neo-Tokyo Cyber Anime (hỗ trợ 2 chế độ **Cyber Hoàng hôn** và **Cyber Nửa đêm**).
   - Giữ nguyên đầy đủ tính năng bố cục v1.58.27: pop-up 3 khung đồng nhất với giờ thập phân, thanh chiếu ngang cột giờ khi hover giờ bắt đầu/kết thúc, thẻ lịch hiển thị `Buổi x/tổng · Tuần y/tổng`, thanh tiến độ liền mạch và hiệu ứng ánh sáng holographic mượt mà.
+
+### v1.59.1 — 21/12/2026 15:44 (UTC+7)
+
+- **Nâng cấp theme sang chuẩn Cyberpunk (Edgerunners / Night City HUD):**
+  - Đổi toàn bộ bảng màu sang phong cách **Cyberpunk** đặc trưng: nền asphalt carbon tối sâu (`#050508` / `#0b0c12`), vàng acid (`#fcee0a`), đỏ samurai (`#ff003c`), xanh dương netrunner (`#00f0ff`) và xanh lục bio-tech (`#00ff9f`), hỗ trợ 2 chế độ **Night City** (vàng/đỏ mặc định) và **Blackwall** (`body.night` xanh cyan/đỏ).
+  - Tạo hình góc vát 45° (`clip-path`, `border-radius: 0`), đường sọc cảnh báo hazard stripe chéo, kết cấu scanline, viền neo-brutalist và hiệu ứng chữ sắc sai (chromatic aberration) đồng bộ trên cả 3 tab **Deadline**, **Học phần**, **Buổi học**, Sổ tay, pop-up và hộp thoại.
+  - Vẽ lại toàn bộ tranh nền Hero **Night City / Blackwall**, cảnh nền lịch buổi học, đồng hồ cột giờ, icon giao diện và bộ 17 huy hiệu môn học theo phong cách vector Cyberpunk nhúng base64 SVG sắc nét, đồng thời giữ nguyên toàn bộ chức năng và bố cục của v1.58.27.
+
