@@ -1537,7 +1537,8 @@ body.night .session-gutter-now.in-lesson {
   .session-gutter-now::after { width: 6px; right: -7px; }
 }
 .session-hover-guides {
-  grid-column: 2 / -1; grid-row: 2; position: relative; pointer-events: none; z-index: 3; overflow: hidden;
+  position: absolute; top: var(--day-head); left: var(--gutter); right: 0; bottom: 0;
+  pointer-events: none; z-index: 3; overflow: hidden;
 }
 .session-hover-line {
   position: absolute; left: 0; width: 0; height: 0; border-top: 2px dashed #4ea3ff;
@@ -1614,7 +1615,7 @@ body.night .session-gutter-now.in-lesson {
 .slot-countdown[data-state="ended"] { color: #d0d0dc; border-color: #7c7c8888; background: #14141af0; }
 .slot-countdown[data-state="cancelled"] { color: #ffb3b8; border-color: #ff6e78aa; background: #2c0b10f2; }
 .period-info b {
-  align-self: flex-start; text-align: left; text-wrap: wrap; padding-bottom: 3px; margin-bottom: -1px; line-height: 16px;
+  flex: none; align-self: flex-start; text-align: left; text-wrap: wrap; padding-bottom: 3px; margin-bottom: -1px; line-height: 16px;
   color: color-mix(in srgb, var(--rim, #ffe875) 62%, #fff5a8);
   text-shadow: 1px 1px 0 #08060d, 0 0 6px color-mix(in srgb, var(--rim, #ffe875) 35%, transparent);
 }
@@ -1671,8 +1672,9 @@ body.night .session-gutter-now.in-lesson {
   .slot-start-time, .slot-end-time { font-size: 9px; line-height: 11px; padding: 0 4px 1px; }
   .slot-countdown { font-size: 9px; line-height: 11px; padding: 1px 3px; }
 }
-@container lesson (max-height: 82px) or (max-width: 114px) {
+@container lesson (max-height: 105px) or (max-width: 114px) {
   .period-info .lesson-step, .week-value { display: none; }
+  .period-info b { -webkit-line-clamp: 1; }
 }
 @container lesson (max-height: 68px) or (max-width: 105px) {
   .period-bottom, .slot-end-time { display: none; }
@@ -1862,7 +1864,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.21</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.22</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
