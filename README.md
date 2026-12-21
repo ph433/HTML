@@ -1,6 +1,6 @@
 # Deadline Tracker
 
-> **Minecraft v1.56.1** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
+> **Minecraft v1.58.27** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
 
 Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
@@ -656,3 +656,160 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 - Dựng lại nền lịch theo phong cách Minecraft với rừng cây khối vuông, mặt hồ và bến gỗ. Chế độ ban đêm có trăng, sao và ánh đuốc. Đồng hồ viền vàng ở góc lịch đổi theo nút ngày đêm.
 - Đổi thanh điều hướng thành bảng gỗ với nút đá. Làm nổi ngày hiện tại bằng số vàng và nền xanh. Mỗi thẻ có ô vật phẩm và một cụm khối riêng như quặng kim cương, kệ sách hay tường đá.
 - Chỉnh độ tương phản của nhãn phòng và thanh XP, đồng bộ thẻ đang học mẫu và căn lại nội dung khi thu nhỏ. Các hình được nhúng trực tiếp trong tệp HTML.
+
+### v1.57.0 — 21/12/2026 09:59 (UTC+7)
+
+- **Đồng bộ giao diện Minecraft cả 3 tab (`Deadline`, `Học phần`, `Buổi học`):** Áp dụng tiêu đề ván gỗ sồi (`--oak`), chân bảng thảm cỏ (`--turf`), khung thống kê có hốc biểu tượng kho đồ, thanh timeline/khóa học kiểu khối pixel, và nâng cấp khung quan sát (`#course-observer`) cùng thẻ buổi học theo bảng đá đen.
+- **Nâng cấp pop-up và tooltip:** Thêm thanh tiêu đề gỗ cho toàn bộ hộp thoại, tách nút thao tác ở chân hộp thoại, bố trí `#course-detail-dialog` thành lưới thẻ kho đồ 2 cột gọn gàng, làm nổi bật hộp xác nhận xóa/reset và tinh chỉnh tooltip vật phẩm tím với phân cách rõ ràng.
+- **Thêm hiệu ứng pixel:** Đom đóm/ánh sao lơ lửng trên banner đầu trang theo chế độ ngày đêm, hiệu ứng bật mở hộp thoại và tooltip, nhịp sáng cho thanh đang học và thẻ gấp, cùng tia hạt XP khi hoàn thành deadline hoặc đánh dấu sao yêu thích (tự tắt khi bật `prefers-reduced-motion`).
+
+### v1.57.1 — 21/12/2026 10:07 (UTC+7)
+
+- **Làm gọn & nâng cấp pop-up tooltip (`.deadline-tooltip`):** Đưa nhãn trạng thái lên góc phải tiêu đề thành huy hiệu màu theo trạng thái, gom giờ học + đếm ngược vào một hàng, đóng khung tiến độ buổi/tổng giờ, loại bỏ dòng ngày giờ bị lặp trên lịch buổi học và căn gọn nhãn nhập giờ trong hộp thoại thêm deadline.
+
+### v1.57.2 — 21/12/2026 10:17 (UTC+7)
+
+- **Đồng bộ chuyển tuần hai chiều ở tab Buổi học:** Bấm **‹**, **›** hoặc **Tuần hiện tại** trong khung quan sát (`#course-observer`) nay tự động dịch chuyển cả lịch dọc (`#session-calendar`) theo đúng tuần đang xem, đồng bộ hai chiều với nút chuyển tuần trên thanh công cụ lịch.
+
+### v1.57.3 — 21/12/2026 10:23 (UTC+7)
+
+- **Thêm hiệu ứng nhẹ cho thẻ buổi học:** Ô buổi học trên lịch dọc (`.course-period`) và thẻ buổi học tuần (`.lesson-tile`) có ánh lướt chéo nhẹ khi rê chuột, icon vật phẩm nhún nhẹ khi rê chuột hoặc đang chọn, và viền phát sáng dịu cho thẻ đang chọn.
+
+### v1.57.4 — 21/12/2026 10:25 (UTC+7)
+
+- **Gọn pop-up & tăng độ rõ hiệu ứng thẻ buổi học:** Bỏ `(còn X)` khỏi dòng tiến độ trong tooltip buổi học; tăng độ sáng vệt lướt enchanted, thêm nhịp lướt tự động cho thẻ đang chọn/đang học, tăng biên độ nhún + phát sáng cho icon vật phẩm và nâng khối rõ khi rê chuột.
+
+### v1.57.5 — 21/12/2026 10:28 (UTC+7)
+
+- **Hiển thị rõ hiệu ứng thẻ buổi học ngay cả khi không rê chuột:** Các thẻ buổi học sắp tới và đang học nay có icon vật phẩm lơ lửng nhẹ liên tục (`mc-item-float`); thẻ đang chọn tăng tần suất và độ sáng vệt lướt enchanted (`mc-enchant-sweep`) cùng nhịp phát sáng viền mượt hơn.
+
+### v1.57.6 — 21/12/2026 10:30 (UTC+7)
+
+- **Gọn vạch giờ hiện tại & nâng cấp khung cột giờ cạnh trái:** Bỏ ô đếm ngược tới tiết trên vạch vàng, chỉ giữ nhãn giờ hiện tại; nâng cấp cột giờ cạnh trái thành trụ đá khắc với từng mốc giờ đóng khung slate/xanh đêm, vạch chia giờ vàng/xanh nổi bật và đồng hồ ngày đêm đặt trong ô khay vật phẩm.
+
+### v1.57.7 — 21/12/2026 10:35 (UTC+7)
+
+- **Đưa nhãn giờ hiện tại sang giữa cột giờ cạnh trái:** Chuyển nhãn giờ hiện tại (`.session-gutter-now`) vào giữa cột giờ bên trái, đè lên thanh biểu thị giờ để không che nội dung buổi học; tự động đổi sang màu xanh lá khi đang có tiết diễn ra.
+
+### v1.57.8 — 21/12/2026 10:37 (UTC+7)
+
+- **Gộp đếm ngược vào huy hiệu góc phải trên pop-up:** Chuyển nhãn trạng thái góc phải trên cùng (`#tip-status`) của tooltip học phần/buổi học thành đếm ngược gọn dạng `2d14h` / `55m` với màu tím khi sắp tới, xanh lá khi đang diễn ra và xám khi đã kết thúc; đồng thời ẩn dòng đếm ngược trùng lặp bên dưới.
+
+### v1.57.9 — 21/12/2026 10:39 (UTC+7)
+
+- **Đồng bộ màu nhãn giờ hiện tại với cột giờ & tự ẩn mốc giờ trùng:** Bỏ nền vàng của `.session-gutter-now`, chuyển sang cùng tông slate/xanh đêm với cột giờ bên trái (vẫn tự đổi xanh lá khi đang có tiết); tự ẩn mốc giờ tĩnh (`08:00`, `09:00`…) khi nhãn giờ hiện tại đi vào vùng trùng để không bị đè hoặc kề sát rối mắt.
+
+### v1.58.0 — 21/12/2026 10:49 (UTC+7)
+
+- **Bố cục mới cho thẻ buổi học trên lịch dọc (`.course-period`):**
+  - Phía đầu thẻ (cạnh icon vật phẩm) hiển thị đếm ngược gọn tới tiết (`2d14h`, `55m`, `Đã xong` hoặc `Nghỉ`) với màu theo trạng thái.
+  - Dòng thông tin buổi hiển thị `Buổi X (Tuần Y)` thay cho phòng học, kèm thanh tiến độ pixel `buổi hiện tại / tổng buổi` (`.lesson-step`).
+  - Đưa giờ học (`08:20–10:50`) xuống dưới cùng nằm cạnh phòng học (`B-07.09`).
+
+### v1.58.1 — 21/12/2026 11:03 (UTC+7)
+
+- **Hoàn thiện thẻ buổi học trên lịch dọc:** Thêm nền hộp tối viền mảnh đồng bộ cho `Buổi x · Tuần y`, giờ học và phòng học; căn giữa tiêu đề ngắn và các thành phần trên thẻ; đổi `(Tuần y)` thành `Buổi x · Tuần y`.
+
+### v1.58.2 — 21/12/2026 11:11 (UTC+7)
+
+- **Căn trái thẻ buổi học, mở rộng đếm ngược & làm đậm nền hộp:** Đưa toàn bộ thành phần trên thẻ lịch dọc về căn trái; mở rộng ô đếm ngược đầu thẻ hiển thị dạng `x day y hour z min`; tăng độ đậm nền tối (`#0a0a0ff0`) cho các hộp thông tin để chữ không bị nền cỏ/hoa bên dưới làm mờ.
+
+### v1.58.3 — 21/12/2026 11:12 (UTC+7)
+
+- **Đưa giờ học & phòng học lên ngay dưới thanh tiến độ:** Bỏ `margin-top: auto` trên `.period-bottom` để hàng giờ học + phòng học nằm gọn ngay dưới thanh tiến độ buổi, không bị đẩy sát xuống đáy che cảnh pixel.
+
+### v1.58.4 — 21/12/2026 11:13 (UTC+7)
+
+- **Hiển thị số lần bấm còn lại trên nút ‹ và ›:** Thêm nhãn đếm số bước còn lại tới mốc đầu/cuối của lịch ngay trên hai nút chuyển khung (`#course-back`, `#course-forward`) ở tab Học phần và Buổi học.
+
+### v1.58.5 — 21/12/2026 11:28 (UTC+7)
+
+- **Chống cắt chữ đếm ngược, xếp phòng dưới giờ học & khóa nút về 0:** Cho phép ô đếm ngược `x day y hour z min` tự xuống dòng gọn để hiển thị đủ không bị `...`; xếp phòng học xuống dưới giờ học để hiện đầy đủ mã phòng; khóa nút `‹` / `›` (`disabled`) khi số lần bấm còn lại về `0`.
+
+### v1.58.6 — 21/12/2026 11:30 (UTC+7)
+
+- **Căn bằng hai đầu thanh tiến độ với `Buổi x · Tuần y`:** Gom `.period-caption` và `.lesson-step` vào chung khung `.period-meta-stack` để hai đầu trái phải của thanh tiến độ luôn khớp đúng với chiều rộng thực tế của ô `Buổi x · Tuần y`.
+
+### v1.58.7 — 21/12/2026 11:31 (UTC+7)
+
+- **Tối ưu hiệu năng Sổ tay & hộp thoại:** Bỏ `backdrop-filter: blur` gây giật khi cuộn, tạm dừng toàn bộ animation nền khi đang mở hộp thoại, bật `content-visibility: auto` cho từng dòng `.journal-entry` và `contain: layout paint` cho `#journal-list`, đồng thời gom vẽ lại khi gõ tìm kiếm qua `requestAnimationFrame`.
+
+### v1.58.8 — 21/12/2026 11:33 (UTC+7)
+
+- **Sửa vỡ bố cục thẻ buổi học 2.5 giờ:** Bỏ `margin-bottom: -2px` gây cắt chữ dưới của tên môn học và tự xếp giờ + phòng cùng hàng khi chiều cao thẻ `<= 145px`, giúp toàn bộ nội dung vừa khít không đè lên cỏ/hoa bên dưới.
+
+### v1.58.9 — 21/12/2026 11:34 (UTC+7)
+
+- **Bỏ tranh đáy & nâng cấp nền thẻ buổi học:** Xóa lớp tranh biome ở đáy thẻ (`.period-info::before`), thay bằng nền gradient đa lớp có ánh hào quang theo màu môn, vân pixel nổi khối và đường nhấn đáy sắc nét giúp toàn bộ thẻ gọn, sạch và nổi bật hơn.
+
+### v1.58.10 — 21/12/2026 11:38 (UTC+7)
+
+- **Sửa màu thẻ xám nhầm & tối ưu xuống dòng tên học phần:** Đổi bảng màu nhóm vật phẩm `4/6/10` từ xám đá sang xanh coban (`#255094` → `#102145`) để không bị nhầm với thẻ đã kết thúc; bỏ `text-wrap: balance` trên tên môn học để giữ 1 dòng khi đủ chỗ và chỉ xuống dòng khi tên quá dài.
+
+### v1.58.11 — 21/12/2026 11:40 (UTC+7)
+
+- **Bỏ icon trên thẻ lịch & đưa đếm ngược xuống dưới cùng:** Xóa ô icon vật phẩm khỏi thẻ buổi học trên lịch dọc để tên môn học bắt đầu ngay từ đầu thẻ; chuyển thanh đếm ngược tới tiết (`.slot-countdown`) xuống vị trí dưới cùng.
+
+### v1.58.12 — 21/12/2026 11:42 (UTC+7)
+
+- **Sửa mất dấu nặng tên học phần & xếp giờ học + phòng ngang hàng sát thanh tiến độ:** Bổ sung đệm đáy cho `.period-info b` để không bị cắt dấu nặng (như `thuật`) ở dòng cuối; chuyển `.period-bottom` sang hàng ngang (`flex-direction: row`) đặt ngay sát dưới thanh tiến độ buổi học (`.lesson-step`).
+
+### v1.58.13 — 21/12/2026 11:44 (UTC+7)
+
+- **Căn giữa các thành phần trên thẻ lịch:** Căn giữa toàn bộ thông tin trên thẻ buổi học (`.period-meta-stack`, `.period-caption`, `.period-bottom`, `.slot-countdown` và nhãn trạng thái đang diễn ra), chỉ giữ nguyên tên học phần (`.period-info b`) căn trái.
+
+### v1.58.14 — 21/12/2026 11:45 (UTC+7)
+
+- **Đưa đếm ngược lên ngay dưới giờ & phòng:** Bỏ `margin-top: auto` trên `.slot-countdown` (và `.live-status`) để không còn phần tử nào bị đẩy xuống đáy thẻ, giữ toàn bộ thông tin gom gọn phía trên.
+
+### v1.58.15 — 21/12/2026 11:47 (UTC+7)
+
+- **Căn trái toàn bộ thẻ lịch & giữ giờ học + phòng trên cùng một hàng:** Đưa toàn bộ thành phần trên thẻ buổi học (`.period-meta-stack`, `.period-caption`, `.period-bottom`, `.slot-countdown`, trạng thái đang diễn ra) về căn trái; bỏ xuống dòng ở `.period-bottom` và tự co cỡ chữ (`clamp(8px, 5.8cqi, 10px)`) khi thẻ hẹp để giờ học và phòng luôn nằm cạnh nhau.
+
+### v1.58.16 — 21/12/2026 11:55 (UTC+7)
+
+- **Thêm khung viền + nền tối cho thanh tiến độ & hiển thị tổng buổi/tổng tuần:** Bổ sung viền và nền `#09090ef2` cho `.lesson-step` trên thẻ lịch; đổi nhãn thành `Buổi x/tổng buổi · Tuần y/tổng tuần` (tự co cỡ chữ theo độ rộng thẻ).
+
+### v1.58.17 — 21/12/2026 11:58 (UTC+7)
+
+- **Cấu trúc lại phần thân pop-up buổi học/học phần:** Giữ nguyên phần đầu (tên môn & badge đếm ngược); phần 2 hiển thị 3 dòng `Buổi x / tổng buổi`, `Tuần y / tổng tuần`, `Giờ z / tổng giờ`; phần 3 gom Thứ, Giờ, Tiết và Phòng vào chung một khối thông tin có viền và nền tối.
+
+### v1.58.18 — 21/12/2026 11:59 (UTC+7)
+
+- **Xóa các vạch đen trên thanh tiến độ:** Bỏ lớp kẻ sọc đen (`repeating-linear-gradient`) khỏi `.lesson-step` để thanh tiến độ buổi học hiển thị liền mạch, gọn sạch trong khung viền.
+
+### v1.58.19 — 21/12/2026 12:01 (UTC+7)
+
+- **Tách giờ bắt đầu & kết thúc lên góc trên trái và góc dưới trái thẻ lịch:** Đưa giờ bắt đầu (`.slot-start-time`, màu xanh dương) lên góc trên cùng bên trái và giờ kết thúc (`.slot-end-time`, màu xám) xuống góc dưới bên trái thẻ buổi học, giữ phòng học ngay dưới thanh tiến độ.
+
+### v1.58.20 — 21/12/2026 12:02 (UTC+7)
+
+- **Làm nổi bật màu chữ tên học phần trên thẻ lịch:** Đổi màu chữ `.period-info b` từ trắng sang tông pha rực rỡ theo màu môn (`--rim` + `#fff5a8`, thẻ kết thúc dùng `#ffd98e`, thẻ nghỉ dùng `#ffb2bd`) kèm bóng viền tối sắc nét.
+
+### v1.58.21 — 21/12/2026 12:03 (UTC+7)
+
+- **Chiếu 2 thanh ngang qua cột giờ bên trái khi hover thẻ lịch:** Khi di chuột (hoặc focus) vào thẻ buổi học, hiển thị hai đường kẻ nét đứt ngang từ thẻ chiếu sang cột giờ bên trái (xanh dương cho giờ bắt đầu, xám cho giờ kết thúc) kèm nhãn giờ tương ứng nổi trên cột trái.
+
+### v1.58.22 — 21/12/2026 12:14 (UTC+7)
+
+- **Sửa lỗi sập lưới khi hover thẻ lịch & sửa co chữ tên học phần:** Chuyển `.session-hover-guides` sang `position: absolute` để không đẩy các cột ngày xuống hàng lưới rỗng khi hover; thêm `flex: none` cho `.period-info b` để tên học phần không bị ép dẹt theo chiều dọc trên các thẻ 2.5 giờ và 4 giờ.
+
+### v1.58.23 — 21/12/2026 12:17 (UTC+7)
+
+- **Đóng khung phần 1 pop-up & đổi giờ học sang số thập phân:** Bỏ thanh tím chia cắt dưới `.tip-head`, thay bằng khung nền tối `#130b1e` viền `#492f6e` đồng bộ với phần 2 và phần 3; chuyển hiển thị giờ học trong pop-up sang số thập phân (ví dụ `Giờ 27.5 / 42.5 giờ`), bỏ phần phút.
+
+### v1.58.24 — 21/12/2026 12:20 (UTC+7)
+
+- **Sửa lỗi mất giờ kết thúc ở đáy thẻ lịch:** Gom `.slot-end-time` (góc dưới trái) và `.slot-countdown` vào chung hàng `.period-footer` với đệm gọn hơn để giờ kết thúc luôn hiển thị đầy đủ trên các thẻ 2.5 giờ.
+
+### v1.58.25 — 21/12/2026 12:21 (UTC+7)
+
+- **Chỉ hiện thanh trỏ cột giờ khi hover trực tiếp vào giờ bắt đầu hoặc giờ kết thúc:** Bật `pointer-events: auto` cho `.slot-start-time` và `.slot-end-time`; chỉ chiếu đường kẻ ngang và nhãn giờ cột trái tương ứng với mốc giờ đang được trỏ chuột.
+
+### v1.58.26 — 21/12/2026 12:22 (UTC+7)
+
+- **Khôi phục màu chữ trắng cho tên học phần trên thẻ lịch:** Bỏ lớp pha màu trên `.period-info b` để tên môn học trở lại màu trắng mặc định.
+
+### v1.58.27 — 21/12/2026 12:23 (UTC+7)
+
+- **Đồng nhất bố cục phần 3 pop-up:** Chuẩn hóa cả 4 dòng `Thứ`, `Giờ`, `Tiết`, `Phòng` trong `.tip-meta-list` thành cùng một kiểu hàng nhãn trái (`#a592c2`) – giá trị phải (`#e5daf5`).
