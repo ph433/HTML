@@ -1533,8 +1533,8 @@ body.night .session-gutter-now.in-lesson {
 /* Bố cục mới cho thẻ buổi học trên lịch dọc (v1.58.2) */
 .slot-countdown {
   flex: 1; min-width: 0; text-align: center;
-  font: 10px/14px var(--pixel); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  padding: 2px 5px 3px; border: 1px solid #ffffff40; background: #0a0a0ff0;
+  font: 10px/12px var(--pixel); white-space: normal; overflow-wrap: break-word;
+  padding: 2px 4px 2px; border: 1px solid #ffffff40; background: #0a0a0ff0;
   color: #e6d6ff;
 }
 .slot-countdown[data-state="upcoming"] { color: #e7d1ff; border-color: #b78affaa; background: #1e1033f2; }
@@ -1555,7 +1555,7 @@ body.night .session-gutter-now.in-lesson {
 }
 [data-phase="ended"] .period-info .lesson-step { opacity: .65; }
 .period-bottom {
-  display: flex; align-items: center; justify-content: flex-start; gap: 5px; flex-wrap: nowrap;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
   margin-top: 2px; flex: none; font: 10px/14px var(--pixel); min-width: 0; width: 100%;
 }
 [data-phase="active"] .period-bottom { margin-top: 0; }
@@ -1566,10 +1566,10 @@ body.night .session-gutter-now.in-lesson {
 .period-bottom .room-value {
   margin-left: 0; font-size: 10px; padding: 1px 5px 2px;
   background: #09090ef2; border: 1px solid #fff69966;
-  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 @container lesson (min-width: 220px) {
-  .slot-countdown { font-size: 11px; line-height: 15px; padding: 2px 7px 3px; }
+  .slot-countdown { font-size: 11px; line-height: 14px; padding: 2px 7px 3px; }
 }
 @container lesson (min-width: 115px) and (min-height: 82px) {
   .period-top .course-item { display: grid; --icon-size: 16px; padding: 1px; }
@@ -1580,7 +1580,10 @@ body.night .session-gutter-now.in-lesson {
   .period-caption { font-size: 10px; line-height: 13px; gap: 4px; padding: 0 5px 1px; }
   .week-value { font-size: 10px; }
   .period-info .lesson-step { height: 4px; }
-  .slot-countdown { font-size: 9px; padding: 1px 4px 2px; }
+  .slot-countdown { font-size: 9px; line-height: 11px; padding: 1px 3px; }
+}
+@container lesson (max-height: 105px) {
+  .period-bottom { flex-direction: row; align-items: center; gap: 4px; }
 }
 @container lesson (max-height: 82px) or (max-width: 114px) {
   .period-info .lesson-step, .week-value { display: none; }
@@ -1770,7 +1773,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.4</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.5</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -5299,8 +5302,12 @@ function initCourseTimeline(initialParams) {
       : extent.start + extent.span - 2;
     const backSteps = step > 0 ? Math.max(0, Math.ceil((frame.start - firstBound) / step)) : 0;
     const forwardSteps = step > 0 ? Math.max(0, Math.ceil((lastBound - end) / step)) : 0;
-    const backCountEl = $('course-back').querySelector('.step-count');
-    const fwdCountEl = $('course-forward').querySelector('.step-count');
+    const backBtn = $('course-back');
+    const fwdBtn = $('course-forward');
+    backBtn.disabled = backSteps === 0;
+    fwdBtn.disabled = forwardSteps === 0;
+    const backCountEl = backBtn.querySelector('.step-count');
+    const fwdCountEl = fwdBtn.querySelector('.step-count');
     if (backCountEl) {
       backCountEl.textContent = String(backSteps);
       backCountEl.classList.toggle('is-zero', backSteps === 0);
