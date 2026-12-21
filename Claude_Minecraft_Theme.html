@@ -1701,7 +1701,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.57.7</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.57.8</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -5210,17 +5210,7 @@ function initCourseTimeline(initialParams) {
       put($('tip-name'), item.name);
       put($('tip-countdown'), details.title);
       $('tip-countdown').removeAttribute('data-state');
-      let remaining = '';
-      if (entry.state !== 'cancelled' && kind !== 'ended') {
-        const starting = kind === 'upcoming';
-        const left = localCourseTimestamp(bounds[starting ? 'start' : 'end']) - now;
-        const leftText = formatCourseTimeLeft(left);
-        remaining = sessionMode
-          ? (starting ? `Còn ${leftText} nữa` : `Còn lại ${leftText}`)
-          : courseCountdown(bounds, kind, now);
-      }
-      $('tip-course-countdown').hidden = !remaining;
-      put($('tip-course-countdown'), remaining);
+      $('tip-course-countdown').hidden = true;
       $('tip-study-total').hidden = false;
       const progress = sessionMode
         ? `Buổi ${number}/${count}`
@@ -5241,7 +5231,14 @@ function initCourseTimeline(initialParams) {
       const status = $('tip-status');
       status.hidden = false;
       status.dataset.state = entry.state === 'cancelled' ? 'cancelled' : kind;
-      put(status, entry.state === 'cancelled' ? 'Nghỉ buổi này' : phaseNames[kind]);
+      let statusText = entry.state === 'cancelled' ? 'Nghỉ buổi này' : phaseNames[kind];
+      if (entry.state !== 'cancelled' && kind !== 'ended') {
+        const leftMs = localCourseTimestamp(bounds[kind === 'upcoming' ? 'start' : 'end']) - now;
+        const mins = Math.max(0, Math.floor(leftMs / minute));
+        const d = Math.floor(mins / 1440), h = Math.floor(mins / 60) % 24, m = mins % 60;
+        statusText = d ? (h ? `${d}d${h}h` : `${d}d${m}m`) : h ? `${h}h${m}m` : mins ? `${mins}m` : '<1m';
+      }
+      put(status, statusText);
       if (!sessionMode && anchor === button) paintCourseGuides(button, bounds);
     }, () => { guideLayer.hidden = true; });
   }
