@@ -1,6 +1,6 @@
 # Deadline Tracker
 
-> **Minecraft v1.56.1** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
+> **Minecraft v1.57.0** · Lịch học, thời hạn và Sổ tay dùng chung giao diện khối vuông. Mở [ứng dụng](Claude_Minecraft_Theme.html), [thẻ đang học](the-dang-hoc.html) hoặc [đồng hồ đếm ngược](countdown.html).
 
 Ứng dụng web theo dõi hạn nộp và lịch học bằng ba tab riêng gồm Deadline, Học phần và Buổi học. Mỗi timeline có dashboard, khung xem chi tiết và thanh tổng quan để di chuyển giữa các mốc.
 
@@ -656,3 +656,9 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 - Dựng lại nền lịch theo phong cách Minecraft với rừng cây khối vuông, mặt hồ và bến gỗ. Chế độ ban đêm có trăng, sao và ánh đuốc. Đồng hồ viền vàng ở góc lịch đổi theo nút ngày đêm.
 - Đổi thanh điều hướng thành bảng gỗ với nút đá. Làm nổi ngày hiện tại bằng số vàng và nền xanh. Mỗi thẻ có ô vật phẩm và một cụm khối riêng như quặng kim cương, kệ sách hay tường đá.
 - Chỉnh độ tương phản của nhãn phòng và thanh XP, đồng bộ thẻ đang học mẫu và căn lại nội dung khi thu nhỏ. Các hình được nhúng trực tiếp trong tệp HTML.
+
+### v1.57.0 — 21/12/2026 09:59 (UTC+7)
+
+- **Đồng bộ giao diện Minecraft cả 3 tab (`Deadline`, `Học phần`, `Buổi học`):** Áp dụng tiêu đề ván gỗ sồi (`--oak`), chân bảng thảm cỏ (`--turf`), khung thống kê có hốc biểu tượng kho đồ, thanh timeline/khóa học kiểu khối pixel, và nâng cấp khung quan sát (`#course-observer`) cùng thẻ buổi học theo bảng đá đen.
+- **Nâng cấp pop-up và tooltip:** Thêm thanh tiêu đề gỗ cho toàn bộ hộp thoại, tách nút thao tác ở chân hộp thoại, bố trí `#course-detail-dialog` thành lưới thẻ kho đồ 2 cột gọn gàng, làm nổi bật hộp xác nhận xóa/reset và tinh chỉnh tooltip vật phẩm tím với phân cách rõ ràng.
+- **Thêm hiệu ứng pixel:** Đom đóm/ánh sao lơ lửng trên banner đầu trang theo chế độ ngày đêm, hiệu ứng bật mở hộp thoại và tooltip, nhịp sáng cho thanh đang học và thẻ gấp, cùng tia hạt XP khi hoàn thành deadline hoặc đánh dấu sao yêu thích (tự tắt khi bật `prefers-reduced-motion`).

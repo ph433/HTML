@@ -1228,7 +1228,266 @@ body.night .session-dial { background-image:var(--nightDial); }
   #week-strip button { font-size:11px; }
   .stat>span,.course-dashboard .stat>span { font-size:11px; }
 }
+/* ===== Đồng bộ UI Minecraft 3 tab, nâng cấp Pop-up & Hiệu ứng (v1.57.0) ===== */
+/* 1. Đồng bộ tiêu đề & chân bảng kiểu Ván gỗ + Cỏ cho cả 3 tab */
+.panel { border-color: #fff #4e4e4e #4e4e4e #fff; }
+.panel-head {
+  padding: 11px 14px; color: #fff; text-shadow: var(--shadow);
+  border-bottom: 2px solid #100c06;
+  background: linear-gradient(#2a160666, #180b0077), var(--oak) 0 0 / 288px 60px;
+  box-shadow: inset 0 3px #ffd99a44, inset 0 -3px #140b0399;
+}
+.panel-head h2 { color: #fff9da; text-shadow: 2px 2px 0 #1f1106; }
+.panel-head p, .panel-head .course-window { color: #e8d8be; font-size: 13px; }
+.panel-foot {
+  padding: 14px 14px 10px; color: #f7ebd3; text-shadow: var(--shadow);
+  border-top: 2px solid #0b0603;
+  background: var(--turf) top left / 128px 12px repeat-x, linear-gradient(#29140298, #1c0f08ad), var(--oak) 0 0 / 288px 60px;
+  box-shadow: inset 0 2px #ffffff14;
+}
+
+/* 2. Ô thống kê & thanh tổng quan đồng bộ kiểu Kho đồ */
+.stat {
+  transition: transform .12s steps(2), box-shadow .12s steps(2), background-color .12s steps(2);
+  box-shadow: inset 2px 2px 0 #ffffff80, inset -2px -2px 0 #00000026, 0 0 0 2px #000;
+}
+.stat > .pixel {
+  padding: 2px; background: #26262a; border: 1px solid #0f0f12;
+  box-shadow: inset 1px 1px #0008, 1px 1px #fff6;
+}
+.stat > span { padding-left: 28px; }
+button.stat:hover { transform: translateY(-2px); }
+button.stat:active { transform: translateY(0); }
+.overview {
+  margin-top: 12px;
+  box-shadow: inset 2px 2px 0 #00000055, inset -2px -2px 0 #ffffff22, 0 0 0 2px #08080a;
+}
+.overview-head strong { color: #fff9da; }
+.brush { box-shadow: 0 0 8px #ffff5538, inset 0 0 6px #ffff5526; }
+.mark::after { transition: transform .1s steps(2), filter .1s steps(2); }
+.mark:hover:not(:disabled)::after { transform: scale(1.18); filter: brightness(1.2); }
+
+/* 3. Timeline Deadline & Học phần đồng bộ khối pixel */
+.bar {
+  border: 2px solid #0b0b0e;
+  box-shadow: inset 0 4px 0 #ffffff4d, inset 0 -4px 0 #00000052, 0 2px 0 #00000088;
+  transition: filter .12s steps(2);
+}
+.bar:hover { filter: brightness(1.15); }
+.bar.end { border-right: 4px solid var(--state); }
+.name .actions button.complete { background-color: #2f6c27; color: #d8ffbe; }
+.name .actions button.complete:hover:not(:disabled) { background-color: #3f8b34; color: #ffff9c; }
+.name .actions button.delete:hover:not(:disabled) { background-color: #a52f2f; color: #ffd4d4; border-color: #fff; }
+.now-line span {
+  padding: 1px 6px 2px; border: 2px solid #0a0f1d;
+  box-shadow: inset 2px 2px #ffffff55, 2px 2px 0 #00000099;
+}
+#course-chart .course-period {
+  border: 2px solid #0c0c10;
+  box-shadow: inset 4px 0 0 var(--period-edge), inset 0 3px 0 #ffffff38, inset 0 -3px 0 #00000048, 0 2px 0 #0007;
+  transition: filter .12s steps(2), transform .12s steps(2);
+}
+#course-chart .course-period:hover:not(:disabled) { transform: translateY(-1px); }
+.name .course-star[aria-pressed="true"] { filter: drop-shadow(0 0 4px #ffff5599); }
+#show-summary {
+  background-color: #5b5b63; border-color: #0b0b0e;
+  box-shadow: inset 2px 2px #ffffff45, inset -2px -3px #00000059, 0 2px 0 #0006;
+}
+#show-summary[aria-expanded="true"] { background-color: #3c8527; color: var(--yellow); }
+
+/* 4. Khung quan sát (#course-observer) kiểu Bảng Nhiệm Vụ Đá Đen */
+#course-observer {
+  margin-top: 12px; padding: 11px 12px;
+  background: linear-gradient(#141221d9, #0c0b14eb), var(--rock);
+  box-shadow: inset 0 0 0 2px #ffffff1a, 0 0 0 2px #000, 0 4px 0 #0006;
+}
+#course-observer.session-card { gap: 10px; }
+#session-preview-list .lesson-tile {
+  background: linear-gradient(#2c2c34ee, #202026f2);
+  border: 2px solid #484852;
+  box-shadow: inset 2px 2px #ffffff1c, inset -2px -2px #00000066, 0 2px 0 #0008;
+  transition: transform .1s steps(2), border-color .1s steps(2), background-color .1s steps(2);
+}
+#session-preview-list .lesson-tile:hover {
+  transform: translateY(-2px); border-color: #fff; background: #3b3b46;
+}
+#session-preview-list .lesson-tile[aria-pressed="true"] {
+  border-color: var(--trim); background: #322c3c;
+  box-shadow: inset 0 0 0 1px var(--trim), 0 0 10px #c795ff38;
+}
+#session-preview-list .lesson-tile.is-live {
+  background: linear-gradient(#1e4620dd, #122a14ee), var(--tile);
+  border-color: #8dff8d;
+}
+#week-strip button { transition: transform .1s steps(2), background-color .1s steps(2); }
+#week-strip button:hover:enabled { transform: translateY(-1px); }
+
+/* 5. Nâng cấp Pop-up (Dialogs & Tooltips) gọn gàng, đẹp hơn */
+dialog {
+  border: 4px solid; border-color: #fff #505050 #505050 #fff;
+  box-shadow: 0 0 0 3px #000, 0 18px 42px #000000cc;
+  overflow: hidden;
+}
+body.night dialog { border-color: #d6dce8 #464c5c #464c5c #d6dce8; }
+dialog::backdrop { background: #05070ec7; backdrop-filter: blur(2px); }
+.dialog-panel, dialog > form { padding: 0; gap: 0; }
+.dialog-panel > h2, dialog > form > h2 {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0; padding: 11px 16px; font-size: 20px; line-height: 1.35;
+  color: #fff9da; text-shadow: 2px 2px 0 #1f1106;
+  background: linear-gradient(#2a160666, #180b0077), var(--oak) 0 0 / 288px 60px;
+  border-bottom: 3px solid #100c06;
+  box-shadow: inset 0 2px #ffd99a44;
+}
+.dialog-body { padding: 14px 16px; display: grid; gap: 10px; }
+.dialog-panel > :not(h2):not(.actions):not(.dialog-body),
+dialog > form > :not(h2):not(.actions):not(.dialog-body) {
+  margin-inline: 16px;
+}
+.dialog-panel > :nth-child(2):not(.dialog-body),
+dialog > form > :nth-child(2):not(.dialog-body) { margin-top: 14px; }
+.dialog-panel > p + *, dialog > form > label + *,
+dialog > form > fieldset + * { margin-top: 10px; }
+.dialog-panel > .actions:last-child,
+dialog > form > .actions:last-child {
+  margin: 14px 0 0; padding: 10px 16px 12px;
+  background: #b2b2b2; border-top: 2px solid #8c8c8c;
+  box-shadow: inset 0 2px #ffffff55;
+}
+body.night .dialog-panel > .actions:last-child,
+body.night dialog > form > .actions:last-child {
+  background: #989ead; border-top-color: #6b7182;
+}
+.journal-heading {
+  padding: 11px 14px; color: #fff9da; text-shadow: 2px 2px 0 #1f1106;
+  background: linear-gradient(#2a160666, #180b0077), var(--oak) 0 0 / 288px 60px;
+  border-bottom: 3px solid #100c06; box-shadow: inset 0 2px #ffd99a44;
+}
+.journal-heading p { color: #e8d8be; }
+.journal-tools { padding: 10px 12px; background: var(--gui); border-bottom: 2px solid #8b8b8b; }
+.journal-foot { background: var(--gui); border-top: 2px solid #8b8b8b; }
+.journal-entry {
+  border: 2px solid #19191c;
+  box-shadow: inset 2px 2px #ffffff26, inset -2px -2px #00000059;
+  transition: transform .1s steps(2), border-color .1s steps(2);
+}
+.journal-entry:hover { transform: translateX(2px); border-color: #fff; background-color: #52525c; }
+
+/* Chi tiết học phần & hộp thoại xác nhận dạng thẻ Kho đồ */
+#course-detail-countdown {
+  margin: 0; padding: 8px 10px;
+  background: #1d2c16; color: #a8ff78; border: 2px solid #55c845;
+  box-shadow: inset 2px 2px #091206, 0 0 0 2px #000;
+  text-shadow: var(--shadow); font-size: 14px;
+}
+.detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.detail-card {
+  padding: 8px 10px; background: var(--slot); color: #fff; text-shadow: var(--shadow);
+  border: 2px solid; border-color: #161618 #6f6f78 #6f6f78 #161618;
+  display: grid; gap: 3px; align-content: start;
+}
+.detail-card-wide { grid-column: 1 / -1; }
+.detail-card:has(> [hidden]) { display: none; }
+.detail-label { font-size: 11px; color: var(--yellow); letter-spacing: .2px; }
+.detail-card p { margin: 0; font-size: 13px; color: #f0f2f8; }
+#course-detail-study { color: #ffd27a; }
+#course-detail-room { color: #9ee8ff; }
+@media (max-width: 520px) { .detail-grid { grid-template-columns: minmax(0, 1fr); } }
+
+#delete-name, #reset-count, #course-remove-name {
+  padding: 10px 12px; background: var(--slot); color: #ffcccc;
+  border: 2px solid; border-color: #18181a #6c6c74 #6c6c74 #18181a;
+  text-shadow: var(--shadow); font-size: 14px;
+}
+#session-edit-context {
+  border: 2px solid #5c5c66; border-left: 4px solid var(--yellow);
+  box-shadow: inset 2px 2px #0006;
+}
+#session-edit-error {
+  padding: 6px 10px; background: #361012; color: #ff9a9a;
+  border: 2px solid #b83a3a; text-shadow: none; font-size: 13px;
+}
+
+/* Tooltip vật phẩm Minecraft */
+.deadline-tooltip {
+  padding: 9px 12px 10px;
+  background: linear-gradient(180deg, #251738f5, #180e26fa);
+  border: 2px solid #8a5ec2;
+  box-shadow: 0 0 0 2px #100716, inset 0 0 0 2px #3e1952, 5px 5px 0 2px #09040ec2;
+}
+.deadline-tooltip p { margin: 2px 0; font-size: 13px; }
+#tip-name {
+  padding-bottom: 5px; margin-bottom: 6px;
+  border-bottom: 1px solid #633e8f; font-size: 14px;
+}
+#tip-date-row { display: flex; justify-content: space-between; gap: 12px; color: #dcd0eb; }
+#tip-date-label { color: #a796be; }
+#tip-session-note {
+  margin-top: 5px; padding: 4px 7px;
+  background: #2e111bb8; border-left: 3px solid #ff7777;
+}
+#tip-status {
+  margin-top: 6px; padding-top: 5px;
+  border-top: 1px dashed #4f3470; font-size: 12px; color: #ffe08c;
+}
+
+/* 6. Hiệu ứng Pixel (Đom đóm/Sao trời, Pop-in, Nhịp Live & Hạt XP) */
+.hero { overflow: hidden; }
+.hero-copy, .hero .actions { position: relative; z-index: 2; }
+.hero-fx { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.hero-fx i {
+  position: absolute; width: 3px; height: 3px; background: #fff7aa;
+  box-shadow: 0 0 6px #ffe670; opacity: 0;
+}
+body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
+.hero-fx i:nth-child(1) { left: 12%; top: 28%; }
+.hero-fx i:nth-child(2) { left: 28%; top: 62%; }
+.hero-fx i:nth-child(3) { left: 46%; top: 22%; }
+.hero-fx i:nth-child(4) { left: 64%; top: 52%; }
+.hero-fx i:nth-child(5) { left: 79%; top: 30%; }
+.hero-fx i:nth-child(6) { left: 90%; top: 66%; }
+
+.mc-burst-dot {
+  position: fixed; z-index: 10000; width: 5px; height: 5px; pointer-events: none;
+  box-shadow: 0 0 0 1px #000b;
+  animation: mc-burst .52s steps(6) forwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-fx i { animation: mc-mote 4.6s steps(4) infinite; }
+  .hero-fx i:nth-child(2) { animation-delay: .8s; animation-duration: 5.2s; }
+  .hero-fx i:nth-child(3) { animation-delay: 1.7s; animation-duration: 4.1s; }
+  .hero-fx i:nth-child(4) { animation-delay: 2.4s; animation-duration: 5.6s; }
+  .hero-fx i:nth-child(5) { animation-delay: 3.1s; animation-duration: 4.8s; }
+  .hero-fx i:nth-child(6) { animation-delay: 1.2s; animation-duration: 5s; }
+  @keyframes mc-mote {
+    0%, 100% { opacity: 0; transform: translateY(4px); }
+    35%, 65% { opacity: .85; transform: translateY(-6px); }
+  }
+  dialog[open] { animation: mc-pop .16s steps(3); }
+  dialog[open]::backdrop { animation: mc-fade .16s linear; }
+  @keyframes mc-pop { from { opacity: 0; transform: scale(.93) translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes mc-fade { from { opacity: 0; } to { opacity: 1; } }
+  .deadline-tooltip:not([hidden]) { animation: mc-tip .1s steps(2); }
+  @keyframes mc-tip { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .bar.urgent, .bar.late { animation: mc-urgent 2.2s steps(2) infinite; }
+  @keyframes mc-urgent { 50% { filter: brightness(1.16); } }
+  #session-stat-live, #session-calendar .course-period[data-phase=active] {
+    animation: mc-active-glow 2.4s steps(3) infinite;
+  }
+  @keyframes mc-active-glow {
+    50% { box-shadow: 0 0 0 2px #0e1c06, 0 0 0 3px #b8ff78, 0 0 16px #80ff45a8; }
+  }
+  .live-clock::before { animation: mc-blink 1.4s steps(2) infinite; }
+  @keyframes mc-blink { 50% { opacity: .35; } }
+  #guide:hover .guide-arrow { transform: translateX(3px) rotate(45deg); transition: transform .12s steps(2); }
+  @keyframes mc-burst {
+    0% { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -22px)) scale(.5); }
+  }
+}
 @media(prefers-reduced-motion:reduce) {
+  .hero-fx, .mc-burst-dot { display: none !important; }
   *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
 }
 @media(forced-colors:active) {
@@ -1297,7 +1556,7 @@ body.night .session-dial { background-image:var(--nightDial); }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.56.1</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.57.0</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -1316,6 +1575,7 @@ body.night .session-dial { background-image:var(--nightDial); }
 <main class="wrap">
   <nav id="section-rail" class="section-rail" aria-label="Chuyển nhanh khu vực" hidden></nav>
   <div class="hero" tabindex="-1">
+    <div class="hero-fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="hero-copy">
       <p class="today"><span id="today"></span><time id="clock" aria-label="Giờ địa phương">--:--</time></p>
       <h1 id="view-title">Lịch deadline</h1>
@@ -1668,12 +1928,31 @@ body.night .session-dial { background-image:var(--nightDial); }
 <dialog id="course-detail-dialog" aria-labelledby="course-detail-name">
   <div class="dialog-panel">
     <h2 id="course-detail-name"></h2>
-    <p id="course-detail-hours"></p>
-    <p id="course-detail-countdown" hidden=""></p>
-    <p id="course-detail-study"></p>
-    <p id="course-detail-dates"></p>
-    <p id="course-detail-bounds"></p>
-    <p id="course-detail-room" hidden=""></p>
+    <div class="dialog-body">
+      <p id="course-detail-countdown" hidden=""></p>
+      <div class="detail-grid">
+        <div class="detail-card">
+          <span class="detail-label">Thời lượng &amp; lịch</span>
+          <p id="course-detail-hours"></p>
+        </div>
+        <div class="detail-card">
+          <span class="detail-label">Tiến độ &amp; số buổi</span>
+          <p id="course-detail-study"></p>
+        </div>
+        <div class="detail-card">
+          <span class="detail-label">Trạng thái</span>
+          <p id="course-detail-dates"></p>
+        </div>
+        <div class="detail-card">
+          <span class="detail-label">Khung thời gian</span>
+          <p id="course-detail-bounds"></p>
+        </div>
+        <div class="detail-card detail-card-wide">
+          <span class="detail-label">Phòng học &amp; ghi chú</span>
+          <p id="course-detail-room" hidden=""></p>
+        </div>
+      </div>
+    </div>
     <div class="actions"><button id="course-detail-close" type="button">Đóng</button></div>
   </div>
 </dialog>
@@ -1808,6 +2087,25 @@ body.night .session-dial { background-image:var(--nightDial); }
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
+function spawnPixelBurst(target, colors = ['#55ff55', '#ffff55', '#90ff68', '#55ffff']) {
+  if (!target || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = target.getBoundingClientRect();
+  if (!r.width && !r.height) return;
+  const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < 8; i++) {
+    const dot = document.createElement('i');
+    dot.className = 'mc-burst-dot';
+    const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.4;
+    const dist = 18 + Math.random() * 18;
+    dot.style.left = `${cx - 2}px`;
+    dot.style.top = `${cy - 2}px`;
+    dot.style.background = colors[i % colors.length];
+    dot.style.setProperty('--dx', `${Math.round(Math.cos(angle) * dist)}px`);
+    dot.style.setProperty('--dy', `${Math.round(Math.sin(angle) * dist - 8)}px`);
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 540);
+  }
+}
 const minute = 60_000;
 const hour = 60 * minute;
 const day = 24 * hour;
@@ -2299,6 +2597,7 @@ function makeRow(item) {
   complete.textContent = item.done ? 'Mở lại' : 'Xong';
   complete.addEventListener('click', () => {
     item.done = !item.done;
+    if (item.done) spawnPixelBurst(complete);
     persist();
     render();
     rows.find(entry => entry.item === item)?.complete.focus();
@@ -4805,7 +5104,10 @@ function initCourseTimeline(initialParams) {
     star.className = 'course-star';
     star.type = 'button';
     star.setAttribute('aria-label', `Yêu thích ${item.name}`);
-    star.addEventListener('click', () => changeCourseFavorite(item, star));
+    star.addEventListener('click', () => {
+      changeCourseFavorite(item, star);
+      if (star.getAttribute('aria-pressed') === 'true') spawnPixelBurst(star, ['#ffff55', '#ffaa00', '#fff7aa']);
+    });
     const name = document.createElement('button');
     name.className = 'course-name';
     name.type = 'button';
