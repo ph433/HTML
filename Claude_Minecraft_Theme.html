@@ -1465,6 +1465,48 @@ dialog fieldset label { font-size: 13px; }
   background: #2e111bb8; border-left: 3px solid #ff7777; color: #ffb3b8;
 }
 
+/* Khung cột giờ cạnh trái kiểu Trụ đá khắc & Khay giờ Minecraft (1000x đẹp) */
+.session-day-head.session-hours {
+  background: linear-gradient(180deg, #4f4f5a, #2c2c34);
+  border-right: 3px solid #0a0a0d;
+  box-shadow: inset 2px 2px #9c9cab, inset -2px -3px #18181e, 0 4px #16161b;
+}
+.session-dial {
+  width: 40px; height: 40px; padding: 3px;
+  background-color: #16161c;
+  background-origin: content-box; background-clip: content-box;
+  border: 2px solid; border-color: #101014 #787886 #787886 #101014;
+  box-shadow: inset 2px 2px #000a, 0 2px 0 #0006;
+}
+.session-day-body.session-hours {
+  background: linear-gradient(90deg, #0c0c1166, #14141d99 50%, #07070bcc), var(--masonry) center top / 64px 64px;
+  border-right: 3px solid #0a0a0d;
+  box-shadow: inset 2px 0 #ffffff1c, inset -3px 0 #00000099;
+}
+.session-day-body.session-hours span {
+  inset-inline: 5px 10px; padding: 2px 3px 3px;
+  background: #171720e8; border: 1px solid #484858;
+  box-shadow: inset 1px 1px #000a, 1px 1px #ffffff18;
+  color: #f4f6ff; letter-spacing: .3px;
+}
+.session-day-body.session-hours span:first-child { margin-top: 3px; }
+.session-day-body.session-hours span::after {
+  width: 9px; right: -10px; background: #e2c26b;
+  box-shadow: 0 1px 0 #0009;
+}
+.compact-hours .session-day-body.session-hours span:nth-child(even) {
+  background: none; border-color: transparent; box-shadow: none;
+}
+.compact-hours .session-day-body.session-hours span:nth-child(even)::after { background: #6f6f7d; width: 5px; right: -6px; }
+body.night .session-day-body.session-hours span {
+  background: #10162be8; border-color: #3f5182; color: #dce8ff;
+}
+body.night .session-day-body.session-hours span::after { background: #7da8ff; }
+@media (max-width: 995px) {
+  .session-day-body.session-hours span { inset-inline: 3px 7px; padding: 1px 2px 2px; }
+  .session-day-body.session-hours span::after { width: 6px; right: -7px; }
+}
+
 /* 6. Hiệu ứng Pixel (Đom đóm/Sao trời, Pop-in, Nhịp Live & Hạt XP) */
 .hero { overflow: hidden; }
 .hero-copy, .hero .actions { position: relative; z-index: 2; }
@@ -4604,11 +4646,6 @@ function initCourseTimeline(initialParams) {
       setHidden(sessionCalendarClock.badges, inLesson);
       setHidden(sessionCalendarClock.liveClock, !inLesson || hideLine);
       if (inLesson) put(sessionCalendarClock.liveClock, clock);
-      const target = inLesson ? null : nextSessionStart;
-      const minutesLeft = Math.max(0, Math.ceil((target - timestamp) / minute));
-      setHidden(sessionCalendarClock.nextBadge, target === null);
-      put(sessionCalendarClock.nextBadge.lastElementChild, target === null ? '' :
-        Math.floor(minutesLeft / 60) + 'h ' + String(minutesLeft % 60).padStart(2, '0') + 'm');
       sessionCalendarClock.line.classList.toggle('in-lesson', inLesson);
     }
     courseNowLine.classList.toggle('in-lesson', inLesson);
@@ -5027,19 +5064,14 @@ function initCourseTimeline(initialParams) {
         const badges = document.createElement('span');
         badges.className = 'session-now-badges';
         const label = document.createElement('time');
-        const nextBadge = document.createElement('span');
-        nextBadge.className = 'session-now-next';
-        nextBadge.hidden = true;
-        nextBadge.innerHTML = '<svg class="pixel" aria-hidden="true"><use href="#sand"/></svg><span></span>';
-        nextBadge.title = 'Thời gian tới buổi tiếp theo';
-        badges.append(label, nextBadge);
+        badges.append(label);
         line.append(badges);
         column.append(line);
         const liveClock = document.createElement('time');
         liveClock.className = 'live-clock';
         liveClock.hidden = true;
         heading.append(liveClock);
-        sessionCalendarClock = { line, badges, label, liveClock, nextBadge, heading, date, endHour };
+        sessionCalendarClock = { line, badges, label, liveClock, heading, date, endHour };
       }
       headings.push(heading);
       columns.push(column);

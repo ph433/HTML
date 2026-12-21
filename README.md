@@ -682,3 +682,7 @@ Thêm nút **Xem toàn bộ dữ liệu mẫu** trong menu **Dữ liệu** để
 ### v1.57.5 — 21/12/2026 10:28 (UTC+7)
 
 - **Hiển thị rõ hiệu ứng thẻ buổi học ngay cả khi không rê chuột:** Các thẻ buổi học sắp tới và đang học nay có icon vật phẩm lơ lửng nhẹ liên tục (`mc-item-float`); thẻ đang chọn tăng tần suất và độ sáng vệt lướt enchanted (`mc-enchant-sweep`) cùng nhịp phát sáng viền mượt hơn.
+
+### v1.57.6 — 21/12/2026 10:30 (UTC+7)
+
+- **Gọn vạch giờ hiện tại & nâng cấp khung cột giờ cạnh trái:** Bỏ ô đếm ngược tới tiết trên vạch vàng, chỉ giữ nhãn giờ hiện tại; nâng cấp cột giờ cạnh trái thành trụ đá khắc với từng mốc giờ đóng khung slate/xanh đêm, vạch chia giờ vàng/xanh nổi bật và đồng hồ ngày đêm đặt trong ô khay vật phẩm.
