@@ -1519,6 +1519,37 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
     0% { opacity: 1; transform: translate(0, 0) scale(1); }
     100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, -22px)) scale(.5); }
   }
+  /* Hiệu ứng nhẹ cho ô buổi học trên lịch dọc & thẻ buổi học tuần */
+  #session-preview-list .lesson-tile { position: relative; overflow: hidden; }
+  #session-preview-list .lesson-tile::after,
+  #session-calendar .course-period::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+    background: linear-gradient(115deg, transparent 30%, #ffffff1c 50%, transparent 70%);
+    transform: translateX(-110%); opacity: 0;
+  }
+  #session-preview-list .lesson-tile:hover::after,
+  #session-calendar:not(.dragging) .course-period:hover::after {
+    opacity: 1; transform: translateX(110%); transition: transform .42s steps(6), opacity .15s linear;
+  }
+  :is(#session-calendar .course-period, #session-preview-list .lesson-tile):is(:hover, [aria-pressed="true"]) .course-item::before {
+    animation: mc-item-bob 1.6s steps(2) infinite;
+  }
+  @keyframes mc-item-bob { 50% { transform: translateY(-2px); } }
+  #session-calendar:not(.dragging) .course-period:hover .period-info::before {
+    filter: brightness(1.08); transition: filter .16s steps(2);
+  }
+  #session-preview-list .lesson-tile[aria-pressed="true"] {
+    animation: mc-tile-select 2.6s steps(3) infinite;
+  }
+  @keyframes mc-tile-select {
+    50% { box-shadow: inset 0 0 0 1px #e8ccff, 0 0 14px #c795ff66; }
+  }
+  #session-calendar .course-period[aria-pressed="true"]:not([data-phase="active"]) {
+    animation: mc-period-select 2.6s steps(3) infinite;
+  }
+  @keyframes mc-period-select {
+    50% { box-shadow: 0 0 0 2px #09070c, 0 0 12px #ffcc4970; }
+  }
 }
 @media(prefers-reduced-motion:reduce) {
   .hero-fx, .mc-burst-dot { display: none !important; }
@@ -1590,7 +1621,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.57.2</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.57.3</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
