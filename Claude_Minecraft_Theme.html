@@ -1466,7 +1466,14 @@ dialog fieldset label { font-size: 13px; }
   padding: 5px 7px; gap: 3px;
   background: #130b1e; border: 1px solid #492f6e;
 }
-.deadline-tooltip.is-course-tip #tip-course-bounds { color: #e5daf5; }
+.deadline-tooltip.is-course-tip #tip-course-bounds,
+.deadline-tooltip.is-course-tip .tip-kv {
+  display: flex; justify-content: space-between; gap: 12px; color: #e5daf5;
+}
+.deadline-tooltip.is-course-tip #tip-meta { display: grid; gap: 3px; color: #e5daf5; }
+.deadline-tooltip.is-course-tip .tip-k { color: #a592c2; flex: none; }
+.deadline-tooltip.is-course-tip .tip-v,
+.deadline-tooltip.is-course-tip #tip-date { color: #e5daf5; text-align: right; }
 #tip-session-note {
   padding: 4px 7px;
   background: #2e111bb8; border-left: 3px solid #ff7777; color: #ffb3b8;
@@ -1863,7 +1870,7 @@ body.night .hero-fx i { background: #a8e6ff; box-shadow: 0 0 7px #74d4ff; }
 
 <header class="topbar">
   <div class="wrap top-inner">
-    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.26</small></div>
+    <div class="brand"><span class="item sigil" aria-hidden="true"></span>Deadline Tracker <small id="app-version" class="app-version">v1.58.27</small></div>
     <nav class="app-nav" aria-label="Chọn timeline">
       <button id="view-deadlines" type="button" aria-controls="deadline-view" aria-pressed="true"><svg class="pixel" aria-hidden="true"><use href="#scroll"/></svg>Deadline</button>
       <button id="view-courses" type="button" aria-controls="course-view" aria-pressed="false"><svg class="pixel" aria-hidden="true"><use href="#book"/></svg>Học phần</button>
@@ -5528,15 +5535,32 @@ function initCourseTimeline(initialParams) {
         `Tuần ${wkNum} / ${totalWeeks}`,
         hoursLine
       ].filter(Boolean).join('\n'));
+      const makePair = (label, value) => {
+        const k = document.createElement('span');
+        k.className = 'tip-k';
+        k.textContent = label;
+        const v = document.createElement('span');
+        v.className = 'tip-v';
+        v.textContent = value;
+        return [k, v];
+      };
       put($('tip-date-label'), 'Thứ');
       put($('tip-date'), `${weekdayLabel(bounds.start)} · ${periodDates(period)}`);
-      const timeText = details.hasTime ? `Giờ: ${details.start}–${details.end}` : '';
-      $('tip-course-bounds').hidden = !timeText;
-      put($('tip-course-bounds'), timeText);
-      const room = period.room ? `Phòng ${period.room}` : '';
-      const part3Extra = [details.lessons, room].filter(Boolean).join('\n');
-      $('tip-meta').hidden = !part3Extra;
-      put($('tip-meta'), part3Extra);
+      const boundsEl = $('tip-course-bounds');
+      boundsEl.hidden = !details.hasTime;
+      if (details.hasTime) boundsEl.replaceChildren(...makePair('Giờ', `${details.start}–${details.end}`));
+      const lessonVal = details.lessons ? details.lessons.replace(/^Tiết\s+/i, '') : '';
+      const metaRows = [
+        lessonVal ? ['Tiết', lessonVal] : null,
+        period.room ? ['Phòng', period.room] : null
+      ].filter(Boolean).map(([label, value]) => {
+        const row = document.createElement('span');
+        row.className = 'tip-kv';
+        row.append(...makePair(label, value));
+        return row;
+      });
+      $('tip-meta').hidden = !metaRows.length;
+      $('tip-meta').replaceChildren(...metaRows);
       $('tip-session-note').hidden = !entry.note;
       put($('tip-session-note'), entry.note ? `Ghi chú: ${entry.note}` : '');
       const status = $('tip-status');
